@@ -9,6 +9,10 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { CardShell, EmptyState } from "@/components/ui/system"
 import { listMyRecordings, type RecordingView } from "@/lib/actions/recordings"
 import { RecordingPlayer } from "@/components/recordings/recording-player"
+import { glyph } from "@/components/dashboard/tile-bits"
+
+// The empty state's chip, the same centred card as every other empty page (Owen, 2026-12-01).
+const RecordingsGlyph = glyph(VideoIcon)
 
 /** "1 h 05 min", "45 min", or "" when RealtimeKit reported no duration. */
 export function formatRecordingDuration(seconds: number): string {
@@ -54,12 +58,13 @@ export function RecordingsList({ courseId }: { courseId?: string }) {
   }
   if (recordings.length === 0) {
     return scoped ? null : (
-      <div className="rounded-lg bg-ws-surface px-6 py-8">
-        <p className="text-[15px] font-semibold text-ws-primary">No class recordings yet</p>
-        <p className="mt-1 text-[13px] text-ws-muted">
-          Live classes from your programs are recorded. They appear here shortly after each class ends.
-        </p>
-      </div>
+      <CardShell>
+        <EmptyState
+          icon={RecordingsGlyph}
+          title="No class recordings yet"
+          description="Live classes from your programs are recorded. They appear here shortly after each class ends."
+        />
+      </CardShell>
     )
   }
 
@@ -76,7 +81,7 @@ export function RecordingsList({ courseId }: { courseId?: string }) {
               <button
                 type="button"
                 onClick={() => setPlaying(r)}
-                className="flex w-full items-center gap-3 rounded-md bg-ws-surface p-3 text-left transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+                className="flex w-full items-center gap-3 rounded-lg border border-ws-hairline bg-ws-surface p-3 text-left transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
               >
                 <span className="relative flex h-12 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[9px] bg-ws-raised">
                   {r.courseArt ? (

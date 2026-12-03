@@ -1,6 +1,8 @@
 "use client"
 import { CalendarClockIcon, ChevronRightIcon } from "@/components/icons"
 
+import { TILE_ROW, TILE_ROWS } from "@/components/dashboard/tile-bits"
+import { CardHeader, CardShell } from "@/components/ui/system"
 import { useUpcomingClasses } from "@/lib/hooks/queries"
 
 /**
@@ -17,25 +19,25 @@ export function UpcomingClassesList({ onJoin }: { onJoin: (meetingId: string) =>
   if (classes.length === 0) return null
 
   return (
-    <section className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-ws-primary">Upcoming classes</h2>
-        <span className="text-[11px] tabular-nums text-ws-muted">{classes.length} scheduled</span>
-      </div>
-      <ul className="space-y-1.5">
+    <CardShell className="h-auto">
+      <CardHeader
+        title="Upcoming classes"
+        right={<span className="text-[13px] tabular-nums text-muted-foreground">{classes.length} scheduled</span>}
+      />
+      <ul className={TILE_ROWS}>
         {classes.map((c) => (
           <li key={c.id}>
             <button
               type="button"
               onClick={() => onJoin(c.id)}
-              className="flex w-full items-center gap-3 rounded-lg p-2.5 text-left transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+              className={TILE_ROW}
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-ws-brand/10">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-ws-brand/10">
                 <CalendarClockIcon size={16} className="text-ws-gold" aria-hidden />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-medium text-ws-primary">{c.title}</span>
-                <span className="block truncate text-[11px] text-ws-muted">
+                <span className="block truncate text-[14px] font-medium text-ws-primary">{c.title}</span>
+                <span className="block truncate text-[12.5px] text-ws-muted">
                   {new Date(c.scheduledAt).getTime() <= now ? (
                     "Waiting for your instructor"
                   ) : (
@@ -51,6 +53,6 @@ export function UpcomingClassesList({ onJoin }: { onJoin: (meetingId: string) =>
           </li>
         ))}
       </ul>
-    </section>
+    </CardShell>
   )
 }

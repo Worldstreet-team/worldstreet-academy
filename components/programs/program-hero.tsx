@@ -19,7 +19,7 @@ import { formatLength, initialsOf, plural } from "@/components/programs/format"
  * what it is (title, subtitle), what others made of it (rating, learners),
  * who teaches it, and what it holds. While people are hidden from the public
  * site (FACULTY_PUBLIC), "who teaches it" is the Academy's faculty under the
- * gold wsa-mark, never a person.
+ * Academy mark, never a person.
  *
  * A marketplace course (owner, 2026-10-05) says so: a "Marketplace" badge,
  * the marketplace in the breadcrumb, and — when an approved seller sells it —

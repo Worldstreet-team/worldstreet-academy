@@ -230,16 +230,16 @@ export default async function LessonPage({
                 }
               />
             ) : currentLesson.type === "text" && currentLesson.content ? (
-              <div className="w-full bg-muted/30 border-b">
+              <div className="w-full bg-card border-b">
                 <div className="max-w-3xl mx-auto p-6 md:p-8">
                   <RichTextContent content={currentLesson.content} className={LESSON_TEXT} />
                 </div>
               </div>
             ) : currentLesson.type === "live" ? (
-              <div className="aspect-video w-full bg-black flex items-center justify-center">
+              <div className="aspect-video w-full bg-ws-sunken dark:bg-black flex items-center justify-center">
                 <div className="text-center space-y-2">
                   <div className="h-3 w-3 rounded-full bg-ws-danger animate-pulse mx-auto" />
-                  <p className="text-white/60 text-sm">
+                  <p className="text-muted-foreground dark:text-white/60 text-sm">
                     Live Session — Not Started
                   </p>
                 </div>
@@ -247,8 +247,8 @@ export default async function LessonPage({
             ) : (
               // 2026-11-12: a video or text lesson whose media isn't uploaded yet
               // showed the pulsing "Live Session — Not Started" face.
-              <div className="aspect-video w-full bg-black flex items-center justify-center px-6">
-                <p className="text-center text-white/60 text-sm">
+              <div className="aspect-video w-full bg-ws-sunken dark:bg-black flex items-center justify-center px-6">
+                <p className="text-center text-muted-foreground dark:text-white/60 text-sm">
                   {currentLesson.type === "video"
                     ? "This lesson's video isn't ready yet. Check back soon."
                     : "This lesson's content isn't ready yet. Check back soon."}
@@ -280,7 +280,7 @@ export default async function LessonPage({
                 </div>
               )}
             </div>
-            <h1 className="text-lg md:text-xl font-bold">
+            <h1 className="font-display text-[22px] font-semibold leading-tight tracking-[-0.015em] md:text-[24px]">
               {currentLesson.title}
             </h1>
             {/* 2026-11-12: the placeholder "Lesson content goes here." reached learners. */}
@@ -362,10 +362,10 @@ export default async function LessonPage({
 
             {/* Instructor & Course Interaction */}
             <Separator />
-            <div className="rounded-lg border bg-muted/30 p-4 space-y-4">
+            <div className="rounded-card border border-border bg-card p-4 space-y-4 dark:border-transparent">
               {/* Instructor(s) */}
               {teachers.map((teacher) => (
-              <div key={teacher.id} className="flex items-center gap-3">
+              <div key={teacher.id} className="flex flex-wrap items-center gap-3">
                 <Avatar size="lg">
                   {teacher.avatarUrl && (
                     <AvatarImage
@@ -380,7 +380,8 @@ export default async function LessonPage({
                       .join("")}
                   </AvatarFallback>
                 </Avatar>
-                <div className="flex-1 min-w-0">
+                {/* min-w-40: on a phone the button wraps under the name instead of squeezing it to one word a line */}
+                <div className="flex-1 min-w-40">
                   <p className="font-semibold text-sm">
                     {teacher.name}
                   </p>
@@ -389,7 +390,8 @@ export default async function LessonPage({
                   </p>
                 </div>
                 {course.entitlements.instructorQa ? (
-                  <MessageInstructorButton instructorId={teacher.id} />
+                  // Outline: "Mark as complete" is the lesson's one green action (Owen, 2026-12-01).
+                  <MessageInstructorButton instructorId={teacher.id} variant="outline" />
                 ) : (
                   <p className="max-w-40 text-right text-[11px] leading-snug text-ws-muted">
                     Instructor Q&amp;A isn&apos;t in your plan

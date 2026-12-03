@@ -1,5 +1,5 @@
-import Image from "next/image"
 import { BRAND } from "@/lib/brand"
+import { AcademyLogo } from "@/components/shared/academy-logo"
 import { ArrowRightIcon, CheckIcon } from "@/components/icons"
 import Link from "next/link"
 import { CERT_TIERS, CERT_TIER_LABEL } from "@/lib/certificate-tier"
@@ -42,7 +42,7 @@ export function CertificateBand() {
           </p>
           <Link
             href="/certification"
-            className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary"
+            className="mt-1 inline-flex min-h-11 items-center gap-1 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary"
           >
             See what each one requires
             <ArrowRightIcon size={14} aria-hidden />
@@ -58,7 +58,7 @@ export function CertificateBand() {
             <span className="absolute right-5 top-5 rounded-full bg-ws-chip px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-ws-muted">
               Sample
             </span>
-            <Image src="/brand/wsa-mark.png" alt="" width={36} height={36} className="mx-auto h-9 w-9 object-contain" />
+            <AcademyLogo size={36} className="mx-auto text-[var(--ac-green-500)]" />
             <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-ws-muted">{BRAND.name}</p>
             <p className="mt-6 font-display text-[22px] font-semibold tracking-[-0.01em] sm:text-[26px]">
               Certificate of Completion

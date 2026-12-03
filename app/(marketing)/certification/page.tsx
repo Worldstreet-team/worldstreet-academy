@@ -28,7 +28,7 @@ const CARD = "rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:bo
 export default function CertificationPage() {
   return (
     <div className="pb-24 md:pb-32">
-      <section className="border-b border-ws-hairline bg-ws-sunken dark:border-transparent">
+      <section className="border-b border-ws-hairline bg-ws-glow/50 dark:border-transparent">
         <div className="mx-auto max-w-7xl px-6 py-14 md:py-24">
           <SectionLabel>Certification</SectionLabel>
           <h1

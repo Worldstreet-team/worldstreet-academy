@@ -256,7 +256,7 @@ export function MentorshipPanel() {
   }
 
   return (
-    <section id="mentorship" className="space-y-4 rounded-lg bg-ws-surface p-4 md:p-5">
+    <section id="mentorship" className="space-y-4 rounded-card border border-ws-hairline bg-ws-surface p-4 md:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-sm font-semibold text-ws-primary">Mentorship</h2>
         <span className="text-[11px] tabular-nums text-ws-muted">

@@ -218,8 +218,8 @@ export default function AssignmentPage() {
   return (
     <>
       <Topbar title="Assignment" breadcrumbOverrides={{ [assignmentId]: assignment?.title ?? "Assignment" }} />
-      <div className="flex-1 px-4 sm:px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 md:px-8 md:pb-12 lg:px-12">
-        <div className="mx-auto w-full max-w-3xl space-y-6">
+      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 *:max-w-3xl">
           <Link
             href="/dashboard/assignments"
             className="inline-flex h-10 items-center gap-1.5 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary"
@@ -231,7 +231,7 @@ export default function AssignmentPage() {
           {isLoading ? (
             <div className="h-48 animate-pulse rounded-lg bg-ws-surface" />
           ) : !assignment ? (
-            <div className="rounded-lg bg-ws-surface px-6 py-8">
+            <div className="rounded-card border border-ws-hairline bg-ws-surface px-6 py-8">
               <p className="text-[15px] font-semibold text-ws-primary">
                 {data && !data.success ? data.error : "Assignment not found"}
               </p>
@@ -253,7 +253,7 @@ export default function AssignmentPage() {
                 )}
               </header>
 
-              <section className="rounded-lg bg-ws-surface p-5">
+              <section className="rounded-card border border-ws-hairline bg-ws-surface p-5">
                 <h2 className="text-sm font-semibold text-ws-primary">Instructions</h2>
                 <p className="mt-2 whitespace-pre-wrap break-words text-[14px] leading-relaxed text-ws-primary">
                   {assignment.instructions}
@@ -261,7 +261,7 @@ export default function AssignmentPage() {
               </section>
 
               {assignment.submission?.status === "graded" ? (
-                <section className="space-y-4 rounded-lg bg-ws-surface p-5">
+                <section className="space-y-4 rounded-card border border-ws-hairline bg-ws-surface p-5">
                   <div className="flex items-baseline justify-between gap-3">
                     <h2 className="text-sm font-semibold text-ws-primary">Your grade</h2>
                     <p className="font-display text-3xl font-light tabular-nums text-ws-primary">
@@ -289,7 +289,7 @@ export default function AssignmentPage() {
                   </div>
                 </section>
               ) : (
-                <section className="space-y-4 rounded-lg bg-ws-surface p-5">
+                <section className="space-y-4 rounded-card border border-ws-hairline bg-ws-surface p-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h2 className="text-sm font-semibold text-ws-primary">
                       {assignment.submission ? "Your submission" : "Submit your work"}

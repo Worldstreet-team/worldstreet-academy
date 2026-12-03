@@ -103,10 +103,9 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
 
   return (
     // Marketplace header: lockup · Explore schools · search · links · theme ·
-    // Sign in · the gold CTA. A solid stone bar — see NavbarShell.
+    // Sign in · the green CTA. A solid bar — see NavbarShell.
     <NavbarShell>
-      {/* Unified ecosystem lockup (05-screens): gold wsa-mark 26px +
-          "WorldStreet" Manrope SemiBold 15 + gold app eyebrow. */}
+      {/* The Academy lockup: green Academy mark 26px + "WorldStreet" + green app eyebrow. */}
       <Link href="/" className="mr-auto flex shrink-0 items-center gap-2 md:mr-1">
         <BrandLockup alt={BRAND.name} />
       </Link>

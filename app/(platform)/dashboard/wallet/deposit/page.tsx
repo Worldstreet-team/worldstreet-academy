@@ -147,8 +147,8 @@ function DepositPageInner() {
   return (
     <>
       <Topbar />
-      <div className="flex-1 px-4 sm:px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 md:px-8 md:pb-12 lg:px-12">
-        <div className="mx-auto w-full max-w-md space-y-8">
+      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 *:max-w-md">
           <PageHeader
             title="Deposit"
             subtitle={
@@ -161,7 +161,7 @@ function DepositPageInner() {
 
           {/* Pending checkout banner */}
           {pending && (
-            <section className="rounded-lg border border-ws-hairline bg-ws-surface p-5">
+            <section className="rounded-card border border-ws-hairline bg-ws-surface p-5">
               <div className="flex items-center gap-2.5">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-ws-brand" />
@@ -226,7 +226,7 @@ function DepositPageInner() {
 
             {/* ── USD ── */}
             <TabsContent value="usd">
-              <div className="space-y-6 rounded-lg border border-ws-hairline bg-ws-surface p-6">
+              <div className="space-y-6 rounded-card border border-ws-hairline bg-ws-surface p-6">
                 <div className="space-y-4">
                   <label
                     htmlFor="usd-amount"
@@ -315,12 +315,12 @@ function DepositPageInner() {
             {!fromCheckout && (
             <TabsContent value="ngn">
               <div className="space-y-4">
-                <p className="rounded-lg border border-ws-hairline bg-ws-surface px-4 py-3 text-[13px] text-ws-muted">
+                <p className="rounded-card border border-ws-hairline bg-ws-surface px-4 py-3 text-[13px] text-ws-muted">
                   Naira deposits go to your NGN balance, which can&apos;t pay for programs. To pay for a program
                   with naira, use USD deposit and choose Naira (auto-converted).
                 </p>
                 {/* Bank transfer into the dedicated funding account */}
-                <div className="space-y-4 rounded-lg border border-ws-hairline bg-ws-surface p-6">
+                <div className="space-y-4 rounded-card border border-ws-hairline bg-ws-surface p-6">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ws-raised">
                       <Landmark size={17} strokeWidth={2} className="text-ws-gold" aria-hidden />
@@ -374,7 +374,7 @@ function DepositPageInner() {
                 </div>
 
                 {/* Hosted checkout */}
-                <div className="space-y-5 rounded-lg border border-ws-hairline bg-ws-surface p-6">
+                <div className="space-y-5 rounded-card border border-ws-hairline bg-ws-surface p-6">
                   <h3 className="text-[15px] font-semibold text-ws-primary">Card / other methods</h3>
                   <div className="space-y-4">
                     <label

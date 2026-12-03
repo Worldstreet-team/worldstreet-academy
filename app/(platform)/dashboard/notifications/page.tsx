@@ -3,9 +3,12 @@
 import * as React from "react"
 import Image from "next/image"
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
+import { Notification03Icon } from "@/components/icons"
 import { Topbar } from "@/components/platform/topbar"
 import { Button } from "@/components/ui/button"
-import { CardShell, EmptyState, Eyebrow, PageHeader, Segmented } from "@/components/ui/system"
+import { CardShell, EmptyState, Eyebrow, Segmented } from "@/components/ui/system"
+import { PageHeader } from "@/components/shared/page-header"
+import { glyph } from "@/components/dashboard/tile-bits"
 import { NotificationRow, dayBucket } from "@/components/notifications/notification-row"
 import {
   getMyNotifications,
@@ -28,6 +31,9 @@ import { cn } from "@/lib/utils"
  */
 const inboxKey = [...queryKeys.notifications, "inbox"] as const
 const INBOX_LIMIT = 100
+
+// The empty inbox's chip; the hub's black-and-gold art is WorldStreet's (Owen, 2026-12-01).
+const BellGlyph = glyph(Notification03Icon)
 
 type Tab = NotificationCategory | "all"
 
@@ -146,12 +152,14 @@ export default function NotificationsPage() {
   return (
     <>
       <Topbar title="Inbox" breadcrumbOverrides={{ notifications: "Inbox" }} />
-      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 sm:px-6 md:px-8 md:pb-12 lg:px-12">
-        <div className="mx-auto w-full max-w-3xl space-y-6">
+      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 *:max-w-3xl">
           <PageHeader
+            // The action stays beside the long subline from sm up instead of wrapping under it.
+            className="sm:flex-nowrap sm:items-start"
             title="Inbox"
-            subtitle="What's happening in your programs — new lessons, live classes, grades, certificates and mentorship."
-            actions={
+            subline="What's happening in your programs — new lessons, live classes, grades, certificates and mentorship."
+            action={
               <Button
                 variant="ghost"
                 className="h-9 px-3 text-[13px]"
@@ -196,6 +204,7 @@ export default function NotificationsPage() {
 
           {programs.length > 1 && (
             <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+              {/* Picked filter: a green wash, not a solid ink pill, in light (Owen, 2026-12-01). */}
               <div className="flex w-max gap-2" role="group" aria-label="Filter by program">
                 <button
                   type="button"
@@ -204,7 +213,7 @@ export default function NotificationsPage() {
                   className={cn(
                     "h-9 rounded-full px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     activeProgram === "all"
-                      ? "bg-foreground text-background"
+                      ? "bg-[var(--ac-green-50)] text-[var(--ac-green-700)] ring-1 ring-inset ring-[var(--ac-green-200)] dark:bg-foreground dark:text-background dark:ring-0"
                       : "bg-surface-sunken text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -220,7 +229,7 @@ export default function NotificationsPage() {
                     className={cn(
                       "flex h-9 max-w-[16rem] items-center gap-2 rounded-full pl-1.5 pr-3.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                       activeProgram === p.id
-                        ? "bg-foreground text-background"
+                        ? "bg-[var(--ac-green-50)] text-[var(--ac-green-700)] ring-1 ring-inset ring-[var(--ac-green-200)] dark:bg-foreground dark:text-background dark:ring-0"
                         : "bg-surface-sunken text-muted-foreground hover:text-foreground"
                     )}
                   >
@@ -252,7 +261,7 @@ export default function NotificationsPage() {
             </CardShell>
           ) : groups.length === 0 ? (
             <CardShell>
-              <EmptyState illustration="noNotifications" title={empty.title} description={empty.description} />
+              <EmptyState icon={BellGlyph} title={empty.title} description={empty.description} />
             </CardShell>
           ) : (
             <div className="space-y-6">

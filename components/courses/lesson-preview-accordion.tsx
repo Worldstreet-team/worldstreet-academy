@@ -77,7 +77,7 @@ export function LessonPreviewAccordion({
   }
 
   return (
-    <div className="rounded-lg border border-ws-hairline bg-ws-surface divide-y divide-ws-hairline overflow-hidden">
+    <div className="rounded-card border border-ws-hairline bg-ws-surface divide-y divide-ws-hairline overflow-hidden">
       {lessons.map((lesson, index) => {
         const canPreview = lesson.isFree
         const isOpen = openLessonId === lesson.id

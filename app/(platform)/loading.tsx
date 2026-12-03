@@ -12,7 +12,8 @@ export default function PlatformLoading() {
       {/* The top bar's footprint, so the page doesn't jump when it arrives. */}
       <div aria-hidden className="h-14 border-b border-border md:h-16" />
 
-      <div className="flex flex-col gap-6 px-4 pb-24 pt-6 sm:px-6 md:pb-8 lg:px-8">
+      {/* The shared page frame (padding, width, gap), so content lands where the skeleton was. */}
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 pb-24 pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
         <div className="flex flex-col gap-2">
           <Skel className="h-8 w-56 max-w-full rounded-md" />
           <Skel className="h-4 w-80 max-w-full" />

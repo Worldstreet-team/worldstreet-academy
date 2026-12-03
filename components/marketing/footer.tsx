@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { BrandLockup } from "@/components/shared/brand-lockup"
 import { BRAND } from "@/lib/brand"
@@ -26,8 +27,7 @@ export function Footer({ showFaculty }: { showFaculty: boolean }) {
       <div className="mx-auto max-w-7xl px-6 py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2 md:col-span-1">
-            {/* Unified ecosystem lockup (05-screens): gold wsa-mark 26px +
-                "WorldStreet" Manrope SemiBold 15 + gold app eyebrow. */}
+            {/* The Academy lockup: green Academy mark 26px + "WorldStreet" + green app eyebrow. */}
             <Link href="/" className="flex items-center gap-2 mb-4">
               <BrandLockup alt="" />
             </Link>
@@ -38,29 +38,29 @@ export function Footer({ showFaculty }: { showFaculty: boolean }) {
           </div>
           <div>
             <h4 className="text-sm font-semibold mb-3">Academy</h4>
-            <ul className="space-y-2">
+            <ul className="md:space-y-2">
               <li>
-                <Link href="/academy" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link href="/academy" className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11">
                   About the Academy
                 </Link>
               </li>
               <li>
-                <Link href="/schools" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link href="/schools" className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11">
                   Schools
                 </Link>
               </li>
               <li>
-                <Link href="/programs" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link href="/programs" className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11">
                   Programs
                 </Link>
               </li>
               <li>
-                <Link href="/calendar" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link href="/calendar" className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11">
                   Academic Calendar
                 </Link>
               </li>
               <li>
-                <Link href="/new-economy" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link href="/new-economy" className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11">
                   New Economy
                 </Link>
               </li>
@@ -69,7 +69,7 @@ export function Footer({ showFaculty }: { showFaculty: boolean }) {
                 <li key={world.key}>
                   <Link
                     href={world.href}
-                    className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11"
                   >
                     {world.short}
                     {!world.open && <SoonChip />}
@@ -79,23 +79,23 @@ export function Footer({ showFaculty }: { showFaculty: boolean }) {
               {/* Only when faculty exists (spec §10) — never a link to an empty page */}
               {showFaculty && (
                 <li>
-                  <Link href="/faculty" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <Link href="/faculty" className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11">
                     Faculty
                   </Link>
                 </li>
               )}
               <li>
-                <Link href="/certification" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link href="/certification" className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11">
                   Certification
                 </Link>
               </li>
               <li>
-                <Link href="/#faq" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link href="/#faq" className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11">
                   FAQ
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link href="/dashboard" className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11">
                   My Learning
                 </Link>
               </li>
@@ -103,25 +103,25 @@ export function Footer({ showFaculty }: { showFaculty: boolean }) {
           </div>
           <div>
             <h4 className="text-sm font-semibold mb-3">Work with us</h4>
-            <ul className="space-y-2">
+            <ul className="md:space-y-2">
               <li>
                 {/* Staff tutor vacancies (a job, interviewed and approved) — owner voice note, 2026-11-05.
                     Team, same day: "retain a 'Become an Instructor' section on the website". */}
                 <Link
                   href="/careers#become-an-instructor"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11"
                 >
                   Become an Instructor
                 </Link>
               </li>
               <li>
-                <Link href="/instructor/courses/new" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link href="/instructor/courses/new" className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11">
                   Create a Course
                 </Link>
               </li>
               {MARKETPLACE_OPEN && (
                 <li>
-                  <Link href="/sell" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <Link href="/sell" className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11">
                     Sell your course
                   </Link>
                 </li>
@@ -130,14 +130,14 @@ export function Footer({ showFaculty }: { showFaculty: boolean }) {
           </div>
           <div>
             <h4 className="text-sm font-semibold mb-3">Legal</h4>
-            <ul className="space-y-2">
+            <ul className="md:space-y-2">
               {LEGAL_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground max-md:min-h-11"
                   >
                     {link.label}
                   </a>
@@ -147,7 +147,9 @@ export function Footer({ showFaculty }: { showFaculty: boolean }) {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t">
-          <p className="text-sm text-muted-foreground text-center">
+          <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+            {/* The one gold on the site: WorldStreet's own small W (Owen, 2026-12-01 — gold is WorldStreet's only). */}
+            <Image src="/worldstreet-logo/WorldStreet1.png" alt="" width={21} height={12} className="h-3 w-auto" />
             © 2026 WorldStreet. All rights reserved.
           </p>
         </div>

@@ -54,7 +54,7 @@ export default function SellPage() {
   return (
     <div className="pb-24 md:pb-32">
       {/* Hero */}
-      <section className="border-b border-ws-hairline bg-ws-sunken dark:border-transparent">
+      <section className="border-b border-ws-hairline bg-ws-glow/50 dark:border-transparent">
         <div className="mx-auto max-w-7xl px-6 py-14 md:py-24">
           <SectionLabel>Sell on the marketplace</SectionLabel>
           <h1

@@ -253,7 +253,7 @@ export default async function ProgramPage({
           <div className="mx-auto grid max-w-7xl grid-cols-1 grid-rows-[auto_3rem_auto_auto] px-6 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:gap-x-14">
             {/* Hero band: a full-bleed fill one step off the page behind row 1. */}
             <div aria-hidden className="relative col-[1/-1] row-start-1">
-              <div className="absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 border-b border-ws-hairline bg-ws-sunken dark:border-transparent" />
+              <div className="absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 border-b border-ws-hairline bg-ws-glow/50 dark:border-transparent" />
             </div>
 
             <header id="program-hero" className="relative col-start-1 row-start-1 min-w-0 pb-10 sm:pt-10 lg:pb-14 lg:pt-12">

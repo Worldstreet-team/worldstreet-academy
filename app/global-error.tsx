@@ -2,8 +2,8 @@
 
 /**
  * Last resort, when the root layout itself fails (2026-11-12). It replaces the
- * whole document, so the site's stylesheet and fonts may be missing: the stone
- * and gold are inline literals here, named after their tokens.
+ * whole document, so the site's stylesheet and fonts may be missing: the light
+ * page and the Academy green are inline literals here, named after their tokens.
  */
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
@@ -16,14 +16,14 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           alignItems: "center",
           justifyContent: "center",
           padding: 16,
-          background: "#0C0A09", // --background (stone page)
-          color: "#FBFAF9", // --foreground
+          background: "#F7F9F8", // --cx-bg (light page)
+          color: "#0A0A0A", // --cx-text
           fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
         }}
       >
         <div style={{ maxWidth: 420, textAlign: "center" }}>
           <h1 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>Something went wrong</h1>
-          <p style={{ fontSize: 14, lineHeight: 1.6, color: "#A8A29E", marginTop: 8 }}>
+          <p style={{ fontSize: 14, lineHeight: 1.6, color: "#78716C", marginTop: 8 }}>
             The Academy didn&apos;t load. Try again — if it keeps happening, come back in a few minutes.
           </p>
           {error.digest && <p style={{ fontSize: 11, color: "#78716C", marginTop: 8 }}>Ref: {error.digest}</p>}
@@ -36,8 +36,8 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
               padding: "0 20px",
               borderRadius: 9999,
               border: 0,
-              background: "#EAB308", // --primary (gold)
-              color: "#0C0A09",
+              background: "#0D874F", // --primary (--ac-green-600)
+              color: "#FFFFFF",
               fontSize: 14,
               fontWeight: 600,
               cursor: "pointer",

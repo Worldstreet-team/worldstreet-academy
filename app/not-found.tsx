@@ -6,25 +6,28 @@ import { Button } from "@/components/ui/button"
 import { BrandLockup } from "@/components/shared/brand-lockup"
 import { BRAND } from "@/lib/brand"
 
-export default function NotFound() {
+/** `bare`: inside the marketing layout (app/(marketing)/not-found.tsx), whose navbar already carries the lockup. */
+export default function NotFound({ bare = false }: { bare?: boolean }) {
   return (
-    <div className="min-h-dvh flex flex-col bg-background">
+    <div className={bare ? "flex flex-col py-16" : "min-h-dvh flex flex-col bg-background"}>
       {/* Logo at top left */}
-      <header className="p-6">
-        <Link href="/" className="flex items-center gap-2 w-fit">
-          {/* 2026-11-12: the brand lockup, never a typed-letter "W" tile (CLAUDE.md, brand lockup). Was:
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-sm">
-            W
-          </div>
-          <span className="text-lg font-bold tracking-tight">
-            World<span className="text-primary">Street</span>
-          </span> */}
-          <BrandLockup alt={BRAND.name} />
-        </Link>
-      </header>
+      {!bare && (
+        <header className="p-6">
+          <Link href="/" className="flex items-center gap-2 w-fit">
+            {/* 2026-11-12: the brand lockup, never a typed-letter "W" tile (CLAUDE.md, brand lockup). Was:
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-sm">
+              W
+            </div>
+            <span className="text-lg font-bold tracking-tight">
+              World<span className="text-primary">Street</span>
+            </span> */}
+            <BrandLockup alt={BRAND.name} />
+          </Link>
+        </header>
+      )}
 
       {/* Main content centered */}
-      <div className="flex-1 flex flex-col items-center justify-center px-4 pb-20">
+      <div className={bare ? "flex flex-col items-center justify-center px-4" : "flex-1 flex flex-col items-center justify-center px-4 pb-20"}>
         <div className="max-w-md w-full text-center space-y-8">
           {/* Illustration */}
           <div className="w-64 h-64 mx-auto">

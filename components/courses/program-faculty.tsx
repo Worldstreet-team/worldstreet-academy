@@ -28,7 +28,7 @@ export function ProgramFaculty({ members, canMessage }: { members: ProgramTeache
       <h2 id="program-faculty-heading" className="text-base font-semibold">
         {members.length === 1 ? "Instructor" : "Instructors"}
       </h2>
-      <div className="divide-y divide-border/60 rounded-lg bg-muted/30">
+      <div className="divide-y divide-border/60 rounded-card border border-border bg-card dark:border-transparent">
         {members.map((m) => (
           <div key={m.id} className="flex flex-wrap items-center gap-4 p-5">
             <Avatar className="h-12 w-12 shrink-0 shadow-sm ring-2 ring-background">
@@ -71,7 +71,7 @@ export function AcademyFaculty({ ownerId, canMessage }: { ownerId: string; canMe
       <h2 id="academy-faculty-heading" className="text-base font-semibold">
         Instructor
       </h2>
-      <div className="flex flex-wrap items-center gap-4 rounded-lg bg-muted/30 p-5">
+      <div className="flex flex-wrap items-center gap-4 rounded-card border border-border bg-card dark:border-transparent p-5">
         <AcademyMark size={48} />
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-[15px] font-semibold">{ACADEMY_FACULTY}</h3>

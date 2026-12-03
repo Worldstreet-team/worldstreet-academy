@@ -223,6 +223,91 @@
   --ws-feed-width: 620px;
 }
 
+/* ── Academy green (Owen, 2026-12-01) ────────────────────────────────────
+   The Academy's own colour, taken from its new logo (app icon #16A863), on a
+   calm white base. WorldStreet gold is WorldStreet's only (same rule as
+   WorldHealth): at most a tiny WorldStreet mark — use --ws-gold for that, never
+   for Academy UI. The kit keeps data-brand="worldstreet" (every mapping above
+   hangs off it); these lines re-point its accent slots from gold to green.
+   Unlayered, so they beat the kit's layered brand file in both themes.
+   Buttons fill with 600, not the logo's 500: white on 500 is only 3.1:1, on
+   600 it's 4.6:1. 500 is for the mark, icons, bars and washes. */
+[data-brand="worldstreet"] {
+  --ac-green-50: #ECFBF3;
+  --ac-green-100: #D3F5E3;
+  --ac-green-200: #A8EBC8;
+  --ac-green-300: #6FDBA6;
+  --ac-green-400: #34C47F;
+  --ac-green-500: #16A863;
+  --ac-green-600: #0D874F;
+  --ac-green-700: #0B6E41;
+  --ac-green-800: #0A5735;
+  --ac-green-900: #08442A;
+  /* The sidebar's primary card (Join Live Cohort): white text stays ≥ 4.5:1 across it. */
+  --ac-cta-gradient: linear-gradient(135deg, var(--ac-green-600) 0%, var(--ac-green-800) 100%);
+
+  /* Dark values: dormant while LIGHT_ONLY (lib/theme.ts), green for when dark returns. */
+  --cx-ember: var(--ac-green-500);
+  --cx-ember-50: #16A86380;
+  --cx-flame: var(--ac-green-400);
+  --cx-amber: var(--ac-green-400);
+  --cx-peach: var(--ac-green-200);
+  --cx-ember-text: var(--ac-green-400);
+  --cx-ember-press: var(--ac-green-600);
+  --cx-on-primary: #04140C;
+  --cx-brand-wash: rgba(22, 168, 99, 0.16);
+  --cx-wash: linear-gradient(124deg, #16A863 0%, rgba(22, 168, 99, 0.3) 100%);
+  --cx-halo: rgba(52, 196, 127, 0.32);
+  --cx-glow-cta: 0 8px 32px -6px rgba(22, 168, 99, 0.6);
+  --cx-focus-ring: 0 0 0 2px var(--cx-bg), 0 0 0 4px var(--ac-green-300);
+  --cx-focus-border: rgba(111, 219, 166, 0.6);
+  --cx-focus-halo: 0 0 0 3px rgba(22, 168, 99, 0.25);
+  --cx-aurora-core: rgba(211, 245, 227, 0.95);
+  --cx-aurora-mid: rgba(22, 168, 99, 0.75);
+  --cx-aurora-edge: rgba(11, 110, 65, 0.35);
+  --cx-ridge-line: var(--ac-green-200);
+  --cx-spot: rgba(52, 196, 127, 0.14);
+  --cx-chart-1: var(--ac-green-400);
+  --cx-chart-2: var(--ac-green-500);
+  --cx-chart-3: var(--ac-green-200);
+  --cx-chart-4: var(--ac-green-700);
+  --cx-accent-rgb: 22, 168, 99;
+  --cx-accent-shade: 6, 80, 45;
+  --cx-metal-hi: var(--ac-green-50);
+  --cx-metal-top: var(--ac-green-300);
+  --cx-metal: var(--ac-green-500);
+  --cx-metal-lo: var(--ac-green-700);
+  --cx-metal-ink: var(--ac-green-900);
+  --cx-metal-chip: linear-gradient(135deg, #F0FDF6, #7FD8A9 45%, #D3F5E3);
+  --cx-icon-from: var(--ac-green-400);
+  --cx-icon-to: var(--ac-green-600);
+  --ws-accent-academy: var(--ac-green-500);
+  --ws-accent-community: var(--ac-green-500);
+}
+[data-theme="light"] [data-brand="worldstreet"]:not([data-theme="dark"], [data-theme="dark"] *) {
+  /* Airy: a barely-tinted page so white cards lift off it without heavy borders. */
+  --cx-bg: #F7F9F8;
+  --cx-elevated: #FFFFFF;
+  --cx-ember: var(--ac-green-600);
+  --cx-ember-text: var(--ac-green-700);
+  --cx-ember-press: var(--ac-green-700);
+  --cx-on-primary: #FFFFFF;
+  --cx-brand-wash: rgba(22, 168, 99, 0.10);
+  --cx-halo: rgba(22, 168, 99, 0.22);
+  --cx-glow-cta: 0 8px 28px -8px rgba(13, 135, 79, 0.45);
+  --cx-focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--ac-green-500);
+  --cx-focus-border: rgba(22, 168, 99, 0.6);
+  --cx-focus-halo: 0 0 0 3px rgba(22, 168, 99, 0.22);
+  --cx-aurora-core: rgba(111, 219, 166, 0.55);
+  --cx-aurora-mid: rgba(22, 168, 99, 0.3);
+  --cx-aurora-edge: rgba(13, 135, 79, 0.12);
+  --cx-ridge-line: var(--ac-green-700);
+  --cx-spot: rgba(22, 168, 99, 0.08);
+  --cx-icon-from: var(--ac-green-500);
+  --cx-icon-to: var(--ac-green-700);
+  --sidebar: #FFFFFF;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -769,4 +854,130 @@ div.skiptranslate:not(#google_translate_element) {
 
 body {
   top: 0 !important;
+}
+/* ── Platform switcher motion (Owen, 2026-12-01: "a cool pop-in … that
+   sticky animation that brings up another section") ─────────────────────
+   Desktop: the panel stretches out of the pill like taffy and settles on the
+   kit's bouncy spring; the rows and their icons follow a beat later. Phone:
+   the switcher sheet and the menu drawer spring in with a small overshoot
+   (a strip of their own colour fills the gap it opens). Exits are quick and
+   plain. Opacity and transform only; a short fade under reduced motion. */
+@keyframes ac-switch-stretch {
+  from { transform: translateY(-6px) scale(0.55, 0.3); }
+  to   { transform: none; }
+}
+@keyframes ac-switch-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes ac-switch-out {
+  to { opacity: 0; transform: translateY(-4px) scale(0.92, 0.75); }
+}
+@keyframes ac-switch-row {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ac-switch-chip {
+  from { transform: scale(0.4) rotate(-12deg); }
+  to   { transform: none; }
+}
+@keyframes ac-sheet-up {
+  0%   { transform: translateY(100%); }
+  70%  { transform: translateY(-10px); }
+  100% { transform: none; }
+}
+@keyframes ac-sheet-down {
+  to { transform: translateY(100%); }
+}
+@keyframes ac-drawer-in {
+  0%   { transform: translateX(-100%); }
+  70%  { transform: translateX(10px); }
+  100% { transform: none; }
+}
+@keyframes ac-drawer-out {
+  to { transform: translateX(-100%); }
+}
+
+.ac-switch-pop[data-open] {
+  animation:
+    ac-switch-stretch 640ms var(--cx-spring-bouncy) backwards,
+    ac-switch-fade 140ms ease-out backwards;
+}
+.ac-switch-pop[data-closed] {
+  animation: ac-switch-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+/* The phone dock grows up out of the taskbar's centre button, so it starts below. */
+@keyframes ac-switch-stretch-up {
+  from { transform: translateY(8px) scale(0.3, 0.2); }
+  to   { transform: none; }
+}
+@keyframes ac-switch-out-down {
+  to { opacity: 0; transform: translateY(6px) scale(0.85, 0.7); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ac-switch-pop[data-side="top"][data-open] {
+    animation-name: ac-switch-stretch-up, ac-switch-fade;
+  }
+  .ac-switch-pop[data-side="top"][data-closed] {
+    animation-name: ac-switch-out-down;
+  }
+}
+.ac-switch-pop [data-switch-row],
+.ac-switch-sheet [data-switch-row] {
+  animation: ac-switch-row 420ms var(--cx-spring) backwards;
+  animation-delay: calc(70ms + var(--i, 0) * 24ms);
+}
+.ac-switch-pop [data-switch-chip],
+.ac-switch-sheet [data-switch-chip] {
+  animation: ac-switch-chip 560ms var(--cx-spring-bouncy) backwards;
+  animation-delay: calc(110ms + var(--i, 0) * 24ms);
+}
+
+.ac-switch-sheet[data-open] {
+  animation: ac-sheet-up 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.ac-switch-sheet[data-closed] {
+  animation: ac-sheet-down 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+.ac-switch-sheet::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 24px;
+  background-color: inherit;
+}
+
+[data-slot="sidebar"][data-mobile="true"][data-open] {
+  animation: ac-drawer-in 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+[data-slot="sidebar"][data-mobile="true"][data-closed] {
+  animation: ac-drawer-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+[data-slot="sidebar"][data-mobile="true"]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  right: 100%;
+  width: 24px;
+  background-color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-switch-pop[data-open],
+  .ac-switch-sheet[data-open],
+  [data-slot="sidebar"][data-mobile="true"][data-open] {
+    animation: ac-switch-fade 120ms ease-out backwards;
+  }
+  .ac-switch-pop[data-closed],
+  .ac-switch-sheet[data-closed],
+  [data-slot="sidebar"][data-mobile="true"][data-closed] {
+    animation: ac-switch-fade 120ms ease-in reverse forwards;
+  }
+  .ac-switch-pop [data-switch-row],
+  .ac-switch-sheet [data-switch-row],
+  .ac-switch-pop [data-switch-chip],
+  .ac-switch-sheet [data-switch-chip] {
+    animation: none;
+  }
 }

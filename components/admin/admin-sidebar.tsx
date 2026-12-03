@@ -179,8 +179,8 @@ export function AdminSidebar() {
               render={<Link href="/admin" />}
               className="rounded-md transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip"
             >
-              {/* Unified ecosystem lockup (05-screens): gold wsa-mark 26px +
-                  "WorldStreet" Manrope SemiBold 15 + gold app eyebrow. */}
+              {/* Unified lockup: the green Academy mark 26px + "WorldStreet"
+                  Manrope SemiBold 15 + green app eyebrow (2026-12-01). */}
               <BrandLockup truncate eyebrow={superAdmin ? "Super admin" : "Admin"} alt={BRAND.name} />
             </SidebarMenuButton>
           </SidebarMenuItem>

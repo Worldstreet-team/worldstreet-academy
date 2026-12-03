@@ -25,7 +25,8 @@ export const ACADEMY_FACULTY_SHORT = `${BRAND.eyebrow} faculty`
  * than a person: wsa-mark.png centred at 168px wide on a transparent 256×256
  * square, so a round, cover-cropped avatar shows the whole mark.
  */
-export const ACADEMY_AVATAR = "/brand/wsa-mark-avatar.png"
+// The Academy mark in green (2026-12-01); was /brand/wsa-mark-avatar.png (the gold WorldStreet W).
+export const ACADEMY_AVATAR = "/brand/academy-avatar.png"
 
 /**
  * Whether a course credits the Academy rather than a person (Owen,

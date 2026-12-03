@@ -1,135 +1,88 @@
 "use client"
-import { Glyph, BookOpen01Icon, Bookmark02Icon, DashboardSquare01Icon, Mic01Icon, UserIcon } from "@/components/icons"
+import { Glyph, MenuIcon, Search01Icon } from "@/components/icons"
 
-import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-
+import { useSidebar } from "@/components/ui/sidebar"
+import { AcademyLogo } from "@/components/shared/academy-logo"
+import { PlatformSwitcher } from "@/components/platform/platform-switcher"
+import { isActive, primaryItems, type NavItem } from "@/components/platform/app-sidebar"
 import { cn } from "@/lib/utils"
 
-type BottomNavItem = {
-  title: string
-  href: string
-  icon: typeof DashboardSquare01Icon
-  match?: (pathname: string) => boolean
-}
+/** The rail's own rows, so the bar and the rail can't drift apart. */
+const HOME = primaryItems.find((i) => i.href === "/dashboard") as NavItem
+const PROGRAMS = primaryItems.find((i) => i.href === "/dashboard/my-courses") as NavItem
 
-const navItems: BottomNavItem[] = [
-  {
-    title: "Home",
-    href: "/dashboard",
-    icon: DashboardSquare01Icon,
-    match: (p: string) => p === "/dashboard",
-  },
-  {
-    title: "My programs",
-    href: "/dashboard/my-courses",
-    icon: BookOpen01Icon,
-    match: (p: string) => p === "/dashboard/my-courses",
-  },
-  {
-    title: "Bookmarks",
-    href: "/dashboard/bookmarks",
-    icon: Bookmark02Icon,
-    match: (p: string) => p === "/dashboard/bookmarks",
-  },
-  {
-    title: "Profile",
-    href: "/dashboard/profile",
-    icon: UserIcon,
-    match: (p: string) => p === "/dashboard/profile",
-  },
-]
+const TAB =
+  "flex size-12 shrink-0 items-center justify-center rounded-full outline-none transition-[background-color,color,box-shadow,scale] duration-[var(--ws-motion-base)] ease-(--cx-spring-bouncy) focus-visible:ring-2 focus-visible:ring-sidebar-ring active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100"
+/** Pressed into the bar, as in Owen's picture: a sunken circle, the icon green. */
+const TAB_ACTIVE =
+  "bg-surface-sunken text-foreground shadow-[inset_0_2px_5px_rgb(0_0_0/0.09),0_1px_0_white] ring-1 ring-black/[0.05]"
+const TAB_IDLE = "text-muted-foreground hover:text-foreground"
 
-// The hosted Vivid widget (loaded site-wide in the root layout) mounts its orb
-// asynchronously and only when the platform accepts this origin — so the
-// center AI button is a proxy: it appears once the orb exists and clicking it
-// forwards to the widget. No orb, no button, no crash.
-function findVividOrb(): HTMLElement | null {
-  return (
-    document.querySelector<HTMLElement>("[data-vivid] button") ??
-    document.querySelector<HTMLElement>("[data-vivid]")
-  )
-}
+// The search sheet listens for ⌘K (command-search.tsx), like the top bar's search pill.
+const openSearch = () =>
+  document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true }))
 
 /**
- * Mobile tab bar — the hub's floating capsule (mobile-bottom-nav.tsx) on
- * solid chrome: inset from the edges, card fill + hairline, the active tab in
- * a raised lozenge with a gold icon. Content scrolls under it; pages clear it
- * with `pb-24`. The Vivid proxy is a static gold chip — no ambient animation.
+ * Phone taskbar, the sidebar's mobile twin (Owen's picture, 2026-12-01): Home,
+ * Search, the Academy mark (opens the dock above the bar: Vivid and the other
+ * platforms, Owen's second picture), My programs and Menu (the full rail as a
+ * drawer). Icons only, a compact centred capsule; pages clear it with `pb-24`.
  */
 export function PlatformBottomNav() {
   const pathname = usePathname()
-  const [orbReady, setOrbReady] = React.useState(false)
+  const { openMobile, setOpenMobile } = useSidebar()
 
-  // Look for the orb every 500ms for up to 15s. The first look is scheduled
-  // on the next tick rather than run in the effect body, so an orb that
-  // already exists still shows the button without waiting a whole interval.
-  React.useEffect(() => {
-    const started = Date.now()
-    const look = () => {
-      if (findVividOrb()) {
-        setOrbReady(true)
-        window.clearInterval(poll)
-      } else if (Date.now() - started > 15_000) {
-        window.clearInterval(poll)
-      }
-    }
-    const poll = window.setInterval(look, 500)
-    const first = window.setTimeout(look, 0)
-    return () => {
-      window.clearTimeout(first)
-      window.clearInterval(poll)
-    }
-  }, [])
-
-  const renderItem = (item: BottomNavItem) => {
-    const active = item.match?.(pathname) ?? pathname === item.href
+  const tab = (item: NavItem) => {
+    const active = isActive(item, pathname)
     return (
       <Link
-        key={item.title}
         href={item.href}
+        aria-label={item.title}
         aria-current={active ? "page" : undefined}
-        className={cn(
-          "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-full px-1 py-1.5 outline-none transition-colors duration-[var(--ws-motion-fast)] focus-visible:ring-2 focus-visible:ring-primary/40",
-          active
-            ? "bg-accent text-foreground ring-1 ring-foreground/[0.08]"
-            : "text-muted-foreground hover:text-foreground",
-        )}
+        className={cn(TAB, active ? TAB_ACTIVE : TAB_IDLE)}
       >
-        <Glyph icon={item.icon} className={cn("size-5 shrink-0", active && "text-primary")} />
-        <span className="max-w-full truncate text-[10px] font-semibold leading-none">{item.title}</span>
+        <Glyph icon={item.icon} tone={active ? "gradient" : "current"} className="size-[22px]" />
       </Link>
     )
   }
 
-  const left = navItems.slice(0, 2)
-  const right = navItems.slice(2)
-
   return (
-    <nav
-      aria-label="Primary"
-      className="safe-area-bottom pointer-events-none fixed inset-x-4 bottom-3 z-50 md:hidden"
-    >
-      <div className="pointer-events-auto mx-auto flex max-w-sm items-center gap-0.5 rounded-full border border-border bg-card p-1.5 shadow-(--ws-shadow-nav)">
-        {left.map(renderItem)}
+    <nav aria-label="Primary" className="safe-area-bottom pointer-events-none fixed inset-x-3 bottom-3 z-50 md:hidden">
+      <div className="pointer-events-auto mx-auto flex w-fit items-center gap-2.5 rounded-full bg-card p-1.5 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.28),0_4px_12px_-6px_rgb(0_0_0/0.12),inset_0_1px_0_white] ring-1 ring-black/[0.07]">
+        {tab(HOME)}
 
-        {/* Vivid — the assistant's door, a static gold chip in the centre slot */}
-        {orbReady && (
-          <button
-            type="button"
-            onClick={() => findVividOrb()?.click()}
-            aria-label="Open Vivid AI assistant"
-            className="flex shrink-0 items-center justify-center rounded-full px-1 outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-          >
-            <span className="flex size-11 items-center justify-center rounded-full bg-primary/[0.14] text-primary ring-1 ring-primary/25">
-              <Glyph icon={Mic01Icon} className="size-5" />
-            </span>
-          </button>
-        )}
+        <button type="button" onClick={openSearch} aria-label="Search" className={cn(TAB, TAB_IDLE)}>
+          <Glyph icon={Search01Icon} tone="current" className="size-[22px]" />
+        </button>
 
-        {right.map(renderItem)}
+        <PlatformSwitcher
+          trigger={
+            <button
+              type="button"
+              aria-label="Academy, switch platforms"
+              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-(image:--ac-cta-gradient) text-white shadow-cta outline-none transition-[scale,box-shadow] duration-[var(--ws-motion-base)] ease-(--cx-spring-bouncy) focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-offset-2 active:scale-90 data-[popup-open]:scale-95 motion-reduce:transition-none"
+            >
+              <AcademyLogo size={24} />
+            </button>
+          }
+        />
+
+        {tab(PROGRAMS)}
+
+        {/* Everything else: the rail itself, as a drawer (the bar sits inside SidebarProvider). */}
+        <button
+          type="button"
+          onClick={() => setOpenMobile(true)}
+          aria-label="Menu"
+          aria-haspopup="dialog"
+          aria-expanded={openMobile}
+          className={cn(TAB, openMobile ? TAB_ACTIVE : TAB_IDLE)}
+        >
+          <Glyph icon={MenuIcon} tone={openMobile ? "gradient" : "current"} className="size-[22px]" />
+        </button>
       </div>
     </nav>
   )

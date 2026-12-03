@@ -22,6 +22,7 @@ import { SCHOOLS, SCHOOL_BY_SLUG, type FromPrice, type School, type SchoolSlug }
 import { START_SCHOOL_COOKIE } from "@/lib/start-gate"
 import { wasPriceNote } from "@/lib/program-price"
 import { cn } from "@/lib/utils"
+import { LIGHT_ONLY } from "@/lib/theme"
 
 const MotionLink = motion.create(Link)
 
@@ -54,12 +55,11 @@ function clearPick() {
  * while the tab is hidden. Reduced motion: no autoplay and no drift — the
  * stage only changes when a school is chosen, with a short crossfade.
  *
- * The stage is a dark island (`data-theme="dark"` + `data-brand`): the covers are
- * dark renders in both modes, so in light mode the hero is a rounded dark
- * stage set into the paper — the same token scoping the Schools showcase
- * panels use. Below lg the picture is a band across the top of the stage
+ * The stage was a dark island (`data-theme="dark"` + `data-brand`); while
+ * LIGHT_ONLY it takes the page's own light tokens, so the students stand on
+ * the paper and the veil keeps the copy on light ground. Below lg the picture is a band across the top of the stage
  * and the copy sits under it; from lg the picture fills the stage, behind a
- * veil that keeps the copy column dark.
+ * veil that keeps the copy column on the page colour.
  *
  * "What do you want to master?" — choosing a school stops the slideshow on
  * that school's cover (the curtain comes from the side the school lies on)
@@ -159,7 +159,8 @@ export function HeroWall({
       ref={heroRef}
       id="hero"
       aria-label={BRAND.name}
-      className="px-2 pt-2 sm:px-3 sm:pt-3"
+      // The inset frame was the dark stage's; on paper it only clipped the glow into a seam.
+      className={LIGHT_ONLY ? undefined : "px-2 pt-2 sm:px-3 sm:pt-3"}
       // Keyboard focus anywhere in the hero holds the show; a mouse click does not.
       onFocus={(e) => setFocusHold(e.target.matches(":focus-visible"))}
       onBlur={(e) => {
@@ -167,9 +168,13 @@ export function HeroWall({
       }}
     >
       <div
-        data-theme="dark"
-          data-brand="worldstreet"
-        className="relative isolate overflow-hidden rounded-[20px] bg-ws-page text-ws-primary [--band:26rem] sm:[--band:24rem] md:[--band:27rem]"
+        // Light only (Owen, 2026-12-01): the stage joins the page; the dark island returns with dark mode.
+        data-theme={LIGHT_ONLY ? undefined : "dark"}
+        data-brand="worldstreet"
+        className={cn(
+          "relative isolate overflow-hidden bg-ws-page text-ws-primary [--band:26rem] sm:[--band:24rem] md:[--band:27rem]",
+          !LIGHT_ONLY && "rounded-[20px]"
+        )}
       >
         {/* The show's one control: first in the hero, seen only on keyboard focus. */}
         {ok && <HeroPauseToggle paused={paused} onToggle={() => setPaused((p) => !p)} />}
@@ -218,23 +223,72 @@ export function HeroWall({
               {school ? [school.name, factsFor(school)].filter(Boolean).join(". ") : ""}
             </p>
 
-            {/* lg+ widens the picker to 3xl so the seven chips sit in two
-                rows (three would push the CTA under a 768px fold). Phones
-                have no picker (owner, 2026-09-21): its height goes to a
-                bigger picture, and the sticky school bar's "Choose a
-                school" is their way into the schools. */}
+            {/* The CTA row leads; the picker follows as the secondary way in
+                (Owen, 2026-12-01). lg+ widens it to 3xl so the seven chips
+                sit in two rows. Phones have no picker (owner, 2026-09-21):
+                its height goes to a bigger picture, and the sticky school
+                bar's "Choose a school" is their way into the schools. */}
             <motion.div
               className="mt-6 max-w-2xl sm:mt-7 lg:max-w-3xl"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE_INERTIA, delay: 0.5 }}
             >
+              {/* `id="hero-cta"`: the sticky school bar takes over as this row fades. */}
+              <motion.div
+                ref={ctaRef}
+                id="hero-cta"
+                className="flex flex-col gap-3 focus-within:opacity-100! sm:flex-row sm:items-center"
+                style={ok ? { y: leave.ctaY, opacity: leave.ctaOpacity } : STILL}
+                onPointerEnter={holdOn}
+                onPointerLeave={holdOff}
+              >
+                {/* The gold CTA reshapes to its new label (layout), its label
+                    rolling through; the secondary glides aside. */}
+                <MotionLink
+                  layout
+                  href={school ? `/schools/${school.slug}` : "/schools"}
+                  transition={{ layout: ok ? GLIDE : { duration: 0 } }}
+                  // A pill like every other CTA (Owen, 2026-12-01); set inline so the layout reshape keeps it round.
+                  style={{ borderRadius: 999 }}
+                  className="relative inline-flex min-h-14 w-full items-center justify-center overflow-hidden rounded-full bg-ws-brand px-6 py-2.5 text-center text-[15px] font-semibold leading-[1.2] text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ws-page sm:min-h-12 sm:w-auto sm:px-8"
+                >
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                      key={cta}
+                      layout="position"
+                      className="block"
+                      initial={ok ? { y: "130%", opacity: 0 } : { opacity: 0 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      exit={ok ? { y: "-130%", opacity: 0 } : { opacity: 0 }}
+                      transition={{ duration: ok ? 0.5 : 0.15, ease: EASE_INERTIA }}
+                    >
+                      {cta}
+                    </motion.span>
+                  </AnimatePresence>
+                </MotionLink>
+                {cohortOpen ? (
+                  <MotionLink layout="position" transition={{ layout: ok ? GLIDE : { duration: 0 } }} href="/#cohort" className={secondary}>
+                    Join the upcoming cohort
+                  </MotionLink>
+                ) : signedIn ? (
+                  <MotionLink layout="position" transition={{ layout: ok ? GLIDE : { duration: 0 } }} href="/dashboard" className={secondary}>
+                    Start learning
+                  </MotionLink>
+                ) : (
+                  <motion.a layout="position" transition={{ layout: ok ? GLIDE : { duration: 0 } }} href={registerUrl} className={secondary}>
+                    Start learning
+                  </motion.a>
+                )}
+              </motion.div>
+
               {/* The picker and the CTA row fade on their own schedules. While
                   faded they stop taking the pointer (see useHeroLeave), and any
                   keyboard focus inside brings them back to full strength. */}
               <motion.div
                 ref={pickRef}
-                className="focus-within:opacity-100! max-sm:hidden"
+                // Secondary (Owen, 2026-12-01): under the CTAs, past a hairline, its label muted.
+                className="mt-8 border-t border-ws-hairline pt-5 focus-within:opacity-100! max-sm:hidden"
                 style={ok ? { y: leave.pickY, opacity: leave.pickOpacity } : STILL}
                 onPointerEnter={holdOn}
                 onPointerLeave={holdOff}
@@ -242,7 +296,7 @@ export function HeroWall({
                 {/* "Clear" sits right after the question, inside the copy
                     column — never out over the picture. */}
                 <div className="flex h-6 items-center gap-3">
-                  <p id="hero-pick" className="text-[14px] font-medium text-ws-primary">
+                  <p id="hero-pick" className="text-[14px] font-medium text-ws-muted">
                     What do you want to master?
                   </p>
                   <AnimatePresence initial={false}>
@@ -282,7 +336,7 @@ export function HeroWall({
                       >
                         <span
                           aria-hidden
-                          className="absolute inset-0 rounded-full bg-ws-surface/70 ring-1 ring-inset ring-ws-hairline transition-colors duration-[var(--ws-motion-fast)] group-hover:bg-ws-raised"
+                          className="absolute inset-0 rounded-full bg-ws-surface ring-1 ring-inset ring-ws-hairline transition-colors duration-[var(--ws-motion-fast)] group-hover:bg-ws-raised"
                         />
                         <AnimatePresence>
                           {on && (
@@ -304,53 +358,6 @@ export function HeroWall({
                     )
                   })}
                 </div>
-              </motion.div>
-
-              {/* `id="hero-cta"`: the sticky school bar takes over as this row fades. */}
-              <motion.div
-                ref={ctaRef}
-                id="hero-cta"
-                className="mt-5 flex flex-col gap-3 focus-within:opacity-100! sm:mt-6 sm:flex-row sm:items-center"
-                style={ok ? { y: leave.ctaY, opacity: leave.ctaOpacity } : STILL}
-                onPointerEnter={holdOn}
-                onPointerLeave={holdOff}
-              >
-                {/* The gold CTA reshapes to its new label (layout), its label
-                    rolling through; the secondary glides aside. */}
-                <MotionLink
-                  layout
-                  href={school ? `/schools/${school.slug}` : "/schools"}
-                  transition={{ layout: ok ? GLIDE : { duration: 0 } }}
-                  style={{ borderRadius: 7 }}
-                  className="relative inline-flex min-h-14 w-full items-center justify-center overflow-hidden rounded-full bg-ws-brand px-6 py-2.5 text-center text-[15px] font-semibold leading-[1.2] text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ws-page sm:min-h-12 sm:w-auto sm:px-8"
-                >
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.span
-                      key={cta}
-                      layout="position"
-                      className="block"
-                      initial={ok ? { y: "130%", opacity: 0 } : { opacity: 0 }}
-                      animate={{ y: "0%", opacity: 1 }}
-                      exit={ok ? { y: "-130%", opacity: 0 } : { opacity: 0 }}
-                      transition={{ duration: ok ? 0.5 : 0.15, ease: EASE_INERTIA }}
-                    >
-                      {cta}
-                    </motion.span>
-                  </AnimatePresence>
-                </MotionLink>
-                {cohortOpen ? (
-                  <MotionLink layout="position" transition={{ layout: ok ? GLIDE : { duration: 0 } }} href="/#cohort" className={secondary}>
-                    Join the upcoming cohort
-                  </MotionLink>
-                ) : signedIn ? (
-                  <MotionLink layout="position" transition={{ layout: ok ? GLIDE : { duration: 0 } }} href="/dashboard" className={secondary}>
-                    Start learning
-                  </MotionLink>
-                ) : (
-                  <motion.a layout="position" transition={{ layout: ok ? GLIDE : { duration: 0 } }} href={registerUrl} className={secondary}>
-                    Start learning
-                  </motion.a>
-                )}
               </motion.div>
             </motion.div>
 

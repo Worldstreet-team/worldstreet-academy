@@ -10,8 +10,14 @@ import { PackageDiscount } from "@/components/programs/package-offer"
 import { schoolCover } from "@/lib/school-art"
 import { SchoolIcon } from "@/components/shared/school-icon"
 import { cn } from "@/lib/utils"
+import { LIGHT_ONLY } from "@/lib/theme"
 
 const LEAD = "School of "
+
+/** Where the cover sits when the panel is wide: full bleed under the copy, or (light) the card's right part beside it. */
+const COVER_WIDE = LIGHT_ONLY
+  ? "@min-[32rem]:absolute @min-[32rem]:inset-y-0 @min-[32rem]:right-0 @min-[32rem]:left-[min(50%,30rem)] @min-[48rem]:left-[min(48%,30rem)] @min-[32rem]:aspect-auto"
+  : "@min-[32rem]:absolute @min-[32rem]:inset-0 @min-[32rem]:aspect-auto"
 
 /**
  * One school in the landing's Schools showcase (moment 2) — a large panel of
@@ -34,9 +40,11 @@ const LEAD = "School of "
  *     copy's spacing tighten and the blurb clamps to two lines, so the number
  *     never meets the copy.
  *
- * The panel is a dark island (`data-theme="dark"` + `data-brand`): the art is dark in
- * both modes, so the copy over it keeps the dark palette's ink — the same
- * token scoping `certificate-view.tsx` uses for its paper island.
+ * The panel was a dark island (`data-theme="dark"` + `data-brand`): the art is dark in
+ * both modes, so the copy over it kept the dark palette's ink. While LIGHT_ONLY
+ * the panel is a white card instead: the render is a picture (on top when
+ * narrow, the right part of the card when wide) and the copy sits on white
+ * beside it, never over a wash of the dark art.
  *
  * `stage` is the stage's fractional active index (0 = the first panel on
  * stage, 7 = the last). When given, the panel moves with it in three planes:
@@ -81,15 +89,19 @@ export function SchoolPanel({
     <div className="relative h-full">
       <Link
         href={`/schools/${school.slug}`}
-        data-theme="dark"
-          data-brand="worldstreet"
+        // Light only (Owen, 2026-12-01): a white card on the page; the dark island returns with dark mode.
+        data-theme={LIGHT_ONLY ? undefined : "dark"}
+        data-brand="worldstreet"
         onFocus={onFocus}
-        className="group @container relative flex h-full flex-col overflow-hidden rounded-[20px] bg-ws-surface text-ws-primary outline-none"
+        className={cn(
+          "group @container relative flex h-full flex-col overflow-hidden rounded-[20px] bg-ws-surface text-ws-primary outline-none",
+          LIGHT_ONLY && "border border-ws-hairline"
+        )}
       >
         {/* The cover — on top when narrow, full-bleed when wide. */}
         <div
           aria-hidden
-          className="relative aspect-[16/10] shrink-0 overflow-hidden bg-ws-sunken @min-[32rem]:absolute @min-[32rem]:inset-0 @min-[32rem]:aspect-auto max-lg:portrait:motion-safe:@max-[32rem]:aspect-auto max-lg:portrait:motion-safe:@max-[32rem]:min-h-24 max-lg:portrait:motion-safe:@max-[32rem]:flex-1"
+          className={cn("relative aspect-[16/10] shrink-0 overflow-hidden bg-ws-sunken max-lg:portrait:motion-safe:@max-[32rem]:aspect-auto max-lg:portrait:motion-safe:@max-[32rem]:min-h-24 max-lg:portrait:motion-safe:@max-[32rem]:flex-1", COVER_WIDE)}
         >
           {cover ? (
             <motion.div
@@ -106,7 +118,11 @@ export function SchoolPanel({
                 fill
                 loading="eager"
                 sizes="(min-width: 1024px) 66vw, 32rem"
-                className="object-cover object-[62%_50%] max-lg:portrait:motion-safe:@max-[32rem]:object-[85%_50%]"
+                className={cn(
+                  "object-cover object-[62%_50%] max-lg:portrait:motion-safe:@max-[32rem]:object-[85%_50%]",
+                  // Light, wide: the cover is a portrait slice — keep the render's subject (44–88% across) in it.
+                  LIGHT_ONLY && "@min-[32rem]:object-[75%_50%]"
+                )}
               />
             </motion.div>
           ) : (
@@ -114,11 +130,16 @@ export function SchoolPanel({
               <SchoolIcon name={school.icon} size={56} />
             </span>
           )}
-          {/* Narrow: the cover settles into the card body. */}
-          <span className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ws-surface to-transparent @min-[32rem]:hidden" />
-          {/* Wide: the copy column's ground — the render's own backdrop, deepened. */}
-          <span className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--ws-bg-page)_0%,color-mix(in_oklab,var(--ws-bg-page)_88%,transparent)_30%,color-mix(in_oklab,var(--ws-bg-page)_50%,transparent)_50%,transparent_70%)] @min-[32rem]:block" />
-          <span className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-ws-page/70 to-transparent @min-[32rem]:block" />
+          {/* Dark only: the washes that melt the render into the card (on white they would turn it grey). */}
+          {!LIGHT_ONLY && (
+            <>
+              {/* Narrow: the cover settles into the card body. */}
+              <span className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ws-surface to-transparent @min-[32rem]:hidden" />
+              {/* Wide: the copy column's ground — the render's own backdrop, deepened. */}
+              <span className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--ws-bg-page)_0%,color-mix(in_oklab,var(--ws-bg-page)_88%,transparent)_30%,color-mix(in_oklab,var(--ws-bg-page)_50%,transparent)_50%,transparent_70%)] @min-[32rem]:block" />
+              <span className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-ws-page/70 to-transparent @min-[32rem]:block" />
+            </>
+          )}
         </div>
 
         {/* The number — over the cover's dark left side when narrow, the column's head when wide. */}
@@ -127,7 +148,9 @@ export function SchoolPanel({
           style={stage ? { x: copyX, opacity: copyOpacity } : undefined}
           className={cn(
             stage && "will-change-[transform,opacity]",
-            "absolute left-5 top-3.5 font-display text-[2.5rem] font-light leading-none tracking-[-0.04em] tabular-nums text-ws-primary/90 @min-[32rem]:left-[clamp(1.75rem,5.5cqi,3.25rem)] @min-[32rem]:top-[clamp(1.5rem,5cqi,2.75rem)] @min-[32rem]:text-[clamp(3.5rem,11cqi,6.5rem)] @min-[32rem]:[@media(max-height:780px)]:top-[clamp(1.25rem,4cqi,2rem)] @min-[32rem]:[@media(max-height:780px)]:text-[clamp(3rem,8cqi,4.25rem)]"
+            "absolute left-5 top-3.5 font-display text-[2.5rem] font-light leading-none tracking-[-0.04em] tabular-nums text-ws-primary/90 @min-[32rem]:left-[clamp(1.75rem,5.5cqi,3.25rem)] @min-[32rem]:top-[clamp(1.5rem,5cqi,2.75rem)] @min-[32rem]:text-[clamp(3.5rem,11cqi,6.5rem)] @min-[32rem]:[@media(max-height:780px)]:top-[clamp(1.25rem,4cqi,2rem)] @min-[32rem]:[@media(max-height:780px)]:text-[clamp(3rem,8cqi,4.25rem)]",
+            // Light: white over the render's dark corner when narrow, ink on the white column when wide.
+            LIGHT_ONLY && cover && "text-white/90 @min-[32rem]:text-ws-primary/90"
           )}
         >
           {number}

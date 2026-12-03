@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { MeetingTimer } from "@/components/meetings/meeting-timer"
+import { ArtMeetings } from "@/components/shared/illustrations"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -178,17 +179,11 @@ export function MeetingQuickActions({
       {canStart && (
         <button
           onClick={onCreateNew}
-          className="group relative flex flex-col items-start justify-center p-4 h-[120px] sm:h-[130px] rounded-lg bg-card border border-ws-hairline overflow-hidden transition-all hover:border-ws-hairline"
+          className="group relative flex flex-col items-start justify-center p-4 h-[120px] sm:h-[130px] rounded-card bg-card border border-border overflow-hidden transition-colors hover:bg-accent/40"
         >
-          {/* Illustration positioned at right middle */}
-          <div className="absolute md:-right-8 -right-20 top-[54%] -translate-y-1/2 h-[102%] w-[65%] pointer-events-none">
-            <Image
-              src="/user/dashboard/create-new-meeting.png"
-              alt=""
-              fill
-              className="object-contain object-center-right"
-              priority
-            />
+          {/* Illustration at right middle: the token-drawn art (the old PNG had a dark grey backdrop; Owen, 2026-12-01) */}
+          <div className="absolute right-2 top-1/2 -translate-y-1/2 h-[90%] w-[45%] pointer-events-none">
+            <ArtMeetings className="h-full w-full" />
           </div>
           <div className="relative z-10 text-left">
             <div className="w-9 h-9 rounded-lg bg-muted/80 flex items-center justify-center mb-2">
@@ -201,10 +196,10 @@ export function MeetingQuickActions({
       )}
 
       {/* Join card */}
-      <div className="flex flex-col justify-between gap-3 p-4 rounded-lg border border-ws-hairline bg-card">
+      <div className="flex flex-col justify-between gap-3 p-4 rounded-card border border-border bg-card">
         <div>
-          <h3 className="font-semibold text-sm">Join Meeting</h3>
-          <p className="text-[11px] text-muted-foreground mt-0.5">Enter a link or code</p>
+          <h3 className="text-[15px] font-semibold leading-tight">Join Meeting</h3>
+          <p className="text-[13px] text-muted-foreground mt-0.5">Enter a link or code</p>
         </div>
           <div className="flex gap-2">
             <Input
@@ -217,13 +212,14 @@ export function MeetingQuickActions({
                 setMeetingId(val)
               }}
               onKeyDown={(e) => e.key === "Enter" && handleJoin()}
-              className="flex-1 h-9 text-sm"
+              aria-label="Meeting link or ID"
+              className="flex-1 h-11 text-sm sm:h-9"
             />
             <Button
               onClick={handleJoin}
               disabled={!meetingId.trim() || isJoining}
               size="sm"
-              className="h-9 px-4"
+              className="h-11 px-4 sm:h-9"
             >
               {isJoining ? (
                 <LoaderCircleIcon  size={14} className="animate-spin" />
@@ -305,14 +301,9 @@ export function ActiveMeetingsList({
   if (meetings.length === 0) {
     return (
       <div className="rounded-lg border border-dashed border-ws-hairline p-8 text-center">
-        <div className="relative w-28 h-28 mx-auto mb-3">
-          <Image
-            src="/user/dashboard/no-meeting-yet.png"
-            alt="No meetings yet"
-            fill
-            className="object-contain opacity-80"
-            priority
-          />
+        {/* Token-drawn art: the old PNG had a dark grey backdrop (Owen, 2026-12-01). Decorative; the heading names the state. */}
+        <div className="mx-auto mb-3 w-36">
+          <ArtMeetings className="h-auto w-full" />
         </div>
         <h3 className="font-semibold text-sm mb-1 text-foreground">No active meetings</h3>
         <p className="text-xs text-muted-foreground max-w-[240px] mx-auto leading-relaxed">

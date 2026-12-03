@@ -1,7 +1,10 @@
 import { SignIn } from "@clerk/nextjs"
+import Link from "next/link"
 import { redirect } from "next/navigation"
 
 import { loginUrl, safeReturnPath } from "@/lib/auth/login-url"
+import { BrandLockup } from "@/components/shared/brand-lockup"
+import { BRAND } from "@/lib/brand"
 
 const isLocalDev = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.startsWith("pk_test_")
 
@@ -16,14 +19,18 @@ type Search = { searchParams: Promise<{ redirect_url?: string | string[] }> }
 export default async function LoginPage({ searchParams }: Search) {
   if (!isLocalDev) redirect(loginUrl(safeReturnPath((await searchParams).redirect_url)))
   return (
-    <div className="min-h-dvh flex items-center justify-center bg-background">
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-background px-4 py-12">
+      {/* The Academy lockup above the form, as on the admin sign-in (Owen, 2026-12-01). */}
+      <Link href="/" className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <BrandLockup alt={BRAND.name} />
+      </Link>
       <SignIn
         forceRedirectUrl="/dashboard"
         signUpUrl="/register"
         appearance={{
           elements: {
             rootBox: "mx-auto",
-            card: "shadow-lg border border-border rounded-lg",
+            card: "shadow-none border border-border rounded-[20px]",
             headerTitle: "text-foreground",
             headerSubtitle: "text-muted-foreground",
             socialButtonsBlockButton: "border-border",

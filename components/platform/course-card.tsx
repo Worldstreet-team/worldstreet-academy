@@ -131,7 +131,8 @@ export function CourseCard({
           {statusLabel ? (
             <span className={cn(COVER_CHIP, "text-white")}>{statusLabel}</span>
           ) : comingSoonAt ? (
-            <span className={cn(COVER_CHIP, "text-primary")}>Not live yet</span>
+            // Light green: in light mode text-primary is green-600, too dark on the black chip.
+            <span className={cn(COVER_CHIP, "text-[var(--ac-green-300)]")}>Not live yet</span>
           ) : null}
 
           {/* Lessons · duration */}

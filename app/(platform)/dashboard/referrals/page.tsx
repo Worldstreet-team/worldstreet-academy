@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Topbar } from "@/components/platform/topbar"
-import { CardHeader, CardShell, EmptyState, Eyebrow, ListRow, PageHeader, Rise } from "@/components/ui/system"
+import { CardHeader, CardShell, EmptyState, Eyebrow, ListRow, Rise } from "@/components/ui/system"
+import { PageHeader } from "@/components/shared/page-header"
 import { ReferralShare } from "@/components/referrals/referral-share"
 import { getCachedUser } from "@/lib/auth/cached"
 import connectDB from "@/lib/db"
@@ -82,9 +83,9 @@ export default async function ReferralsPage() {
   return (
     <>
       <Topbar title="WMA Partners" breadcrumbOverrides={{ referrals: "WMA Partners" }} />
-      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 sm:px-6 md:px-8 md:pb-12 lg:px-12">
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-          <PageHeader title="WMA Partners" subtitle={SUBTITLE} />
+      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 *:max-w-3xl">
+          <PageHeader title="WMA Partners" subline={SUBTITLE} />
 
           {!summary ? (
             <CardShell>
@@ -160,7 +161,6 @@ export default async function ReferralsPage() {
                   />
                   {summary.people.length === 0 ? (
                     <EmptyState
-                      illustration="beneficiaries"
                       title="No one yet"
                       description="Share your link. People who join through it show up here, and so does what each of their purchases earns you."
                     />

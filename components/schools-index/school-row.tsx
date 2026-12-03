@@ -10,6 +10,7 @@ import { EASE_INERTIA } from "@/components/marketing/motion/ease"
 import { SchoolIcon } from "@/components/shared/school-icon"
 import { SCHOOL_BY_SLUG } from "@/lib/schools"
 import { cn } from "@/lib/utils"
+import { LIGHT_ONLY } from "@/lib/theme"
 import { PackageDiscount } from "@/components/programs/package-offer"
 import { Highlight } from "./highlight"
 import { LEVEL_LABEL, RENDER_THUMB, isRender, plural, usd, type IndexProgram, type SchoolHit } from "./model"
@@ -68,8 +69,9 @@ export function SchoolRow({
         href={`/schools/${school.slug}`}
         tabIndex={-1}
         aria-hidden
-        data-theme="dark"
-          data-brand="worldstreet"
+        // Light only (Owen, 2026-12-01): the cover is a framed picture on the page; the dark island returns with dark mode.
+        data-theme={LIGHT_ONLY ? undefined : "dark"}
+        data-brand="worldstreet"
         className={cn(
           "group relative block aspect-[16/10] text-ws-primary lg:col-span-7",
           flip && "lg:order-2"
@@ -109,14 +111,20 @@ export function SchoolRow({
               <SchoolIcon name={icon} size={56} />
             </span>
           )}
-          {/* The number's ground: the render's empty left side, deepened a touch. */}
+          {/* The number's ground: the render's empty left side, deepened a touch (dark only — on paper it would be a grey wash). */}
+          {!LIGHT_ONLY && (
+            <span
+              aria-hidden
+              className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--ws-bg-page)_55%,transparent)_0%,transparent_45%)]"
+            />
+          )}
           <span
             aria-hidden
-            className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--ws-bg-page)_55%,transparent)_0%,transparent_45%)]"
-          />
-          <span
-            aria-hidden
-            className="absolute left-5 top-4 font-display text-[clamp(3rem,7vw,5.75rem)] font-extralight leading-none tracking-[-0.05em] tabular-nums text-ws-primary/90 md:left-8 md:top-6"
+            className={cn(
+              "absolute left-5 top-4 font-display text-[clamp(3rem,7vw,5.75rem)] font-extralight leading-none tracking-[-0.05em] tabular-nums md:left-8 md:top-6",
+              // Light: white over the render's own dark corner.
+              LIGHT_ONLY && school.cover ? "text-white/90" : "text-ws-primary/90"
+            )}
           >
             {school.number}
           </span>

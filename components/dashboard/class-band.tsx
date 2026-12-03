@@ -17,11 +17,11 @@ import { cn } from "@/lib/utils"
  * Live classes on the student home (owner meeting 2026-10-03; Owen,
  * 2026-10-06: "a time counting down to the next class… each program is a
  * cohort"). Three pieces, all fed by getMyClassBoard:
- *   ClassBand        the hero's band for the program on screen — live now,
- *                    the next class with a countdown, or the cohort start
+ *   ClassBand        the hero's band for the program on screen — the next
+ *                    class with a countdown, or the cohort start
  *   LiveClassBanner  the page's banner while any of the learner's classes is live
  *   classTabBadge    the marker on a program tab (live dot, "in 2d")
- * Red is the live signal only (a static dot, no pulse); gold stays the action.
+ * Red is the live signal only (a static dot, no pulse); green stays the action.
  */
 
 /** "Tue 7 Oct, 6:00 PM WAT" in the learner's own zone. Client-only data, so no hydration drift. */
@@ -110,28 +110,24 @@ function AddToCalendar({ uid, title, startsAt, minutes = 60, href }: {
 const BAND_BLOCKS =
   "min-w-[3.6rem] bg-foreground/[0.05] px-2.5 py-2 sm:min-w-16 [&>span:first-child]:text-[24px] sm:[&>span:first-child]:text-[28px] [&>span:first-child]:font-semibold [&>span:last-child]:mt-0.5"
 
-function BandShell({ children, live = false }: { children: React.ReactNode; live?: boolean }) {
+function BandShell({ children }: { children: React.ReactNode }) {
   return (
     <section
       aria-label="Your live class"
-      className={cn(
-        "grid gap-5 border-t border-border/60 px-5 py-5 sm:px-6 @2xl:grid-cols-[minmax(0,1fr)_auto_auto] @2xl:items-center @2xl:gap-8 @2xl:px-8",
-        live && "bg-ws-danger/[0.06]"
-      )}
+      className="grid gap-5 border-t border-border/60 px-5 py-5 sm:px-6 @2xl:grid-cols-[minmax(0,1fr)_auto_auto] @2xl:items-center @2xl:gap-8 @2xl:px-8"
     >
       {children}
     </section>
   )
 }
 
-function ClassLine({ c, eyebrow, live = false }: { c: BoardClass; eyebrow: React.ReactNode; live?: boolean }) {
+function ClassLine({ c, eyebrow }: { c: BoardClass; eyebrow: React.ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <Eyebrow className={cn("inline-flex items-center gap-2", live && "text-ws-danger")}>{eyebrow}</Eyebrow>
+      <Eyebrow className="inline-flex items-center gap-2">{eyebrow}</Eyebrow>
       <p className="line-clamp-2 font-display text-[18px] font-semibold leading-snug tracking-[-0.01em] @2xl:line-clamp-1">{c.title}</p>
       <p className="truncate text-[13px] text-muted-foreground tabular-nums">
-        {live ? "Started" : whenLabel(c.startsAt)}
-        {live ? ` ${new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date(c.startsAt))}` : ""}
+        {whenLabel(c.startsAt)}
         {c.hostName ? ` · with ${c.hostName}` : ""}
       </p>
     </div>
@@ -191,26 +187,8 @@ function NextClassBand({ entry, c }: { entry: ClassBoardEntry; c: BoardClass }) 
 export function ClassBand({ entry }: { entry: ClassBoardEntry | undefined }) {
   if (!entry) return null
 
-  if (entry.live) {
-    return (
-      <BandShell live>
-        <ClassLine
-          c={entry.live}
-          live
-          eyebrow={
-            <>
-              <LiveDot />
-              Live now
-            </>
-          }
-        />
-        <p className="text-[14px] text-muted-foreground">Your class is running — come in.</p>
-        <Button className="rounded-full" render={<Link href={entry.live.joinHref} />}>
-          Join class
-        </Button>
-      </BandShell>
-    )
-  }
+  // A live class is the page's top banner (LiveClassBanner, same board); the hero repeated it as a second row (Owen, 2026-12-01).
+  if (entry.live) return null
 
   if (entry.next) return <NextClassBand key={entry.next.id} entry={entry} c={entry.next} />
 
@@ -301,7 +279,7 @@ export function LiveClassBanner({ board }: { board: ClassBoardEntry[] }) {
   const first = live[0]
   const room = first.live as BoardClass
   return (
-    <CardShell className="border border-ws-danger/30 bg-ws-danger/[0.07]">
+    <CardShell className="h-auto border-ws-danger/25">
       <div className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:gap-5">
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <LiveDot className="mt-1.5" />
@@ -316,7 +294,7 @@ export function LiveClassBanner({ board }: { board: ClassBoardEntry[] }) {
             </p>
           </div>
         </div>
-        <Button className="rounded-full sm:shrink-0" render={<Link href={room.joinHref} />}>
+        <Button className="h-11 rounded-full px-5 sm:shrink-0" render={<Link href={room.joinHref} />}>
           Join class
         </Button>
       </div>

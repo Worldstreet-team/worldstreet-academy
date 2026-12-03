@@ -84,6 +84,8 @@ export default async function PlatformLayout({
   // The sidebar writes `sidebar_state` when toggled, but nothing read it
   // back — so a collapsed rail sprang open again on every navigation.
   const sidebarOpen = (await cookies()).get("sidebar_state")?.value !== "false"
+  // The rail's folded groups the learner left open (app-sidebar.tsx NavGroup).
+  const openGroups = (await cookies()).get("wsa_nav_open")?.value.split(".") ?? []
 
   return (
     <QueryProvider>
@@ -99,7 +101,7 @@ export default async function PlatformLayout({
               defaultOpen={sidebarOpen}
               style={{ "--sidebar-width-icon": "4.5rem" } as React.CSSProperties}
             >
-              <AppSidebar gated={gated} />
+              <AppSidebar gated={gated} openGroups={openGroups} />
               <SidebarInset>
                 {children}
               </SidebarInset>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { MasteryCard } from "@/components/dashboard/mastery-card"
 import { Topbar } from "@/components/platform/topbar"
-import { CardHeader, CardShell, EmptyState, Eyebrow, PageHeader, Rise } from "@/components/ui/system"
+import { CardHeader, CardShell, EmptyState, Eyebrow, Rise } from "@/components/ui/system"
+import { PageHeader } from "@/components/shared/page-header"
 import { getCachedUser } from "@/lib/auth/cached"
 import connectDB from "@/lib/db"
 import { myMastery } from "@/lib/mastery-inputs"
@@ -75,11 +76,11 @@ export default async function PointsPage() {
   return (
     <>
       <Topbar title="My points" breadcrumbOverrides={{ points: "My points" }} />
-      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 sm:px-6 md:px-8 md:pb-12 lg:px-12">
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 *:max-w-3xl">
           <PageHeader
             title="My points"
-            subtitle="Earned as you learn — lessons, assignments, exams and finished programs. Points have no cash value."
+            subline="Earned as you learn — lessons, assignments, exams and finished programs. Points have no cash value."
           />
 
           {!data ? (
@@ -116,7 +117,6 @@ export default async function PointsPage() {
                   <CardHeader title="Recent activity" subtitle="Newest first" />
                   {data.activity.length === 0 ? (
                     <EmptyState
-                      illustration="noTransactions"
                       title="No points yet"
                       description={`Finish your next lesson to earn your first ${POINTS.lesson_completed}.`}
                     />

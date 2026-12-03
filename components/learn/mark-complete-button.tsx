@@ -69,7 +69,7 @@ export function MarkCompleteButton({
           router.refresh()
         })
       }
-      className="inline-flex items-center gap-1.5 rounded-sm bg-ws-brand px-3 py-1.5 text-xs font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 disabled:opacity-60"
+      className="ws-touch-target inline-flex h-9 items-center gap-1.5 rounded-full bg-ws-brand px-4 text-[13px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 disabled:opacity-60"
     >
       <Check className="h-3.5 w-3.5" />
       {isPending ? "Saving…" : "Mark as complete"}

@@ -1,5 +1,5 @@
 "use client"
-import { Glyph, AlertCircleIcon, ArrowDownLeft01Icon, ArrowRight01Icon, ArrowUpRight01Icon, BankIcon, Clock01Icon, DollarCircleIcon, RefreshIcon, SecurityCheckIcon, ViewIcon, ViewOffIcon } from "@/components/icons"
+import { Glyph, AlertCircleIcon, ReceiptTextIcon, Wallet01Icon, ArrowDownLeft01Icon, ArrowRight01Icon, ArrowUpRight01Icon, BankIcon, Clock01Icon, DollarCircleIcon, RefreshIcon, SecurityCheckIcon, ViewIcon, ViewOffIcon } from "@/components/icons"
 
 import * as React from "react"
 import Link from "next/link"
@@ -7,6 +7,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 
 
 import { Topbar } from "@/components/platform/topbar"
+import { PageHeader } from "@/components/shared/page-header"
 import {
   ActionPill,
   Balance,
@@ -15,7 +16,6 @@ import {
   EmptyState,
   Eyebrow,
   IconAction,
-  PageHeader,
   Rise,
   Segmented,
   Skel,
@@ -54,6 +54,9 @@ const NairaGlyph = ({ className }: GlyphProps) => <Glyph icon={BankIcon} classNa
 const RefreshGlyph = ({ className }: GlyphProps) => <Glyph icon={RefreshIcon} className={className} />
 const ShowGlyph = ({ className }: GlyphProps) => <Glyph icon={ViewIcon} className={className} />
 const HideGlyph = ({ className }: GlyphProps) => <Glyph icon={ViewOffIcon} className={className} />
+// Empty-state chips; the hub's black-and-gold art is WorldStreet's (Owen, 2026-12-01).
+const WalletGlyph = ({ className }: GlyphProps) => <Glyph icon={Wallet01Icon} className={className} />
+const ReceiptGlyph = ({ className }: GlyphProps) => <Glyph icon={ReceiptTextIcon} className={className} />
 
 /* ── Transactions filter ─────────────────────────────────────────────────── */
 
@@ -302,7 +305,7 @@ function WalletUnavailable({
     return (
       <CardShell>
         <EmptyState
-          illustration="beneficiaries"
+          icon={WalletGlyph}
           title="Wallet isn't connected here"
           description="Payments are switched off in this environment, so deposits, withdrawals and paid enrollment won't work here. Your balance lives in your WorldStreet wallet."
           ctas={[{ label: "Open the WorldStreet wallet", href: HUB_WALLET_URL }]}
@@ -401,12 +404,12 @@ export default function WalletPage() {
   return (
     <>
       <Topbar />
-      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 sm:px-6 md:px-8 md:pb-12 lg:px-12">
-        <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 *:max-w-3xl">
           <PageHeader
             title="Wallet"
-            subtitle="Your WorldStreet balance — shared across the whole ecosystem."
-            actions={
+            subline="Your WorldStreet balance — shared across the whole ecosystem."
+            action={
               overview?.enabled ? (
                 <IconAction icon={RefreshGlyph} label="Refresh wallet" onClick={invalidate} />
               ) : undefined
@@ -424,7 +427,7 @@ export default function WalletPage() {
                 <section aria-label="Dollar balance" className="flex flex-col gap-1">
                   <div className="flex items-center gap-1">
                     <Eyebrow>Available balance</Eyebrow>
-                    {/* Mono: the eye's colour is its state (gold = figures hidden). */}
+                    {/* Mono: the eye's colour is its state (green = figures hidden). */}
                     <span className="ws-icon-mono">
                       <IconAction
                         icon={hidden ? HideGlyph : ShowGlyph}
@@ -539,7 +542,7 @@ export default function WalletPage() {
                   ) : visible.length === 0 ? (
                     <div className="border-t border-border">
                       <EmptyState
-                        illustration="noTransactions"
+                        icon={ReceiptGlyph}
                         title={empty.title}
                         description={empty.description}
                         ctas={empty.cta ? [empty.cta] : []}

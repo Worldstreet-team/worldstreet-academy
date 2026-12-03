@@ -103,7 +103,7 @@ export function AboutBand() {
                 <p className="font-semibold text-ws-primary">{VALUE_LINE}</p>
                 <Link
                   href="/academy"
-                  className="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                  className="group inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
                 >
                   <span className="relative">
                     About the Academy

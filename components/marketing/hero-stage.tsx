@@ -5,6 +5,7 @@ import Image from "next/image"
 import { SCHOOLS, type SchoolSlug } from "@/lib/schools"
 import { SCHOOL_COVERS } from "@/lib/school-art"
 import { cn } from "@/lib/utils"
+import { LIGHT_ONLY } from "@/lib/theme"
 
 export type HeroSlide = {
   src: string
@@ -427,7 +428,8 @@ const PORTRAIT_FIT = {
     sizes: "(min-width: 1536px) 40rem, (min-width: 1024px) 32rem, (min-width: 768px) 24rem, (min-width: 640px) 21.5rem, 20rem",
   },
   wide: {
-    className: "h-auto w-full sm:w-[34rem] md:w-[38rem] lg:h-[64%] lg:w-auto",
+    // lg 54% (was 64%, Owen 2026-12-01): the school chips now sit under the CTAs, and the laptop must clear them.
+    className: "h-auto w-full sm:w-[34rem] md:w-[38rem] lg:h-[54%] lg:w-auto",
     sizes: "(min-width: 1536px) 52rem, (min-width: 1024px) 44rem, (min-width: 768px) 38rem, (min-width: 640px) 34rem, 100vw",
   },
 } as const
@@ -454,7 +456,9 @@ function Portrait({ i, slide, onLoaded }: { i: number; slide: HeroSlide; onLoade
         onLoad={() => onLoaded(i)}
         sizes={fit.sizes}
         className={cn(
-          "absolute right-0 top-4 drop-shadow-[0_24px_60px_rgba(0,0,0,0.55)] sm:top-6 lg:bottom-0 lg:top-auto",
+          "absolute right-0 top-4 sm:top-6 lg:bottom-0 lg:top-auto",
+          // On paper the dark stage's heavy shadow reads as a smudge: a soft one instead.
+          LIGHT_ONLY ? "drop-shadow-[0_24px_48px_rgba(12,10,9,0.14)]" : "drop-shadow-[0_24px_60px_rgba(0,0,0,0.55)]",
           fit.className
         )}
       />

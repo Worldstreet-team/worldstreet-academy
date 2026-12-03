@@ -2,20 +2,21 @@ import { Glyph, type IconComponent } from "@/components/icons"
 import type * as React from "react"
 import Image from "next/image"
 
+import { AcademyLogo } from "@/components/shared/academy-logo"
 import { cn } from "@/lib/utils"
 
 /*
  * Program visuals shared by the student home and the course card — the cover,
  * the 4px progress track and the two chip kinds — so a program looks the same
- * wherever it appears (design-system 05: "course cards with 4px gold progress
- * tracks on surface-sunken").
+ * wherever it appears (design-system 05: "course cards with 4px progress
+ * tracks on surface-sunken"; green since 2026-12-01).
  */
 
 const MARK_WIDTH = { sm: 16, md: 36, lg: 60 } as const
 
 /**
  * A program's cover: the course photograph, or — while a course has none — the
- * gold WorldStreet mark on the sunken step under the system's ambient glow, so
+ * green Academy mark on a pale green wash, so
  * a missing thumbnail reads as a deliberate cover rather than a grey hole.
  * Size and corners come from the caller.
  */
@@ -33,7 +34,7 @@ export function ProgramCover({
   className?: string
 }) {
   return (
-    <div className={cn("relative overflow-hidden bg-accent dark:bg-surface-sunken", className)}>
+    <div className={cn("relative overflow-hidden bg-[var(--ac-green-50)] dark:bg-surface-sunken", className)}>
       {src ? (
         <Image src={src} alt="" fill sizes={sizes} className="object-cover" />
       ) : (
@@ -42,14 +43,7 @@ export function ProgramCover({
           className="absolute inset-0 flex items-center justify-center"
           style={{ backgroundImage: "radial-gradient(circle at 50% 50%, var(--color-ws-glow), transparent 72%)" }}
         >
-          <Image
-            src="/brand/wsa-mark.png"
-            alt=""
-            width={206}
-            height={118}
-            className="h-auto"
-            style={{ width: MARK_WIDTH[mark] }}
-          />
+          <AcademyLogo size={MARK_WIDTH[mark]} className="text-[var(--ac-green-500)]" />
         </div>
       )}
     </div>
@@ -57,7 +51,7 @@ export function ProgramCover({
 }
 
 /**
- * The 4px gold progress track. The track is the sunken step in dark; on paper
+ * The 4px progress track. The track is the sunken step in dark; on paper
  * the sunken step is too close to white to read, so it takes a faint ink wash.
  * Zero draws no sliver — an empty track is not a measurement.
  */

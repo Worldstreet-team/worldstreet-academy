@@ -1,16 +1,17 @@
 /**
  * WorldStreet Academy spot illustrations — hand-authored SVG, themed via the
- * `--ws-*` CSS variables so every piece adapts to dark (near-black + gold) and
- * light (warm paper) automatically.
+ * `--ws-*` CSS variables so every piece adapts to dark and light automatically
+ * (the brand token is the Academy green since 2026-12-01).
  *
  * Style contract (per design system):
  * - Layered flat shapes, soft rounded geometry. Surfaces from
  *   `var(--ws-bg-raised)` / `var(--ws-bg-chip)`, outlines `var(--ws-border-hairline)`,
  *   detail strokes `var(--ws-text-subtle)` at low opacity.
- * - Gold (`var(--ws-brand-primary)`) on ONE focal element per piece.
- * - A soft radial gold halo behind each composition (~8% at center). Gradient
- *   stops use literal gold `#FFCC29` because `var()` inside gradient stops is
- *   unreliable cross-browser — the value is identical in both themes.
+ * - Brand (`var(--ws-brand-primary)`) on ONE focal element per piece.
+ * - A soft radial green halo behind each composition (~8% at center). Gradient
+ *   stops use the literal logo green `#16A863` (--ac-green-500) because `var()`
+ *   inside gradient stops is unreliable cross-browser — the value is identical
+ *   in both themes.
  * - Idle motion is scoped inside each `<svg>` with a unique class prefix and
  *   wrapped in `prefers-reduced-motion: no-preference`. Animated nodes are
  *   wrapped in a plain `<g>` (no `transform` attribute) so the CSS transform
@@ -46,15 +47,15 @@ function Sparkle({
   )
 }
 
-/** Soft gold halo behind a composition. `id` must be unique per component. */
+/** Soft brand halo behind a composition. `id` must be unique per component. */
 function Halo({ id, cx = 100, cy = 80 }: { id: string; cx?: number; cy?: number }) {
   return (
     <>
       <defs>
         <radialGradient id={id} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#EAB308" stopOpacity="0.08" />
-          <stop offset="65%" stopColor="#EAB308" stopOpacity="0.04" />
-          <stop offset="100%" stopColor="#EAB308" stopOpacity="0" />
+          <stop offset="0%" stopColor="#16A863" stopOpacity="0.08" />
+          <stop offset="65%" stopColor="#16A863" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="#16A863" stopOpacity="0" />
         </radialGradient>
       </defs>
       <ellipse cx={cx} cy={cy} rx={92} ry={64} fill={`url(#${id})`} />
@@ -64,7 +65,7 @@ function Halo({ id, cx = 100, cy = 80 }: { id: string; cx?: number; cy?: number 
 
 const ROSETTE_SCALLOPS = 10
 
-/** Gold wax-seal rosette mark, drawn at (cx, cy) with outer radius r. */
+/** Brand wax-seal rosette mark, drawn at (cx, cy) with outer radius r. */
 function RosetteMark({ cx, cy, r }: { cx: number; cy: number; r: number }) {
   return (
     <g>
@@ -99,7 +100,7 @@ function RosetteMark({ cx, cy, r }: { cx: number; cy: number; r: number }) {
 }
 
 /**
- * Standalone gold seal rosette — for credential cards (certificates page).
+ * Standalone brand seal rosette — for credential cards (certificates page).
  * No halo, no animation: it's a UI motif, not a spot illustration.
  */
 export function SealRosette({ className }: ArtProps) {
@@ -110,7 +111,7 @@ export function SealRosette({ className }: ArtProps) {
   )
 }
 
-/** Rolled diploma with gold ribbon band, wax seal and sparkles. */
+/** Rolled diploma with brand ribbon band, wax seal and sparkles. */
 export function ArtCertificate({ className }: ArtProps) {
   return (
     <svg viewBox="0 0 200 160" fill="none" className={className} aria-hidden="true">
@@ -177,7 +178,7 @@ export function ArtCertificate({ className }: ArtProps) {
             strokeOpacity="0.5"
             strokeWidth="1.5"
           />
-          {/* Gold ribbon band wrapping the scroll */}
+          {/* Brand ribbon band wrapping the scroll */}
           <rect x="119" y="56" width="14" height="42" rx="4" fill="var(--ws-brand-primary)" />
         </g>
         {/* Ribbon tails, tucked behind the seal */}
@@ -194,7 +195,7 @@ export function ArtCertificate({ className }: ArtProps) {
   )
 }
 
-/** Layered bookmark ribbons — the front one gold. */
+/** Layered bookmark ribbons — the front one brand. */
 export function ArtBookmarks({ className }: ArtProps) {
   return (
     <svg viewBox="0 0 200 160" fill="none" className={className} aria-hidden="true">
@@ -237,7 +238,7 @@ export function ArtBookmarks({ className }: ArtProps) {
           strokeLinecap="round"
         />
       </g>
-      {/* Front ribbon — gold, floating gently */}
+      {/* Front ribbon — brand, floating gently */}
       <g className="wsart-bm-float">
         <g transform="translate(114 48) rotate(11 16 25)">
           <path
@@ -254,7 +255,7 @@ export function ArtBookmarks({ className }: ArtProps) {
   )
 }
 
-/** Open book with soft page curves, a gold ribbon marker and a floating page. */
+/** Open book with soft page curves, a brand ribbon marker and a floating page. */
 export function ArtCourses({ className }: ArtProps) {
   return (
     <svg viewBox="0 0 200 160" fill="none" className={className} aria-hidden="true">
@@ -307,7 +308,7 @@ export function ArtCourses({ className }: ArtProps) {
       </g>
       {/* Spine */}
       <path d="M100 70 V108" stroke="var(--ws-border-hairline)" strokeWidth="1.5" />
-      {/* Gold ribbon marker draping over the right page */}
+      {/* Brand ribbon marker draping over the right page */}
       <path
         d="M97 67 C98 84 101 98 108 111 L116 106 C110 95 106 82 105 66 Z"
         fill="var(--ws-brand-primary)"
@@ -341,7 +342,7 @@ export function ArtCourses({ className }: ArtProps) {
   )
 }
 
-/** Two overlapping chat bubbles — the reply gold — with typing dots. */
+/** Two overlapping chat bubbles — the reply brand — with typing dots. */
 export function ArtMessages({ className }: ArtProps) {
   return (
     <svg viewBox="0 0 200 160" fill="none" className={className} aria-hidden="true">
@@ -377,7 +378,7 @@ export function ArtMessages({ className }: ArtProps) {
       <circle cx="66" cy="70" r="4.5" fill="var(--ws-text-subtle)" className="wsart-msg-dot1" />
       <circle cx="84" cy="70" r="4.5" fill="var(--ws-text-subtle)" className="wsart-msg-dot2" />
       <circle cx="102" cy="70" r="4.5" fill="var(--ws-text-subtle)" className="wsart-msg-dot3" />
-      {/* Gold reply bubble, floating */}
+      {/* Brand reply bubble, floating */}
       <g className="wsart-msg-float">
         <path
           d="M134 26 H160 C166.6 26 172 31.4 172 38 V52 C172 58.6 166.6 64 160 64 H146 L136 73 L139 64 H134 C127.4 64 122 58.6 122 52 V38 C122 31.4 127.4 26 134 26 Z"
@@ -394,7 +395,7 @@ export function ArtMessages({ className }: ArtProps) {
   )
 }
 
-/** Calendar with an overlapping video tile and a pulsing gold live dot. */
+/** Calendar with an overlapping video tile and a pulsing brand live dot. */
 export function ArtMeetings({ className }: ArtProps) {
   return (
     <svg viewBox="0 0 200 160" fill="none" className={className} aria-hidden="true">
@@ -484,7 +485,7 @@ export function ArtMeetings({ className }: ArtProps) {
   )
 }
 
-/** Magnifier over a faint result card, with a gold glint. */
+/** Magnifier over a faint result card, with a brand glint. */
 export function ArtSearch({ className }: ArtProps) {
   return (
     <svg viewBox="0 0 200 160" fill="none" className={className} aria-hidden="true">
@@ -540,7 +541,7 @@ export function ArtSearch({ className }: ArtProps) {
           strokeWidth="7"
           strokeLinecap="round"
         />
-        {/* Gold glint on the glass */}
+        {/* Brand glint on the glass */}
         <path
           d="M103 70 A19 19 0 0 1 114 62"
           stroke="var(--ws-brand-primary)"

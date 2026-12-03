@@ -85,7 +85,7 @@ export default async function InstructorProfilePage({
             </Avatar>
 
             <div className="space-y-1">
-              <h1 className="text-2xl font-bold">{instructor.fullName}</h1>
+              <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em]">{instructor.fullName}</h1>
               {instructor.headline && (
                 <p className="text-muted-foreground">{instructor.headline}</p>
               )}

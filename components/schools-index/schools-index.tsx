@@ -222,7 +222,8 @@ export function SchoolsIndex({
                     options={levelOptions}
                     value={level}
                     onChange={setLevel}
-                    size="sm"
+                    // md, the 40px bar (Owen, 2026-12-01): sm was ~24px tall, too small to tap on a phone.
+                    size="md"
                     className="mt-3"
                   />
                 )}

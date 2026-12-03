@@ -495,7 +495,7 @@ function ApplicationForm({ onSubmitted }: { onSubmitted: () => void }) {
                       onClick={() => setExperienceYears(opt)}
                       className={`h-10 rounded-full border px-2 text-[13px] sm:min-w-20 sm:px-4 font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${
                         selected
-                          ? "border-foreground bg-foreground text-background"
+                          ? "border-[var(--ac-green-300)] bg-[var(--ac-green-50)] text-[var(--ac-green-700)] dark:border-foreground dark:bg-foreground dark:text-background"
                           : "border-border text-muted-foreground hover:bg-accent hover:text-foreground"
                       }`}
                     >
@@ -592,7 +592,7 @@ function ApplicationForm({ onSubmitted }: { onSubmitted: () => void }) {
                       onClick={() => setPassion(opt.value)}
                       className={`h-10 min-w-24 rounded-full border px-4 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${
                         selected
-                          ? "border-foreground bg-foreground text-background"
+                          ? "border-[var(--ac-green-300)] bg-[var(--ac-green-50)] text-[var(--ac-green-700)] dark:border-foreground dark:bg-foreground dark:text-background"
                           : "border-border text-muted-foreground hover:bg-accent hover:text-foreground"
                       }`}
                     >
@@ -649,7 +649,7 @@ function ApplicationForm({ onSubmitted }: { onSubmitted: () => void }) {
                       onClick={() => setInterviewPreference(value)}
                       className={`h-10 rounded-full border px-4 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${
                         selected
-                          ? "border-foreground bg-foreground text-background"
+                          ? "border-[var(--ac-green-300)] bg-[var(--ac-green-50)] text-[var(--ac-green-700)] dark:border-foreground dark:bg-foreground dark:text-background"
                           : "border-border text-muted-foreground hover:bg-accent hover:text-foreground"
                       }`}
                     >

@@ -274,8 +274,8 @@ export default async function CourseDetailPage({
           />
         </div>
 
-        {/* Content + sticky buy rail */}
-        <div className="p-4 md:p-6 lg:p-8">
+        {/* Content + sticky buy rail — the shared page frame's padding and width (Owen, 2026-12-01) */}
+        <div className="mx-auto w-full max-w-7xl px-4 pt-6 sm:px-6 md:px-8 md:pt-8 lg:px-12">
           <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-8">
             <div className="min-w-0 space-y-6">
               {waiting && (
@@ -413,7 +413,8 @@ export default async function CourseDetailPage({
              three tiers get comfortable room instead of the 940px main column. */}
           {showLadder && <PackageLadder courseId={course.id} packages={packages} access={ladderAccess} offerEndsAt={calendar.next?.startsAt ?? null} />}
 
-          <div className={showLadder ? "mt-10 space-y-6" : "space-y-6"}>
+          {/* Always a section break: without the ladder, Reviews butted against the outcomes list. */}
+          <div className="mt-10 space-y-6">
             {/* Reviews */}
             <CourseReviews courseId={course.id} />
 

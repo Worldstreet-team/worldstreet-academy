@@ -5,6 +5,7 @@ import * as React from "react"
 import Image from "next/image"
 import { useRouter, usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
+import { LIGHT_ONLY } from "@/lib/theme"
 import {
   Dialog,
   DialogContent,
@@ -188,14 +189,15 @@ function useCommandItems(
       : studentPages.filter((p) => canTeach || p.id !== "page-instructor")
 
   const tools: CommandItem[] = [
-    {
+    // Dark mode is switched off, not deleted (lib/theme.ts): the toggle returns with the flag.
+    ...(LIGHT_ONLY ? [] : [{
       id: "tool-dark-mode",
       label: resolvedTheme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode",
       description: "Toggle color theme",
       icon: resolvedTheme === "dark" ? SunIcon : MoonIcon,
       action: () => setTheme(resolvedTheme === "dark" ? "light" : "dark"),
-      section: "tools",
-    },
+      section: "tools" as const,
+    }]),
     {
       id: "tool-logout",
       label: "Log Out",

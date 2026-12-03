@@ -33,6 +33,7 @@ import { useUser } from "@/components/providers/user-provider"
 import { LogoutConfirmDialog } from "@/components/shared/logout-confirm-dialog"
 import { LanguagePicker } from "@/components/translator/language-picker"
 import { markPageHydrated } from "@/lib/hooks/queries/after-hydration"
+import { LIGHT_ONLY } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 /* ── Path → breadcrumb label map ────────────────────────── */
@@ -268,7 +269,8 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
               shopping or reading translated course content in here. */}
           {variant !== "admin" && <BalanceChip />}
 
-          <ThemeButton />
+          {/* Light only for now (lib/theme.ts); the toggle comes back when LIGHT_ONLY is false. */}
+          {!LIGHT_ONLY && <ThemeButton />}
 
           {variant !== "admin" && (
             <LanguagePicker defaultLanguage={user.preferredLanguage}>

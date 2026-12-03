@@ -27,10 +27,13 @@ import { EASE_INERTIA } from "@/components/marketing/motion/ease"
  * Under reduced motion the render is simply there, still: MotionConfig skips
  * the entrance and the scroll values are never bound.
  *
+ * `framed` (light, Owen 2026-12-01): the render is a 20px picture in the
+ * copy's grid instead — no feathers, no scroll drift or dim, just the entrance.
+ *
  * `unoptimized`: the file is 1600px and ~22KB, and the optimiser's q75
  * re-encode is larger and bands the dark gradient.
  */
-export function SchoolHeroArt({ src }: { src: string }) {
+export function SchoolHeroArt({ src, framed = false }: { src: string; framed?: boolean }) {
   const ref = React.useRef<HTMLDivElement>(null)
   const ok = useMotionOK()
   // Progress 0 → 1 as the page scrolls from the top to the stage's foot.
@@ -51,6 +54,31 @@ export function SchoolHeroArt({ src }: { src: string }) {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"])
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.07])
   const dim = useTransform(scrollYProgress, [0, 1], [0, 0.6])
+
+  if (framed) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <div aria-hidden className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-ws-sunken lg:order-2 lg:aspect-[5/4]">
+          <motion.div
+            className="absolute inset-0"
+            initial={{ scale: 1.06 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.6, ease: EASE_INERTIA }}
+          >
+            <Image
+              src={src}
+              alt=""
+              fill
+              priority
+              unoptimized
+              sizes="(min-width: 1280px) 660px, (min-width: 1024px) 52vw, 100vw"
+              className="object-cover object-[70%_62%] lg:object-[78%_62%]"
+            />
+          </motion.div>
+        </div>
+      </MotionConfig>
+    )
+  }
 
   return (
     <MotionConfig reducedMotion="user">

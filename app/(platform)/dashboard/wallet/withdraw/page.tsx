@@ -190,8 +190,8 @@ export default function WithdrawPage() {
   return (
     <>
       <Topbar />
-      <div className="flex-1 px-4 sm:px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 md:px-8 md:pb-12 lg:px-12">
-        <div className="mx-auto w-full max-w-md space-y-8">
+      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 *:max-w-md">
           <PageHeader
             title="Withdraw"
             subtitle="Send your NGN balance to any Nigerian bank account."
@@ -201,7 +201,7 @@ export default function WithdrawPage() {
           {isLoading ? (
             <Skeleton className="h-36 rounded-lg" />
           ) : (
-            <section className="rounded-lg border border-ws-hairline bg-ws-surface p-6">
+            <section className="rounded-card border border-ws-hairline bg-ws-surface p-6">
               <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-ws-muted">
                 Available to withdraw
               </p>
@@ -222,7 +222,7 @@ export default function WithdrawPage() {
 
           {/* KYC gate */}
           {kycBlocked && (
-            <section className="rounded-lg border border-ws-hairline bg-ws-surface p-5">
+            <section className="rounded-card border border-ws-hairline bg-ws-surface p-5">
               <div className="flex items-center gap-3.5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ws-raised">
                   <ShieldCheck size={18} strokeWidth={2} className="text-ws-gold" aria-hidden />
@@ -261,7 +261,7 @@ export default function WithdrawPage() {
           )}
 
           {/* Banks */}
-          <section className="rounded-lg border border-ws-hairline bg-ws-surface p-5">
+          <section className="rounded-card border border-ws-hairline bg-ws-surface p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-[15px] font-semibold text-ws-primary">Destination bank</h2>
               <button
@@ -321,7 +321,7 @@ export default function WithdrawPage() {
           </section>
 
           {/* Amount + submit */}
-          <section className="space-y-5 rounded-lg border border-ws-hairline bg-ws-surface p-6">
+          <section className="space-y-5 rounded-card border border-ws-hairline bg-ws-surface p-6">
             <div className="space-y-4">
               <label
                 htmlFor="withdraw-amount"

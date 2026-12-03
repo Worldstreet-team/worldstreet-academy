@@ -1,5 +1,6 @@
 import { Topbar } from "@/components/platform/topbar"
-import { CardHeader, CardShell, PageHeader, Rise } from "@/components/ui/system"
+import { CardHeader, CardShell, Rise } from "@/components/ui/system"
+import { PageHeader } from "@/components/shared/page-header"
 import { FaqList, type Faq } from "@/components/help/faq-list"
 import { QuickLinks, type QuickLink } from "@/components/help/quick-links"
 import { SupportContact } from "@/components/help/support-contact"
@@ -84,9 +85,9 @@ export default function HelpPage() {
   return (
     <>
       <Topbar title="Help" />
-      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 sm:px-6 md:px-8 md:pb-12 lg:px-12">
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-          <PageHeader title="Help" subtitle="Answers to common questions, and real people when you need them." />
+      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 *:max-w-3xl">
+          <PageHeader title="Help" subline="Answers to common questions, and real people when you need them." />
 
           <Rise>
             <QuickLinks links={quickLinks} />

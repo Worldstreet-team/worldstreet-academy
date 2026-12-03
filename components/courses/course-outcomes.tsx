@@ -24,7 +24,7 @@ export function CourseOutcomes({
   return (
     <div className="space-y-6">
       {hasLearn && (
-        <section className="rounded-lg border border-ws-hairline bg-ws-surface p-5 md:p-6">
+        <section className="rounded-card border border-ws-hairline bg-ws-surface p-5 md:p-6">
           <h2 className="font-display text-lg font-semibold tracking-[-0.01em] text-ws-primary">
             What you&apos;ll learn
           </h2>

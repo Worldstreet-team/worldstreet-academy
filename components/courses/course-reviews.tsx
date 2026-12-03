@@ -262,19 +262,19 @@ export function CourseReviews({
       </h2>
 
       {isLoading ? (
-        <div className="rounded-lg border border-ws-hairline bg-ws-surface p-6">
+        <div className="rounded-card border border-ws-hairline bg-ws-surface p-6">
           <div className="h-4 w-40 animate-pulse rounded-sm bg-ws-track" />
           <div className="mt-4 h-3 w-full animate-pulse rounded-sm bg-ws-track" />
           <div className="mt-2 h-3 w-2/3 animate-pulse rounded-sm bg-ws-track" />
         </div>
       ) : !summary || summary.count === 0 ? (
-        <div className="rounded-lg border border-ws-hairline bg-ws-surface px-5 py-6 text-center">
+        <div className="rounded-card border border-ws-hairline bg-ws-surface px-5 py-6 text-center">
           <p className="text-sm text-ws-muted">
             No reviews yet — be the first after completing a lesson.
           </p>
         </div>
       ) : (
-        <div className="rounded-lg border border-ws-hairline bg-ws-surface p-5 md:p-6">
+        <div className="rounded-card border border-ws-hairline bg-ws-surface p-5 md:p-6">
           {/* Summary: big average + distribution bars */}
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
             <div className="shrink-0 sm:pr-6 sm:text-center">

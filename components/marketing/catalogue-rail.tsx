@@ -9,12 +9,13 @@ import { MarketingCourseCard } from "@/components/marketing/course-card"
 import { Marquee } from "@/components/marketing/motion/marquee"
 import { useMediaQuery, useMotionOK } from "@/components/marketing/motion/bus"
 import { Reveal, RevealGroup } from "@/components/marketing/motion/reveal"
+import { SectionLabel, SectionTitle } from "@/components/marketing/section-heading"
 import type { BrowseCourse } from "@/lib/actions/student"
 
 /**
- * FEATURED PROGRAMS — the catalogue. One gold panel (the page's only
- * primary-background surface): hero copy + tagline + a black CTA on the left,
- * and the live course cards in TWO ROWS on the right.
+ * FEATURED PROGRAMS — the catalogue. One soft green panel (the brand wash —
+ * Owen, 2026-12-01: calm, not a solid slab): hero copy + tagline + the green
+ * CTA on the left, and the live course cards in TWO ROWS on the right.
  *
  * The panel GROWS as it scrolls in: it enters as an inset card with rounded
  * corners and, by the time its top edge reaches the upper quarter of the
@@ -22,11 +23,11 @@ import type { BrowseCourse } from "@/lib/actions/student"
  * squared — a clip-path scrubbed by scroll (through a light spring), so the
  * layout never moves and the text is never scaled. The content sits inside
  * the card's starting inset, so it is fully visible at every step; only the
- * gold grows around it. Its two rows of programs drift vertically at
+ * green grows around it. Its two rows of programs drift vertically at
  * slightly different scroll-linked rates (the top row ±30px, the bottom row
  * ±14px, both lagging the page a touch), so the panel reads as depth, not a
- * flat slab — and the cards are already in place as the gold arrives, so it
- * never enters as an empty gold block.
+ * flat slab — and the cards are already in place as the green arrives, so it
+ * never enters as an empty green block.
  *
  * The rows also drift sideways on their own (owner call, 2026-09-16: nobody
  * should have to paddle through the catalogue with arrow buttons). Each row
@@ -111,7 +112,7 @@ function CataloguePanel({ courses, signedIn }: { courses: BrowseCourse[]; signed
     <section className="relative isolate pb-16 pt-10 md:pb-24 md:pt-14">
       <motion.div
         ref={panelRef}
-        className={`relative overflow-hidden bg-ws-brand lg:grid lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] lg:items-center ${GROW_VARS} ${ok ? "[--pad-x:var(--grow-x)]" : "[--pad-x:0px]"}`}
+        className={`relative overflow-hidden bg-ws-glow lg:grid lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] lg:items-center ${GROW_VARS} ${ok ? "[--pad-x:var(--grow-x)]" : "[--pad-x:0px]"}`}
         style={ok ? { clipPath } : STILL_CARD}
       >
         {/* Dot mesh — left half, 70%, dissolving toward the rows. */}
@@ -120,7 +121,7 @@ function CataloguePanel({ courses, signedIn }: { courses: BrowseCourse[]; signed
           className="pointer-events-none absolute inset-y-0 left-0 w-full opacity-70 lg:w-1/2"
           style={{
             backgroundImage:
-              "radial-gradient(circle, rgba(0,0,0,0.5) 1.5px, transparent 1.5px)",
+              "radial-gradient(circle, color-mix(in oklab, var(--ac-green-600) 28%, transparent) 1.5px, transparent 1.5px)",
             backgroundSize: "20px 20px",
             maskImage: "linear-gradient(to right, black, transparent 85%)",
             WebkitMaskImage: "linear-gradient(to right, black, transparent 85%)",
@@ -130,21 +131,15 @@ function CataloguePanel({ courses, signedIn }: { courses: BrowseCourse[]; signed
         {/* Left — the pitch */}
         <div className="relative px-[calc(var(--pad-x)+1.5rem)] pb-2 pt-12 sm:px-[calc(var(--pad-x)+3rem)] sm:pt-16 lg:py-24 lg:pl-[calc(var(--pad-x)+2.5rem)] lg:pr-8">
           <RevealGroup>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ws-brand-on/70">
-              Featured programs
-            </p>
-            <h2
-              className="mt-4 max-w-lg font-display font-semibold leading-[1.02] tracking-[-0.03em] text-ws-brand-on sm:mt-5"
-              style={{ fontSize: "clamp(2rem, 4.4vw, 4.25rem)" }}
-            >
-              Browse it all before you sign up.
-            </h2>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ws-brand-on/75 sm:mt-5 sm:text-[16px] md:text-[17px]">
+            {/* The landing's one heading pattern (Owen, 2026-12-01): label → section title → lead. */}
+            <SectionLabel>Featured programs</SectionLabel>
+            <SectionTitle className="mt-4 max-w-lg">Browse it all before you sign up.</SectionTitle>
+            <p className="mt-4 max-w-md text-[16px] leading-relaxed text-ws-muted md:text-[17px]">
               Straight from the live catalogue — levels and prices as they are.
             </p>
             <Link
               href="/programs"
-              className="mt-7 inline-flex h-12 items-center justify-center rounded-full bg-black px-8 text-[15px] font-semibold text-white transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-85 sm:mt-9 sm:h-13 sm:px-9"
+              className="mt-7 inline-flex h-12 items-center justify-center rounded-full bg-ws-brand px-8 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-2 sm:mt-8"
             >
               Browse all programs
             </Link>
@@ -183,7 +178,7 @@ function DriftingRows({
   // Cards fill down then across, as the old grid did: evens on top, odds below.
   const rows = [courses.filter((_, i) => i % 2 === 0), courses.filter((_, i) => i % 2 === 1)]
   // No fade-in here: the panel's growth is the entrance, and the cards are
-  // already in place as the gold arrives — never an empty gold block.
+  // already in place as the green arrives — never an empty green block.
   return (
     <div className="relative min-w-0 py-8 sm:py-10 lg:py-16">
       <div
@@ -254,7 +249,7 @@ function ScrollRail({ courses, signedIn }: { courses: BrowseCourse[]; signedIn: 
         {/* End-cap: the rail resolves into the full catalogue. */}
         <Link
           href="/programs"
-          className="row-span-2 flex w-[10rem] snap-start items-center justify-center rounded-xl border border-black/25 text-[15px] font-semibold text-ws-brand-on transition-colors duration-[var(--ws-motion-fast)] hover:bg-black/10 sm:w-[12rem]"
+          className="row-span-2 flex w-[10rem] snap-start items-center justify-center rounded-[20px] border border-ws-hairline bg-ws-surface text-[15px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 sm:w-[12rem]"
         >
           View all →
         </Link>
@@ -267,7 +262,7 @@ function ScrollRail({ courses, signedIn }: { courses: BrowseCourse[]; signedIn: 
           aria-label="Previous programs"
           onClick={() => page(-1)}
           disabled={atStart}
-          className="flex size-11 items-center justify-center rounded-full border border-black/25 text-ws-brand-on transition-[background-color,opacity] duration-[var(--ws-motion-fast)] hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 disabled:pointer-events-none disabled:opacity-35"
+          className="flex size-11 items-center justify-center rounded-full border border-ws-hairline bg-ws-surface text-ws-primary transition-[border-color,opacity] duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 disabled:pointer-events-none disabled:opacity-35"
         >
           <ChevronLeftIcon size={18} aria-hidden />
         </button>
@@ -276,7 +271,7 @@ function ScrollRail({ courses, signedIn }: { courses: BrowseCourse[]; signedIn: 
           aria-label="More programs"
           onClick={() => page(1)}
           disabled={atEnd}
-          className="flex size-11 items-center justify-center rounded-full bg-black text-white transition-[opacity] duration-[var(--ws-motion-fast)] hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 disabled:pointer-events-none disabled:opacity-35"
+          className="flex size-11 items-center justify-center rounded-full border border-ws-hairline bg-ws-surface text-ws-primary transition-[border-color,opacity] duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 disabled:pointer-events-none disabled:opacity-35"
         >
           <ChevronRightIcon size={18} aria-hidden />
         </button>

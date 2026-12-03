@@ -59,7 +59,7 @@ function RecordingRow({
   }
 
   return (
-    <li className="rounded-md bg-ws-surface p-3">
+    <li className="rounded-lg border border-ws-hairline bg-ws-surface p-3">
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-1">
           {editing ? (
@@ -174,9 +174,9 @@ export function InstructorRecordings({ onPlay }: { onPlay: (rec: { id: string; t
       {isLoading ? (
         <div className="h-24 animate-pulse rounded-lg bg-ws-surface motion-reduce:animate-none" />
       ) : data && !data.success ? (
-        <p className="rounded-lg bg-ws-surface px-4 py-6 text-sm text-ws-muted">{data.error}</p>
+        <p className="rounded-card border border-ws-hairline bg-ws-surface px-4 py-6 text-sm text-ws-muted">{data.error}</p>
       ) : recordings.length === 0 ? (
-        <p className="rounded-lg bg-ws-surface px-4 py-6 text-sm text-ws-muted">
+        <p className="rounded-card border border-ws-hairline bg-ws-surface px-4 py-6 text-sm text-ws-muted">
           Every live class is recorded. Recordings appear here within about an hour of the class ending.
         </p>
       ) : (

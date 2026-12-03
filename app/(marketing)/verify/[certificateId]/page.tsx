@@ -69,10 +69,10 @@ export default async function VerifyCertificatePage({ params }: Params) {
       </p>
 
       {rateLimited ? (
-        <section aria-labelledby="certificate-heading" className="mt-10 rounded-lg bg-ws-surface p-6 md:p-8">
+        <section aria-labelledby="certificate-heading" className="mt-10 rounded-[20px] border border-ws-hairline bg-ws-surface p-6 md:p-8 dark:border-transparent">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ws-warning/10 text-ws-warning">
-              <CircleAlertIcon size={18} aria-hidden />
+              <CircleAlertIcon size={18} aria-hidden className="text-ws-warning" />
             </span>
             <h2 id="certificate-heading" className="min-w-0 font-display text-lg font-semibold text-ws-primary">
               Too many lookups — try again in a few minutes.
@@ -80,7 +80,7 @@ export default async function VerifyCertificatePage({ params }: Params) {
           </div>
         </section>
       ) : certificate ? (
-        <section aria-labelledby="certificate-heading" className="mt-10 rounded-lg bg-ws-surface p-6 md:p-8">
+        <section aria-labelledby="certificate-heading" className="mt-10 rounded-[20px] border border-ws-hairline bg-ws-surface p-6 md:p-8 dark:border-transparent">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2
               id="certificate-heading"
@@ -106,10 +106,10 @@ export default async function VerifyCertificatePage({ params }: Params) {
           </p>
         </section>
       ) : (
-        <section aria-labelledby="certificate-heading" className="mt-10 rounded-lg bg-ws-surface p-6 md:p-8">
+        <section aria-labelledby="certificate-heading" className="mt-10 rounded-[20px] border border-ws-hairline bg-ws-surface p-6 md:p-8 dark:border-transparent">
           <div className="flex items-start gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ws-danger/10 text-ws-danger">
-              <CircleAlertIcon size={18} aria-hidden />
+              <CircleAlertIcon size={18} aria-hidden className="text-ws-danger" />
             </span>
             <div className="min-w-0">
               <h2 id="certificate-heading" className="font-display text-lg font-semibold text-ws-primary">

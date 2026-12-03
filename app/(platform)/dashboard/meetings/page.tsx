@@ -7,7 +7,8 @@ import { useSearchParams, useRouter } from "next/navigation"
 import { Topbar } from "@/components/platform/topbar"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import { PageHeader } from "@/components/ui/system"
+import { PageHeader } from "@/components/shared/page-header"
+import { CardHeader, CardShell } from "@/components/ui/system"
 import { cn } from "@/lib/utils"
 import { rtkClient } from "@/lib/rtk-client"
 import { useUser } from "@/components/providers/user-provider"
@@ -1839,6 +1840,9 @@ export default function MeetingsPage() {
   }
 
   /* ── RENDER: LOBBY ── */
+  const quickActions = (
+    <MeetingQuickActions onCreateNew={() => setShowCreate(true)} onJoin={handleJoinByLink} canStart={canStart} />
+  )
   return (
     <div className="relative flex flex-col h-dvh min-h-0">
       {setupMessage && <SetupOverlay message={setupMessage} />}
@@ -1894,65 +1898,64 @@ export default function MeetingsPage() {
       )}
 
       <div className="flex-1 overflow-y-auto">
-        <div className="px-4 md:px-6 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-6 space-y-6">
-          <PageHeader
-            title={pageTitle}
-            subtitle={
-              canStart
-                ? "Start a session, or join one you've been invited to."
-                : "Join your live classes, mentorship sessions and invitations."
-            }
-          />
+        <div className="px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-8">
+            <PageHeader
+              title={pageTitle}
+              subline={
+                canStart
+                  ? "Start a session, or join one you've been invited to."
+                  : "Join your live classes, mentorship sessions and invitations."
+              }
+            />
 
-          {/* Quick actions hero */}
-          <MeetingQuickActions
-            onCreateNew={() => setShowCreate(true)}
-            onJoin={handleJoinByLink}
-            canStart={canStart}
-          />
+            {/* A host's first action is starting one; a learner's is the class that's on (Owen, 2026-12-01). */}
+            {canStart && quickActions}
 
-          {/* Scheduled course classes (spec §12) */}
-          <UpcomingClassesList onJoin={handleJoinByLink} />
+            {/* Course live session invites — running now, so they lead */}
+            <MeetingInvitesList onJoin={handleJoinByLink} />
 
-          {/* Course live session invites */}
-          <MeetingInvitesList onJoin={handleJoinByLink} />
+            {/* Scheduled course classes (spec §12) */}
+            <UpcomingClassesList onJoin={handleJoinByLink} />
 
-          {/* Two-column: Active meetings + History */}
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-            {/* Active meetings - left */}
-            <section className="lg:col-span-3 space-y-3">
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-foreground">Active Meetings</h2>
-                {meetings.length > 0 && (
-                  <span className="text-[11px] text-muted-foreground/60">
-                    {meetings.length} meeting{meetings.length !== 1 ? "s" : ""}
-                  </span>
-                )}
-              </div>
-              <ActiveMeetingsList
-                meetings={meetings}
-                isLoading={isLoadingMeetings}
-                userId={user.id}
-                onRejoin={handleRejoin}
-                canStart={canStart}
-              />
-            </section>
-
-            {/* History - right */}
-            <section className="lg:col-span-2 space-y-3">
-              <div className="rounded-lg border border-ws-hairline bg-card overflow-hidden">
-                <div className="px-3 pt-3 pb-1">
-                  <h2 className="text-sm font-semibold text-foreground">Recent History</h2>
+            {/* Two-column: Active meetings + History */}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+              {/* Active meetings - left */}
+              <section className="space-y-3 lg:col-span-3">
+                <div className="flex items-center justify-between px-1">
+                  <h2 className="text-[15px] font-semibold leading-tight text-foreground">Active Meetings</h2>
+                  {meetings.length > 0 && (
+                    <span className="text-[13px] tabular-nums text-muted-foreground">
+                      {meetings.length} meeting{meetings.length !== 1 ? "s" : ""}
+                    </span>
+                  )}
                 </div>
-                <div className="max-h-[calc(100dvh-20rem)] overflow-y-auto">
-                  <MeetingHistory
-                    history={meetingHistory}
-                    isLoading={isLoadingHistory}
-                    onDelete={handleDeleteHistory}
-                  />
-                </div>
-              </div>
-            </section>
+                <ActiveMeetingsList
+                  meetings={meetings}
+                  isLoading={isLoadingMeetings}
+                  userId={user.id}
+                  onRejoin={handleRejoin}
+                  canStart={canStart}
+                />
+              </section>
+
+              {/* History - right */}
+              <section className="lg:col-span-2">
+                <CardShell className="h-auto">
+                  <CardHeader title="Recent History" />
+                  <div className="max-h-[calc(100dvh-20rem)] overflow-y-auto px-1 pb-2">
+                    <MeetingHistory
+                      history={meetingHistory}
+                      isLoading={isLoadingHistory}
+                      onDelete={handleDeleteHistory}
+                    />
+                  </div>
+                </CardShell>
+              </section>
+            </div>
+
+            {/* Join by link or code: a learner's fallback, so it closes the page */}
+            {!canStart && quickActions}
           </div>
         </div>
       </div>

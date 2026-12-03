@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { IconDefs } from "@/ds/components/icon";
 import { BRAND, SITE_DESCRIPTION } from "@/lib/brand";
 import { APP_URL } from "@/lib/app-url";
+import { LIGHT_ONLY } from "@/lib/theme";
 import "./globals.css";
 
 // The WorldStreet design system (2026-10-06): Manrope carries everything —
@@ -73,9 +74,13 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  // The Academy's own mark (2026-12-01); was /worldstreet-logo/WorldStreet1.png.
   icons: {
-    icon: "/worldstreet-logo/WorldStreet1.png",
-    apple: "/worldstreet-logo/WorldStreet1.png",
+    icon: [
+      { url: "/brand/academy-app-icon.svg", type: "image/svg+xml" },
+      { url: "/brand/academy-favicon-48.png", sizes: "48x48", type: "image/png" },
+    ],
+    apple: "/brand/academy-apple-icon.png",
   },
 };
 
@@ -112,7 +117,8 @@ export default function RootLayout({
           supported) on <html> — next-themes keeps it in step — and
           data-brand on <body>, which re-colours the kit as WorldStreet
           (gold on stone). cx-root sets the kit's base type. */}
-      <html lang="en" className={manrope.variable} data-theme="dark" suppressHydrationWarning>
+      {/* Light only for now (lib/theme.ts); dark stays wired for when it returns. */}
+      <html lang="en" className={manrope.variable} data-theme={LIGHT_ONLY ? "light" : "dark"} suppressHydrationWarning>
         <body
           data-brand="worldstreet"
           className={`cx-root ${dancingScript.variable} ${notoSans.variable} antialiased`}
@@ -123,7 +129,7 @@ export default function RootLayout({
           <IconDefs brand="worldstreet" />
           <ThemeProvider
             attribute="class"
-            defaultTheme="dark"
+            defaultTheme={LIGHT_ONLY ? "light" : "dark"}
             enableSystem
             disableTransitionOnChange
           >

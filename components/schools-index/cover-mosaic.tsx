@@ -8,6 +8,7 @@ import { useMediaQuery, useMotionOK } from "@/components/marketing/motion/bus"
 import { EASE_INERTIA } from "@/components/marketing/motion/ease"
 import { SchoolIcon } from "@/components/shared/school-icon"
 import { cn } from "@/lib/utils"
+import { LIGHT_ONLY } from "@/lib/theme"
 import { SCHOOL_BY_SLUG } from "@/lib/schools"
 import { plural, type IndexSchool } from "./model"
 
@@ -30,8 +31,9 @@ import { plural, type IndexSchool } from "./model"
  * type. Reduced motion: no unveil, no drift; the dimming stays (it carries
  * meaning, and it is opacity only).
  *
- * The tiles are dark islands (`data-theme="dark"` + `data-brand`): the renders are
- * dark in both modes, so the ink over them keeps the dark palette.
+ * The tiles were dark islands (`data-theme="dark"` + `data-brand`): the renders are
+ * dark in both modes, so the ink over them kept the dark palette. While LIGHT_ONLY
+ * the number and name sit on small white labels over the render instead of a wash.
  */
 
 /** Resting stagger per column (lg+). */
@@ -116,7 +118,8 @@ function Tile({
             e.preventDefault()
             onJump(school.slug)
           }}
-          data-theme="dark"
+          // Light only (Owen, 2026-12-01): light tokens, white labels; the dark island returns with dark mode.
+          data-theme={LIGHT_ONLY ? undefined : "dark"}
           data-brand="worldstreet"
           aria-label={`${school.name} · ${count === 0 ? "programs coming soon" : plural(count, "program")}`}
           className="group relative block aspect-[4/5] overflow-hidden rounded-[12px] bg-ws-sunken text-ws-primary outline-none sm:rounded-[16px]"
@@ -151,20 +154,30 @@ function Tile({
                 <SchoolIcon name={icon} size={28} />
               </span>
             )}
-            {/* The name's ground: the render's own floor, deepened. */}
+            {/* The name's ground: the render's own floor, deepened (dark only — light uses labels). */}
+            {!LIGHT_ONLY && (
+              <span
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-t from-ws-page/85 via-ws-page/10 to-transparent transition-opacity duration-600 ease-[var(--ws-ease-rise)] group-hover:opacity-70"
+              />
+            )}
             <span
               aria-hidden
-              className="absolute inset-0 bg-gradient-to-t from-ws-page/85 via-ws-page/10 to-transparent transition-opacity duration-600 ease-[var(--ws-ease-rise)] group-hover:opacity-70"
-            />
-            <span
-              aria-hidden
-              className="absolute left-2 top-1.5 font-display text-[13px] font-light tabular-nums tracking-[-0.01em] text-ws-primary/90 sm:left-3.5 sm:top-3 sm:text-[15px]"
+              className={cn(
+                "absolute font-display tabular-nums tracking-[-0.01em]",
+                LIGHT_ONLY
+                  ? "left-1.5 top-1.5 rounded-full bg-ws-surface px-1.5 py-px text-[11px] font-semibold text-ws-primary sm:left-2.5 sm:top-2.5 sm:px-2 sm:text-[12px]"
+                  : "left-2 top-1.5 text-[13px] font-light text-ws-primary/90 sm:left-3.5 sm:top-3 sm:text-[15px]"
+              )}
             >
               {school.number}
             </span>
             <span
               aria-hidden
-              className="absolute inset-x-3.5 bottom-3 hidden text-[12.5px] font-semibold leading-[1.25] text-ws-primary sm:line-clamp-3 lg:hidden xl:line-clamp-3"
+              className={cn(
+                "absolute hidden text-[12.5px] font-semibold leading-[1.25] text-ws-primary sm:line-clamp-3 lg:hidden xl:line-clamp-3",
+                LIGHT_ONLY ? "inset-x-2 bottom-2 rounded-[9px] bg-ws-surface px-2.5 py-2" : "inset-x-3.5 bottom-3"
+              )}
             >
               {school.short}
             </span>

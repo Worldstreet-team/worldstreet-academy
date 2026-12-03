@@ -17,6 +17,7 @@ import { SCHOOL_BY_SLUG } from "@/lib/schools"
 import { ACADEMY_FACULTY_SHORT, FACULTY_PUBLIC } from "@/lib/faculty"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { AcademyMark } from "@/components/shared/academy-mark"
+import { AcademyLogo } from "@/components/shared/academy-logo"
 
 export function formatDuration(totalMinutes: number): string {
   if (!totalMinutes || totalMinutes <= 0) return ""
@@ -68,7 +69,7 @@ export function dropDateLabel(availableAt: string): string {
  * The art carries the school's label; on hover the first three outcomes
  * slide up over it (hidden when the program has none). The footer names the
  * instructor — or, while people are hidden from the public site
- * (FACULTY_PUBLIC), credits the Academy's faculty under the gold wsa-mark. A
+ * (FACULTY_PUBLIC), credits the Academy's faculty under the Academy mark. A
  * marketplace course sold by an approved seller always names the seller
  * ("by Jane Doe", owner 2026-10-05): sellers are not faculty, and the credit
  * is what they sell on.
@@ -115,13 +116,7 @@ export function MarketingCourseCard({
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center bg-ws-raised">
-              <Image
-                src="/brand/wsa-mark.png"
-                alt=""
-                width={32}
-                height={32}
-                className="h-8 w-8 object-contain opacity-40"
-              />
+              <AcademyLogo size={32} className="text-ws-subtle" />
             </div>
           )}
           {/* One line, always: truncated short of the wishlist button
@@ -130,7 +125,7 @@ export function MarketingCourseCard({
           {course.school && (
             <span
               title={SCHOOL_BY_SLUG[course.school].short}
-              className="absolute left-3 top-3 max-w-[calc(100%-4rem)] truncate rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-white"
+              className="absolute left-3 top-3 max-w-[calc(100%-4rem)] truncate rounded-full bg-ws-surface px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-ws-primary"
             >
               {SCHOOL_BY_SLUG[course.school].short}
             </span>
@@ -138,7 +133,7 @@ export function MarketingCourseCard({
           {/* A program with its own start date (`availableAt`): when its
               cohort starts, as the school page's program cards show it. */}
           {drop && course.availableAt && (
-            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white">
+            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ws-surface px-2.5 py-1 text-[11px] font-semibold text-ws-primary">
               <CalendarClockIcon size={12} aria-hidden />
               Starts {dropDateLabel(course.availableAt)}
             </span>

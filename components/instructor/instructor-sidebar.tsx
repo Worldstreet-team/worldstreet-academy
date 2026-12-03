@@ -245,8 +245,8 @@ export function InstructorSidebar({ seller = false }: { seller?: boolean }) {
               render={<Link href="/" aria-label={`${BRAND.name} home`} />}
               className="rounded-md transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip"
             >
-              {/* Unified ecosystem lockup (05-screens): gold wsa-mark 26px +
-                  "WorldStreet" Manrope SemiBold 15 + gold app eyebrow. */}
+              {/* Unified lockup: the green Academy mark 26px + "WorldStreet"
+                  Manrope SemiBold 15 + green app eyebrow (2026-12-01). */}
               <BrandLockup truncate />
             </SidebarMenuButton>
           </SidebarMenuItem>

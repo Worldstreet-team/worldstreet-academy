@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Topbar } from "@/components/platform/topbar"
-import { CardHeader, CardShell, EmptyState, PageHeader, Rise } from "@/components/ui/system"
+import { CardHeader, CardShell, EmptyState, Rise } from "@/components/ui/system"
+import { PageHeader } from "@/components/shared/page-header"
 import { getCachedUser } from "@/lib/auth/cached"
 import { BRAND } from "@/lib/brand"
 import connectDB from "@/lib/db"
@@ -77,12 +78,12 @@ export default async function PaymentsPage() {
   return (
     <>
       <Topbar title="Payments" breadcrumbOverrides={{ payments: "Payments" }} />
-      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 sm:px-6 md:px-8 md:pb-12 lg:px-12">
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 *:max-w-3xl">
           <PageHeader
             title="Payments"
             // subtitle="Everything you've bought at the Academy and where each payment stands. Your balance and top-ups are in your Wallet."
-            subtitle={
+            subline={
               gated
                 ? "Everything you've bought at the Academy and where each payment stands."
                 : "Everything you've bought at the Academy and where each payment stands. Your balance and top-ups are in your Wallet."
@@ -108,7 +109,6 @@ export default async function PaymentsPage() {
                 />
                 {payments.length === 0 ? (
                   <EmptyState
-                    illustration="noTransactions"
                     title="No payments yet"
                     description="When you buy a program, it shows up here with its plan, amount and status."
                     ctas={[{ label: "Browse programs", href: "/programs" }]}

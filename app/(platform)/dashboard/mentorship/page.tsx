@@ -136,7 +136,7 @@ function ProgramCard({
   lapsed?: boolean
 }) {
   return (
-    <section className="space-y-5 rounded-lg bg-ws-surface p-5">
+    <section className="space-y-5 rounded-card border border-ws-hairline bg-ws-surface p-5">
       <div className="min-w-0">
         <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-ws-muted">Executive mentorship</p>
         <h2 className="mt-1 font-display text-lg font-semibold text-ws-primary">{program.courseTitle}</h2>
@@ -202,7 +202,7 @@ function SessionRow({
   const cancellable = session.status === "requested" || session.status === "upcoming"
 
   return (
-    <li className="rounded-md bg-ws-surface p-4">
+    <li className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="truncate text-[13px] font-medium text-ws-primary">{session.courseTitle}</p>
@@ -280,8 +280,8 @@ export default function MentorshipPage() {
   return (
     <>
       <Topbar title="Mentorship" />
-      <div className="flex-1 px-4 sm:px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 md:px-8 md:pb-12 lg:px-12">
-        <div className="mx-auto w-full max-w-4xl space-y-8">
+      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 *:max-w-4xl">
           <PageHeader title="Mentorship" subline="Private 1-on-1 sessions and your personal roadmap." />
 
           {isLoading ? (
@@ -295,18 +295,13 @@ export default function MentorshipPage() {
               />
             </CardShell>
           ) : programs.length === 0 && sessions.length === 0 ? (
-            <div className="rounded-lg bg-ws-surface px-6 py-8">
-              <p className="text-[15px] font-semibold text-ws-primary">Mentorship comes with Executive plans</p>
-              <p className="mt-1 text-[13px] text-ws-muted">
-                When you enrol in an Executive plan, your mentor, roadmap and private sessions appear here.
-              </p>
-              <Link
-                href="/dashboard/courses"
-                className="mt-4 inline-flex text-[13px] font-medium text-ws-primary hover:underline"
-              >
-                Browse programs
-              </Link>
-            </div>
+            <CardShell>
+              <EmptyState
+                title="Mentorship comes with Executive plans"
+                description="When you enrol in an Executive plan, your mentor, roadmap and private sessions appear here."
+                ctas={[{ label: "Browse programs", href: "/dashboard/courses" }]}
+              />
+            </CardShell>
           ) : (
             <>
               {programs.map((program) => (

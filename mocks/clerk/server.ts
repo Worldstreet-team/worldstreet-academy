@@ -23,7 +23,9 @@ async function isGuest(): Promise<boolean> {
   try {
     const { cookies } = await import("next/headers")
     return (await cookies()).get(PERSONA_COOKIE)?.value === "guest"
-  } catch {
+  } catch (err) {
+    // Let Next's "this page is dynamic" signal through, or `next build` prerenders account pages like real Clerk never would.
+    ;(await import("next/navigation")).unstable_rethrow(err)
     return process.env.MOCK_PERSONA === "guest"
   }
 }
@@ -34,8 +36,9 @@ async function activePersona(): Promise<Persona> {
     const jar = await cookies()
     const fromCookie = jar.get(PERSONA_COOKIE)?.value
     if (fromCookie) return resolvePersona(fromCookie)
-  } catch {
-    // Not in a request scope (middleware, build) — fall through to env.
+  } catch (err) {
+    ;(await import("next/navigation")).unstable_rethrow(err)
+    // Not in a request scope (middleware) — fall through to env.
   }
   return resolvePersona(process.env.MOCK_PERSONA)
 }

@@ -70,7 +70,7 @@ export function AboutInstructor({
     return (
       <div className="space-y-5">
         <h2 className="text-base font-semibold">Instructor</h2>
-        <div className="rounded-lg bg-muted/30 p-5">
+        <div className="rounded-card border border-border bg-card dark:border-transparent p-5">
           <div className="flex items-center gap-4">
             <Avatar className="h-12 w-12 shrink-0 ring-2 ring-background shadow-sm">
               {instructorAvatarUrl && (
@@ -117,7 +117,7 @@ export function AboutInstructor({
       <h2 className="text-base font-semibold">About the Instructor</h2>
 
       {/* Instructor card — soft container, no harsh borders */}
-      <div className="rounded-lg bg-muted/30 p-5 space-y-4">
+      <div className="rounded-card border border-border bg-card dark:border-transparent p-5 space-y-4">
         {/* Top row: avatar + info + stats */}
         <div className="flex items-start gap-4">
           <Avatar className="h-14 w-14 shrink-0 ring-2 ring-background shadow-sm">

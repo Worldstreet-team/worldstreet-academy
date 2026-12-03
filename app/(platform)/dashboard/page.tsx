@@ -1,5 +1,5 @@
 "use client"
-import { Glyph, ArrowRight01Icon } from "@/components/icons"
+import { Glyph, ArrowRight01Icon, BookOpen01Icon } from "@/components/icons"
 
 import * as React from "react"
 import Link from "next/link"
@@ -19,7 +19,7 @@ import {
   UpcomingClassesTile,
 } from "@/components/dashboard/home-tiles"
 import { HomeGreeting, HomeSummary, LearningHero, LearningHeroSkeleton } from "@/components/dashboard/learning-hero"
-import { TileSkeleton } from "@/components/dashboard/tile-bits"
+import { TileSkeleton, glyph } from "@/components/dashboard/tile-bits"
 import { useUser } from "@/components/providers/user-provider"
 import { CardShell, EmptyState, Eyebrow, Rise } from "@/components/ui/system"
 import {
@@ -58,6 +58,9 @@ import { useNow } from "@/lib/hooks/use-now"
  * already a sidebar row. Sections enter on the Rise cascade, ~60ms apart;
  * there is no ambient motion.
  */
+
+// The empty Browse card's chip; the hub's black-and-gold art is WorldStreet's (Owen, 2026-12-01).
+const ProgramsGlyph = glyph(BookOpen01Icon)
 
 /** Section heading outside a card: Manrope 20, with a quiet "See all". Gold on this page belongs to the hero's CTA. */
 function SectionHeading({
@@ -190,7 +193,7 @@ export default function DashboardPage() {
       <Topbar title="Dashboard" />
 
       <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
-        <div className="@container mx-auto flex w-full max-w-7xl flex-col gap-6">
+        <div className="@container mx-auto flex w-full max-w-7xl flex-col gap-8">
           <div className="relative">
             {/* The one ambient gold the system allows: a static warm radial behind
                 the hero, dark mode only (design-system 01, "Ambient brand glow"). */}
@@ -285,7 +288,7 @@ export default function DashboardPage() {
                 ) : browseCourses.length === 0 ? (
                   <CardShell>
                     <EmptyState
-                      illustration="noTransactions"
+                      icon={ProgramsGlyph}
                       title="No programs published yet"
                       description="New programs appear here as instructors publish them."
                     />

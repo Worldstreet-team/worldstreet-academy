@@ -18,7 +18,7 @@ const SIGNATORY: Signatory = { name: null, title: null, imagePath: null }
 
 export const BRAND = {
   name: "WorldStreet Mastery Academy",
-  /** Lockup wordmark next to the gold wsa-mark. */
+  /** Lockup wordmark next to the green Academy mark (components/shared/academy-logo.tsx). */
   wordmark: "WorldStreet",
   /** Lockup eyebrow; rendered uppercase by CSS. Admin shell overrides with "Admin". */
   eyebrow: "Mastery Academy",

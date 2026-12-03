@@ -66,7 +66,7 @@ export function CountryCard() {
   }
 
   return (
-    <Card>
+    <Card className="rounded-card">
       <CardContent className="p-6 space-y-4">
         <div>
           <h3 className="text-sm font-semibold">Country</h3>

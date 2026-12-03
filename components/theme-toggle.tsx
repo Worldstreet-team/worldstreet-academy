@@ -3,10 +3,13 @@ import { MoonIcon, SunIcon } from "@/components/icons"
 
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
+import { LIGHT_ONLY } from "@/lib/theme"
 
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme()
+  // Dark mode is switched off, not deleted (lib/theme.ts).
+  if (LIGHT_ONLY) return null
 
   return (
     <button

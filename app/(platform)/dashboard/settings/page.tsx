@@ -10,6 +10,7 @@ import { PageHeader } from "@/components/shared/page-header"
 import { useUser } from "@/components/providers/user-provider"
 import { LanguagePicker } from "@/components/translator/language-picker"
 import { LogoutConfirmDialog } from "@/components/shared/logout-confirm-dialog"
+import { LIGHT_ONLY } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 /** Section shell: label + caption above a hairline card of rows. */
@@ -26,7 +27,7 @@ function SettingsSection({
     <section className="">
       <h2 className="text-sm font-semibold text-ws-primary">{title}</h2>
       <p className="mt-0.5 text-[13px] text-ws-muted">{caption}</p>
-      <div className="mt-3 divide-y divide-ws-hairline overflow-hidden rounded-lg border border-ws-hairline bg-ws-surface">
+      <div className="mt-3 divide-y divide-border/60 overflow-hidden rounded-card border border-border bg-card dark:border-transparent">
         {children}
       </div>
     </section>
@@ -85,8 +86,8 @@ export default function SettingsPage() {
   return (
     <>
       <Topbar title="Settings" />
-      <div className="flex-1 px-4 sm:px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 md:px-8 md:pb-12 lg:px-12">
-        <div className="mx-auto w-full max-w-3xl space-y-8">
+      <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-12 md:pt-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 *:max-w-3xl">
           <PageHeader
             title="Settings"
             subline="Appearance, language, and account controls."
@@ -94,20 +95,23 @@ export default function SettingsPage() {
 
           <div className="space-y-8">
             {/* ── Appearance ─────────────────────────────── */}
-            <SettingsSection
-              title="Appearance"
-              caption="Choose how the Academy looks on this device."
-            >
-              <div className="flex min-h-14 items-center justify-between gap-4 px-5 py-2">
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-ws-primary">Theme</p>
-                  <p className="text-[13px] text-ws-muted">
-                    Applies instantly and is remembered on this browser.
-                  </p>
+            {/* Light only for now (lib/theme.ts); the picker comes back when LIGHT_ONLY is false. */}
+            {!LIGHT_ONLY && (
+              <SettingsSection
+                title="Appearance"
+                caption="Choose how the Academy looks on this device."
+              >
+                <div className="flex min-h-14 items-center justify-between gap-4 px-5 py-2">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-ws-primary">Theme</p>
+                    <p className="text-[13px] text-ws-muted">
+                      Applies instantly and is remembered on this browser.
+                    </p>
+                  </div>
+                  <ThemeSegmented />
                 </div>
-                <ThemeSegmented />
-              </div>
-            </SettingsSection>
+              </SettingsSection>
+            )}
 
             {/* ── Language ───────────────────────────────── */}
             <SettingsSection

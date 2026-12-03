@@ -1,9 +1,11 @@
 "use client"
-import { ChevronRightIcon, UserIcon, VideoIcon } from "@/components/icons"
+import { UserIcon, VideoIcon } from "@/components/icons"
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import { TILE_ROW, TILE_ROWS } from "@/components/dashboard/tile-bits"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { CardHeader, CardShell, SkeletonRows } from "@/components/ui/system"
 import {
   getMyMeetingInvites,
   type MeetingInviteItem,
@@ -37,37 +39,31 @@ export function MeetingInvitesList({
 
   if (isLoading) {
     return (
-      <div className="space-y-3">
-        <h2 className="text-sm font-semibold text-foreground">Course Sessions</h2>
-        <div className="space-y-1.5">
-          {[1, 2].map((i) => (
-            <div key={i} className="h-[56px] rounded-lg bg-muted/30 animate-pulse" />
-          ))}
-        </div>
-      </div>
+      <CardShell className="h-auto">
+        <CardHeader title="Course Sessions" />
+        <SkeletonRows rows={2} label="Loading sessions" />
+      </CardShell>
     )
   }
 
   if (invites.length === 0) return null
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-foreground">Course Sessions</h2>
-        <span className="text-[11px] text-muted-foreground/50">
-          {invites.length} active
-        </span>
-      </div>
+    <CardShell className="h-auto">
+      <CardHeader
+        title="Course Sessions"
+        right={<span className="text-[13px] tabular-nums text-muted-foreground">{invites.length} active</span>}
+      />
 
-      <div className="space-y-1.5">
+      <div className={TILE_ROWS}>
         {invites.map((invite) => (
           <button
             key={invite.meetingId}
             onClick={() => onJoin(invite.meetingId)}
-            className="group w-full flex items-center gap-3 p-2.5 rounded-lg hover:bg-muted/30 transition-colors text-left"
+            className={TILE_ROW}
           >
             {/* Thumbnail / icon */}
-            <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-muted/30 shrink-0 flex items-center justify-center">
+            <div className="relative w-11 h-11 rounded-[10px] overflow-hidden bg-muted/30 shrink-0 flex items-center justify-center">
               {invite.courseThumbnailUrl ? (
                 <Image
                   src={invite.courseThumbnailUrl}
@@ -83,7 +79,7 @@ export function MeetingInvitesList({
 
             {/* Info */}
             <div className="flex-1 min-w-0">
-              <p className="text-[13px] font-medium truncate">{invite.title}</p>
+              <p className="text-[14px] font-medium truncate">{invite.title}</p>
               <div className="flex items-center gap-1.5 mt-0.5">
                 {invite.hostAvatar ? (
                   <Avatar className="w-3.5 h-3.5">
@@ -97,13 +93,13 @@ export function MeetingInvitesList({
                     <UserIcon  size={7} className="text-muted-foreground" />
                   </div>
                 )}
-                <span className="text-[11px] text-muted-foreground truncate">
+                <span className="text-[12.5px] text-muted-foreground truncate">
                   {invite.hostName}
                 </span>
                 {invite.courseName && (
                   <>
-                    <span className="text-muted-foreground/20">&middot;</span>
-                    <span className="text-[11px] text-muted-foreground/50 truncate">
+                    <span className="text-muted-foreground/40">&middot;</span>
+                    <span className="text-[12.5px] text-muted-foreground truncate">
                       {invite.courseName}
                     </span>
                   </>
@@ -111,18 +107,13 @@ export function MeetingInvitesList({
               </div>
             </div>
 
-            {/* Join hint */}
-            {/* 2026-11-12: always shown on touch screens (no hover there), hover-revealed elsewhere. Was:
-                <div className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"> */}
-            <div className="shrink-0 opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
-              <div className="flex items-center gap-0.5 text-[11px] font-medium text-foreground">
-                Join
-                <ChevronRightIcon  size={10} />
-              </div>
-            </div>
+            {/* A running session's one action, always visible (Owen, 2026-12-01; was a hover-revealed "Join ›"). */}
+            <span className="inline-flex h-9 shrink-0 items-center rounded-full bg-primary px-4 text-[13px] font-semibold text-primary-foreground">
+              Join
+            </span>
           </button>
         ))}
       </div>
-    </div>
+    </CardShell>
   )
 }
