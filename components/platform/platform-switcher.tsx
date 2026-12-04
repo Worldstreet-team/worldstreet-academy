@@ -161,20 +161,20 @@ function SwitchPanel() {
           <AcademyLogo variant="tile" size={44} />
         </span>
         <span className="grid leading-tight">
-          <span className="text-[12px] text-muted-foreground">You&apos;re currently on</span>
+          <span className="text-[12px] text-muted-foreground">You&apos;re on</span>
           <span className="text-[17px] font-semibold text-foreground">Academy</span>
         </span>
       </div>
 
       {recent.length > 0 && (
-        <Section label="You've recently been on" i={1}>
+        <Section label="Jump back in" i={1}>
           {recent.map((p, n) => (
             <Tile key={p.id} platform={p} i={1 + n} />
           ))}
         </Section>
       )}
 
-      <Section label="Other platforms on WorldStreet" i={base}>
+      <Section label="More from WorldStreet" i={base}>
         {shown.map((p, n) => (
           <Tile key={p.id} platform={p} i={indexOf(n)} />
         ))}
@@ -189,7 +189,7 @@ function SwitchPanel() {
           style={stagger(end)}
           className="mt-2 flex min-h-11 w-full items-center justify-between rounded-[14px] bg-surface-sunken px-3.5 text-[13px] font-medium text-foreground/80 outline-none transition-colors hover:bg-foreground/[0.07] hover:text-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
         >
-          {all ? "See fewer platforms" : "See all platforms"}
+          {all ? "Show fewer" : "All platforms"}
           <Glyph
             icon={ArrowDown01Icon}
             tone="current"
@@ -335,7 +335,7 @@ export function PlatformSwitcher({
         <>
           <span className="grid min-w-0 flex-1 leading-tight">
             <span className="truncate text-[14px] font-semibold text-foreground">Academy</span>
-            <span className="truncate text-[11.5px] text-muted-foreground">Tap to switch platforms</span>
+            <span className="truncate text-[11.5px] text-muted-foreground">Switch platform</span>
           </span>
           <Glyph
             icon={ArrowDown01Icon}
