@@ -411,3 +411,48 @@ export function PlatformSwitcher({
     </Popover>
   )
 }
+
+/**
+ * The top-bar trigger (Owen, 2026-12-04): the WorldStreet mark and a caret, placed before
+ * Academy's own logo, so every top nav can switch platforms. No sidebar context needed,
+ * so it works on the public pages too. Same panel as the rail's pill.
+ */
+export function PlatformSwitcherBar({ className }: { className?: string }) {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger
+        render={
+          <button
+            type="button"
+            aria-label="Academy, switch platforms"
+            title="Switch platforms"
+            className={cn(
+              "group/bar inline-flex h-10 shrink-0 items-center gap-1 rounded-xl pl-2.5 pr-1.5 outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-foreground/[0.06] focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-foreground/[0.06]",
+              className,
+            )}
+          >
+            <svg viewBox="0 0 206 118" aria-hidden="true" className="h-3.5 w-auto">
+              <path fill="#FFCC29" d="M0 0h76l27 47-35 71zM130 0h76l-68 118-35-71z" />
+            </svg>
+            <Glyph
+              icon={ArrowDown01Icon}
+              tone="current"
+              className="size-3.5 opacity-55 transition-[rotate] duration-[var(--ws-motion-base)] group-data-[popup-open]/bar:rotate-180"
+            />
+          </button>
+        }
+      />
+      <PopoverPortal>
+        <PopoverPositioner side="bottom" align="start" sideOffset={9} collisionPadding={8}>
+          <PopoverPrimitive.Popup className="ac-switch-pop flex max-h-(--available-height) w-[min(22rem,calc(100vw-16px))] origin-(--transform-origin) flex-col rounded-[24px] bg-popover bg-[linear-gradient(180deg,var(--ac-green-50),transparent_110px)] p-3.5 text-popover-foreground shadow-[0_28px_60px_-18px_rgb(8_68_42/0.28),0_10px_24px_-12px_rgb(0_0_0/0.16)] outline-none ring-1 ring-black/[0.07]">
+            <PopoverPrimitive.Title className="sr-only">{TITLE}</PopoverPrimitive.Title>
+            <div className="-mx-1 min-h-0 overflow-y-auto px-1">
+              <SwitchPanel />
+            </div>
+          </PopoverPrimitive.Popup>
+        </PopoverPositioner>
+      </PopoverPortal>
+    </Popover>
+  )
+}

@@ -27,6 +27,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { BalanceChip } from "@/components/platform/balance-chip"
+import { PlatformSwitcherBar } from "@/components/platform/platform-switcher"
 import { useGated } from "@/components/platform/gate-guard"
 import { NotificationBell } from "@/components/shared/notification-bell"
 import { useUser } from "@/components/providers/user-provider"
@@ -197,6 +198,9 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
               variant === "platform" && "md:hidden",
             )}
           />
+          {/* WorldStreet mark: switch platforms from the top bar (Owen, 2026-12-04). */}
+          <PlatformSwitcherBar />
+          <span aria-hidden className="mr-1 h-5 w-px shrink-0 bg-border" />
 
           {/* Breadcrumbs — tablet and up */}
           {crumbs.length > 1 ? (

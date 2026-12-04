@@ -4,6 +4,7 @@ import { headers } from "next/headers"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { MarketingMobileNav, type MarketingNavLink } from "@/components/marketing/mobile-nav"
 import { NavbarShell } from "@/components/marketing/navbar-shell"
+import { PlatformSwitcherBar } from "@/components/platform/platform-switcher"
 import { NavSearch } from "@/components/marketing/nav-search"
 import { SchoolsMenu, type SchoolCounts } from "@/components/marketing/schools-menu"
 import { getCurrentUser } from "@/lib/auth/actions"
@@ -106,6 +107,9 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
     // Sign in · the green CTA. A solid bar — see NavbarShell.
     <NavbarShell>
       {/* The Academy lockup: green Academy mark 26px + "WorldStreet" + green app eyebrow. */}
+      {/* WorldStreet mark first: switch platforms from any top nav (Owen, 2026-12-04). */}
+      <PlatformSwitcherBar className="-ml-2" />
+      <span aria-hidden className="h-5 w-px shrink-0 bg-ws-hairline" />
       <Link href="/" className="mr-auto flex shrink-0 items-center gap-2 md:mr-1">
         <BrandLockup alt={BRAND.name} />
       </Link>
