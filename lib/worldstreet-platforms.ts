@@ -27,6 +27,7 @@ export const WORLDSTREET_PLATFORMS: readonly WorldStreetPlatform[] = [
   { id: "vision", name: "VSion", href: "https://vision.worldstreetgold.com", icon: "play", color: "#E11D48" },
   { id: "social", name: "WorldSpace", href: "https://social.worldstreetgold.com", icon: "chat", color: "#2563EB" },
   { id: "arcade", name: "Arcade", href: "https://arcade.worldstreetgold.com", icon: "gamepad", color: "#EA580C" },
+  { id: "tap", name: "Fastest Tapper", href: "https://tap.worldstreetgold.com", color: "#65A30D" },
   { id: "shop", name: "WorldStore", href: "https://shop.worldstreetgold.com", icon: "shopping-bag", color: "#9333EA" },
   { id: "movie", name: "Studio", href: "https://movie.worldstreetgold.com", icon: "clapperboard", color: "#DB2777" },
   { id: "meet", name: "WorldMeet", href: "https://meet.worldstreetgold.com", icon: "video", color: "#0891B2" },

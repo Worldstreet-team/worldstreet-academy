@@ -21,11 +21,15 @@ import {
   type WorldStreetPlatform,
 } from "@/lib/worldstreet-platforms"
 import { cn } from "@/lib/utils"
+import { WS_PLATFORM_LOGOS } from "@/ws/platform-switcher-logos"
 
 const TITLE = "Switch platform"
 /** Two rows of four before "See all". */
 const FIRST = 8
 const VIVID_QUESTION = "Which course fits me?"
+
+/** Each platform's own logo, the set every WorldStreet switcher shows (Owen, 4 Dec 2026). The shared set says xtream. */
+const logoOf = (p: WorldStreetPlatform): string | undefined => WS_PLATFORM_LOGOS[p.id === "xtreme" ? "xtream" : p.id]
 
 /** `--i` staggers the entrance in globals.css ("Platform switcher motion"). */
 const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties
@@ -47,7 +51,10 @@ function Tile({ platform: p, i, filled = false }: { platform: WorldStreetPlatfor
       >
         <span data-switch-chip className="flex">
           <span className="flex size-14 items-center justify-center rounded-full bg-card shadow-[0_1px_2px_rgb(0_0_0/0.05),0_6px_14px_-8px_rgb(0_0_0/0.18)] ring-1 ring-black/[0.06] transition-[translate,scale,background-color,box-shadow] duration-[var(--ws-motion-slow)] ease-(--cx-spring-bouncy) group-hover/tile:-translate-y-1 group-hover/tile:bg-[color-mix(in_oklab,var(--p,var(--ac-green-600))_9%,white)] group-hover/tile:ring-[color-mix(in_oklab,var(--p,var(--ac-green-600))_32%,transparent)] group-focus-visible/tile:bg-[color-mix(in_oklab,var(--p,var(--ac-green-600))_9%,white)] group-active/tile:scale-95 motion-reduce:transition-colors motion-reduce:group-hover/tile:translate-y-0">
-            {p.icon ? (
+            {logoOf(p) ? (
+              // eslint-disable-next-line @next/next/no-img-element -- a data URI
+              <img src={logoOf(p)} alt="" className="size-7 object-contain" />
+            ) : p.icon ? (
               <Icon icon={p.icon} tone="current" className="size-6 text-(--p)" />
             ) : (
               // The hub's gold W: the one place WorldStreet gold appears in the Academy.
@@ -77,10 +84,13 @@ function FilledTile({ platform: p, i }: { platform: WorldStreetPlatform; i: numb
       >
         <span data-switch-chip className="flex">
           <span
-            style={{ backgroundColor: p.color ?? "#1C1917" }}
+            style={{ backgroundColor: logoOf(p) ? "#FFFFFF" : (p.color ?? "#1C1917") }}
             className="flex size-[60px] items-center justify-center rounded-full shadow-[0_8px_18px_-8px_rgb(0_0_0/0.35)] ring-[3px] ring-white transition-[translate,scale] duration-[var(--ws-motion-slow)] ease-(--cx-spring-bouncy) group-active/tile:scale-90 motion-reduce:transition-none"
           >
-            {p.icon ? (
+            {logoOf(p) ? (
+              // eslint-disable-next-line @next/next/no-img-element -- a data URI
+              <img src={logoOf(p)} alt="" className="size-8 object-contain" />
+            ) : p.icon ? (
               <Icon icon={p.icon} tone="white" className="size-7" />
             ) : (
               <Image src="/brand/wsa-mark.png" alt="" width={28} height={28} className="size-7 object-contain" />

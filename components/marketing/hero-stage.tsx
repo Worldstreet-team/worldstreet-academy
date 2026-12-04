@@ -89,19 +89,14 @@ const FRAME_WIDTH = `${((1 / (1 + 2 * F)) * 100).toFixed(3)}%`
 const CURTAIN_MASK = `linear-gradient(to right, transparent 0%, black ${FEATHER}, black calc(100% - ${FEATHER}), transparent 100%)`
 
 /**
- * One slide's time on stage, as a single transform on its picture: a scale
- * settle as the curtain brings it in (1.1 → 1, expo-out, the first quarter),
- * then the slow push-in (→ 1.06, linear) for the rest of its dwell. The slide
- * the server painted has no curtain, so it starts at 1.
+ * One slide's time on stage, as a single transform on its picture: the slow
+ * push-in (1 → 1.06, linear) from the moment the curtain brings it in.
  */
 const PUSH_MS = WIPE_MS + SLIDE_MS
-const SETTLE_AT = (WIPE_MS + 400) / PUSH_MS
-const PUSH_IN: Keyframe[] = [
-  { transform: "scale(1.1)", offset: 0, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
-  { transform: "scale(1)", offset: SETTLE_AT, easing: "linear" },
-  { transform: "scale(1.06)", offset: 1 },
-]
 const PUSH_ONLY: Keyframe[] = [{ transform: "scale(1)" }, { transform: "scale(1.06)" }]
+// The 1.1 → 1 settle zoomed out and then straight back in as the push began: Owen saw
+// it as the pictures "twitching" (4 Dec 2026). A slide now only ever pushes in.
+const PUSH_IN: Keyframe[] = PUSH_ONLY
 
 /**
  * The slideshow's clock and memory. `target` is the slide asked for (the
