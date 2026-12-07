@@ -26,7 +26,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-[55px] z-50 h-0.5 origin-left bg-ws-brand will-change-transform sm:top-[63px]"
+      className="pointer-events-none fixed inset-x-0 top-[55px] z-50 h-0.5 origin-left bg-brand-solid will-change-transform sm:top-[63px]"
       style={{ scaleX: ok ? eased : scrollYProgress }}
     />
   )

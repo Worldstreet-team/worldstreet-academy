@@ -118,7 +118,7 @@ function OrdersTab() {
         />
       ) : (
         <>
-          <div className="rounded-lg border border-ws-hairline bg-ws-surface overflow-hidden">
+          <div className="rounded-lg border border-line-subtle bg-surface-elevated overflow-hidden">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -180,15 +180,15 @@ function OrdersTab() {
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="space-y-3 text-xs">
+              <div className="space-y-3 text-12">
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-lg bg-ws-raised px-2.5 py-2">
+                  <div className="rounded-lg bg-surface-hover px-2.5 py-2">
                     <p className="text-muted-foreground text-[10px]">Amount</p>
-                    <p className="font-semibold text-sm tabular-nums">
+                    <p className="font-semibold text-14 tabular-nums">
                       {money(detail.amountMinor, detail.currency)}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-ws-raised px-2.5 py-2">
+                  <div className="rounded-lg bg-surface-hover px-2.5 py-2">
                     <p className="text-muted-foreground text-[10px]">Enrollment</p>
                     <p className="font-medium capitalize">
                       {detail.enrollment ? detail.enrollment.status : "none"}
@@ -207,7 +207,7 @@ function OrdersTab() {
                 </div>
 
                 {detail.earning && (
-                  <div className="rounded-lg border border-ws-hairline px-2.5 py-2 flex items-center justify-between">
+                  <div className="rounded-lg border border-line-subtle px-2.5 py-2 flex items-center justify-between">
                     <span className="text-muted-foreground">Instructor earning</span>
                     <span className="flex items-center gap-2">
                       {money(detail.earning.netMinor)}
@@ -221,7 +221,7 @@ function OrdersTab() {
                   <div className="space-y-1.5">
                     {detail.history.map((h, i) => (
                       <div key={i} className="flex items-start gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-ws-brand mt-1 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-solid mt-1 shrink-0" />
                         <div>
                           <span className="font-medium capitalize">
                             {h.status.replace(/_/g, " ")}
@@ -292,9 +292,9 @@ function OrdersTab() {
             value={refundReason}
             onChange={(e) => setRefundReason(e.target.value)}
             placeholder="Reason (required, kept in the audit trail)…"
-            className="text-xs min-h-16"
+            className="text-12 min-h-16"
           />
-          {refundError && <p className="text-xs text-ws-danger">{refundError}</p>}
+          {refundError && <p className="text-12 text-error-text">{refundError}</p>}
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setRefundOpen(false)}>
               Cancel
@@ -359,7 +359,7 @@ function EarningsTab() {
         />
       ) : (
         <>
-          <div className="rounded-lg border border-ws-hairline bg-ws-surface overflow-hidden">
+          <div className="rounded-lg border border-line-subtle bg-surface-elevated overflow-hidden">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -391,7 +391,7 @@ function EarningsTab() {
                       <StatusBadge status={e.status} />
                     </TableCell>
                     <TableCell
-                      className={`text-right font-semibold tabular-nums ${e.netMinor < 0 ? "text-ws-danger" : ""}`}
+                      className={`text-right font-semibold tabular-nums ${e.netMinor < 0 ? "text-error-text" : ""}`}
                     >
                       {money(e.netMinor)}
                     </TableCell>
@@ -432,14 +432,14 @@ function ReconcileTab() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4 space-y-2">
-        <h3 className="text-sm font-semibold">Wallet reconciliation</h3>
-        <p className="text-xs text-muted-foreground leading-relaxed">
+      <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4 space-y-2">
+        <h3 className="text-14 font-semibold">Wallet reconciliation</h3>
+        <p className="text-12 text-muted-foreground leading-[1.625]">
           Compares academy orders against the central wallet&apos;s charge records: missing
           charges, amount drift, refunded charges still granting access, and orphaned charges.
           This report is <span className="font-medium text-foreground">read-only</span> — to
           repair access drift, run{" "}
-          <code className="text-[10px] bg-ws-raised px-1 py-0.5 rounded-xs">
+          <code className="text-[10px] bg-surface-hover px-1 py-0.5 rounded-xs">
             node scripts/reconcile-orders.mjs --heal
           </code>{" "}
           from ops.
@@ -450,25 +450,25 @@ function ReconcileTab() {
       </div>
 
       {result && (
-        <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4 space-y-2">
+        <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4 space-y-2">
           {result.error ? (
-            <p className="text-xs text-ws-danger">{result.error}</p>
+            <p className="text-12 text-error-text">{result.error}</p>
           ) : result.findings.length === 0 ? (
-            <p className="text-xs text-ws-success font-medium">
+            <p className="text-12 text-success-text font-medium">
               Clean — {result.checkedOrders} orders agree with the wallet service.
             </p>
           ) : (
             <>
-              <p className="text-xs font-semibold">
+              <p className="text-12 font-semibold">
                 {result.findings.length} finding{result.findings.length === 1 ? "" : "s"} across{" "}
                 {result.checkedOrders} orders
               </p>
               <div className="space-y-1.5">
                 {result.findings.map((f, i) => (
-                  <div key={i} className="flex items-start gap-2 text-xs">
+                  <div key={i} className="flex items-start gap-2 text-12">
                     <span
                       className={`h-1.5 w-1.5 rounded-full mt-1.5 shrink-0 ${
-                        f.severity === "error" ? "bg-ws-danger" : "bg-ws-rating"
+                        f.severity === "error" ? "bg-error-solid" : "bg-orange-500"
                       }`}
                     />
                     <p className="tabular-nums text-[11px] break-all">{f.message}</p>

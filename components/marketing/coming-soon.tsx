@@ -5,7 +5,7 @@ import { SectionLabel } from "@/components/marketing/section-heading"
 import type { World } from "@/lib/institution"
 
 const GOLD_CTA =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ws-brand px-7 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90"
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-solid px-7 text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90"
 
 /**
  * The page of a world that isn't open yet: the Marketplace while
@@ -18,19 +18,19 @@ const GOLD_CTA =
 export function ComingSoon({ world }: { world: World }) {
   return (
     <div className="pb-24 md:pb-32">
-      <section className="border-b border-ws-hairline bg-ws-glow/50 dark:border-transparent">
+      <section className="border-b border-line-subtle bg-brand-bg-subtle/50 dark:border-transparent">
         <div className="mx-auto max-w-7xl px-6 py-14 md:py-24">
           <SectionLabel>Coming soon</SectionLabel>
           <h1
-            className="mt-4 max-w-[22ch] font-display font-semibold leading-[1.04] tracking-[-0.025em] text-ws-primary"
+            className="mt-4 max-w-[22ch] font-display font-semibold leading-[1.04] tracking-[-0.025em] text-fg"
             style={{ fontSize: "clamp(2.25rem, 5vw, 4rem)" }}
           >
             {world.name}
           </h1>
           {world.body && (
-            <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-ws-muted md:text-[18px]">{world.body}</p>
+            <p className="mt-5 max-w-2xl text-[16px] leading-[1.625] text-fg-muted md:text-[18px]">{world.body}</p>
           )}
-          <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-ws-muted md:text-[18px]">
+          <p className="mt-3 max-w-2xl text-[16px] leading-[1.625] text-fg-muted md:text-[18px]">
             It isn&rsquo;t open yet. For now, start with the Academy: choose a school and a program.
           </p>
           <div className="mt-8">

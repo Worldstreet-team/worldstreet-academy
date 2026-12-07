@@ -26,7 +26,7 @@ export function EnrollmentList({ data }: { data: unknown }) {
         <div className="p-4 rounded-lg bg-accent/20 mb-4">
           <FileBadgeIcon  size={28} className="text-muted-foreground/50" />
         </div>
-        <p className="text-muted-foreground text-sm">No enrollments found.</p>
+        <p className="text-muted-foreground text-14">No enrollments found.</p>
       </div>
     )
   }
@@ -42,8 +42,8 @@ export function EnrollmentList({ data }: { data: unknown }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.04 }}
-            className="rounded-lg bg-card/50 border border-ws-hairline overflow-hidden
-                       hover:border-foreground/10 hover:bg-card/70 transition-all duration-[var(--ws-motion-base)]"
+            className="rounded-lg bg-card/50 border border-line-subtle overflow-hidden
+                       hover:border-foreground/10 hover:bg-card/70 transition-all duration-[var(--ws-duration-standard)]"
           >
             <div className="flex gap-3 p-3.5">
               {/* Course thumbnail */}
@@ -59,7 +59,7 @@ export function EnrollmentList({ data }: { data: unknown }) {
 
               {/* Info */}
               <div className="flex-1 min-w-0 space-y-1.5">
-                <p className="text-sm font-semibold text-foreground leading-snug line-clamp-2">
+                <p className="text-14 font-semibold text-foreground leading-[1.375] line-clamp-2">
                   {e.courseTitle}
                 </p>
 
@@ -81,7 +81,7 @@ export function EnrollmentList({ data }: { data: unknown }) {
                     {/* Static fill — 06-motion bans layout (width) animation */}
                     <div
                       style={{ width: `${pct}%` }}
-                      className={`h-full rounded-full ${isComplete ? "bg-ws-success/80" : "bg-foreground/50"}`}
+                      className={`h-full rounded-full ${isComplete ? "bg-success-solid/80" : "bg-foreground/50"}`}
                     />
                   </div>
                   <span className="text-[10px] text-muted-foreground tabular-nums shrink-0 w-8 text-right">
@@ -92,7 +92,7 @@ export function EnrollmentList({ data }: { data: unknown }) {
                 {/* Lesson count */}
                 {e.completedLessons !== undefined && (
                   <p className="text-[11px] text-muted-foreground flex items-center gap-1">
-                    {isComplete && <CheckIcon  size={10} className="text-ws-success" />}
+                    {isComplete && <CheckIcon  size={10} className="text-success-text" />}
                     {e.completedLessons}/{e.totalLessons || "?"} lessons
                   </p>
                 )}

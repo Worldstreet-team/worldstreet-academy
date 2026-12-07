@@ -60,7 +60,7 @@ function FacultyCard({ entry, wide }: { entry: SchoolFacultyMember; wide: boolea
   return (
     <article
       className={cn(
-        "flex w-full min-w-0 flex-col gap-8 rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:border-transparent sm:p-8",
+        "flex w-full min-w-0 flex-col gap-8 rounded-[20px] border border-line-subtle bg-surface-elevated p-6 dark:border-transparent sm:p-8",
         wide && "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14 lg:p-10"
       )}
     >
@@ -68,36 +68,36 @@ function FacultyCard({ entry, wide }: { entry: SchoolFacultyMember; wide: boolea
         <div className="flex items-center gap-5">
           <Avatar className="size-20 shrink-0 sm:size-24">
             {member.avatarUrl && <AvatarImage src={member.avatarUrl} alt="" />}
-            <AvatarFallback className="bg-ws-raised text-lg font-semibold text-ws-primary">
+            <AvatarFallback className="bg-surface-hover text-16 font-semibold text-fg">
               {initialsOf(member.name)}
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <h3 className="font-display text-[22px] font-semibold leading-tight tracking-[-0.015em] text-ws-primary">
+            <h3 className="font-display text-[22px] font-semibold leading-[1.25] tracking-[-0.015em] text-fg">
               <Link
                 href={href}
-                className="rounded-sm decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                className="rounded-sm decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
               >
                 {member.name}
               </Link>
             </h3>
-            {member.headline && <p className="mt-1.5 text-[15px] leading-snug text-ws-muted">{member.headline}</p>}
-            <p className="mt-2.5 text-[13.5px] tabular-nums text-ws-muted">{stats.join(" · ")}</p>
+            {member.headline && <p className="mt-1.5 text-[15px] leading-[1.375] text-fg-muted">{member.headline}</p>}
+            <p className="mt-2.5 text-[13.5px] tabular-nums text-fg-muted">{stats.join(" · ")}</p>
           </div>
         </div>
 
         {(member.specialization || member.expertise.length > 0) && (
-          <div className="mt-6 border-t border-ws-hairline pt-6">
+          <div className="mt-6 border-t border-line-subtle pt-6">
             {member.specialization && (
-              <p className="text-[15px] leading-relaxed text-ws-primary">
-                <span className="block text-[13px] font-medium text-ws-muted">Specializes in</span>
+              <p className="text-[15px] leading-[1.625] text-fg">
+                <span className="block text-[13px] font-medium text-fg-muted">Specializes in</span>
                 {member.specialization}
               </p>
             )}
             {member.expertise.length > 0 && (
               <ul className={cn("flex flex-wrap gap-2", member.specialization && "mt-4")} aria-label="Expertise">
                 {member.expertise.map((skill) => (
-                  <li key={skill} className="rounded-full bg-ws-chip px-3 py-1 text-[12.5px] font-medium text-ws-primary">
+                  <li key={skill} className="rounded-full bg-surface-strong px-3 py-1 text-[12.5px] font-medium text-fg">
                     {skill}
                   </li>
                 ))}
@@ -108,7 +108,7 @@ function FacultyCard({ entry, wide }: { entry: SchoolFacultyMember; wide: boolea
 
         <Link
           href={href}
-          className="mt-7 inline-flex h-11 items-center gap-2 rounded-full border border-ws-hairline px-5 text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+          className="mt-7 inline-flex h-11 items-center gap-2 rounded-full border border-line-subtle px-5 text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
         >
           View faculty profile
           <ArrowRightIcon size={15} aria-hidden />
@@ -116,28 +116,28 @@ function FacultyCard({ entry, wide }: { entry: SchoolFacultyMember; wide: boolea
       </div>
 
       {programs.length > 0 && (
-        <div className={cn(!wide && "border-t border-ws-hairline pt-6")}>
-          <p className="text-[13px] font-semibold text-ws-primary">Teaches in this school</p>
+        <div className={cn(!wide && "border-t border-line-subtle pt-6")}>
+          <p className="text-[13px] font-semibold text-fg">Teaches in this school</p>
           <ul className="mt-3 space-y-2">
             {programs.map((program) => (
               <li key={program.id}>
                 <Link
                   href={`/programs/${program.slug}`}
-                  className="group flex items-center gap-4 rounded-[14px] bg-ws-sunken p-2.5 pr-4 transition-colors duration-[var(--ws-motion-base)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                  className="group flex items-center gap-4 rounded-[14px] bg-surface-default p-2.5 pr-4 transition-colors duration-[var(--ws-duration-standard)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                 >
-                  <span className="relative aspect-[16/10] w-20 shrink-0 overflow-hidden rounded-[9px] bg-ws-raised">
+                  <span className="relative aspect-[16/10] w-20 shrink-0 overflow-hidden rounded-[9px] bg-surface-hover">
                     {program.thumbnailUrl && (
                       <Image src={program.thumbnailUrl} alt="" fill sizes="80px" className="object-cover" />
                     )}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[14.5px] font-semibold text-ws-primary">{program.title}</span>
-                    <span className="block truncate text-[12.5px] capitalize text-ws-muted">{program.level}</span>
+                    <span className="block truncate text-[14.5px] font-semibold text-fg">{program.title}</span>
+                    <span className="block truncate text-[12.5px] capitalize text-fg-muted">{program.level}</span>
                   </span>
                   <ArrowRightIcon
                     size={15}
                     aria-hidden
-                    className="shrink-0 text-ws-muted transition-transform duration-[var(--ws-motion-base)] group-hover:translate-x-0.5 group-hover:text-ws-primary motion-reduce:transition-none"
+                    className="shrink-0 text-fg-muted transition-transform duration-[var(--ws-duration-standard)] group-hover:translate-x-0.5 group-hover:text-fg motion-reduce:transition-none"
                   />
                 </Link>
               </li>

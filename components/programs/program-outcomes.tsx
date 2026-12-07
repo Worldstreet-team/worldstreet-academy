@@ -20,15 +20,15 @@ export function ProgramOutcomes({ items }: { items: string[] }) {
   return (
     <section
       aria-labelledby="learn-heading"
-      className="rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:border-transparent sm:p-8"
+      className="rounded-[20px] border border-line-subtle bg-surface-elevated p-6 dark:border-transparent sm:p-8"
     >
       <h2 id="learn-heading" className={PROGRAM_H2}>
         What you will learn
       </h2>
       <ul className={cn("mt-6 grid gap-x-10 gap-y-4", items.length > 1 && "sm:grid-cols-2")}>
         {items.map((item) => (
-          <li key={item} className="flex items-start gap-3.5 text-[15px] leading-relaxed text-ws-primary">
-            <span aria-hidden className="mt-[0.55em] size-2 shrink-0 rounded-full ring-[1.5px] ring-ws-muted" />
+          <li key={item} className="flex items-start gap-3.5 text-[15px] leading-[1.625] text-fg">
+            <span aria-hidden className="mt-[0.55em] size-2 shrink-0 rounded-full ring-[1.5px] ring-fg-muted" />
             {item}
           </li>
         ))}
@@ -59,13 +59,13 @@ export function ProgramPrerequisites({
     <div className={cn("grid gap-10", columns.length > 1 && "sm:grid-cols-2")}>
       {columns.map((column) => (
         <section key={column.id} aria-labelledby={`${column.id}-heading`}>
-          <h2 id={`${column.id}-heading`} className="font-display text-[19px] font-semibold tracking-[-0.01em] text-ws-primary">
+          <h2 id={`${column.id}-heading`} className="font-display text-[19px] font-semibold tracking-[-0.01em] text-fg">
             {column.title}
           </h2>
           <ul className="mt-4 space-y-3">
             {column.items.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-[15px] leading-relaxed text-ws-muted">
-                <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-ws-subtle" />
+              <li key={item} className="flex items-start gap-3 text-[15px] leading-[1.625] text-fg-muted">
+                <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-fg-muted" />
                 {item}
               </li>
             ))}

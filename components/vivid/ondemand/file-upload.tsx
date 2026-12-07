@@ -31,17 +31,17 @@ export function FileUploadUI() {
       onClick={() => inputRef.current?.click()}
       className={`
         flex flex-col items-center justify-center gap-3 p-8 rounded-lg
-        border-2 border-dashed cursor-pointer transition-all duration-[var(--ws-motion-base)]
+        border-2 border-dashed cursor-pointer transition-all duration-[var(--ws-duration-standard)]
         ${isDragging
           ? "border-foreground/40 bg-accent/30"
-          : "border-ws-hairline hover:border-foreground/25 hover:bg-accent/10"
+          : "border-line-subtle hover:border-foreground/25 hover:bg-accent/10"
         }
       `}
     >
       <div className="p-3 rounded-lg bg-accent/40">
         <UploadIcon  size={24} className="text-foreground/60" />
       </div>
-      <p className="text-sm text-muted-foreground text-center">
+      <p className="text-14 text-muted-foreground text-center">
         {isDragging ? "Drop it here" : "Click or drag a file"}
       </p>
       <input

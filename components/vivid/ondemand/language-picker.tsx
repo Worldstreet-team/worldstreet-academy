@@ -19,11 +19,11 @@ export function LanguagePickerUI() {
           whileTap={{ scale: 0.98 }}
           onClick={() => vivid.resolveUI({ languageCode: lang.code })}
           className="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-accent/40
-                     border border-transparent hover:border-ws-hairline transition-all text-left"
+                     border border-transparent hover:border-line-subtle transition-all text-left"
         >
           <GlobeIcon  size={16} className="text-foreground/50 shrink-0" />
-          <span className="text-sm font-medium">{lang.label}</span>
-          <span className="text-xs text-muted-foreground ml-auto uppercase tracking-wider">{lang.code}</span>
+          <span className="text-14 font-medium">{lang.label}</span>
+          <span className="text-12 text-muted-foreground ml-auto uppercase tracking-wider">{lang.code}</span>
         </motion.button>
       ))}
     </div>

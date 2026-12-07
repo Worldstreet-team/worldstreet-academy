@@ -310,7 +310,7 @@ export function PointsTile() {
           <span
             className={cn(
               "shrink-0 rounded-full px-2.5 py-1 text-[12px] font-semibold tabular-nums",
-              data.thisWeek > 0 ? "bg-credit-chip text-credit" : "bg-foreground/[0.06] text-muted-foreground"
+              data.thisWeek > 0 ? "bg-gain-bg-subtle text-gain-text" : "bg-foreground/[0.06] text-muted-foreground"
             )}
           >
             +{data.thisWeek.toLocaleString("en-US")} this week
@@ -387,7 +387,7 @@ export function InstructorsTile({ rows }: { rows: InstructorRow[] }) {
                 variant="outline"
               />
             ) : (
-              <span className="max-w-24 shrink-0 text-right text-[11.5px] leading-snug text-muted-foreground">
+              <span className="max-w-24 shrink-0 text-right text-[11.5px] leading-[1.375] text-muted-foreground">
                 Q&amp;A isn&apos;t in your plan
               </span>
             )}

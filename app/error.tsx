@@ -28,12 +28,12 @@ export default function RootError({
 
   return (
     <div className="flex min-h-[70dvh] flex-1 items-center justify-center px-4 py-16 sm:px-6">
-      <div className="w-full max-w-md rounded-[20px] border border-ws-hairline bg-ws-surface p-6 text-center sm:p-8">
-        <h1 className="font-display text-xl font-semibold text-ws-primary">Something went wrong</h1>
-        <p className="mt-2 text-sm leading-relaxed text-ws-muted">
+      <div className="w-full max-w-md rounded-[20px] border border-line-subtle bg-surface-elevated p-6 text-center sm:p-8">
+        <h1 className="font-display text-20 font-semibold text-fg">Something went wrong</h1>
+        <p className="mt-2 text-14 leading-[1.625] text-fg-muted">
           This page didn&apos;t load. Try again — if it keeps happening, come back in a few minutes.
         </p>
-        {error.digest && <p className="mt-2 text-[11px] tabular-nums text-ws-subtle">Ref: {error.digest}</p>}
+        {error.digest && <p className="mt-2 text-[11px] tabular-nums text-fg-muted">Ref: {error.digest}</p>}
         <div className="mt-6 flex flex-col items-center justify-center gap-2 sm:flex-row">
           <button
             type="button"
@@ -44,14 +44,14 @@ export default function RootError({
                 reset()
               })
             }
-            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-ws-brand px-5 text-sm font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 disabled:opacity-60 sm:w-auto"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-brand-solid px-5 text-14 font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 disabled:opacity-60 sm:w-auto"
           >
             <RotateCcw size={16} strokeWidth={2} />
             Try again
           </button>
           <Link
             href="/"
-            className="inline-flex h-10 w-full items-center justify-center rounded-full border border-ws-hairline px-5 text-sm font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 sm:w-auto"
+            className="inline-flex h-10 w-full items-center justify-center rounded-full border border-line-subtle px-5 text-14 font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:border-brand-solid/40 sm:w-auto"
           >
             Back to the Academy
           </Link>

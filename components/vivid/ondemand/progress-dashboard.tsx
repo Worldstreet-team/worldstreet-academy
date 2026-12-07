@@ -58,8 +58,8 @@ export function ProgressDashboardUI({ ui }: { ui: OnDemandUI }) {
           </div>
         )}
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold text-foreground truncate">{config.courseTitle || "Course"}</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-14 font-semibold text-foreground truncate">{config.courseTitle || "Course"}</p>
+          <p className="text-12 text-muted-foreground">
             {progress ? `${progress.completedCount} of ${progress.totalLessons} lessons` : "Loading…"}
           </p>
         </div>
@@ -93,7 +93,7 @@ export function ProgressDashboardUI({ ui }: { ui: OnDemandUI }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="text-2xl font-bold text-foreground tabular-nums"
+              className="text-24 font-semibold text-foreground tabular-nums"
             >
               {isLoading ? "—" : `${pct}%`}
             </motion.span>
@@ -112,7 +112,7 @@ export function ProgressDashboardUI({ ui }: { ui: OnDemandUI }) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.4 + i * 0.04 }}
               className={`
-                flex items-center gap-3 p-2.5 rounded-lg text-sm
+                flex items-center gap-3 p-2.5 rounded-lg text-14
                 ${lesson.isCompleted
                   ? "bg-accent/20 text-foreground/60"
                   : "bg-card/40 text-foreground"
@@ -123,7 +123,7 @@ export function ProgressDashboardUI({ ui }: { ui: OnDemandUI }) {
                 w-5 h-5 rounded-full flex items-center justify-center shrink-0 border
                 ${lesson.isCompleted
                   ? "bg-foreground text-background border-foreground"
-                  : "border-ws-hairline"
+                  : "border-line-subtle"
                 }
               `}>
                 {lesson.isCompleted && <CheckIcon  size={10} />}
@@ -142,7 +142,7 @@ export function ProgressDashboardUI({ ui }: { ui: OnDemandUI }) {
       <motion.button
         whileTap={{ scale: 0.98 }}
         onClick={() => vivid.resolveUI({ acknowledged: true, progress: pct })}
-        className="w-full py-2.5 rounded-lg text-sm font-medium bg-accent/40
+        className="w-full py-2.5 rounded-lg text-14 font-medium bg-accent/40
                    hover:bg-accent/60 transition-colors"
       >
         Got it

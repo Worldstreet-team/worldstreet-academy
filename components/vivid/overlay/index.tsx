@@ -50,7 +50,7 @@ export function OverlayPanelView({ panel }: { panel: OverlayPanel }) {
         <div className="p-2 rounded-lg bg-accent/30">
           <RenderIcon icon={icon}  size={16} className="text-foreground/70" />
         </div>
-        <h3 className="text-lg font-semibold text-foreground tracking-tight capitalize">
+        <h3 className="text-16 font-semibold text-foreground tracking-tight capitalize">
           {panel.title}
         </h3>
       </div>
@@ -89,7 +89,7 @@ function OverlaySkeleton({ section }: { section: OverlaySection }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: i * 0.05 }}
-          className="p-3 rounded-lg bg-card/40 border border-ws-hairline space-y-2"
+          className="p-3 rounded-lg bg-card/40 border border-line-subtle space-y-2"
         >
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-lg bg-muted/40 animate-pulse shrink-0" />

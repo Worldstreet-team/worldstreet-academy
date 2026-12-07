@@ -40,16 +40,16 @@ export function FreePreviewRail({ previews }: { previews: FreePreview[] }) {
               <button
                 type="button"
                 onClick={() => setOpen(preview)}
-                className="group flex h-full w-full flex-col overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface text-left transition-colors duration-[var(--ws-motion-base)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 dark:border-transparent"
+                className="group flex h-full w-full flex-col overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated text-left transition-colors duration-[var(--ws-duration-standard)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 dark:border-transparent"
               >
-                <span className="relative block aspect-video w-full overflow-hidden bg-ws-sunken">
+                <span className="relative block aspect-video w-full overflow-hidden bg-surface-default">
                   {preview.posterUrl && (
                     <Image
                       src={preview.posterUrl}
                       alt=""
                       fill
                       sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 416px"
-                      className="object-cover transition-transform duration-600 ease-[var(--ws-ease-rise)] motion-safe:group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-600 ease-[var(--ease-standard)] motion-safe:group-hover:scale-[1.03]"
                     />
                   )}
                   <span className="absolute inset-0 flex items-center justify-center bg-black/25">
@@ -64,13 +64,13 @@ export function FreePreviewRail({ previews }: { previews: FreePreview[] }) {
                   )}
                 </span>
                 <span className="flex flex-1 flex-col p-4">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-ws-subtle">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-fg-muted">
                     {preview.school ? SCHOOL_BY_SLUG[preview.school].short : "Free lesson"}
                   </span>
-                  <span className="mt-1.5 line-clamp-2 font-display text-[16px] font-semibold leading-[1.3] text-ws-primary">
+                  <span className="mt-1.5 line-clamp-2 font-display text-[16px] font-semibold leading-[1.3] text-fg">
                     {preview.lessonTitle}
                   </span>
-                  <span className="mt-1 text-[13px] text-ws-muted">{preview.courseTitle}</span>
+                  <span className="mt-1 text-[13px] text-fg-muted">{preview.courseTitle}</span>
                 </span>
               </button>
             </Reveal>
@@ -101,16 +101,16 @@ export function FreePreviewRail({ previews }: { previews: FreePreview[] }) {
               />
               <div className="flex flex-wrap items-center justify-between gap-4 p-5">
                 <div className="min-w-0">
-                  <DialogTitle className="truncate font-display text-[17px] font-semibold text-ws-primary">
+                  <DialogTitle className="truncate font-display text-[17px] font-semibold text-fg">
                     {open.lessonTitle}
                   </DialogTitle>
-                  <DialogDescription className="mt-0.5 text-[13px] text-ws-muted">
+                  <DialogDescription className="mt-0.5 text-[13px] text-fg-muted">
                     A free lesson from {open.courseTitle}
                   </DialogDescription>
                 </div>
                 <Link
                   href={`/programs/${open.courseSlug}`}
-                  className="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-ws-brand px-6 text-[14px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90"
+                  className="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-brand-solid px-6 text-[14px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90"
                 >
                   View the program
                 </Link>

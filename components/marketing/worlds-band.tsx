@@ -30,13 +30,13 @@ export function WorldsBand({ className }: { className?: string }) {
               {world.open ? (
                 <Link
                   href={world.href}
-                  className="group flex w-full flex-col rounded-[20px] border border-ws-hairline bg-ws-surface p-6 transition-colors duration-200 hover:border-ws-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                  className="group flex w-full flex-col rounded-[20px] border border-line-subtle bg-surface-elevated p-6 transition-colors duration-200 hover:border-brand-solid/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                 >
-                  <span className="font-display text-[19px] font-semibold tracking-[-0.01em] text-ws-primary">
+                  <span className="font-display text-[19px] font-semibold tracking-[-0.01em] text-fg">
                     {world.name}
                   </span>
-                  <span className="mt-3 text-[14px] leading-relaxed text-ws-muted">{world.body}</span>
-                  <span className="mt-auto flex justify-end pt-6 text-ws-primary">
+                  <span className="mt-3 text-[14px] leading-[1.625] text-fg-muted">{world.body}</span>
+                  <span className="mt-auto flex justify-end pt-6 text-fg">
                     <ArrowRightIcon
                       size={18}
                       aria-hidden
@@ -47,13 +47,13 @@ export function WorldsBand({ className }: { className?: string }) {
               ) : (
                 <Link
                   href={world.href}
-                  className="flex w-full flex-col rounded-[20px] border border-dashed border-ws-hairline p-6 transition-colors duration-200 hover:border-ws-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                  className="flex w-full flex-col rounded-[20px] border border-dashed border-line-subtle p-6 transition-colors duration-200 hover:border-brand-solid/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                 >
-                  <span className="font-display text-[19px] font-semibold tracking-[-0.01em] text-ws-primary">
+                  <span className="font-display text-[19px] font-semibold tracking-[-0.01em] text-fg">
                     {world.name}
                   </span>
-                  {world.body && <span className="mt-3 text-[14px] leading-relaxed text-ws-muted">{world.body}</span>}
-                  <span className="mt-4 inline-flex w-fit items-center rounded-full border border-ws-hairline px-3 py-1 text-[12px] font-semibold text-ws-primary">
+                  {world.body && <span className="mt-3 text-[14px] leading-[1.625] text-fg-muted">{world.body}</span>}
+                  <span className="mt-4 inline-flex w-fit items-center rounded-full border border-line-subtle px-3 py-1 text-[12px] font-semibold text-fg">
                     Coming soon
                   </span>
                 </Link>

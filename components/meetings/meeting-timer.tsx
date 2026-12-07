@@ -19,7 +19,7 @@ export function MeetingTimer({ startTime }: { startTime: Date | null }) {
   const s = elapsed % 60
 
   return (
-    <span className="tabular-nums text-sm font-medium text-muted-foreground">
+    <span className="tabular-nums text-14 font-medium text-muted-foreground">
       {h > 0 && `${h}:`}
       {String(m).padStart(2, "0")}:{String(s).padStart(2, "0")}
     </span>

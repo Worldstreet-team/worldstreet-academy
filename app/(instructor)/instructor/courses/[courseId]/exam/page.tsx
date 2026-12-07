@@ -97,20 +97,20 @@ function QuestionDialog({
                   setType(t)
                   if (t === "single" && correct.length > 1) setCorrect(correct.slice(0, 1))
                 }}
-                className={`text-xs px-3 py-1.5 rounded-lg border transition-colors ${
+                className={`text-12 px-3 py-1.5 rounded-lg border transition-colors ${
                   type === t
                     ? "bg-foreground text-background border-foreground"
-                    : "border-ws-hairline text-ws-muted hover:bg-ws-raised"
+                    : "border-line-subtle text-fg-muted hover:bg-surface-hover"
                 }`}
               >
                 {t === "single" ? "Single choice" : "Multiple answers"}
               </button>
             ))}
             <div className="ml-auto flex items-center gap-1.5">
-              <label className="text-[11px] text-ws-muted">Points</label>
+              <label className="text-[11px] text-fg-muted">Points</label>
               <Input
                 inputMode="numeric"
-                className="h-7 md:h-7 w-14 text-xs"
+                className="h-7 md:h-7 w-14 text-12"
                 value={points}
                 onChange={(e) => setPoints(e.target.value.replace(/[^0-9]/g, ""))}
               />
@@ -121,11 +121,11 @@ function QuestionDialog({
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Question prompt…"
-            className="min-h-20 text-sm"
+            className="min-h-20 text-14"
           />
 
           <div className="space-y-1.5">
-            <p className="text-[11px] text-ws-muted">
+            <p className="text-[11px] text-fg-muted">
               Options — tick the correct one{type === "multi" ? "s" : ""}.
             </p>
             {options.map((opt, i) => (
@@ -138,8 +138,8 @@ function QuestionDialog({
                     type === "single" ? "rounded-full" : "rounded"
                   } ${
                     correct.includes(i)
-                      ? "border-ws-success bg-ws-success text-white"
-                      : "border-ws-muted/40 hover:border-ws-primary"
+                      ? "border-success-default bg-success-solid text-white"
+                      : "border-fg-muted/40 hover:border-fg"
                   }`}
                 >
                   {correct.includes(i) && <CheckIcon size={10} />}
@@ -150,13 +150,13 @@ function QuestionDialog({
                     setOptions((prev) => prev.map((o, j) => (j === i ? e.target.value : o)))
                   }
                   placeholder={`Option ${i + 1}`}
-                  className="h-11 text-base md:h-8 md:text-xs"
+                  className="h-11 text-16 md:h-8 md:text-12"
                 />
                 {options.length > 2 && (
                   <button
                     type="button"
                     aria-label="Remove option"
-                    className="text-ws-muted/60 hover:text-destructive"
+                    className="text-fg-muted/60 hover:text-destructive"
                     onClick={() => {
                       setOptions((prev) => prev.filter((_, j) => j !== i))
                       setCorrect((prev) =>
@@ -180,7 +180,7 @@ function QuestionDialog({
             )}
           </div>
 
-          {error && <p className="text-xs text-destructive">{error}</p>}
+          {error && <p className="text-12 text-destructive">{error}</p>}
         </div>
 
         <DialogFooter>
@@ -363,7 +363,7 @@ function InstructorExamPageInner() {
           <Skeleton className="h-64 rounded-lg" />
         ) : notYours ? (
           <Card>
-            <CardContent className="p-4 text-sm text-muted-foreground">
+            <CardContent className="p-4 text-14 text-muted-foreground">
               Only the program&apos;s owner or an admin edits its {lessonId ? "quizzes" : "exam"}. You teach this
               program: its lessons, live classes and assignments are yours to run.
             </CardContent>
@@ -375,7 +375,7 @@ function InstructorExamPageInner() {
               <CardContent className="p-4 space-y-3">
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1 sm:col-span-2">
-                    <label className="text-xs font-medium">Exam title</label>
+                    <label className="text-12 font-medium">Exam title</label>
                     <Input
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
@@ -383,16 +383,16 @@ function InstructorExamPageInner() {
                     />
                   </div>
                   <div className="space-y-1 sm:col-span-2">
-                    <label className="text-xs font-medium">Instructions (optional)</label>
+                    <label className="text-12 font-medium">Instructions (optional)</label>
                     <Textarea
                       value={instructions}
                       onChange={(e) => setInstructions(e.target.value)}
                       placeholder="What should students know before starting?"
-                      className="min-h-16 text-xs"
+                      className="min-h-16 text-12"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-xs font-medium">Duration (minutes)</label>
+                    <label className="text-12 font-medium">Duration (minutes)</label>
                     <Input
                       inputMode="numeric"
                       value={duration}
@@ -400,7 +400,7 @@ function InstructorExamPageInner() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-xs font-medium">Pass mark (%)</label>
+                    <label className="text-12 font-medium">Pass mark (%)</label>
                     <Input
                       inputMode="numeric"
                       value={passMark}
@@ -408,7 +408,7 @@ function InstructorExamPageInner() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-xs font-medium">Max attempts (0 = unlimited)</label>
+                    <label className="text-12 font-medium">Max attempts (0 = unlimited)</label>
                     <Input
                       inputMode="numeric"
                       value={maxAttempts}
@@ -416,15 +416,15 @@ function InstructorExamPageInner() {
                     />
                   </div>
                   <div className="space-y-2 pt-1">
-                    <label className="flex items-center justify-between text-xs font-medium">
+                    <label className="flex items-center justify-between text-12 font-medium">
                       Shuffle questions
                       <Switch checked={shuffleQuestions} onCheckedChange={setShuffleQuestions} />
                     </label>
-                    <label className="flex items-center justify-between text-xs font-medium">
+                    <label className="flex items-center justify-between text-12 font-medium">
                       Shuffle options
                       <Switch checked={shuffleOptions} onCheckedChange={setShuffleOptions} />
                     </label>
-                    <label className="flex items-center justify-between gap-3 text-xs font-medium">
+                    <label className="flex items-center justify-between gap-3 text-12 font-medium">
                       <span>
                         Show learners their marked answers
                         <span className="mt-0.5 block font-normal text-muted-foreground">
@@ -437,7 +437,7 @@ function InstructorExamPageInner() {
                     </label>
                   </div>
                 </div>
-                {settingsError && <p className="text-xs text-destructive">{settingsError}</p>}
+                {settingsError && <p className="text-12 text-destructive">{settingsError}</p>}
                 <Button size="sm" disabled={save.isPending} onClick={() => save.mutate()}>
                   {save.isPending ? "Saving…" : savedFlash ? "Saved" : exam ? "Save settings" : "Create exam"}
                 </Button>
@@ -449,9 +449,9 @@ function InstructorExamPageInner() {
               <Card>
                 <CardContent className="p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-sm font-semibold">
+                    <h2 className="text-14 font-semibold">
                       Questions{" "}
-                      <span className="text-ws-muted font-normal">
+                      <span className="text-fg-muted font-normal">
                         ({exam.questionCount} · {exam.totalPoints} points)
                       </span>
                     </h2>
@@ -468,7 +468,7 @@ function InstructorExamPageInner() {
                   </div>
 
                   {exam.questions.length === 0 ? (
-                    <p className="text-xs text-ws-muted py-6 text-center">
+                    <p className="text-12 text-fg-muted py-6 text-center">
                       No questions yet — add your first one.
                     </p>
                   ) : (
@@ -476,10 +476,10 @@ function InstructorExamPageInner() {
                       {exam.questions.map((q, i) => (
                         <div
                           key={q.id}
-                          className="rounded-lg border border-ws-hairline px-3 py-2.5 space-y-1.5"
+                          className="rounded-lg border border-line-subtle px-3 py-2.5 space-y-1.5"
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <p className="text-xs font-medium leading-relaxed">
+                            <p className="text-12 font-medium leading-[1.625]">
                               {i + 1}. {q.prompt}
                             </p>
                             <div className="flex items-center gap-1 shrink-0">
@@ -489,7 +489,7 @@ function InstructorExamPageInner() {
                               <button
                                 type="button"
                                 aria-label="Edit question"
-                                className="text-ws-muted hover:text-foreground p-1"
+                                className="text-fg-muted hover:text-foreground p-1"
                                 onClick={() => {
                                   setEditingQuestion(q)
                                   setQError(null)
@@ -501,7 +501,7 @@ function InstructorExamPageInner() {
                               <button
                                 type="button"
                                 aria-label="Delete question"
-                                className="text-ws-muted hover:text-destructive p-1"
+                                className="text-fg-muted hover:text-destructive p-1"
                                 onClick={() => removeQuestion.mutate(q.id)}
                               >
                                 <Trash2Icon  size={13} />
@@ -536,8 +536,8 @@ function InstructorExamPageInner() {
                 <CardContent className="p-4 space-y-3">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs font-semibold">Published</p>
-                      <p className="text-[11px] text-ws-muted">
+                      <p className="text-12 font-semibold">Published</p>
+                      <p className="text-[11px] text-fg-muted">
                         Students can see and take the exam.
                       </p>
                     </div>
@@ -548,10 +548,10 @@ function InstructorExamPageInner() {
                     />
                   </div>
                   {!lessonId && (
-                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-ws-hairline">
+                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-line-subtle">
                     <div>
-                      <p className="text-xs font-semibold">Required for certificate</p>
-                      <p className="text-[11px] text-ws-muted">
+                      <p className="text-12 font-semibold">Required for certificate</p>
+                      <p className="text-[11px] text-fg-muted">
                         Students must pass before the course counts as completed. Applies to
                         completions from now on — already-completed students keep their
                         certificates.
@@ -564,7 +564,7 @@ function InstructorExamPageInner() {
                     />
                   </div>
                   )}
-                  {toggleError && <p className="text-xs text-destructive">{toggleError}</p>}
+                  {toggleError && <p className="text-12 text-destructive">{toggleError}</p>}
                 </CardContent>
               </Card>
             )}

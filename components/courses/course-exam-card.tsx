@@ -39,24 +39,24 @@ export function CourseExamCard({ courseId }: { courseId: string }) {
   }
 
   return (
-    <Card className={status.examPassed ? "border-ws-success/30" : "border-primary/25"}>
+    <Card className={status.examPassed ? "border-success-border" : "border-primary/25"}>
       <CardContent className="p-4 flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-3 min-w-0">
           <div
             className={`h-9 w-9 rounded-lg flex items-center justify-center shrink-0 ${
-              status.examPassed ? "bg-ws-success/10 text-ws-success" : "bg-primary/10 text-primary"
+              status.examPassed ? "bg-success-bg-subtle text-success-text" : "bg-primary/10 text-primary"
             }`}
           >
             <FileBadgeIcon  size={18} />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <p className="text-sm font-semibold truncate">{status.title || "Course exam"}</p>
+              <p className="text-14 font-semibold truncate">{status.title || "Course exam"}</p>
               {status.examRequired && !status.examPassed && (
                 <Badge variant="secondary" className="text-[9px]">required for certificate</Badge>
               )}
               {status.examPassed && (
-                <Badge className="text-[9px] bg-ws-success hover:bg-ws-success/90">
+                <Badge className="text-[9px] bg-success-solid hover:bg-success-solid/90">
                   passed{status.bestScorePercent != null ? ` · ${status.bestScorePercent}%` : ""}
                 </Badge>
               )}

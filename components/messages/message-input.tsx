@@ -417,7 +417,7 @@ export function MessageInput({ onSendMessage, disabled }: MessageInputProps) {
                   {audioLevels.map((height, i) => (
                     <div
                       key={i}
-                      className="w-[1.5px] bg-muted-foreground/40 rounded-full transition-all duration-[var(--ws-motion-fast)]"
+                      className="w-[1.5px] bg-muted-foreground/40 rounded-full transition-all duration-[var(--ws-duration-fast)]"
                       style={{ height: `${Math.min(height, 20)}px` }}
                     />
                   ))}
@@ -439,7 +439,7 @@ export function MessageInput({ onSendMessage, disabled }: MessageInputProps) {
                         <div
                           key={i}
                           className={cn(
-                            "w-[1.5px] rounded-full transition-colors duration-[var(--ws-motion-fast)]",
+                            "w-[1.5px] rounded-full transition-colors duration-[var(--ws-duration-fast)]",
                             isPast ? "bg-muted-foreground" : "bg-muted-foreground/25"
                           )}
                           style={{ height: `${Math.max(3, level * 20)}px` }}
@@ -518,7 +518,7 @@ export function MessageInput({ onSendMessage, disabled }: MessageInputProps) {
                             {/* Show +N badge on second image if more than 2 */}
                             {index === 1 && imageCount > 2 && (
                               <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                                <span className="text-white text-lg font-semibold">+{imageCount - 2}</span>
+                                <span className="text-white text-16 font-semibold">+{imageCount - 2}</span>
                               </div>
                             )}
                           </div>
@@ -529,7 +529,7 @@ export function MessageInput({ onSendMessage, disabled }: MessageInputProps) {
                     {canAddMore && (
                       <button
                         onClick={addMoreImages}
-                        className="absolute bottom-2 left-2 h-7 px-2.5 rounded-full bg-black/40 text-white text-xs flex items-center gap-1 hover:bg-black/60 transition-colors"
+                        className="absolute bottom-2 left-2 h-7 px-2.5 rounded-full bg-black/40 text-white text-12 flex items-center gap-1 hover:bg-black/60 transition-colors"
                       >
                         <PlusIcon  size={12} />
                         Add
@@ -585,7 +585,7 @@ export function MessageInput({ onSendMessage, disabled }: MessageInputProps) {
       <div className="flex items-center gap-1.5 max-w-3xl mx-auto bg-muted/50 rounded-full p-1 pl-1.5">
         {/* Attachment Button */}
         <div className={cn(
-          "transition-all duration-[var(--ws-motion-fast)]",
+          "transition-all duration-[var(--ws-duration-fast)]",
           hasContent ? "w-0 opacity-0 overflow-hidden" : "w-auto opacity-100"
         )}>
           <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
@@ -633,7 +633,7 @@ export function MessageInput({ onSendMessage, disabled }: MessageInputProps) {
           onChange={(e) => setMessage(e.target.value)}
           onKeyDown={handleKeyDown}
           disabled={disabled}
-          className="flex-1 bg-transparent py-2 px-2 text-sm outline-none placeholder:text-muted-foreground/50"
+          className="flex-1 bg-transparent py-2 px-2 text-14 outline-none placeholder:text-muted-foreground/50"
         />
 
         {/* Emoji Button */}

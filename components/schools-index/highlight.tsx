@@ -18,7 +18,7 @@ export function Highlight({ text, tokens }: { text: string; tokens: readonly str
         if (!hit) return part
         return (
           <React.Fragment key={i}>
-            <mark className="rounded-[3px] bg-ws-primary/[0.12] text-inherit [box-decoration-break:clone]">
+            <mark className="rounded-[3px] bg-fg/[0.12] text-inherit [box-decoration-break:clone]">
               {part.slice(0, hit.length)}
             </mark>
             {part.slice(hit.length)}

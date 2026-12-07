@@ -34,10 +34,10 @@ export default async function HandbookPageView({ params }: { params: Promise<{ s
           <div className="flex items-start gap-3">
             <BackAction to="/instructor/handbook" />
             <div className="min-w-0 space-y-1">
-              <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em] text-ws-primary">{page.title}</h1>
-              <p className="text-[15px] text-ws-muted">{page.summary}</p>
+              <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em] text-fg">{page.title}</h1>
+              <p className="text-[15px] text-fg-muted">{page.summary}</p>
               {!HANDBOOK_APPROVED && (
-                <span className="mt-1 inline-block rounded-full bg-surface-sunken px-3 py-1 text-[12px] text-muted-foreground">
+                <span className="mt-1 inline-block rounded-full bg-surface-default px-3 py-1 text-[12px] text-muted-foreground">
                   Draft · awaiting approval
                 </span>
               )}
@@ -50,11 +50,11 @@ export default async function HandbookPageView({ params }: { params: Promise<{ s
                 <h2 className="text-[18px] font-semibold text-foreground">{section.heading}</h2>
                 {section.blocks.map((block, i) =>
                   block.kind === "p" ? (
-                    <p key={i} className="text-[15px] leading-relaxed text-muted-foreground">
+                    <p key={i} className="text-[15px] leading-[1.625] text-muted-foreground">
                       {block.text}
                     </p>
                   ) : (
-                    <ul key={i} className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-muted-foreground">
+                    <ul key={i} className="list-disc space-y-2 pl-5 text-[15px] leading-[1.625] text-muted-foreground">
                       {block.items.map((it, j) => (
                         <li key={j}>
                           {it.title ? (

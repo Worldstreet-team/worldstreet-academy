@@ -55,20 +55,20 @@ export function ProgramInstructor({
         Your instructor
       </h2>
 
-      <div className="mt-5 rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:border-transparent sm:p-8">
+      <div className="mt-5 rounded-[20px] border border-line-subtle bg-surface-elevated p-6 dark:border-transparent sm:p-8">
         <div className="flex items-center gap-5">
           <Avatar className="size-20 shrink-0 sm:size-24">
             {avatarUrl && <AvatarImage src={avatarUrl} alt="" />}
-            <AvatarFallback className="bg-ws-raised text-lg font-semibold text-ws-primary">
+            <AvatarFallback className="bg-surface-hover text-16 font-semibold text-fg">
               {initialsOf(name)}
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <p className="font-display text-[22px] font-semibold leading-tight tracking-[-0.015em] text-ws-primary">
+            <p className="font-display text-[22px] font-semibold leading-[1.25] tracking-[-0.015em] text-fg">
               {profileHref ? (
                 <Link
                   href={profileHref}
-                  className="rounded-sm transition-colors duration-[var(--ws-motion-fast)] hover:underline hover:decoration-ws-hairline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                  className="rounded-sm transition-colors duration-[var(--ws-duration-fast)] hover:underline hover:decoration-line-subtle hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                 >
                   {name}
                 </Link>
@@ -76,13 +76,13 @@ export function ProgramInstructor({
                 name
               )}
             </p>
-            {headline && <p className="mt-1.5 text-[15px] leading-snug text-ws-muted">{headline}</p>}
+            {headline && <p className="mt-1.5 text-[15px] leading-[1.375] text-fg-muted">{headline}</p>}
             {stats.length > 0 && (
               <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[14px]">
                 {stats.map(({ icon: Icon, label }) => (
-                  <li key={label} className="inline-flex items-center gap-1.5 text-ws-muted">
+                  <li key={label} className="inline-flex items-center gap-1.5 text-fg-muted">
                     <Icon size={15} aria-hidden />
-                    <span className="tabular-nums text-ws-primary">{label}</span>
+                    <span className="tabular-nums text-fg">{label}</span>
                   </li>
                 ))}
               </ul>
@@ -91,15 +91,15 @@ export function ProgramInstructor({
         </div>
 
         {bio && (
-          <div className="mt-6 border-t border-ws-hairline pt-6">
-            <ClampedText text={bio} lines={5} className="text-[15px] leading-relaxed text-ws-muted" />
+          <div className="mt-6 border-t border-line-subtle pt-6">
+            <ClampedText text={bio} lines={5} className="text-[15px] leading-[1.625] text-fg-muted" />
           </div>
         )}
 
         {profileHref && (
           <Link
             href={profileHref}
-            className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-ws-hairline px-5 text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+            className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-line-subtle px-5 text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
           >
             {username ? "View faculty profile" : "View full profile"}
             <ArrowRightIcon size={15} aria-hidden />

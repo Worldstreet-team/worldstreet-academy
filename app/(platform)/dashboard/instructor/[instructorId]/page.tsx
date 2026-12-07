@@ -62,7 +62,7 @@ export default async function InstructorProfilePage({
       />
       <div className="flex-1 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-8">
         {/* Header */}
-        <div className="relative bg-ws-surface border-b border-ws-hairline pt-4 pb-8 px-4 md:px-6 lg:px-8">
+        <div className="relative bg-surface-elevated border-b border-line-subtle pt-4 pb-8 px-4 md:px-6 lg:px-8">
           {/* Back button */}
           <Button
             variant="ghost"
@@ -74,14 +74,14 @@ export default async function InstructorProfilePage({
           </Button>
 
           <div className="flex flex-col items-center text-center pt-8 space-y-4">
-            <Avatar className="h-24 w-24 border-4 border-background shadow-lg">
+            <Avatar className="h-24 w-24 border-4 border-background shadow-overlay">
               {instructor.avatarUrl && (
                 <AvatarImage
                   src={instructor.avatarUrl}
                   alt={instructor.fullName}
                 />
               )}
-              <AvatarFallback className="text-2xl">{initials}</AvatarFallback>
+              <AvatarFallback className="text-24">{initials}</AvatarFallback>
             </Avatar>
 
             <div className="space-y-1">
@@ -93,7 +93,7 @@ export default async function InstructorProfilePage({
 
             {/* Stats */}
             {(instructor.totalCourses > 0 || instructor.totalStudents > 0) && (
-              <div className="flex items-center gap-6 text-sm">
+              <div className="flex items-center gap-6 text-14">
                 {instructor.totalCourses > 0 && (
                   <div className="flex items-center gap-1.5">
                     <BookOpenIcon
@@ -127,7 +127,7 @@ export default async function InstructorProfilePage({
             {instructor.expertise.length > 0 && (
               <div className="flex flex-wrap justify-center gap-2">
                 {instructor.expertise.map((skill) => (
-                  <Badge key={skill} variant="secondary" className="text-xs">
+                  <Badge key={skill} variant="secondary" className="text-12">
                     {skill}
                   </Badge>
                 ))}
@@ -152,15 +152,15 @@ export default async function InstructorProfilePage({
           {/* Bio */}
           {instructor.bio && (
             <div className="space-y-2">
-              <h2 className="text-base font-semibold">About</h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <h2 className="text-16 font-semibold">About</h2>
+              <p className="text-14 text-muted-foreground leading-[1.625]">
                 {instructor.bio}
               </p>
             </div>
           )}
 
           {/* Member since & Social Links */}
-          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-4 text-14 text-muted-foreground">
             <div className="flex items-center gap-1.5">
               <CalendarIcon  size={14} />
               <span>Member since {memberSince}</span>
@@ -207,9 +207,9 @@ export default async function InstructorProfilePage({
           {enrolledCourses.length > 0 && (
             <>
               <div className="space-y-4">
-                <h2 className="text-base font-semibold">
+                <h2 className="text-16 font-semibold">
                   Your enrolled courses
-                  <span className="text-muted-foreground font-normal text-sm ml-2">
+                  <span className="text-muted-foreground font-normal text-14 ml-2">
                     ({enrolledCourses.length})
                   </span>
                 </h2>
@@ -225,9 +225,9 @@ export default async function InstructorProfilePage({
 
           {/* All Courses */}
           <div className="space-y-4">
-            <h2 className="text-base font-semibold">
+            <h2 className="text-16 font-semibold">
               All courses
-              <span className="text-muted-foreground font-normal text-sm ml-2">
+              <span className="text-muted-foreground font-normal text-14 ml-2">
                 ({courses.length})
               </span>
             </h2>
@@ -247,7 +247,7 @@ export default async function InstructorProfilePage({
                 })}
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground text-center py-8">
+              <p className="text-14 text-muted-foreground text-center py-8">
                 No courses published yet.
               </p>
             )}
@@ -299,7 +299,7 @@ function CourseCard({
 
           {/* Enrolled badge */}
           {enrolled && (
-            <Badge className="absolute top-2 left-2 text-[10px] bg-ws-success hover:bg-ws-success/90">
+            <Badge className="absolute top-2 left-2 text-[10px] bg-success-solid hover:bg-success-solid/90">
               Enrolled
             </Badge>
           )}
@@ -314,9 +314,9 @@ function CourseCard({
         </div>
 
         <CardContent className="p-3 space-y-2">
-          <h3 className="font-semibold text-sm line-clamp-2">{course.title}</h3>
+          <h3 className="font-semibold text-14 line-clamp-2">{course.title}</h3>
 
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
+          <div className="flex items-center justify-between text-12 text-muted-foreground">
             <div className="flex items-center gap-2">
               <span className="capitalize">{course.level}</span>
               <span>·</span>
@@ -328,7 +328,7 @@ function CourseCard({
                 <StarIcon
                   
                   size={12}
-                  className="text-ws-rating"
+                  className="text-orange-500"
                   fill="currentColor" />
                 <span>{course.rating}</span>
               </div>

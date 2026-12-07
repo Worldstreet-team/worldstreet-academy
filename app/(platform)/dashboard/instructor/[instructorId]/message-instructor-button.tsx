@@ -51,7 +51,7 @@ export function MessageInstructorButton({
         <MessageSquareIcon  size={14} />
         {isPending ? "Opening..." : label}
       </Button>
-      {error && <p className="text-[11px] text-ws-danger">{error}</p>}
+      {error && <p className="text-[11px] text-error-text">{error}</p>}
     </div>
   )
 }

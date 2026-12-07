@@ -70,13 +70,13 @@ export function MeetingControls({
     <div className="absolute bottom-0 left-0 right-0 z-30 flex flex-col items-center pb-[max(0.75rem,env(safe-area-inset-bottom))] md:pb-4 px-2 md:px-3 pointer-events-none gap-2">
       {/* Mobile reaction picker */}
       {isMobile && showReactionPicker && (
-        <div className="pointer-events-auto rounded-lg animate-in fade-in zoom-in-95 duration-[var(--ws-motion-fast)] bg-black/55 border border-white/10 p-2">
+        <div className="pointer-events-auto rounded-lg animate-in fade-in zoom-in-95 duration-[var(--ws-duration-fast)] bg-black/55 border border-white/10 p-2">
           <div className="flex items-center gap-1.5">
             {REACTIONS.map((r) => (
               <button key={r.id} onClick={() => onReaction(r.id)}
                 className="w-10 h-10 rounded-lg flex items-center justify-center hover:bg-white/10 active:bg-white/20 transition-colors"
                 title={r.label}>
-                <span className="text-xl leading-none">{r.emoji}</span>
+                <span className="text-20 leading-none">{r.emoji}</span>
               </button>
             ))}
             <button onClick={onToggleReactionPicker}
@@ -93,8 +93,8 @@ export function MeetingControls({
         {!isGuest && (
           <>
             <button onClick={onToggleHand} className="flex flex-col items-center px-2.5">
-              <div className={cn("w-9 h-9 rounded-full flex items-center justify-center transition-all", myHandRaised ? "bg-ws-warning/20" : "bg-transparent")}>
-                <HandIcon size={16} className={myHandRaised ? "text-ws-warning" : "text-foreground"} />
+              <div className={cn("w-9 h-9 rounded-full flex items-center justify-center transition-all", myHandRaised ? "bg-warning-bg-subtle" : "bg-transparent")}>
+                <HandIcon size={16} className={myHandRaised ? "text-warning-text" : "text-foreground"} />
               </div>
             </button>
             <button onClick={onToggleReactionPicker} className="flex flex-col items-center px-2.5">
@@ -109,7 +109,7 @@ export function MeetingControls({
             <UsersIcon  size={16} className={activeTab === "people" ? "text-background" : "text-foreground"} />
           </div>
           {totalBadge > 0 && (
-            <span className="absolute -top-0.5 right-0 w-4 h-4 rounded-full bg-ws-warning text-[9px] flex items-center justify-center text-white font-bold">{totalBadge}</span>
+            <span className="absolute -top-0.5 right-0 w-4 h-4 rounded-full bg-warning-solid text-[9px] flex items-center justify-center text-white font-semibold">{totalBadge}</span>
           )}
         </button>
         <button onClick={() => { onTabChange(activeTab === "chat" ? null : "chat") }} className="flex flex-col items-center px-2.5 relative">
@@ -117,7 +117,7 @@ export function MeetingControls({
             <MessageCircleIcon  size={16} className={activeTab === "chat" ? "text-background" : "text-foreground"} />
           </div>
           {unreadChat > 0 && activeTab !== "chat" && (
-            <span className="absolute -top-0.5 right-0 w-4 h-4 rounded-full bg-foreground text-[9px] flex items-center justify-center text-background font-bold">{unreadChat > 9 ? "9+" : unreadChat}</span>
+            <span className="absolute -top-0.5 right-0 w-4 h-4 rounded-full bg-foreground text-[9px] flex items-center justify-center text-background font-semibold">{unreadChat > 9 ? "9+" : unreadChat}</span>
           )}
         </button>
         <button onClick={() => onTabChange(activeTab === "polls" ? null : "polls")} className="flex flex-col items-center px-2.5">
@@ -134,9 +134,9 @@ export function MeetingControls({
           <button onClick={onRequestStage} disabled={hasRequestedStage}
             className="flex flex-col items-center gap-0.5 px-1 md:px-2 shrink-0 disabled:opacity-60">
             <div className={cn("w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all",
-              hasRequestedStage ? "bg-ws-warning/20 ring-1 ring-ws-warning/40" : "bg-ws-success/15 hover:bg-ws-success/25")}>
+              hasRequestedStage ? "bg-warning-bg-subtle ring-1 ring-warning-border" : "bg-success-bg-subtle hover:bg-success-solid/25")}>
               <MicIcon  size={16} className={cn("md:w-4.5! md:h-4.5!",
-                hasRequestedStage ? "text-ws-warning" : "text-ws-success")} />
+                hasRequestedStage ? "text-warning-text" : "text-success-text")} />
             </div>
             <span className="text-[9px] text-muted-foreground font-medium hidden md:block">
               {hasRequestedStage ? "Requested" : "Speak"}
@@ -188,8 +188,8 @@ export function MeetingControls({
 
         {/* Desktop: secondary controls inline */}
         <button onClick={onToggleHand} className="hidden md:flex flex-col items-center gap-0.5 px-2 shrink-0">
-          <div className={cn("w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all", myHandRaised ? "bg-ws-warning/20" : "bg-transparent")}>
-            <HandIcon size={18} className={myHandRaised ? "text-ws-warning" : "text-foreground"} />
+          <div className={cn("w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all", myHandRaised ? "bg-warning-bg-subtle" : "bg-transparent")}>
+            <HandIcon size={18} className={myHandRaised ? "text-warning-text" : "text-foreground"} />
           </div>
           <span className="text-[9px] text-muted-foreground font-medium hidden md:block">{myHandRaised ? "Lower" : "Raise"}</span>
         </button>
@@ -202,13 +202,13 @@ export function MeetingControls({
             <span className="text-[9px] text-muted-foreground font-medium hidden md:block">React</span>
           </button>
           {showReactionPicker && (
-            <div className="absolute bottom-16 left-1/2 -translate-x-1/2 rounded-lg animate-in fade-in zoom-in-95 duration-[var(--ws-motion-fast)] bg-ws-surface border border-border dark:border-white/10 shadow-[var(--ws-shadow-nav)] p-2">
+            <div className="absolute bottom-16 left-1/2 -translate-x-1/2 rounded-lg animate-in fade-in zoom-in-95 duration-[var(--ws-duration-fast)] bg-surface-elevated border border-border dark:border-white/10 shadow-[var(--ws-shadow-raised)] p-2">
               <div className="flex gap-1">
                 {REACTIONS.map((r) => (
                   <button key={r.id} onClick={() => onReaction(r.id)}
                     className="w-10 h-10 rounded-lg flex items-center justify-center hover:bg-muted transition-colors"
                     title={r.label}>
-                    <span className="text-xl leading-none">{r.emoji}</span>
+                    <span className="text-20 leading-none">{r.emoji}</span>
                   </button>
                 ))}
               </div>
@@ -224,7 +224,7 @@ export function MeetingControls({
             <UsersIcon  size={16} className={cn("md:w-4.5! md:h-4.5!", activeTab === "people" ? "text-background" : "text-foreground")} />
           </div>
           {totalBadge > 0 && (
-            <span className="absolute -top-0.5 right-0 w-4 h-4 rounded-full bg-ws-warning text-[9px] flex items-center justify-center text-white font-bold">{totalBadge}</span>
+            <span className="absolute -top-0.5 right-0 w-4 h-4 rounded-full bg-warning-solid text-[9px] flex items-center justify-center text-white font-semibold">{totalBadge}</span>
           )}
           <span className="text-[9px] text-muted-foreground font-medium hidden md:block">People</span>
         </button>
@@ -234,7 +234,7 @@ export function MeetingControls({
             <MessageCircleIcon  size={16} className={cn("md:w-4.5! md:h-4.5!", activeTab === "chat" ? "text-background" : "text-foreground")} />
           </div>
           {unreadChat > 0 && activeTab !== "chat" && (
-            <span className="absolute -top-0.5 right-0 w-4 h-4 rounded-full bg-foreground text-[9px] flex items-center justify-center text-background font-bold">{unreadChat > 9 ? "9+" : unreadChat}</span>
+            <span className="absolute -top-0.5 right-0 w-4 h-4 rounded-full bg-foreground text-[9px] flex items-center justify-center text-background font-semibold">{unreadChat > 9 ? "9+" : unreadChat}</span>
           )}
           <span className="text-[9px] text-muted-foreground font-medium hidden md:block">Chat</span>
         </button>
@@ -250,7 +250,7 @@ export function MeetingControls({
 
         {/* End call */}
         <button onClick={onEndMeeting} disabled={isEndingMeeting} className="flex flex-col items-center gap-0.5 px-1 md:px-2 shrink-0 disabled:opacity-70">
-          <div className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center bg-ws-danger/85">
+          <div className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center bg-error-solid/85">
             {isEndingMeeting ? (
               <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
             ) : (

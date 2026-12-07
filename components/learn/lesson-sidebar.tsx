@@ -64,8 +64,8 @@ export function LessonSidebar({
   return (
     <aside className="hidden lg:flex w-80 border-l flex-col shrink-0">
       <div className="p-4 border-b">
-        <h3 className="font-semibold text-sm">Program content</h3>
-        <p className="text-xs text-muted-foreground mt-1">
+        <h3 className="font-semibold text-14">Program content</h3>
+        <p className="text-12 text-muted-foreground mt-1">
           {completedCount}/{lessons.length} lessons completed
         </p>
       </div>
@@ -85,16 +85,16 @@ export function LessonSidebar({
                   initial={false}
                   animate={{
                     backgroundColor: isCurrent
-                      ? "color-mix(in srgb, var(--ws-brand-primary) 10%, transparent)"
+                      ? "color-mix(in srgb, var(--color-brand-solid) 10%, transparent)"
                       : isUpNext
-                        ? "var(--ws-bg-raised)"
+                        ? "var(--color-surface-hover)"
                         : "transparent",
                   }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
                 >
                   <Link
                     href={`/dashboard/courses/${courseId}/learn/${lesson.id}`}
-                    className="flex items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-muted/50"
+                    className="flex items-center gap-3 px-4 py-3 text-14 transition-colors hover:bg-muted/50"
                   >
                     {/* Thumbnail with number overlay */}
                     <div className="relative w-14 h-10 rounded-md overflow-hidden shrink-0 bg-muted">
@@ -119,7 +119,7 @@ export function LessonSidebar({
                         className={cn(
                           "absolute bottom-1 right-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-semibold",
                           !lesson.locked && isCompleted && !isCurrent
-                            ? "bg-ws-success text-white"
+                            ? "bg-success-solid text-white"
                             : !lesson.locked && isCurrent
                               ? "bg-primary text-primary-foreground"
                               : "bg-black/70 text-white"
@@ -137,8 +137,8 @@ export function LessonSidebar({
                       </motion.div>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className={cn("truncate font-medium text-sm", lesson.locked && "text-muted-foreground")}>{lesson.title}</p>
-                      <p className="text-xs text-muted-foreground capitalize">
+                      <p className={cn("truncate font-medium text-14", lesson.locked && "text-muted-foreground")}>{lesson.title}</p>
+                      <p className="text-12 text-muted-foreground capitalize">
                         {lesson.type}
                         {/* 2026-11-12: `duration` is whole minutes (LearnLesson) — a 45-minute lesson read "0:45". */}
                         {/* {lesson.duration ? ` · ${Math.floor(lesson.duration / 60)}:${String(lesson.duration % 60).padStart(2, '0')}` : ""} */}
@@ -151,7 +151,7 @@ export function LessonSidebar({
                       {watchPercent > 0 && !isCompleted && (
                         <div className="mt-1 h-1 w-full rounded-full bg-muted overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-primary transition-all duration-[var(--ws-motion-base)]"
+                            className="h-full rounded-full bg-primary transition-all duration-[var(--ws-duration-standard)]"
                             style={{ width: `${watchPercent}%` }}
                           />
                         </div>

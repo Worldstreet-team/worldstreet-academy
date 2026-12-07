@@ -15,10 +15,10 @@ const HOME = primaryItems.find((i) => i.href === "/dashboard") as NavItem
 const PROGRAMS = primaryItems.find((i) => i.href === "/dashboard/my-courses") as NavItem
 
 const TAB =
-  "flex size-12 shrink-0 items-center justify-center rounded-full outline-none transition-[background-color,color,box-shadow,scale] duration-[var(--ws-motion-base)] ease-(--cx-spring-bouncy) focus-visible:ring-2 focus-visible:ring-sidebar-ring active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100"
+  "flex size-12 shrink-0 items-center justify-center rounded-full outline-none transition-[background-color,color,box-shadow,scale] duration-[var(--ws-duration-standard)] ease-(--ease-standard) focus-visible:ring-2 focus-visible:ring-sidebar-ring active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100"
 /** Pressed into the bar, as in Owen's picture: a sunken circle, the icon green. */
 const TAB_ACTIVE =
-  "bg-surface-sunken text-foreground shadow-[inset_0_2px_5px_rgb(0_0_0/0.09),0_1px_0_white] ring-1 ring-black/[0.05]"
+  "bg-surface-default text-foreground shadow-[inset_0_2px_5px_rgb(0_0_0/0.09),0_1px_0_white] ring-1 ring-black/[0.05]"
 const TAB_IDLE = "text-muted-foreground hover:text-foreground"
 
 // The search sheet listens for ⌘K (command-search.tsx), like the top bar's search pill.
@@ -63,7 +63,7 @@ export function PlatformBottomNav() {
             <button
               type="button"
               aria-label="Academy, switch platforms"
-              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-(image:--ac-cta-gradient) text-white shadow-cta outline-none transition-[scale,box-shadow] duration-[var(--ws-motion-base)] ease-(--cx-spring-bouncy) focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-offset-2 active:scale-90 data-[popup-open]:scale-95 motion-reduce:transition-none"
+              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-(image:--ac-cta-gradient) text-white outline-none transition-[scale,box-shadow] duration-[var(--ws-duration-standard)] ease-(--ease-standard) focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-offset-2 active:scale-90 data-[popup-open]:scale-95 motion-reduce:transition-none"
             >
               <AcademyLogo size={24} />
             </button>

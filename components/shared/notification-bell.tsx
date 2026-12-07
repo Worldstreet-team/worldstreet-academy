@@ -102,10 +102,10 @@ function BellPanel({
           <div className="space-y-4 px-4 py-4" aria-label="Loading notifications">
             {[0, 1, 2].map((i) => (
               <div key={i} className="flex items-start gap-3.5">
-                <div className="size-10 shrink-0 rounded-[10px] bg-surface-sunken" />
+                <div className="size-10 shrink-0 rounded-[10px] bg-surface-default" />
                 <div className="flex-1 space-y-2 pt-1">
-                  <div className="h-2.5 w-1/3 rounded bg-surface-sunken" />
-                  <div className="h-3 w-3/4 rounded bg-surface-sunken" />
+                  <div className="h-2.5 w-1/3 rounded-xs bg-surface-default" />
+                  <div className="h-3 w-3/4 rounded-xs bg-surface-default" />
                 </div>
               </div>
             ))}
@@ -118,7 +118,7 @@ function BellPanel({
             <p className="mt-3 text-[14px] font-semibold text-foreground">
               {tab === "courses" ? "No course updates yet" : "Nothing else to report"}
             </p>
-            <p className="mt-1 max-w-[16rem] text-[13px] leading-relaxed text-muted-foreground">
+            <p className="mt-1 max-w-[16rem] text-[13px] leading-[1.625] text-muted-foreground">
               {tab === "courses"
                 ? "New lessons, live classes, grades and certificates from your programs land here."
                 : "Payments, refunds and account changes show up here."}
@@ -186,13 +186,13 @@ export function NotificationBell() {
   const triggerButton = (
     <button
       type="button"
-      className="ws-touch-target relative flex size-10 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40"
+      className="ws-touch-target relative flex size-10 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors duration-[var(--ws-duration-fast)] hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40"
       aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
     >
       {/* Same glyph set and 18px size as the rest of the top bar's targets. */}
       <Glyph icon={Notification03Icon} className="size-[18px]" />
       {unreadCount > 0 && (
-        <span className="absolute top-0.5 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold tabular-nums text-primary-foreground ring-2 ring-background">
+        <span className="absolute top-0.5 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-semibold tabular-nums text-primary-foreground ring-2 ring-background">
           {unreadCount > 99 ? "99+" : unreadCount}
         </span>
       )}

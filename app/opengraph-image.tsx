@@ -18,10 +18,10 @@ export const alt = BRAND.name
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
-const PAGE = "#F7F9F8" // --cx-bg (light page)
-const INK = "#0A0A0A" // --cx-text
-const MUTED = "#78716C" // --cx-text-muted
-const GREEN = "#0B6E41" // --ac-green-700 (the eyebrow's text green)
+const PAGE = "#F7F9F8" // --color-canvas (light page)
+const INK = "#0A0A0A" // --color-fg
+const MUTED = "#78716C" // --color-fg-muted
+const GREEN = "#0B6E41" // --color-green-700 (the eyebrow's text green)
 
 export default async function OpengraphImage() {
   // public/brand/academy-app-icon-512.png is square: the white mark on the green tile.

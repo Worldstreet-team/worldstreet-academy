@@ -332,17 +332,17 @@ export function DashboardTour({ autoStart, firstName }: { autoStart: boolean; fi
       {spot ? (
         <div
           aria-hidden
-          className="pointer-events-none absolute rounded-[14px] ring-1 ring-primary/50 transition-[top,left,width,height] duration-[var(--ws-motion-slow)] ease-(--ws-ease) motion-reduce:transition-none"
+          className="pointer-events-none absolute rounded-[14px] ring-1 ring-primary/50 transition-[top,left,width,height] duration-[var(--ws-duration-slow)] ease-(--ease-standard) motion-reduce:transition-none"
           style={{
             top: spot.top,
             left: spot.left,
             width: spot.width,
             height: spot.height,
-            boxShadow: "0 0 0 200vmax var(--ws-overlay-scrim)",
+            boxShadow: "0 0 0 200vmax var(--color-scrim)",
           }}
         />
       ) : (
-        <div aria-hidden className="absolute inset-0 bg-[var(--ws-overlay-scrim)]" />
+        <div aria-hidden className="absolute inset-0 bg-[var(--color-scrim)]" />
       )}
 
       <div
@@ -351,7 +351,7 @@ export function DashboardTour({ autoStart, firstName }: { autoStart: boolean; fi
         aria-modal="true"
         aria-labelledby="tour-title"
         aria-describedby="tour-body"
-        className="absolute rounded-[20px] border border-border bg-card p-5 text-card-foreground shadow-[0_16px_48px_rgba(0,0,0,0.35)] transition-[top,left] duration-[var(--ws-motion-slow)] ease-(--ws-ease) motion-reduce:transition-none dark:border-transparent"
+        className="absolute rounded-[20px] border border-border bg-card p-5 text-card-foreground shadow-[0_16px_48px_rgba(0,0,0,0.35)] transition-[top,left] duration-[var(--ws-duration-slow)] ease-(--ease-standard) motion-reduce:transition-none dark:border-transparent"
         style={cardStyle}
       >
         {caretStyle && (
@@ -367,10 +367,10 @@ export function DashboardTour({ autoStart, firstName }: { autoStart: boolean; fi
           <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
             {index === 0 ? "Quick tour" : `Step ${index} of ${steps.length - 1}`}
           </p>
-          <h2 id="tour-title" className="mt-1.5 font-display text-[17px] font-semibold leading-tight tracking-[-0.01em]">
+          <h2 id="tour-title" className="mt-1.5 font-display text-[17px] font-semibold leading-[1.25] tracking-[-0.01em]">
             {step.title}
           </h2>
-          <p id="tour-body" className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">
+          <p id="tour-body" className="mt-1.5 text-[14px] leading-[1.625] text-muted-foreground">
             {step.body}
           </p>
         </div>
@@ -382,7 +382,7 @@ export function DashboardTour({ autoStart, firstName }: { autoStart: boolean; fi
             <button
               type="button"
               onClick={finish}
-              className="rounded-full px-2 py-1 text-[13px] font-medium text-muted-foreground outline-none transition-colors duration-[var(--ws-motion-fast)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40"
+              className="rounded-full px-2 py-1 text-[13px] font-medium text-muted-foreground outline-none transition-colors duration-[var(--ws-duration-fast)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40"
             >
               {index === 0 ? "Skip" : "Skip tour"}
             </button>

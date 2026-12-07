@@ -74,7 +74,7 @@ export function MeetingInvitesList({
               ) : (
                 <VideoIcon  size={16} className="text-muted-foreground/40" />
               )}
-              <div className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-ws-success ring-[1.5px] ring-card" />
+              <div className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-success-solid ring-[1.5px] ring-card" />
             </div>
 
             {/* Info */}

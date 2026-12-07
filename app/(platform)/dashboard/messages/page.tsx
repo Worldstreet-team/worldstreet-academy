@@ -630,8 +630,8 @@ export default function MessagesPage() {
                       {messageGroups.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-12 px-4">
                           <ArtMessages className="w-44 sm:w-52 mb-4" />
-                          <h3 className="text-base font-semibold mb-1">No messages here yet</h3>
-                          <p className="text-sm text-muted-foreground text-center max-w-xs">
+                          <h3 className="text-16 font-semibold mb-1">No messages here yet</h3>
+                          <p className="text-14 text-muted-foreground text-center max-w-xs">
                             Be the first to send a hello! Start a conversation and connect.
                           </p>
                         </div>
@@ -722,7 +722,7 @@ export default function MessagesPage() {
             <div className="flex-1 flex items-center justify-center text-muted-foreground">
               <div className="text-center">
                 <ArtMessages className="mx-auto mb-4 w-44" />
-                <p className="text-sm">Select a conversation or start a new one</p>
+                <p className="text-14">Select a conversation or start a new one</p>
                 <Button
                   variant="outline"
                   size="sm"
@@ -773,7 +773,7 @@ export default function MessagesPage() {
             </div>
 
             {startError && (
-              <p role="alert" className="text-sm text-destructive">
+              <p role="alert" className="text-14 text-destructive">
                 {startError}
               </p>
             )}
@@ -781,11 +781,11 @@ export default function MessagesPage() {
             <ScrollArea className="h-[300px]">
               {searchQuery.length >= 2 ? (
                 isSearching ? (
-                  <div className="text-center py-8 text-muted-foreground text-sm">
+                  <div className="text-center py-8 text-muted-foreground text-14">
                     Searching...
                   </div>
                 ) : searchResults.length === 0 ? (
-                  <div className="text-center py-8 text-muted-foreground text-sm">
+                  <div className="text-center py-8 text-muted-foreground text-14">
                     {/* 2026-11-12: a learner is told who they can message. Was: No users found */}
                     {isLearner ? (
                       <>
@@ -810,8 +810,8 @@ export default function MessagesPage() {
                           <AvatarFallback>{user.name[0]?.toUpperCase()}</AvatarFallback>
                         </Avatar>
                         <div className="flex-1 min-w-0">
-                          <p className="font-medium text-sm truncate">{user.name}</p>
-                          <p className="text-xs text-muted-foreground truncate">
+                          <p className="font-medium text-14 truncate">{user.name}</p>
+                          <p className="text-12 text-muted-foreground truncate">
                             @{user.username} · {user.role}
                           </p>
                         </div>
@@ -821,7 +821,7 @@ export default function MessagesPage() {
                 )
               ) : (
                 <div className="space-y-2">
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                  <p className="text-12 font-medium text-muted-foreground uppercase tracking-wider">
                     {/* 2026-11-12: a learner sees their tutors, classmates and support. Was: Recently Added */}
                     {isLearner ? "People you study with" : "Recently Added"}
                   </p>
@@ -830,12 +830,12 @@ export default function MessagesPage() {
                       {Array.from({ length: 8 }).map((_, i) => (
                         <div key={i} className="flex flex-col items-center gap-1">
                           <div className="h-12 w-12 rounded-full bg-muted animate-pulse" />
-                          <div className="h-3 w-10 rounded bg-muted animate-pulse" />
+                          <div className="h-3 w-10 rounded-xs bg-muted animate-pulse" />
                         </div>
                       ))}
                     </div>
                   ) : recentUsers.length === 0 ? (
-                    <div className="text-center py-6 text-muted-foreground text-sm">
+                    <div className="text-center py-6 text-muted-foreground text-14">
                       {/* 2026-11-12: Was: No users yet */}
                       {isLearner
                         ? "You can message classmates and tutors from your programs, and our support team."
@@ -851,11 +851,11 @@ export default function MessagesPage() {
                         >
                           <Avatar className="h-12 w-12">
                             <AvatarImage src={user.avatar || undefined} />
-                            <AvatarFallback className="text-sm">
+                            <AvatarFallback className="text-14">
                               {user.name[0]?.toUpperCase()}
                             </AvatarFallback>
                           </Avatar>
-                          <p className="text-xs font-medium truncate w-full text-center">
+                          <p className="text-12 font-medium truncate w-full text-center">
                             {user.name.split(" ")[0]}
                           </p>
                         </button>

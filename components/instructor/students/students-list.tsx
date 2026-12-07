@@ -20,8 +20,8 @@ export function initials(name: string): string {
 export function ProgressBar({ value }: { value: number }) {
   return (
     <span className="flex items-center gap-2">
-      <span className="h-1 w-20 overflow-hidden rounded-full bg-ws-chip" aria-hidden>
-        <span className="block h-full rounded-full bg-ws-muted" style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
+      <span className="h-1 w-20 overflow-hidden rounded-full bg-surface-strong" aria-hidden>
+        <span className="block h-full rounded-full bg-fg-muted" style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
       </span>
       <span className="text-[12px] tabular-nums text-muted-foreground">{`${value}%`}</span>
     </span>
@@ -118,7 +118,7 @@ export function StudentsList({ view, filtered }: { view: FacultyStudentsView; fi
                   {r.bestExam ? (
                     <>
                       {`${r.bestExam.percent}%`}
-                      {r.bestExam.passed && <span className="ml-1.5 text-ws-success">Passed</span>}
+                      {r.bestExam.passed && <span className="ml-1.5 text-success-text">Passed</span>}
                     </>
                   ) : (
                     "—"

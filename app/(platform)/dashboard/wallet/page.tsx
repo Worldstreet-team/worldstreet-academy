@@ -185,11 +185,11 @@ function TxRow({
   // muted clock; failed = debit wash. Mono so the chip colour is the whole glyph.
   const chip =
     tx.status === "failed"
-      ? { icon: AlertCircleIcon, className: "bg-debit-chip text-debit" }
+      ? { icon: AlertCircleIcon, className: "bg-loss-bg-subtle text-loss-text" }
       : !settled
         ? { icon: Clock01Icon, className: "bg-accent text-muted-foreground" }
         : positive
-          ? { icon: ArrowDownLeft01Icon, className: "bg-credit-chip text-credit" }
+          ? { icon: ArrowDownLeft01Icon, className: "bg-gain-bg-subtle text-gain-text" }
           : { icon: ArrowUpRight01Icon, className: "bg-accent text-foreground" }
 
   return (
@@ -210,7 +210,7 @@ function TxRow({
         <span
           className={cn(
             "whitespace-nowrap text-[14px] font-semibold tabular-nums",
-            !settled ? "text-muted-foreground" : positive ? "text-credit" : "text-foreground",
+            !settled ? "text-muted-foreground" : positive ? "text-gain-text" : "text-foreground",
             tx.status === "failed" && "line-through"
           )}
           style={tx.currency === "NGN" ? NAIRA_FONT.sans : undefined}
@@ -482,7 +482,7 @@ export default function WalletPage() {
                     </p>
                   )}
                   {kycError && (
-                    <p role="alert" className="text-[13px] text-debit">
+                    <p role="alert" className="text-[13px] text-loss-text">
                       {kycError}
                     </p>
                   )}

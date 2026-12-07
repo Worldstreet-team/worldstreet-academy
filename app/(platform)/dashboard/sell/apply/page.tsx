@@ -33,7 +33,7 @@ export default async function SellApplyPage() {
           <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em] text-foreground">
             Sell on the marketplace
           </h1>
-          <p className="mx-auto max-w-md text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mx-auto max-w-md text-[15px] leading-[1.625] text-muted-foreground">
             Anyone can apply to sell their own course. Tell us what you&apos;ll teach; we approve creators on their
             details, then review each course before it goes live. Looking for a teaching job with the Academy
             instead? See our <Link href="/careers" className="font-medium text-foreground underline underline-offset-4">careers page</Link>.
@@ -47,7 +47,7 @@ export default async function SellApplyPage() {
             splitNote={sellerSplitNote(MARKETPLACE_SHARE_OWN_LINK, MARKETPLACE_SHARE_ACADEMY)}
           />
         ) : (
-          <p className="rounded-[20px] border border-ws-hairline bg-card p-6 text-center text-[14px] text-muted-foreground dark:border-transparent">
+          <p className="rounded-[20px] border border-line-subtle bg-card p-6 text-center text-[14px] text-muted-foreground dark:border-transparent">
             We couldn&apos;t load your application. Refresh the page to try again.
           </p>
         )}

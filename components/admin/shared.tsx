@@ -34,11 +34,11 @@ export function formatDateTime(iso: string): string {
 type BadgeTone = "success" | "neutral" | "danger" | "admin" | "subtle"
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  success: "bg-ws-success/15 text-ws-success",
-  neutral: "bg-ws-chip text-ws-muted",
-  danger: "bg-ws-danger/15 text-ws-danger",
-  admin: "bg-ws-brand/15 text-ws-gold",
-  subtle: "bg-ws-chip text-ws-subtle",
+  success: "bg-success-bg-subtle text-success-text",
+  neutral: "bg-surface-strong text-fg-muted",
+  danger: "bg-error-bg-subtle text-error-text",
+  admin: "bg-brand-bg-subtle text-brand-text",
+  subtle: "bg-surface-strong text-fg-muted",
 }
 
 const STATUS_TONES: Record<string, BadgeTone> = {
@@ -112,18 +112,18 @@ export function Pagination({
         type="button"
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
-        className="text-xs px-3 py-1.5 rounded-sm border border-ws-hairline text-ws-muted hover:bg-ws-raised hover:text-ws-primary disabled:opacity-40 disabled:pointer-events-none transition-colors"
+        className="text-12 px-3 py-1.5 rounded-sm border border-line-subtle text-fg-muted hover:bg-surface-hover hover:text-fg disabled:opacity-40 disabled:pointer-events-none transition-colors"
       >
         Previous
       </button>
-      <span className="text-xs text-ws-muted">
+      <span className="text-12 text-fg-muted">
         Page {page} of {pageCount}
       </span>
       <button
         type="button"
         disabled={page >= pageCount}
         onClick={() => onPageChange(page + 1)}
-        className="text-xs px-3 py-1.5 rounded-sm border border-ws-hairline text-ws-muted hover:bg-ws-raised hover:text-ws-primary disabled:opacity-40 disabled:pointer-events-none transition-colors"
+        className="text-12 px-3 py-1.5 rounded-sm border border-line-subtle text-fg-muted hover:bg-surface-hover hover:text-fg disabled:opacity-40 disabled:pointer-events-none transition-colors"
       >
         Next
       </button>
@@ -148,10 +148,10 @@ export function FilterChips<T extends string>({
           key={opt.value}
           type="button"
           onClick={() => onChange(opt.value)}
-          className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
+          className={`text-12 px-2.5 py-1 rounded-full border transition-colors ${
             value === opt.value
-              ? "bg-ws-brand text-ws-brand-on border-transparent font-medium"
-              : "border-ws-hairline text-ws-muted hover:bg-ws-raised hover:text-ws-primary"
+              ? "bg-brand-solid text-brand-on-solid border-transparent font-medium"
+              : "border-line-subtle text-fg-muted hover:bg-surface-hover hover:text-fg"
           }`}
         >
           {opt.label}

@@ -59,12 +59,12 @@ export function CohortBanner(props: Props) {
 
 /** The "live" signal: a small static red dot (no pulse — no ambient loops). */
 function LiveDot({ className }: { className?: string }) {
-  return <span aria-hidden className={cn("size-2 shrink-0 rounded-full bg-ws-danger", className)} />
+  return <span aria-hidden className={cn("size-2 shrink-0 rounded-full bg-error-solid", className)} />
 }
 
 function LiveEyebrow() {
   return (
-    <Eyebrow className="inline-flex items-center gap-2 text-ws-primary">
+    <Eyebrow className="inline-flex items-center gap-2 text-fg">
       <LiveDot />
       Live cohort
     </Eyebrow>
@@ -75,14 +75,14 @@ function CohortBar({ cohort }: { cohort: CohortView }) {
   return (
     <Link
       href="/schools"
-      className="group block border-b border-ws-hairline bg-ws-surface transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ws-brand/40"
+      className="group block border-b border-line-subtle bg-surface-elevated transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-solid/40"
     >
       {/* One line at 360px: below md the date shortens, below sm the action
           does too and the second separator drops. The countdown reserves its
           width before it mounts, so the centred line never jumps when the
           time appears. */}
       <span className="mx-auto flex h-9 max-w-7xl items-center justify-center gap-2 overflow-hidden whitespace-nowrap px-4 text-[12px] sm:gap-3 sm:px-6 sm:text-[13px]">
-        <span className="flex items-center gap-2 font-semibold text-ws-primary">
+        <span className="flex items-center gap-2 font-semibold text-fg">
           <LiveDot />
           <span className="md:hidden">
             {cohort.name} starts {cohortDateShort(cohort.startsAt)}
@@ -91,17 +91,17 @@ function CohortBar({ cohort }: { cohort: CohortView }) {
             {cohort.name} starts {cohortDateLabel(cohort.startsAt)}
           </span>
         </span>
-        <CohortCountdown startsAt={cohort.startsAt} variant="compact" prefix="· " className="inline-block min-w-[8.9em] text-ws-muted" />
-        <span aria-hidden className="hidden text-ws-subtle sm:inline">
+        <CohortCountdown startsAt={cohort.startsAt} variant="compact" prefix="· " className="inline-block min-w-[8.9em] text-fg-muted" />
+        <span aria-hidden className="hidden text-fg-muted sm:inline">
           ·
         </span>
-        <span className="inline-flex items-center gap-1 font-semibold text-ws-primary">
+        <span className="inline-flex items-center gap-1 font-semibold text-fg">
           <span className="sm:hidden">Join</span>
           <span className="hidden sm:inline">Choose your school</span>
           <ArrowRightIcon
             size={13}
             aria-hidden
-            className="transition-transform duration-[var(--ws-motion-fast)] ease-[var(--ws-ease)] group-hover:translate-x-0.5 motion-reduce:transition-none"
+            className="transition-transform duration-[var(--ws-duration-fast)] ease-[var(--ease-standard)] group-hover:translate-x-0.5 motion-reduce:transition-none"
           />
         </span>
       </span>
@@ -117,18 +117,18 @@ function CohortBand({ cohort, className }: { cohort: CohortView; className?: str
           <LiveEyebrow />
           <h2
             id="cohort-heading"
-            className="mt-4 text-balance font-display text-[clamp(1.875rem,3.2vw,2.625rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-ws-primary"
+            className="mt-4 text-balance font-display text-[clamp(1.875rem,3.2vw,2.625rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-fg"
           >
             {`${cohort.name} — Starts ${cohortDateLabel(cohort.startsAt)}`}
           </h2>
-          <p className="mt-4 max-w-xl text-pretty text-[16px] leading-relaxed text-ws-muted md:text-[17px]">
+          <p className="mt-4 max-w-xl text-pretty text-[16px] leading-[1.625] text-fg-muted md:text-[17px]">
             Learn live with your tutor, rewatch every class from your dashboard, and choose the plan that fits:{" "}
             {PACKAGE_LABEL.basic}, {PACKAGE_LABEL.standard} or {PACKAGE_LABEL.executive}.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="/programs"
-              className="inline-flex h-12 w-full items-center justify-center rounded-full border border-ws-hairline px-7 text-[15px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 sm:w-auto"
+              className="inline-flex h-12 w-full items-center justify-center rounded-full border border-line-subtle px-7 text-[15px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:border-brand-solid/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 sm:w-auto"
             >
               Explore Programs
             </Link>
@@ -144,7 +144,7 @@ function CohortBand({ cohort, className }: { cohort: CohortView; className?: str
           startsAt={cohort.startsAt}
           variant="blocks"
           className="flex min-h-[78px] w-full gap-2 sm:min-h-[94px] sm:w-auto sm:min-w-[22.25rem] sm:gap-3"
-          blockClassName="min-w-0 flex-1 bg-ws-chip px-2 py-3 sm:min-w-20 sm:flex-none sm:py-4 [&>span:first-child]:text-[28px] sm:[&>span:first-child]:text-[34px] [&>span:last-child]:mt-1 [&>span:last-child]:text-[10px]"
+          blockClassName="min-w-0 flex-1 bg-surface-strong px-2 py-3 sm:min-w-20 sm:flex-none sm:py-4 [&>span:first-child]:text-[28px] sm:[&>span:first-child]:text-[34px] [&>span:last-child]:mt-1 [&>span:last-child]:text-[10px]"
         />
       </CardShell>
     </section>
@@ -161,10 +161,10 @@ function CohortStrip({ cohort, note, className }: { cohort: CohortView; note?: s
     >
       <div className="min-w-0">
         <LiveEyebrow />
-        <p className="mt-2 text-balance font-display text-[19px] font-semibold leading-snug tracking-[-0.01em] text-ws-primary sm:text-[21px]">
+        <p className="mt-2 text-balance font-display text-[19px] font-semibold leading-[1.375] tracking-[-0.01em] text-fg sm:text-[21px]">
           {`${cohort.name} — Starts ${cohortDateLabel(cohort.startsAt)}`}
         </p>
-        {note && <p className="mt-1.5 text-pretty text-[14.5px] leading-relaxed text-ws-muted">{note}</p>}
+        {note && <p className="mt-1.5 text-pretty text-[14.5px] leading-[1.625] text-fg-muted">{note}</p>}
       </div>
       {/* min sizes: the tiles' room, held before they mount. */}
       <CohortCountdown startsAt={cohort.startsAt} variant="blocks" className="flex min-h-12 min-w-[15.5rem] shrink-0" />

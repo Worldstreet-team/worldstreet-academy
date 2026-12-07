@@ -121,7 +121,7 @@ function CircularDial({
       </div>
       <div className="text-center">
         <p className="text-[10px] text-white/60 uppercase tracking-wider">{label}</p>
-        <p className="text-xs text-white font-medium">{value}{label === "Blur" ? "px" : "%"}</p>
+        <p className="text-12 text-white font-medium">{value}{label === "Blur" ? "px" : "%"}</p>
       </div>
     </div>
   )
@@ -224,7 +224,7 @@ export function MediaEditor({ open, onClose, file, type, onSave }: MediaEditorPr
             <img
               src={preview}
               alt="Preview"
-              className="w-full h-full object-contain transition-all duration-[var(--ws-motion-base)]"
+              className="w-full h-full object-contain transition-all duration-[var(--ws-duration-standard)]"
               style={{
                 transform: `rotate(${rotation}deg)`,
                 filter: `blur(${blur}px) brightness(${brightness}%) contrast(${contrast}%)`,
@@ -244,7 +244,7 @@ export function MediaEditor({ open, onClose, file, type, onSave }: MediaEditorPr
           {/* Glassmorphic Top Bar */}
           <div
             className={cn(
-              "absolute top-0 left-0 right-0 flex items-center justify-between px-4 py-4 transition-all duration-[var(--ws-motion-base)]",
+              "absolute top-0 left-0 right-0 flex items-center justify-between px-4 py-4 transition-all duration-[var(--ws-duration-standard)]",
               showControls ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
             )}
             style={{
@@ -284,7 +284,7 @@ export function MediaEditor({ open, onClose, file, type, onSave }: MediaEditorPr
                 }}
               >
                 <CheckIcon  size={18} className="text-white" />
-                <span className="text-white text-sm font-medium">Done</span>
+                <span className="text-white text-14 font-medium">Done</span>
               </button>
             </div>
           </div>
@@ -292,7 +292,7 @@ export function MediaEditor({ open, onClose, file, type, onSave }: MediaEditorPr
           {/* Glassmorphic Bottom Controls */}
           <div
             className={cn(
-              "absolute bottom-0 left-0 right-0 transition-all duration-[var(--ws-motion-base)]",
+              "absolute bottom-0 left-0 right-0 transition-all duration-[var(--ws-duration-standard)]",
               showControls ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
             )}
             onClick={(e) => e.stopPropagation()}

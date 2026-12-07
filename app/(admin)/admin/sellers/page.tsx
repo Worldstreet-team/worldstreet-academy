@@ -103,7 +103,7 @@ export default function AdminSellersPage() {
             ]}
           />
 
-          {actionError && <p className="text-xs text-ws-danger">{actionError}</p>}
+          {actionError && <p className="text-12 text-error-text">{actionError}</p>}
 
           {isLoading ? (
             <div className="space-y-2">
@@ -125,49 +125,49 @@ export default function AdminSellersPage() {
                 {data.applications.map((a) => {
                   const open = openId === a.id
                   return (
-                    <li key={a.id} className="rounded-lg border border-ws-hairline bg-ws-surface">
+                    <li key={a.id} className="rounded-lg border border-line-subtle bg-surface-elevated">
                       <button
                         type="button"
                         onClick={() => setOpenId(open ? null : a.id)}
                         aria-expanded={open}
-                        className="flex w-full items-center gap-3 px-3 py-3 text-left transition-colors hover:bg-ws-raised"
+                        className="flex w-full items-center gap-3 px-3 py-3 text-left transition-colors hover:bg-surface-hover"
                       >
                         <Avatar className="h-9 w-9 shrink-0">
                           {a.avatarUrl && <AvatarImage src={a.avatarUrl} />}
-                          <AvatarFallback className="text-xs">{a.fullName.slice(0, 2).toUpperCase()}</AvatarFallback>
+                          <AvatarFallback className="text-12">{a.fullName.slice(0, 2).toUpperCase()}</AvatarFallback>
                         </Avatar>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
-                            <span className="truncate text-sm font-medium text-ws-primary">{a.fullName}</span>
+                            <span className="truncate text-14 font-medium text-fg">{a.fullName}</span>
                             <StatusBadge status={a.status} />
                           </div>
-                          <p className="truncate text-xs text-ws-muted">
+                          <p className="truncate text-12 text-fg-muted">
                             {a.topic}
                             {a.school ? ` · ${SCHOOL_BY_SLUG[a.school].short}` : ""} · {a.email}
                           </p>
                         </div>
-                        <span className="hidden shrink-0 text-[11px] tabular-nums text-ws-subtle sm:block">
+                        <span className="hidden shrink-0 text-[11px] tabular-nums text-fg-muted sm:block">
                           {formatDateTime(a.createdAt)}
                         </span>
                       </button>
 
                       {open && (
-                        <div className="space-y-4 border-t border-ws-hairline px-4 py-4 text-sm">
+                        <div className="space-y-4 border-t border-line-subtle px-4 py-4 text-14">
                           <dl className="grid gap-4 md:grid-cols-2">
                             <div>
-                              <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ws-subtle">Account</dt>
-                              <dd className="mt-1 text-ws-primary">
+                              <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-muted">Account</dt>
+                              <dd className="mt-1 text-fg">
                                 {a.accountName} · {a.email}
                               </dd>
                             </div>
                             <div>
-                              <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ws-subtle">Sample</dt>
+                              <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-muted">Sample</dt>
                               <dd className="mt-1">
                                 <a
                                   href={a.sampleUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex max-w-full items-center gap-1 text-ws-primary underline underline-offset-4"
+                                  className="inline-flex max-w-full items-center gap-1 text-fg underline underline-offset-4"
                                 >
                                   <span className="truncate">{a.sampleUrl}</span>
                                   <ExternalLinkIcon size={12} className="shrink-0" aria-hidden />
@@ -175,26 +175,26 @@ export default function AdminSellersPage() {
                               </dd>
                             </div>
                             <div className="md:col-span-2">
-                              <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ws-subtle">Experience</dt>
-                              <dd className="mt-1 whitespace-pre-line text-ws-muted">{a.experience}</dd>
+                              <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-muted">Experience</dt>
+                              <dd className="mt-1 whitespace-pre-line text-fg-muted">{a.experience}</dd>
                             </div>
                             <div className="md:col-span-2">
-                              <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ws-subtle">
+                              <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                 Why learners should buy
                               </dt>
-                              <dd className="mt-1 whitespace-pre-line text-ws-muted">{a.pitch}</dd>
+                              <dd className="mt-1 whitespace-pre-line text-fg-muted">{a.pitch}</dd>
                             </div>
                             {a.reason && (
                               <div className="md:col-span-2">
-                                <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ws-subtle">
+                                <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-muted">
                                   Reason given
                                 </dt>
-                                <dd className="mt-1 text-ws-muted">{a.reason}</dd>
+                                <dd className="mt-1 text-fg-muted">{a.reason}</dd>
                               </div>
                             )}
                           </dl>
                           {a.status === "submitted" && (
-                            <div className="flex flex-wrap justify-end gap-2 border-t border-ws-hairline pt-4">
+                            <div className="flex flex-wrap justify-end gap-2 border-t border-line-subtle pt-4">
                               <Button
                                 variant="outline"
                                 size="sm"

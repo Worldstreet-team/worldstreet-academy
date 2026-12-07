@@ -27,9 +27,9 @@ export function ProgramRow({ course, href }: { course: BrowseCourse; href?: stri
     <li>
       <Link
         href={href ?? `/programs/${course.slug}`}
-        className="group grid h-full gap-5 rounded-[20px] border border-ws-hairline bg-ws-surface p-5 transition-colors duration-[var(--ws-motion-base)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 dark:border-transparent sm:grid-cols-[9rem_1fr] sm:p-6"
+        className="group grid h-full gap-5 rounded-[20px] border border-line-subtle bg-surface-elevated p-5 transition-colors duration-[var(--ws-duration-standard)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 dark:border-transparent sm:grid-cols-[9rem_1fr] sm:p-6"
       >
-        <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-md bg-ws-sunken sm:aspect-[4/3]">
+        <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-md bg-surface-default sm:aspect-[4/3]">
           {course.thumbnailUrl ? (
             <Image
               src={course.thumbnailUrl}
@@ -40,7 +40,7 @@ export function ProgramRow({ course, href }: { course: BrowseCourse; href?: stri
             />
           ) : (
             // No art yet: the school's icon in a gold wash, never an empty box.
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ws-brand/10 text-ws-gold">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-bg-subtle text-brand-text">
               <SchoolIcon
                 name={course.school ? SCHOOL_BY_SLUG[course.school].icon : "graduation-cap"}
                 size={20}
@@ -57,26 +57,26 @@ export function ProgramRow({ course, href }: { course: BrowseCourse; href?: stri
               {course.level}
             </span>
             {comingSoon && (
-              <span className="rounded-full bg-ws-chip px-2 py-0.5 text-[11px] font-medium text-ws-muted">
+              <span className="rounded-full bg-surface-strong px-2 py-0.5 text-[11px] font-medium text-fg-muted">
                 Coming soon
               </span>
             )}
           </div>
-          <h3 className="mt-3 font-display text-xl font-semibold tracking-[-0.01em] text-ws-primary">
+          <h3 className="mt-3 font-display text-20 font-semibold tracking-[-0.01em] text-fg">
             {course.title}
           </h3>
-          <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-ws-muted">
+          <p className="mt-2 line-clamp-3 text-[14px] leading-[1.625] text-fg-muted">
             {course.shortDescription ?? course.description}
           </p>
           <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
-            <span className="inline-flex flex-wrap items-baseline gap-x-2 text-[14px] font-semibold tabular-nums text-ws-primary">
+            <span className="inline-flex flex-wrap items-baseline gap-x-2 text-[14px] font-semibold tabular-nums text-fg">
               {programPriceLabel(course)}
               <PackageDiscount
                 pkg={{ price: course.price ?? 0, listPrice: course.listPrice }}
                 className="text-[13px] font-normal"
               />
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ws-muted transition-colors duration-[var(--ws-motion-fast)] group-hover:text-ws-primary">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-fg-muted transition-colors duration-[var(--ws-duration-fast)] group-hover:text-fg">
               {href ? "Choose program" : "View program"}
               <ArrowRightIcon
                 size={14}

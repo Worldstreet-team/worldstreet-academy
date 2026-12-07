@@ -7,10 +7,10 @@
 /** Expo-out: fast launch, long settle. Entrances, reveals, hero moments. */
 export const EASE_INERTIA = [0.16, 1, 0.3, 1] as const
 
-/** `--ws-ease-rise` — card/list reveals, 500–700ms. */
+/** `--ease-standard` — card/list reveals, 500–700ms. */
 export const EASE_LUX = [0.22, 1, 0.36, 1] as const
 
-/** `--ws-ease` — micro/hover/chromatic, 160–200ms. */
+/** `--ease-standard` — micro/hover/chromatic, 160–200ms. */
 export const EASE_STANDARD = [0.2, 0, 0, 1] as const
 
 /** Outgoing hero slides only. */

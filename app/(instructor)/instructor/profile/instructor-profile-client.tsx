@@ -92,11 +92,11 @@ export function InstructorProfileClient({
               onClick={() => avatarInputRef.current?.click()}
               disabled={isUploading}
             >
-              <Avatar className="h-24 w-24 ring-4 ring-ws-track">
+              <Avatar className="h-24 w-24 ring-4 ring-surface-strong">
                 {avatarPreview && (
                   <AvatarImage src={avatarPreview} alt={fullName} />
                 )}
-                <AvatarFallback className="text-2xl bg-primary/10 text-primary">
+                <AvatarFallback className="text-24 bg-primary/10 text-primary">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -148,15 +148,15 @@ export function InstructorProfileClient({
               />
             </button>
             <div className="space-y-1">
-              <h2 className="text-xl font-bold">{fullName}</h2>
-              <p className="break-all text-sm text-muted-foreground">{user?.email}</p>
-              <p className="text-xs text-muted-foreground">
+              <h2 className="text-20 font-semibold">{fullName}</h2>
+              <p className="break-all text-14 text-muted-foreground">{user?.email}</p>
+              <p className="text-12 text-muted-foreground">
                 Instructor · Since {memberSince}
               </p>
             </div>
           </div>
 
-          <div className="h-px bg-ws-track" />
+          <div className="h-px bg-surface-strong" />
 
           {/* Editable fields */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -183,7 +183,7 @@ export function InstructorProfileClient({
               {isPending ? "Saving…" : "Save Profile"}
             </Button>
             {saved && (
-              <p className="text-xs text-ws-success flex items-center gap-1">
+              <p className="text-12 text-success-text flex items-center gap-1">
                 <CheckIcon  size={14} />
                 Profile updated
               </p>
@@ -197,17 +197,17 @@ export function InstructorProfileClient({
       {/* ── Signature card ────────────────────────────────────── */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm">Certificate Signature</CardTitle>
+          <CardTitle className="text-14">Certificate Signature</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-14 text-muted-foreground">
             Draw or upload your signature. It will appear on student
             certificates when they complete your courses.
           </p>
 
           {signatureUrl && !showSignatureCanvas ? (
             <div className="flex items-center gap-4">
-              <div className="w-56 h-24 rounded-lg border border-ws-hairline bg-ws-sunken flex items-center justify-center overflow-hidden">
+              <div className="w-56 h-24 rounded-lg border border-line-subtle bg-surface-default flex items-center justify-center overflow-hidden">
                 <img
                   src={signatureUrl}
                   alt="Your signature"
@@ -215,13 +215,13 @@ export function InstructorProfileClient({
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <p className="text-xs text-ws-success flex items-center gap-1">
+                <p className="text-12 text-success-text flex items-center gap-1">
                   <CheckIcon  size={14} />
                   Signature saved
                 </p>
                 <button
                   onClick={() => setShowSignatureCanvas(true)}
-                  className="text-xs text-muted-foreground hover:text-primary underline underline-offset-2 transition-colors"
+                  className="text-12 text-muted-foreground hover:text-primary underline underline-offset-2 transition-colors"
                 >
                   Change signature
                 </button>

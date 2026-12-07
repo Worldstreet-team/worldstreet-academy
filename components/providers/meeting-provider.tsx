@@ -80,8 +80,8 @@ function PipTimer({ startTime }: { startTime: Date | null }) {
   const h = Math.floor(elapsed / 3600)
   const m = Math.floor((elapsed % 3600) / 60)
   const s = elapsed % 60
-  if (h > 0) return <span className="text-xs text-muted-foreground tabular-nums">{h}:{String(m).padStart(2, "0")}:{String(s).padStart(2, "0")}</span>
-  return <span className="text-xs text-muted-foreground tabular-nums">{m}:{String(s).padStart(2, "0")}</span>
+  if (h > 0) return <span className="text-12 text-muted-foreground tabular-nums">{h}:{String(m).padStart(2, "0")}:{String(s).padStart(2, "0")}</span>
+  return <span className="text-12 text-muted-foreground tabular-nums">{m}:{String(s).padStart(2, "0")}</span>
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -190,20 +190,20 @@ export function MeetingProvider({ children }: { children: ReactNode }) {
       {/* Floating PIP bar — shown when minimized */}
       {activeMeetingInfo && isMinimized && (
         <div
-          className="fixed bottom-24 right-4 z-90 cursor-pointer animate-in slide-in-from-bottom-4 fade-in duration-[var(--ws-motion-base)]"
+          className="fixed bottom-24 right-4 z-90 cursor-pointer animate-in slide-in-from-bottom-4 fade-in duration-[var(--ws-duration-standard)]"
           onClick={handlePipClick}
         >
-          <div className="flex items-center gap-3 px-4 py-3 rounded-lg shadow-2xl border border-ws-hairline bg-background">
-            <div className="w-10 h-10 rounded-lg bg-ws-success/15 flex items-center justify-center shrink-0">
-              <VideoIcon  size={18} className="text-ws-success" />
+          <div className="flex items-center gap-3 px-4 py-3 rounded-lg shadow-modal border border-line-subtle bg-background">
+            <div className="w-10 h-10 rounded-lg bg-success-bg-subtle flex items-center justify-center shrink-0">
+              <VideoIcon  size={18} className="text-success-text" />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-sm font-medium text-foreground truncate max-w-35">
+              <span className="text-14 font-medium text-foreground truncate max-w-35">
                 {activeMeetingInfo.title}
               </span>
               <div className="flex items-center gap-1.5">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-ws-success" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-success-solid" />
                 </span>
                 <PipTimer startTime={activeMeetingInfo.startTime} />
               </div>
@@ -214,18 +214,18 @@ export function MeetingProvider({ children }: { children: ReactNode }) {
                 className={cn(
                   "w-9 h-9 rounded-full flex items-center justify-center transition-colors",
                   pipMuted
-                    ? "bg-ws-danger/15 hover:bg-ws-danger/25"
+                    ? "bg-error-bg-subtle hover:bg-error-solid/25"
                     : "bg-muted hover:bg-muted/80",
                 )}
               >
                 <RenderIcon icon={pipMuted ? MicOffIcon : MicIcon}
                   
                   size={16}
-                  className={pipMuted ? "text-ws-danger" : "text-foreground"} />
+                  className={pipMuted ? "text-error-text" : "text-foreground"} />
               </button>
               <button
                 onClick={handlePipEnd}
-                className="w-9 h-9 rounded-full bg-ws-danger/85 hover:bg-ws-danger flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-error-solid/85 hover:bg-error-solid flex items-center justify-center transition-colors"
               >
                 <PhoneOffIcon  size={16} className="text-white" />
               </button>

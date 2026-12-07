@@ -60,7 +60,7 @@ export function TileEmpty({
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-[14px] font-medium">{title}</span>
-        <span className="text-[12.5px] leading-snug text-muted-foreground">{description}</span>
+        <span className="text-[12.5px] leading-[1.375] text-muted-foreground">{description}</span>
       </span>
       {link && (
         <Link

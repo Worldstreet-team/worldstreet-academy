@@ -28,7 +28,7 @@ export default async function CertificatesPage() {
             action={
               <Link
                 href="/certification"
-                className="inline-flex min-h-11 items-center gap-1 text-[13px] font-medium text-ws-muted hover:text-ws-primary"
+                className="inline-flex min-h-11 items-center gap-1 text-[13px] font-medium text-fg-muted hover:text-fg"
               >
                 How certification works
                 <ArrowRightIcon size={14} />
@@ -61,14 +61,14 @@ export default async function CertificatesPage() {
                   <Link
                     key={cert.id}
                     href={`/dashboard/courses/${cert.courseId}/certificate`}
-                    className="group flex h-full flex-col rounded-card border border-border bg-card p-5 transition-colors duration-[var(--ws-motion-fast)] hover:bg-accent/40 dark:border-transparent"
+                    className="group flex h-full flex-col rounded-card border border-border bg-card p-5 transition-colors duration-[var(--ws-duration-fast)] hover:bg-accent/40 dark:border-transparent"
                   >
                     <SealRosette className="h-10 w-10" />
 
-                    <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.1em] text-ws-subtle">
+                    <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.1em] text-fg-muted">
                       {CERT_TIER_LABEL[cert.tier]}
                     </p>
-                    <h3 className="mt-1.5 line-clamp-2 font-display text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ws-primary">
+                    <h3 className="mt-1.5 line-clamp-2 font-display text-[17px] font-semibold leading-[1.375] tracking-[-0.01em] text-fg">
                       {cert.courseTitle}
                     </h3>
 
@@ -81,17 +81,17 @@ export default async function CertificatesPage() {
                           {cert.instructorName.split(" ").map((n) => n[0]).join("")}
                         </AvatarFallback>
                       </Avatar>
-                      <span className="truncate text-[13px] text-ws-muted">
+                      <span className="truncate text-[13px] text-fg-muted">
                         {cert.instructorName}
                       </span>
                     </div>
 
                     {cert.next && (
                       <div className="mb-5">
-                        <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-ws-subtle">
+                        <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-fg-muted">
                           {`Next · ${CERT_TIER_LABEL[cert.next.tier]}`}
                         </p>
-                        <ul className="mt-1.5 space-y-1 text-[13px] tabular-nums text-ws-muted">
+                        <ul className="mt-1.5 space-y-1 text-[13px] tabular-nums text-fg-muted">
                           {cert.next.needs.map((need) => (
                             <li key={need}>{need}</li>
                           ))}
@@ -100,10 +100,10 @@ export default async function CertificatesPage() {
                     )}
 
                     <div className="mt-auto flex items-center justify-between border-t border-border/60 pt-3">
-                      <span className="text-[13px] tabular-nums text-ws-muted">
+                      <span className="text-[13px] tabular-nums text-fg-muted">
                         Completed {completedDate}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] group-hover:text-ws-primary">
+                      <span className="inline-flex items-center gap-1 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] group-hover:text-fg">
                         View
                         <ChevronRightIcon  size={14} />
                       </span>

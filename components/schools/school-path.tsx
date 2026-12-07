@@ -65,20 +65,20 @@ export function SchoolPath({ programs, schoolSlug }: { programs: SchoolProgram[]
           return (
             <li key={step.key} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-5 lg:block">
               <div className="flex flex-col items-center lg:flex-row">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ws-raised font-display text-[15px] font-semibold tabular-nums text-ws-primary">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-hover font-display text-[15px] font-semibold tabular-nums text-fg">
                   <span className="sr-only">{byLevels ? "Step " : "Stage "}</span>
                   {i + 1}
                 </span>
                 {!last && (
-                  <span aria-hidden className="my-2 w-px flex-1 bg-ws-hairline lg:mx-0 lg:my-0 lg:-mr-6 lg:ml-4 lg:h-px lg:w-auto" />
+                  <span aria-hidden className="my-2 w-px flex-1 bg-line-subtle lg:mx-0 lg:my-0 lg:-mr-6 lg:ml-4 lg:h-px lg:w-auto" />
                 )}
               </div>
 
               <div className={cn("min-w-0 pt-1.5 lg:pr-6 lg:pt-6", !last && "pb-10 lg:pb-0")}>
-                <h3 className="font-display text-[20px] font-semibold tracking-[-0.01em] text-ws-primary">
+                <h3 className="font-display text-[20px] font-semibold tracking-[-0.01em] text-fg">
                   {step.title}
                 </h3>
-                {step.body && <p className="mt-2 text-pretty text-[14px] leading-relaxed text-ws-muted">{step.body}</p>}
+                {step.body && <p className="mt-2 text-pretty text-[14px] leading-[1.625] text-fg-muted">{step.body}</p>}
                 {step.items.length > 0 && (
                   <ul className="mt-4 space-y-2.5">
                     {step.items.map(({ program, facts }) => {
@@ -87,20 +87,20 @@ export function SchoolPath({ programs, schoolSlug }: { programs: SchoolProgram[]
                         <li key={program.id}>
                           <Link
                             href={`/programs/${program.slug}`}
-                            className="group flex items-center gap-4 rounded-[14px] border border-ws-hairline bg-ws-surface px-4 py-3.5 transition-colors duration-[var(--ws-motion-base)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 dark:border-transparent"
+                            className="group flex items-center gap-4 rounded-[14px] border border-line-subtle bg-surface-elevated px-4 py-3.5 transition-colors duration-[var(--ws-duration-standard)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 dark:border-transparent"
                           >
                             <span className="min-w-0 flex-1">
-                              <span className="line-clamp-2 block text-[15px] font-semibold leading-snug text-ws-primary">
+                              <span className="line-clamp-2 block text-[15px] font-semibold leading-[1.375] text-fg">
                                 {program.title}
                               </span>
-                              <span className="mt-0.5 block truncate text-[13px] tabular-nums text-ws-muted">
+                              <span className="mt-0.5 block truncate text-[13px] tabular-nums text-fg-muted">
                                 {[programPriceLabel(program), ...size].join(" · ")}
                               </span>
                             </span>
                             <ArrowRightIcon
                               size={16}
                               aria-hidden
-                              className="shrink-0 text-ws-muted transition-transform duration-[var(--ws-motion-base)] group-hover:translate-x-0.5 group-hover:text-ws-primary motion-reduce:transition-none"
+                              className="shrink-0 text-fg-muted transition-transform duration-[var(--ws-duration-standard)] group-hover:translate-x-0.5 group-hover:text-fg motion-reduce:transition-none"
                             />
                           </Link>
                         </li>
@@ -115,8 +115,8 @@ export function SchoolPath({ programs, schoolSlug }: { programs: SchoolProgram[]
       </ol>
 
       {example && (
-        <p className="mt-10 text-pretty text-[14px] leading-relaxed text-ws-muted">
-          <span className="font-semibold text-ws-primary">For example: </span>
+        <p className="mt-10 text-pretty text-[14px] leading-[1.625] text-fg-muted">
+          <span className="font-semibold text-fg">For example: </span>
           {example.join(" → ")}
         </p>
       )}

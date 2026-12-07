@@ -16,14 +16,14 @@ import { cn } from "@/lib/utils"
  */
 export function SectionLabel({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <p className={cn("text-[12px] font-semibold uppercase tracking-[0.08em] text-ws-muted", className)}>
+    <p className={cn("text-[12px] font-semibold uppercase tracking-[0.08em] text-fg-muted", className)}>
       {children}
     </p>
   )
 }
 
 export const SECTION_TITLE =
-  "font-display text-[clamp(1.875rem,3.2vw,2.625rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-ws-primary"
+  "font-display text-[clamp(1.875rem,3.2vw,2.625rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-fg"
 
 export function SectionTitle({
   id,

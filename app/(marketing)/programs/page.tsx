@@ -74,28 +74,28 @@ export default async function ProgramsPage({
     <div className="mx-auto max-w-7xl px-6 pb-24 pt-10 md:pb-32 md:pt-16">
       <header className="max-w-3xl">
         <h1
-          className="font-display font-semibold leading-[1.05] tracking-[-0.02em] text-ws-primary"
+          className="font-display font-semibold leading-[1.05] tracking-[-0.02em] text-fg"
           style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
         >
           All programs
         </h1>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ws-muted md:text-[17px]">
+        <p className="mt-4 max-w-2xl text-[15px] leading-[1.625] text-fg-muted md:text-[17px]">
           Browse every program across the {SCHOOLS.length} schools of {BRAND.name}.
         </p>
         {query ? (
           courses.length > 0 && (
             <p className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[13px]">
-              <span className="tabular-nums text-ws-muted">
+              <span className="tabular-nums text-fg-muted">
                 {courses.length === 1 ? "1 result" : `${courses.length} results`} for{" "}
-                <span className="font-medium text-ws-primary">“{query}”</span>
+                <span className="font-medium text-fg">“{query}”</span>
               </span>
-              <Link href="/programs" className="font-semibold text-ws-primary underline-offset-4 hover:underline">
+              <Link href="/programs" className="font-semibold text-fg underline-offset-4 hover:underline">
                 Clear search
               </Link>
             </p>
           )
         ) : (
-          <p className="mt-3 text-[13px] tabular-nums text-ws-subtle">
+          <p className="mt-3 text-[13px] tabular-nums text-fg-muted">
             {courses.length === 1 ? "1 program" : `${courses.length} programs`}
           </p>
         )}
@@ -104,7 +104,7 @@ export default async function ProgramsPage({
       {groups.map(({ school, courses: programs }) => (
         <section
           key={school.slug}
-          className="rise mt-14 grid gap-5 border-t border-ws-hairline pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+          className="rise mt-14 grid gap-5 border-t border-line-subtle pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
           aria-labelledby={`school-${school.slug}`}
         >
           <SchoolPanel school={school} count={totals[school.slug]} matched={query ? programs.length : null} />
@@ -119,8 +119,8 @@ export default async function ProgramsPage({
       ))}
 
       {unassigned.length > 0 && (
-        <section className="mt-16 border-t border-ws-hairline pt-10" aria-labelledby="school-more">
-          <h2 id="school-more" className="font-display text-2xl font-semibold tracking-[-0.015em] text-ws-primary">
+        <section className="mt-16 border-t border-line-subtle pt-10" aria-labelledby="school-more">
+          <h2 id="school-more" className="font-display text-24 font-semibold tracking-[-0.015em] text-fg">
             More programs
           </h2>
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -134,17 +134,17 @@ export default async function ProgramsPage({
       )}
 
       {query && courses.length === 0 && catalogue.length > 0 && (
-        <div className="mt-16 rounded-lg border border-dashed border-ws-hairline p-10 text-center">
-          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-ws-surface text-ws-muted">
+        <div className="mt-16 rounded-lg border border-dashed border-line-subtle p-10 text-center">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-surface-elevated text-fg-muted">
             <SearchIcon size={20} aria-hidden />
           </span>
-          <p className="mt-4 font-display text-lg font-semibold text-ws-primary">No programs match “{query}”</p>
-          <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ws-muted">
+          <p className="mt-4 font-display text-16 font-semibold text-fg">No programs match “{query}”</p>
+          <p className="mx-auto mt-2 max-w-md text-[14px] leading-[1.625] text-fg-muted">
             {FACULTY_PUBLIC ? <>Try a program, a school or an instructor&rsquo;s name.</> : "Try a program or a school."}
           </p>
           <Link
             href="/programs"
-            className="mt-6 inline-flex h-11 items-center justify-center rounded-full border border-ws-hairline px-6 text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-surface"
+            className="mt-6 inline-flex h-11 items-center justify-center rounded-full border border-line-subtle px-6 text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-elevated"
           >
             Clear search
           </Link>
@@ -152,14 +152,14 @@ export default async function ProgramsPage({
       )}
 
       {catalogue.length === 0 && (
-        <div className="mt-16 rounded-lg border border-dashed border-ws-hairline p-10 text-center">
-          <p className="font-display text-lg font-semibold text-ws-primary">Programs coming soon</p>
-          <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ws-muted">
+        <div className="mt-16 rounded-lg border border-dashed border-line-subtle p-10 text-center">
+          <p className="font-display text-16 font-semibold text-fg">Programs coming soon</p>
+          <p className="mx-auto mt-2 max-w-md text-[14px] leading-[1.625] text-fg-muted">
             The first programs are being prepared. Explore the schools in the meantime.
           </p>
           <Link
             href="/schools"
-            className="mt-6 inline-flex h-11 items-center justify-center rounded-full border border-ws-hairline px-6 text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 hover:text-ws-gold"
+            className="mt-6 inline-flex h-11 items-center justify-center rounded-full border border-line-subtle px-6 text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:border-brand-solid/40 hover:text-brand-text"
           >
             Explore the schools
           </Link>
@@ -181,29 +181,29 @@ function SchoolPanel({ school, count, matched }: { school: School; count: number
   // much of it the results show.
   const programs = count === 1 ? "1 program" : `${count} programs`
   return (
-    <div className="flex flex-col overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface dark:border-transparent lg:sticky lg:top-24 lg:self-start">
-      <div className="relative aspect-[16/10] overflow-hidden bg-ws-sunken">
+    <div className="flex flex-col overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated dark:border-transparent lg:sticky lg:top-24 lg:self-start">
+      <div className="relative aspect-[16/10] overflow-hidden bg-surface-default">
         {cover ? (
           <Image src={cover} alt="" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover" />
         ) : (
-          <span className="flex h-full items-center justify-center text-ws-muted">
+          <span className="flex h-full items-center justify-center text-fg-muted">
             <SchoolIcon name={school.icon} size={44} />
           </span>
         )}
       </div>
       <div className="flex flex-col p-6">
-        <h2 id={`school-${school.slug}`} className="font-display text-2xl font-semibold tracking-[-0.015em] text-ws-primary">
+        <h2 id={`school-${school.slug}`} className="font-display text-24 font-semibold tracking-[-0.015em] text-fg">
           {school.name}
         </h2>
-        <p className="mt-2 text-[14px] leading-relaxed text-ws-muted">{school.tagline ?? school.blurb}</p>
-        <p className="mt-3 text-[13px] tabular-nums text-ws-subtle">
+        <p className="mt-2 text-[14px] leading-[1.625] text-fg-muted">{school.tagline ?? school.blurb}</p>
+        <p className="mt-3 text-[13px] tabular-nums text-fg-muted">
           {matched !== null && matched !== count ? `${matched} of ${programs}` : programs}
         </p>
         {/* One way on: the school page is where a learner starts (plan D15). */}
         <div className="mt-5 text-[13px] font-semibold">
           <Link
             href={`/schools/${school.slug}`}
-            className="inline-flex items-center gap-1 text-ws-primary hover:underline"
+            className="inline-flex items-center gap-1 text-fg hover:underline"
           >
             Explore this school
             <ArrowRightIcon size={14} aria-hidden />

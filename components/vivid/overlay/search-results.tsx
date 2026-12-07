@@ -15,7 +15,7 @@ export function SearchResultsList({ data }: { data: unknown }) {
         <div className="p-4 rounded-lg bg-accent/20 mb-4">
           <SearchIcon  size={28} className="text-muted-foreground/50" />
         </div>
-        <p className="text-muted-foreground text-sm">No results found.</p>
+        <p className="text-muted-foreground text-14">No results found.</p>
       </div>
     )
   }
@@ -29,8 +29,8 @@ export function SearchResultsList({ data }: { data: unknown }) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.03 }}
-          className="flex items-center gap-3 p-3 rounded-lg bg-card/50 border border-ws-hairline
-                     hover:border-foreground/10 hover:bg-card/70 transition-all duration-[var(--ws-motion-base)]"
+          className="flex items-center gap-3 p-3 rounded-lg bg-card/50 border border-line-subtle
+                     hover:border-foreground/10 hover:bg-card/70 transition-all duration-[var(--ws-duration-standard)]"
         >
           <div className="relative w-10 h-10 rounded-full bg-accent/20 overflow-hidden shrink-0 ring-1 ring-border/20">
             {user.avatar || user.avatarUrl ? (
@@ -42,7 +42,7 @@ export function SearchResultsList({ data }: { data: unknown }) {
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-foreground truncate">
+            <p className="text-14 font-medium text-foreground truncate">
               {user.name || `${user.firstName || ""} ${user.lastName || ""}`.trim() || "User"}
             </p>
             {(user.email || user.role) && (

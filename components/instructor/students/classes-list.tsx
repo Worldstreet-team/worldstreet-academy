@@ -27,7 +27,7 @@ export function ClassesList({
               <span className="inline-flex items-center gap-1">
                 {attended.has(c.id) ? (
                   <>
-                    <CheckIcon size={14} aria-hidden className="text-ws-success" />
+                    <CheckIcon size={14} aria-hidden className="text-success-text" />
                     Attended
                   </>
                 ) : (

@@ -124,7 +124,7 @@ export default async function PaymentsPage() {
             </Rise>
           )}
 
-          <p className="text-center text-[13px] leading-relaxed text-muted-foreground">
+          <p className="text-center text-[13px] leading-[1.625] text-muted-foreground">
             A question about a payment? Write to{" "}
             <a href={`mailto:${BRAND.supportEmail}`} className="font-medium text-foreground underline underline-offset-4">
               {BRAND.supportEmail}
@@ -160,15 +160,15 @@ function PaymentRow({ payment: p }: { payment: MyPayment }) {
         <span className="truncate text-[12.5px] text-muted-foreground">
           {[p.plan, METHOD(p.method), day(p.at)].filter(Boolean).join(" · ")}
         </span>
-        {detail && <span className="text-[12.5px] leading-snug text-muted-foreground">{detail}</span>}
+        {detail && <span className="text-[12.5px] leading-[1.375] text-muted-foreground">{detail}</span>}
       </span>
       <span className="flex shrink-0 flex-col items-end gap-1.5">
         <span className="text-[14px] font-semibold tabular-nums">{formatMinor(p.amountMinor)}</span>
         <span
           className={cn(
             "rounded-full px-2 py-0.5 text-[11.5px] font-semibold",
-            status.tone === "credit" && "bg-credit-chip text-credit",
-            status.tone === "debit" && "bg-debit-chip text-debit",
+            status.tone === "credit" && "bg-gain-bg-subtle text-gain-text",
+            status.tone === "debit" && "bg-loss-bg-subtle text-loss-text",
             status.tone === "neutral" && "bg-muted text-muted-foreground"
           )}
         >

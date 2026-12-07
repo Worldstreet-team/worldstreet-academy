@@ -38,14 +38,14 @@ export function PackageDiscount({
   if (!discount) return null
   return (
     <span className={cn("inline-flex flex-wrap items-center gap-x-2 gap-y-1", className)}>
-      <s className="tabular-nums text-ws-muted decoration-1">
+      <s className="tabular-nums text-fg-muted decoration-1">
         <span className="sr-only">Original price </span>
         {packagePriceLabel(discount.listPrice)}
       </s>
       {discount.percent >= 1 && (
         <span
           className={cn(
-            "inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-ws-chip px-2 py-0.5 text-[11px] font-semibold leading-tight tabular-nums text-ws-primary",
+            "inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-surface-strong px-2 py-0.5 text-[11px] font-semibold leading-[1.25] tabular-nums text-fg",
             chipClassName
           )}
         >
@@ -78,7 +78,7 @@ export function OfferEnds({ pkg, endsAt, className }: { pkg: Priced; endsAt: str
       startsAt={endsAt}
       variant="compact"
       prefix="Offer ends in "
-      className={cn("text-[13px] font-medium text-ws-muted", className)}
+      className={cn("text-[13px] font-medium text-fg-muted", className)}
     />
   )
 }
@@ -87,10 +87,10 @@ export function OfferEnds({ pkg, endsAt, className }: { pkg: Priced; endsAt: str
 export function PackageDuration({ duration, className }: { duration: string | null; className?: string }) {
   if (!duration) return null
   return (
-    <p className={cn("flex items-center gap-1.5 text-[13.5px] text-ws-muted", className)}>
+    <p className={cn("flex items-center gap-1.5 text-[13.5px] text-fg-muted", className)}>
       <CalendarRangeIcon size={14} className="shrink-0" aria-hidden />
       <span>Duration</span>
-      <span className="font-medium text-ws-primary">{duration}</span>
+      <span className="font-medium text-fg">{duration}</span>
     </p>
   )
 }

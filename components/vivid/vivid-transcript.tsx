@@ -162,7 +162,7 @@ function parseMarkdownTokens(text: string): StyledToken[] {
 /** CSS classes for inline styles */
 function inlineStyleClasses(styles: InlineStyle[]): string {
   const cls: string[] = []
-  if (styles.includes("bold")) cls.push("font-bold")
+  if (styles.includes("bold")) cls.push("font-semibold")
   if (styles.includes("italic")) cls.push("italic")
   if (styles.includes("underline")) cls.push("underline underline-offset-2")
   if (styles.includes("strikethrough")) cls.push("line-through")
@@ -173,9 +173,9 @@ function inlineStyleClasses(styles: InlineStyle[]): string {
 /** Header size classes */
 function headerClasses(level?: number): string {
   switch (level) {
-    case 1: return "text-2xl font-bold"
-    case 2: return "text-xl font-bold"
-    case 3: return "text-lg font-semibold"
+    case 1: return "text-24 font-semibold"
+    case 2: return "text-20 font-semibold"
+    case 3: return "text-16 font-semibold"
     default: return "font-semibold"
   }
 }
@@ -204,7 +204,7 @@ export function TranscriptLyrics() {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.5 }}
-          className="text-lg text-muted-foreground font-light"
+          className="text-16 text-muted-foreground font-light"
         >
           Start speaking…
         </motion.p>
@@ -254,7 +254,7 @@ function LyricLine({ line, isLatest }: { line: TranscriptLine; isLatest: boolean
       className="flex justify-start overflow-hidden"
     >
       <div className="max-w-full px-1 overflow-hidden">
-        <div className="text-lg md:text-xl leading-relaxed tracking-tight text-left text-foreground/90">
+        <div className="text-16 md:text-20 leading-[1.625] tracking-tight text-left text-foreground/90">
           {tokens.map((token, ti) => {
             // Line breaks
             if (token.word === "\n") return <br key={ti} />

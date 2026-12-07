@@ -68,7 +68,7 @@ export default function InstructorCertificatesPage() {
           {isLoading ? (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="overflow-hidden rounded-lg border border-ws-hairline bg-ws-surface">
+                <div key={i} className="overflow-hidden rounded-lg border border-line-subtle bg-surface-elevated">
                   <Skeleton className="aspect-video w-full rounded-none" />
                   <div className="space-y-2 p-3.5">
                     <Skeleton className="h-4 w-3/4" />
@@ -91,32 +91,32 @@ export default function InstructorCertificatesPage() {
                   href={`/instructor/certificates/${course.courseId}`}
                   className="group block h-full"
                 >
-                  <article className="flex h-full flex-col overflow-hidden rounded-lg border border-ws-hairline bg-ws-surface transition-colors duration-[var(--ws-motion-fast)] group-hover:border-ws-muted/30 group-hover:bg-ws-raised">
-                    <div className="relative aspect-video w-full overflow-hidden bg-ws-raised">
+                  <article className="flex h-full flex-col overflow-hidden rounded-lg border border-line-subtle bg-surface-elevated transition-colors duration-[var(--ws-duration-fast)] group-hover:border-fg-muted/30 group-hover:bg-surface-hover">
+                    <div className="relative aspect-video w-full overflow-hidden bg-surface-hover">
                       {course.courseThumbnail ? (
                         <Image
                           src={course.courseThumbnail}
                           alt={course.courseTitle}
                           fill
-                          className="object-cover transition-[filter] duration-[var(--ws-motion-base)] group-hover:brightness-110"
+                          className="object-cover transition-[filter] duration-[var(--ws-duration-standard)] group-hover:brightness-110"
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         />
                       ) : (
                         <div className="absolute inset-0 flex items-center justify-center">
-                          <span className="text-xs text-ws-subtle">No thumbnail</span>
+                          <span className="text-12 text-fg-muted">No thumbnail</span>
                         </div>
                       )}
                     </div>
                     <div className="space-y-3 p-4">
-                      <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-ws-primary">
+                      <h3 className="line-clamp-2 text-14 font-semibold leading-[1.375] text-fg">
                         {course.courseTitle}
                       </h3>
 
-                      <div className="flex items-center gap-4 text-xs text-ws-muted">
+                      <div className="flex items-center gap-4 text-12 text-fg-muted">
                         <div className="flex items-center gap-1.5">
-                          <Trophy size={14} strokeWidth={2} className="text-ws-gold" />
+                          <Trophy size={14} strokeWidth={2} className="text-brand-text" />
                           <span>
-                            <span className="font-semibold tabular-nums text-ws-primary">
+                            <span className="font-semibold tabular-nums text-fg">
                               {course.totalCertificates}
                             </span>{" "}
                             {course.totalCertificates === 1 ? "certificate" : "certificates"}
@@ -127,15 +127,15 @@ export default function InstructorCertificatesPage() {
                             size={14}
                             strokeWidth={2}
                             fill="currentColor"
-                            className="text-ws-rating"
+                            className="text-orange-500"
                           />
                           <span>
                             {course.ratingCount > 0 ? (
                               <>
-                                <span className="font-semibold tabular-nums text-ws-primary">
+                                <span className="font-semibold tabular-nums text-fg">
                                   {course.ratingAverage.toFixed(1)}
                                 </span>
-                                <span className="text-ws-muted"> ({course.ratingCount})</span>
+                                <span className="text-fg-muted"> ({course.ratingCount})</span>
                               </>
                             ) : (
                               "No ratings"
@@ -155,8 +155,8 @@ export default function InstructorCertificatesPage() {
                               fill={star <= Math.round(course.ratingAverage) ? "currentColor" : "none"}
                               className={
                                 star <= Math.round(course.ratingAverage)
-                                  ? "text-ws-rating"
-                                  : "text-ws-subtle/40"
+                                  ? "text-orange-500"
+                                  : "text-fg-muted/40"
                               }
                             />
                           ))}

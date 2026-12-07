@@ -10,7 +10,7 @@ export function CertificateList({ data }: { data: unknown }) {
   const items = Array.isArray(data) ? data : (data as any)?.certificates || []
 
   if (items.length === 0) {
-    return <p className="text-sm text-muted-foreground">No certificates earned yet.</p>
+    return <p className="text-14 text-muted-foreground">No certificates earned yet.</p>
   }
 
   return (
@@ -22,24 +22,24 @@ export function CertificateList({ data }: { data: unknown }) {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: i * 0.05 }}
-          className="p-3 rounded-lg bg-card/50 border border-ws-hairline space-y-2"
+          className="p-3 rounded-lg bg-card/50 border border-line-subtle space-y-2"
         >
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-ws-warning/10">
-              <FileBadgeIcon  size={16} className="text-ws-warning" />
+            <div className="p-2 rounded-lg bg-warning-bg-subtle">
+              <FileBadgeIcon  size={16} className="text-warning-text" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-foreground truncate">
+              <p className="text-14 font-medium text-foreground truncate">
                 {cert.courseTitle || cert.title || "Certificate"}
               </p>
               {cert.issuedAt && (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-12 text-muted-foreground">
                   Issued {new Date(cert.issuedAt).toLocaleDateString()}
                 </p>
               )}
             </div>
             {cert.hasSignature && (
-              <div className="flex items-center gap-1 text-xs text-ws-success">
+              <div className="flex items-center gap-1 text-12 text-success-text">
                 <CheckIcon  size={12} />
                 Signed
               </div>

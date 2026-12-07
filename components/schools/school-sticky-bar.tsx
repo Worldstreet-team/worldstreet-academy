@@ -58,18 +58,18 @@ export function SchoolStickyBar({
     <div
       inert={!show}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-30 border-t border-ws-hairline bg-ws-surface pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 transition-[transform,opacity] duration-[var(--ws-motion-base)] ease-[var(--ws-ease)] motion-reduce:transition-none lg:hidden",
+        "fixed inset-x-0 bottom-0 z-30 border-t border-line-subtle bg-surface-elevated pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 transition-[transform,opacity] duration-[var(--ws-duration-standard)] ease-[var(--ease-standard)] motion-reduce:transition-none lg:hidden",
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="hidden size-9 shrink-0 items-center justify-center rounded-full bg-ws-raised text-ws-primary sm:flex">
+          <span className="hidden size-9 shrink-0 items-center justify-center rounded-full bg-surface-hover text-fg sm:flex">
             <SchoolIcon name={icon} size={16} aria-hidden />
           </span>
           <div className="min-w-0">
-            <p className="truncate font-display text-[14px] font-semibold text-ws-primary">{name}</p>
-            {meta && <p className="truncate text-[12.5px] tabular-nums text-ws-muted">{meta}</p>}
+            <p className="truncate font-display text-[14px] font-semibold text-fg">{name}</p>
+            {meta && <p className="truncate text-[12.5px] tabular-nums text-fg-muted">{meta}</p>}
           </div>
         </div>
         <CtaLink cta={cta} className={cn(GOLD_CTA, "h-11 shrink-0 px-5 text-[14px]")}>

@@ -80,7 +80,7 @@ function DeleteProgramForm({
       </DialogHeader>
 
       <div className="space-y-1.5">
-        <label htmlFor="confirm-delete-program" className="text-xs font-medium text-ws-muted">
+        <label htmlFor="confirm-delete-program" className="text-12 font-medium text-fg-muted">
           Type the program title to confirm
         </label>
         <Input
@@ -93,7 +93,7 @@ function DeleteProgramForm({
       </div>
 
       {error && (
-        <p role="alert" className="text-sm leading-relaxed text-ws-danger">
+        <p role="alert" className="text-14 leading-[1.625] text-error-text">
           {error}
         </p>
       )}

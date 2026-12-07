@@ -28,21 +28,21 @@ export function WhatsIncluded() {
       <h2 id="included-heading" className={PROGRAM_H2}>
         Your learning experience
       </h2>
-      <p className="mt-2 text-[15px] text-ws-muted">Depending on the program, students may receive:</p>
+      <p className="mt-2 text-[15px] text-fg-muted">Depending on the program, students may receive:</p>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {INCLUDED.map(({ label, icon: Icon }) => (
           <li
             key={label}
-            className="flex items-center gap-3 rounded-[14px] border border-ws-hairline bg-ws-surface px-4 py-3.5 dark:border-transparent"
+            className="flex items-center gap-3 rounded-[14px] border border-line-subtle bg-surface-elevated px-4 py-3.5 dark:border-transparent"
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-ws-brand/[0.13]">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-brand-solid/[0.13]">
               <Icon size={15} aria-hidden />
             </span>
-            <span className="text-[14px] font-medium text-ws-primary">{label}</span>
+            <span className="text-[14px] font-medium text-fg">{label}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-5 text-[13px] italic text-ws-subtle">Specific inclusions vary by program and plan.</p>
+      <p className="mt-5 text-[13px] italic text-fg-muted">Specific inclusions vary by program and plan.</p>
     </section>
   )
 }

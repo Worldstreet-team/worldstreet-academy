@@ -447,7 +447,7 @@ export function CheckoutView({
           id={id}
           type="button"
           disabled
-          className="flex h-[52px] w-full cursor-not-allowed items-center justify-center rounded-full border border-ws-hairline text-[15px] font-semibold text-ws-muted"
+          className="flex h-[52px] w-full cursor-not-allowed items-center justify-center rounded-full border border-line-subtle text-[15px] font-semibold text-fg-muted"
         >
           Payments not open yet
         </button>
@@ -460,7 +460,7 @@ export function CheckoutView({
           type="button"
           onClick={openFunding}
           disabled={busy}
-          className="flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-ws-brand text-[15px] font-semibold text-ws-brand-on transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ws-page active:translate-y-px disabled:opacity-45"
+          className="flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-brand-solid text-[15px] font-semibold text-brand-on-solid transition-colors duration-[var(--ws-duration-fast)] hover:bg-brand-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:translate-y-px disabled:opacity-45"
         >
           <WalletIcon size={17} aria-hidden />
           {/* Was "Add … to your wallet", when this opened the Academy's own deposit page (until 2026-11-12). */}
@@ -522,15 +522,15 @@ export function CheckoutView({
           <div className="rise min-w-0 [grid-area:head]">
             <Link
               href={multiTier ? changeHref : programHref}
-              className="-ml-1 inline-flex max-w-full items-center gap-1 rounded-full py-1 pl-1 pr-2 text-[13.5px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+              className="-ml-1 inline-flex max-w-full items-center gap-1 rounded-full py-1 pl-1 pr-2 text-[13.5px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
             >
               <ChevronLeftIcon size={16} aria-hidden className="shrink-0" />
               <span className="truncate">{program.title}</span>
             </Link>
-            <h1 className="mt-3 font-display text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-ws-primary sm:text-[34px]">
+            <h1 className="mt-3 font-display text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-fg sm:text-[34px]">
               {upgrade ? "Upgrade your plan" : "Complete your enrollment"}
             </h1>
-            <p className="mt-2 text-[15px] leading-relaxed text-ws-muted">
+            <p className="mt-2 text-[15px] leading-[1.625] text-fg-muted">
               {upgrade
                 ? `You're on ${fromLabel}. ${PACKAGE_LABEL[selected.key]} is ${minorUsd(upgrade.priceMinor)}; you've paid ${minorUsd(upgrade.paidMinor)}, so you pay ${dueLabel}.`
                 : !isPaid
@@ -557,10 +557,10 @@ export function CheckoutView({
           <div className="min-w-0 [grid-area:pay] lg:sticky lg:top-8 lg:self-start">
             <section
               aria-labelledby="payment-heading"
-              className="rise rounded-[20px] border border-ws-hairline bg-ws-surface p-5 dark:border-transparent sm:p-6"
+              className="rise rounded-[20px] border border-line-subtle bg-surface-elevated p-5 dark:border-transparent sm:p-6"
               style={{ "--rise-delay": "90ms" } as React.CSSProperties}
             >
-              <h2 id="payment-heading" className="text-[15px] font-semibold text-ws-primary">
+              <h2 id="payment-heading" className="text-[15px] font-semibold text-fg">
                 {isPaid ? "Payment" : "Your enrollment"}
               </h2>
 
@@ -577,23 +577,23 @@ export function CheckoutView({
               )} */}
 
               {isPaid && !byEspee && (
-                <div className="mt-4 flex items-center gap-3 rounded-[14px] bg-ws-sunken p-3.5">
+                <div className="mt-4 flex items-center gap-3 rounded-[14px] bg-surface-default p-3.5">
                   <span
                     aria-hidden
-                    className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-ws-brand/[0.12] text-ws-gold"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-brand-solid/[0.12] text-brand-text"
                   >
                     <WalletIcon size={18} />
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-[14px] font-semibold text-ws-primary">WorldStreet wallet</span>
-                    <span className="text-[12.5px] text-ws-muted">
+                    <span className="text-[14px] font-semibold text-fg">WorldStreet wallet</span>
+                    <span className="text-[12.5px] text-fg-muted">
                       {wallet.enabled ? "USD balance" : balanceUnknown ? "Balance unavailable" : "Not open yet"}
                     </span>
                   </span>
                   {wallet.enabled && (
                     <RollingAmount
                       value={centsUsd(wallet.usdAvailableMinor)}
-                      className={cn("text-[16px] font-semibold", shortfall ? "text-warning" : "text-ws-primary")}
+                      className={cn("text-[16px] font-semibold", shortfall ? "text-warning-text" : "text-fg")}
                     />
                   )}
                 </div>
@@ -602,24 +602,24 @@ export function CheckoutView({
               {/* The receipt */}
               <dl className="mt-5 space-y-2.5 text-[14px]">
                 <div className="flex items-baseline gap-3">
-                  <dt className="min-w-0 flex-1 text-ws-muted">
+                  <dt className="min-w-0 flex-1 text-fg-muted">
                     {line.label ? (
                       <>
-                        <span className="text-ws-primary">{line.name}</span> · {line.label}
+                        <span className="text-fg">{line.name}</span> · {line.label}
                       </>
                     ) : (
-                      <span className="text-ws-primary">{program.title}</span>
+                      <span className="text-fg">{program.title}</span>
                     )}
                   </dt>
-                  <dd className="shrink-0 font-medium tabular-nums text-ws-primary">
+                  <dd className="shrink-0 font-medium tabular-nums text-fg">
                     {/* 2026-11-12: an upgrade lists the plan's full price, then what was paid. Was: centsUsd(priceMinor) */}
                     {isPaid ? centsUsd(upgrade ? upgrade.priceMinor : priceMinor) : "Free"}
                   </dd>
                 </div>
                 {upgrade && (
                   <div className="flex items-baseline gap-3">
-                    <dt className="min-w-0 flex-1 text-ws-muted">Already paid · {fromLabel}</dt>
-                    <dd className="shrink-0 tabular-nums text-ws-muted">
+                    <dt className="min-w-0 flex-1 text-fg-muted">Already paid · {fromLabel}</dt>
+                    <dd className="shrink-0 tabular-nums text-fg-muted">
                       <span className="sr-only">minus </span>
                       {centsUsd(-upgrade.paidMinor)}
                     </dd>
@@ -627,28 +627,28 @@ export function CheckoutView({
                 )}
                 {discount && (
                   <div className="flex items-baseline gap-3">
-                    <dt className="min-w-0 flex-1 text-ws-muted">
+                    <dt className="min-w-0 flex-1 text-fg-muted">
                       Regular price{" "}
                       <s className="tabular-nums decoration-1">
                         <span className="sr-only">was </span>
                         {wholeUsd(discount.listPrice)}
                       </s>
                     </dt>
-                    <dd className="shrink-0 tabular-nums text-ws-muted">
+                    <dd className="shrink-0 tabular-nums text-fg-muted">
                       You save {wholeUsd(discount.listPrice - price)}
                     </dd>
                   </div>
                 )}
               </dl>
-              <div className="mt-4 flex items-end justify-between gap-3 border-t border-ws-hairline pt-4">
-                <span className="pb-1 text-[14px] font-semibold text-ws-primary">{isPaid ? "Total due" : "Total"}</span>
-                <span className="font-display text-[40px] font-light leading-none tracking-[-0.025em] tabular-nums text-ws-primary">
+              <div className="mt-4 flex items-end justify-between gap-3 border-t border-line-subtle pt-4">
+                <span className="pb-1 text-[14px] font-semibold text-fg">{isPaid ? "Total due" : "Total"}</span>
+                <span className="font-display text-[40px] font-light leading-none tracking-[-0.025em] tabular-nums text-fg">
                   {/* {wholeUsd(price)} — 2026-11-12: an upgrade's total is its difference */}
                   {dueLabel}
                 </span>
               </div>
               <Appear show={isPaid && !byEspee && wallet.enabled && !shortfall}>
-                <p className="flex items-baseline justify-between gap-3 pt-2.5 text-[13px] text-ws-muted">
+                <p className="flex items-baseline justify-between gap-3 pt-2.5 text-[13px] text-fg-muted">
                   <span>Wallet balance after</span>
                   <RollingAmount value={centsUsd(wallet.usdAvailableMinor - priceMinor)} className="font-medium" />
                 </p>
@@ -661,9 +661,9 @@ export function CheckoutView({
                   is saved on load (saveCheckoutIntent); only then does it
                   say so. */}
               <Appear show={payBlocked && !byEspee}>
-                <div className="mt-5 rounded-[14px] bg-warning-chip p-4">
-                  <p className="text-[14px] font-semibold text-warning">Wallet payments aren&apos;t open yet</p>
-                  <p className="mt-1 text-[13px] leading-relaxed text-ws-muted">
+                <div className="mt-5 rounded-[14px] bg-warning-bg-subtle p-4">
+                  <p className="text-[14px] font-semibold text-warning-text">Wallet payments aren&apos;t open yet</p>
+                  <p className="mt-1 text-[13px] leading-[1.625] text-fg-muted">
                     {intentSchool
                       ? "You haven't been charged, and your choice is saved. Come back to this page to pay once they open."
                       : "You haven't been charged. Come back to this page to pay once they open."}
@@ -674,8 +674,8 @@ export function CheckoutView({
               {/* The balance read failed (2026-11-12). Paying still works: the wallet checks the balance and
                   declines a debit it doesn't cover, and the shortfall then shows here. */}
               <Appear show={balanceUnknown && !byEspee}>
-                <div role="status" className="mt-5 rounded-[14px] bg-ws-sunken p-4">
-                  <p className="text-[13px] leading-relaxed text-ws-muted">
+                <div role="status" className="mt-5 rounded-[14px] bg-surface-default p-4">
+                  <p className="text-[13px] leading-[1.625] text-fg-muted">
                     We couldn&apos;t read your wallet balance just now. You can still pay: your wallet checks the
                     balance when you do.
                   </p>
@@ -683,7 +683,7 @@ export function CheckoutView({
                     type="button"
                     onClick={refreshBalance}
                     disabled={refreshing}
-                    className="mt-2 inline-flex items-center gap-1.5 rounded-full py-1 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 disabled:cursor-default"
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-full py-1 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 disabled:cursor-default"
                   >
                     <RotateCcwIcon size={13} className={cn(refreshing && "animate-spin")} aria-hidden />
                     {refreshing ? "Checking your balance…" : "Check my balance again"}
@@ -705,7 +705,7 @@ export function CheckoutView({
               </Appear>
 
               <Appear show={error !== null && !byEspee}>
-                <p role="alert" className="mt-5 rounded-[14px] bg-debit-chip px-4 py-3 text-[13.5px] leading-relaxed text-debit">
+                <p role="alert" className="mt-5 rounded-[14px] bg-loss-bg-subtle px-4 py-3 text-[13.5px] leading-[1.625] text-loss-text">
                   {error}
                 </p>
               </Appear>
@@ -725,15 +725,15 @@ export function CheckoutView({
                   the first answer is kept. When their link or a code they gave
                   already names someone (owner, 2026-10-05), say who instead. */}
               {inviter && phase !== "success" && (
-                <p className="mt-5 text-[13px] text-ws-muted">
-                  Invited by <span className="font-medium text-ws-primary">{inviter}</span>
+                <p className="mt-5 text-[13px] text-fg-muted">
+                  Invited by <span className="font-medium text-fg">{inviter}</span>
                 </p>
               )}
               {/* 2026-11-12: not on an upgrade — a learner already in answered it when they bought. */}
               {!upgrade && !inviter && !espee.referredBy && phase !== "success" && !(byEspee && espee.open) && (
                 <div className="mt-5 space-y-1.5">
                   <Label htmlFor="checkout-invited-by">
-                    Who invited you? <span className="font-normal text-ws-muted">· optional</span>
+                    Who invited you? <span className="font-normal text-fg-muted">· optional</span>
                   </Label>
                   <Input
                     id="checkout-invited-by"
@@ -755,14 +755,14 @@ export function CheckoutView({
               {intentSchool && phase !== "success" && !(byEspee && espee.open) && (
                 <div className="mt-2 lg:mt-2.5">
                   {savedLater ? (
-                    <div role="status" className="rounded-[14px] bg-ws-sunken px-4 py-3 text-center">
-                      <p className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-ws-primary">
-                        <CheckIcon size={14} className="shrink-0 text-credit" aria-hidden />
+                    <div role="status" className="rounded-[14px] bg-surface-default px-4 py-3 text-center">
+                      <p className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-fg">
+                        <CheckIcon size={14} className="shrink-0 text-gain-text" aria-hidden />
                         Saved — we&apos;ll remind you by email.
                       </p>
                       <Link
                         href={programHref}
-                        className="mt-1 block text-[13px] font-medium text-ws-muted underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary hover:underline"
+                        className="mt-1 block text-[13px] font-medium text-fg-muted underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:text-fg hover:underline"
                       >
                         Back to the program
                       </Link>
@@ -772,7 +772,7 @@ export function CheckoutView({
                       type="button"
                       onClick={saveForLater}
                       disabled={savingLater || busy}
-                      className="flex h-11 w-full items-center justify-center gap-2 rounded-full text-[14px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 disabled:cursor-default disabled:hover:bg-transparent disabled:hover:text-ws-muted"
+                      className="flex h-11 w-full items-center justify-center gap-2 rounded-full text-[14px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 disabled:cursor-default disabled:hover:bg-transparent disabled:hover:text-fg-muted"
                     >
                       {savingLater ? (
                         <>
@@ -785,7 +785,7 @@ export function CheckoutView({
                     </button>
                   )}
                   {saveLaterError && (
-                    <p role="alert" className="mt-1 text-center text-[12.5px] text-ws-danger">
+                    <p role="alert" className="mt-1 text-center text-[12.5px] text-error-text">
                       {saveLaterError}
                     </p>
                   )}
@@ -794,7 +794,7 @@ export function CheckoutView({
 
               {/* The promise under the button — only while there is a button to keep it. */}
               {(byEspee ? !espee.open : !payBlocked) && (
-                <p className="mt-4 flex items-start gap-2 border-t border-ws-hairline pt-4 text-[12.5px] leading-relaxed text-ws-muted">
+                <p className="mt-4 flex items-start gap-2 border-t border-line-subtle pt-4 text-[12.5px] leading-[1.625] text-fg-muted">
                   <LockKeyholeIcon size={14} className="mt-0.5 shrink-0" aria-hidden />
                   <span>
                     {!isPaid
@@ -814,14 +814,14 @@ export function CheckoutView({
 
           {/* ── Details ── */}
           <div className="rise min-w-0 [grid-area:sections]" style={{ "--rise-delay": "120ms" } as React.CSSProperties}>
-            <div className="overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface dark:border-transparent">
+            <div className="overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated dark:border-transparent">
               {(services.length > 0 || selected.features.length > 0) && (
                 <Disclosure icon={PackageCheckIcon} title={includedTitle} summary={includedSummary} defaultOpen="desktop">
                   {services.length > 0 && (
                     <ul className="grid gap-2 sm:grid-cols-2">
                       {services.map(({ key, label, icon: Icon }) => (
-                        <li key={key} className="flex items-center gap-2.5 rounded-[12px] bg-ws-sunken px-3 py-2.5 text-[13.5px] font-medium text-ws-primary">
-                          <Icon size={15} className="shrink-0 text-ws-gold" aria-hidden />
+                        <li key={key} className="flex items-center gap-2.5 rounded-[12px] bg-surface-default px-3 py-2.5 text-[13.5px] font-medium text-fg">
+                          <Icon size={15} className="shrink-0 text-brand-text" aria-hidden />
                           {label}
                         </li>
                       ))}
@@ -829,13 +829,13 @@ export function CheckoutView({
                   )}
                   {features.length > 0 && (
                     <>
-                      <p className={cn("text-[13px] font-semibold text-ws-primary", services.length > 0 && "mt-5")}>
+                      <p className={cn("text-[13px] font-semibold text-fg", services.length > 0 && "mt-5")}>
                         {lead ? `${lead}, plus` : program.tierCount === 0 ? "What you'll learn" : "Features"}
                       </p>
                       <ul className="mt-3 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
                         {features.map((feature, i) => (
-                          <li key={`${selected.key}-${i}`} className="flex items-start gap-2.5 text-[14px] leading-snug text-ws-primary">
-                            <span aria-hidden className="mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full bg-ws-raised text-ws-muted">
+                          <li key={`${selected.key}-${i}`} className="flex items-start gap-2.5 text-[14px] leading-[1.375] text-fg">
+                            <span aria-hidden className="mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full bg-surface-hover text-fg-muted">
                               <CheckIcon size={11} strokeWidth={3} />
                             </span>
                             {feature}
@@ -847,7 +847,7 @@ export function CheckoutView({
                   {multiTier && (
                     <Link
                       href={changeHref}
-                      className="mt-5 inline-flex items-center gap-1 text-[13px] font-medium text-ws-muted underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary hover:underline"
+                      className="mt-5 inline-flex items-center gap-1 text-[13px] font-medium text-fg-muted underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:text-fg hover:underline"
                     >
                       Compare plans
                     </Link>
@@ -878,27 +878,27 @@ export function CheckoutView({
                     />
                   )}
                 </dl>
-                <div className="mt-5 flex items-center gap-3 rounded-[14px] bg-ws-sunken p-3">
-                  <span className="relative size-10 shrink-0 overflow-hidden rounded-full bg-ws-raised">
+                <div className="mt-5 flex items-center gap-3 rounded-[14px] bg-surface-default p-3">
+                  <span className="relative size-10 shrink-0 overflow-hidden rounded-full bg-surface-hover">
                     {program.instructorAvatarUrl ? (
                       <Image src={program.instructorAvatarUrl} alt="" fill sizes="40px" className="object-cover" />
                     ) : (
-                      <span className="flex size-full items-center justify-center text-[13px] font-semibold text-ws-muted">
+                      <span className="flex size-full items-center justify-center text-[13px] font-semibold text-fg-muted">
                         {program.instructorName.slice(0, 1)}
                       </span>
                     )}
                   </span>
                   <span className="flex min-w-0 flex-col">
-                    <span className="text-[12px] font-medium text-ws-muted">Your instructor</span>
-                    <span className="truncate text-[14px] font-semibold text-ws-primary">{program.instructorName}</span>
+                    <span className="text-[12px] font-medium text-fg-muted">Your instructor</span>
+                    <span className="truncate text-[14px] font-semibold text-fg">{program.instructorName}</span>
                     {program.instructorHeadline && (
-                      <span className="truncate text-[12.5px] text-ws-muted">{program.instructorHeadline}</span>
+                      <span className="truncate text-[12.5px] text-fg-muted">{program.instructorHeadline}</span>
                     )}
                   </span>
                 </div>
                 <Link
                   href={programHref}
-                  className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-ws-muted underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary hover:underline"
+                  className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-fg-muted underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:text-fg hover:underline"
                 >
                   See the full program page
                 </Link>
@@ -921,13 +921,13 @@ export function CheckoutView({
                       match, we email you why, and you can send a new proof.
                     </HowRow>
                   </ul>
-                  <p className="mt-5 flex items-center gap-2 text-[13px] text-ws-muted">
+                  <p className="mt-5 flex items-center gap-2 text-[13px] text-fg-muted">
                     <MailIcon size={14} className="shrink-0" aria-hidden />
                     <span>
                       Questions?{" "}
                       <a
                         href={`mailto:${BRAND.supportEmail}`}
-                        className="font-medium text-ws-primary underline-offset-4 hover:underline"
+                        className="font-medium text-fg underline-offset-4 hover:underline"
                       >
                         {BRAND.supportEmail}
                       </a>
@@ -957,13 +957,13 @@ export function CheckoutView({
                         : "If your enrollment can't be completed after the debit, the charge is refunded to your wallet."}
                     </HowRow>
                   </ul>
-                  <p className="mt-5 flex items-center gap-2 text-[13px] text-ws-muted">
+                  <p className="mt-5 flex items-center gap-2 text-[13px] text-fg-muted">
                     <MailIcon size={14} className="shrink-0" aria-hidden />
                     <span>
                       Questions?{" "}
                       <a
                         href={`mailto:${BRAND.supportEmail}`}
-                        className="font-medium text-ws-primary underline-offset-4 hover:underline"
+                        className="font-medium text-fg underline-offset-4 hover:underline"
                       >
                         {BRAND.supportEmail}
                       </a>
@@ -977,7 +977,7 @@ export function CheckoutView({
       </div>
 
       {/* ── Phone: the pay button, pinned ── */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ws-hairline bg-ws-page px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line-subtle bg-canvas px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
         <div className="mx-auto max-w-[1120px]">{primaryAction("bar")}</div>
       </div>
     </div>
@@ -989,8 +989,8 @@ export function CheckoutView({
 function Fact({ label, value, wide = false }: { label: string; value: string; wide?: boolean }) {
   return (
     <div className={cn("min-w-0", wide && "col-span-2")}>
-      <dt className="text-[12px] font-medium text-ws-muted">{label}</dt>
-      <dd className="mt-0.5 font-medium tabular-nums text-ws-primary">{value}</dd>
+      <dt className="text-[12px] font-medium text-fg-muted">{label}</dt>
+      <dd className="mt-0.5 font-medium tabular-nums text-fg">{value}</dd>
     </div>
   )
 }
@@ -1006,12 +1006,12 @@ function HowRow({
 }) {
   return (
     <li className="flex items-start gap-3">
-      <span aria-hidden className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-ws-sunken text-ws-muted">
+      <span aria-hidden className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-surface-default text-fg-muted">
         <Icon size={14} />
       </span>
       <span className="min-w-0">
-        <span className="block text-[14px] font-semibold text-ws-primary">{title}</span>
-        <span className="mt-0.5 block text-[13.5px] leading-relaxed text-ws-muted">{children}</span>
+        <span className="block text-[14px] font-semibold text-fg">{title}</span>
+        <span className="mt-0.5 block text-[13.5px] leading-[1.625] text-fg-muted">{children}</span>
       </span>
     </li>
   )

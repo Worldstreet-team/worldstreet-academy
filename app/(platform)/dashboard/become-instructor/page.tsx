@@ -44,7 +44,7 @@ import {
 
 /* v2 surfaces: 20px cards on the card fill — no outline in dark, hairline in
    light — and a 44/40px control height shared by fields and their buttons. */
-const PANEL = "rounded-[20px] border border-ws-hairline bg-card dark:border-transparent"
+const PANEL = "rounded-[20px] border border-line-subtle bg-card dark:border-transparent"
 const CONTROL_BUTTON = "h-11 md:h-10 px-4 text-[13px]"
 
 /* ── Field shell: label → control → hint, one rhythm for every field ── */
@@ -77,7 +77,7 @@ function FormField({
       </Label>
       {children}
       {(hint || count) && (
-        <div className="flex items-start justify-between gap-4 text-[12.5px] leading-relaxed text-muted-foreground">
+        <div className="flex items-start justify-between gap-4 text-[12.5px] leading-[1.625] text-muted-foreground">
           <span>{hint}</span>
           {count && <span className="shrink-0 tabular-nums">{count}</span>}
         </div>
@@ -257,13 +257,13 @@ function StatusTracker({ status, demoRequested }: { status: string; demoRequeste
                   ? "bg-primary text-primary-foreground"
                   : i === current
                     ? "bg-primary/15 text-primary ring-1 ring-primary/50"
-                    : "bg-surface-sunken text-muted-foreground"
+                    : "bg-surface-default text-muted-foreground"
               }`}
             >
               {i < current ? <Glyph icon={CheckmarkCircle02Icon} className="size-4" /> : i + 1}
             </span>
             <span
-              className={`text-center text-[12px] leading-tight max-sm:max-w-[4.75rem] ${
+              className={`text-center text-[12px] leading-[1.25] max-sm:max-w-[4.75rem] ${
                 i <= current ? "font-medium text-foreground" : "text-muted-foreground"
               }`}
             >
@@ -389,7 +389,7 @@ function ApplicationForm({ onSubmitted }: { onSubmitted: () => void }) {
             <li className="flex items-center gap-2.5" aria-current={i === step ? "step" : undefined}>
               <span
                 className={`flex size-7 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold tabular-nums transition-colors ${
-                  i <= step ? "bg-primary text-primary-foreground" : "bg-surface-sunken text-muted-foreground"
+                  i <= step ? "bg-primary text-primary-foreground" : "bg-surface-default text-muted-foreground"
                 }`}
               >
                 {i < step ? <Glyph icon={CheckmarkCircle02Icon} className="size-3.5" /> : i + 1}
@@ -495,7 +495,7 @@ function ApplicationForm({ onSubmitted }: { onSubmitted: () => void }) {
                       onClick={() => setExperienceYears(opt)}
                       className={`h-10 rounded-full border px-2 text-[13px] sm:min-w-20 sm:px-4 font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${
                         selected
-                          ? "border-[var(--ac-green-300)] bg-[var(--ac-green-50)] text-[var(--ac-green-700)] dark:border-foreground dark:bg-foreground dark:text-background"
+                          ? "border-[var(--color-green-300)] bg-[var(--color-green-50)] text-[var(--color-green-700)] dark:border-foreground dark:bg-foreground dark:text-background"
                           : "border-border text-muted-foreground hover:bg-accent hover:text-foreground"
                       }`}
                     >
@@ -592,7 +592,7 @@ function ApplicationForm({ onSubmitted }: { onSubmitted: () => void }) {
                       onClick={() => setPassion(opt.value)}
                       className={`h-10 min-w-24 rounded-full border px-4 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${
                         selected
-                          ? "border-[var(--ac-green-300)] bg-[var(--ac-green-50)] text-[var(--ac-green-700)] dark:border-foreground dark:bg-foreground dark:text-background"
+                          ? "border-[var(--color-green-300)] bg-[var(--color-green-50)] text-[var(--color-green-700)] dark:border-foreground dark:bg-foreground dark:text-background"
                           : "border-border text-muted-foreground hover:bg-accent hover:text-foreground"
                       }`}
                     >
@@ -625,7 +625,7 @@ function ApplicationForm({ onSubmitted }: { onSubmitted: () => void }) {
                 onChange={(e) => setReadyToCommit(e.target.checked)}
                 className="mt-0.5 size-4 shrink-0 accent-primary"
               />
-              <span className="text-[13px] leading-relaxed text-muted-foreground">
+              <span className="text-[13px] leading-[1.625] text-muted-foreground">
                 I&apos;m ready to commit to bringing my learners to a place of real understanding: staying with
                 them until the subject makes sense, not just until the material is covered.
               </span>
@@ -649,7 +649,7 @@ function ApplicationForm({ onSubmitted }: { onSubmitted: () => void }) {
                       onClick={() => setInterviewPreference(value)}
                       className={`h-10 rounded-full border px-4 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${
                         selected
-                          ? "border-[var(--ac-green-300)] bg-[var(--ac-green-50)] text-[var(--ac-green-700)] dark:border-foreground dark:bg-foreground dark:text-background"
+                          ? "border-[var(--color-green-300)] bg-[var(--color-green-50)] text-[var(--color-green-700)] dark:border-foreground dark:bg-foreground dark:text-background"
                           : "border-border text-muted-foreground hover:bg-accent hover:text-foreground"
                       }`}
                     >
@@ -658,7 +658,7 @@ function ApplicationForm({ onSubmitted }: { onSubmitted: () => void }) {
                   )
                 })}
               </div>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-[12.5px] leading-[1.625] text-muted-foreground">
                 We interview every shortlisted applicant before deciding: in person at our office, or by video call
                 on the platform if you teach remotely.
               </p>
@@ -734,7 +734,7 @@ function ApplicationForm({ onSubmitted }: { onSubmitted: () => void }) {
                 onChange={(e) => setTermsAccepted(e.target.checked)}
                 className="mt-0.5 size-4 shrink-0 accent-primary"
               />
-              <span className="text-[13px] leading-relaxed text-muted-foreground">
+              <span className="text-[13px] leading-[1.625] text-muted-foreground">
                 I agree to the {BRAND.name} instructor terms: original content only, 85/15 revenue share,
                 refund-window clawbacks, and course quality standards.
               </span>
@@ -768,7 +768,7 @@ function ApplicationForm({ onSubmitted }: { onSubmitted: () => void }) {
           {step < 2 ? (
             <Button
               type="button"
-              className="h-11 px-6 text-[14px] md:h-10 disabled:bg-surface-sunken disabled:text-muted-foreground disabled:opacity-100"
+              className="h-11 px-6 text-[14px] md:h-10 disabled:bg-surface-default disabled:text-muted-foreground disabled:opacity-100"
               disabled={!!blocker}
               onClick={() => setStep((s) => s + 1)}
             >
@@ -778,7 +778,7 @@ function ApplicationForm({ onSubmitted }: { onSubmitted: () => void }) {
           ) : (
             <Button
               type="button"
-              className="h-11 px-6 text-[14px] md:h-10 disabled:bg-surface-sunken disabled:text-muted-foreground disabled:opacity-100"
+              className="h-11 px-6 text-[14px] md:h-10 disabled:bg-surface-default disabled:text-muted-foreground disabled:opacity-100"
               disabled={submit.isPending || !!blocker}
               onClick={() =>
                 submit.mutate({
@@ -880,14 +880,14 @@ export default function BecomeInstructorPage() {
           <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em] text-foreground">
             Apply to be a staff tutor
           </h1>
-          <p className="mx-auto max-w-md text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mx-auto max-w-md text-[15px] leading-[1.625] text-muted-foreground">
             This is a job application. The Academy employs only a few tutors to teach its official students, and we
             interview every shortlisted applicant, at our office or online, before we decide.{" "}
             <Link href="/careers" className="font-medium text-foreground underline underline-offset-4">
               About the role
             </Link>
           </p>
-          <p className="mx-auto max-w-md text-[13px] leading-relaxed text-muted-foreground">
+          <p className="mx-auto max-w-md text-[13px] leading-[1.625] text-muted-foreground">
             Want to sell your own course instead? That&apos;s a separate sign-up on the{" "}
             <Link href="/sell" className="font-medium text-foreground underline underline-offset-4">
               marketplace
@@ -913,7 +913,7 @@ export default function BecomeInstructorPage() {
         ) : isActive && application ? (
           <section className={`${PANEL} space-y-6 p-6 sm:p-8`}>
             <StatusTracker status={application.status} demoRequested={application.demoRequested} />
-            <div className="rounded-[14px] bg-surface-sunken px-4 py-3.5">
+            <div className="rounded-[14px] bg-surface-default px-4 py-3.5">
               <p className="text-[14px] font-medium text-foreground">{application.answers.headline}</p>
               <p className="mt-1 text-[13px] text-muted-foreground">
                 Submitted {new Date(application.createdAt).toLocaleDateString("en-US", { dateStyle: "medium" })}
@@ -1077,7 +1077,7 @@ export default function BecomeInstructorPage() {
                   Step {i + 1}
                 </span>
                 <p className="mt-2 text-[15px] font-semibold text-foreground">{item.title}</p>
-                <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{item.body}</p>
+                <p className="mt-1 text-[13px] leading-[1.625] text-muted-foreground">{item.body}</p>
               </li>
             ))}
           </ol>

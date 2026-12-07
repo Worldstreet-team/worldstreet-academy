@@ -25,8 +25,8 @@ function SettingsSection({
 }) {
   return (
     <section className="">
-      <h2 className="text-sm font-semibold text-ws-primary">{title}</h2>
-      <p className="mt-0.5 text-[13px] text-ws-muted">{caption}</p>
+      <h2 className="text-14 font-semibold text-fg">{title}</h2>
+      <p className="mt-0.5 text-[13px] text-fg-muted">{caption}</p>
       <div className="mt-3 divide-y divide-border/60 overflow-hidden rounded-card border border-border bg-card dark:border-transparent">
         {children}
       </div>
@@ -37,7 +37,7 @@ function SettingsSection({
 /** 40px icon chip used at the start of each row. */
 function RowChip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ws-raised text-ws-muted">
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-hover text-fg-muted">
       {children}
     </span>
   )
@@ -55,7 +55,7 @@ function ThemeSegmented() {
   ] as const
 
   return (
-    <div className="flex h-10 shrink-0 items-center rounded-full bg-ws-track p-[3px]">
+    <div className="flex h-10 shrink-0 items-center rounded-full bg-surface-strong p-[3px]">
       {options.map(({ value, label, icon: Icon }) => {
         const active = mounted && resolvedTheme === value
         return (
@@ -65,10 +65,10 @@ function ThemeSegmented() {
             onClick={() => setTheme(value)}
             aria-pressed={active}
             className={cn(
-              "flex h-[34px] items-center gap-1.5 rounded-full px-3 text-[13px] transition-colors duration-[var(--ws-motion-fast)]",
+              "flex h-[34px] items-center gap-1.5 rounded-full px-3 text-[13px] transition-colors duration-[var(--ws-duration-fast)]",
               active
-                ? "bg-ws-raised font-semibold text-ws-primary"
-                : "font-medium text-ws-muted hover:text-ws-primary"
+                ? "bg-surface-hover font-semibold text-fg"
+                : "font-medium text-fg-muted hover:text-fg"
             )}
           >
             <Icon className="h-4 w-4" />
@@ -103,8 +103,8 @@ export default function SettingsPage() {
               >
                 <div className="flex min-h-14 items-center justify-between gap-4 px-5 py-2">
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-ws-primary">Theme</p>
-                    <p className="text-[13px] text-ws-muted">
+                    <p className="text-14 font-medium text-fg">Theme</p>
+                    <p className="text-[13px] text-fg-muted">
                       Applies instantly and is remembered on this browser.
                     </p>
                   </div>
@@ -123,21 +123,21 @@ export default function SettingsPage() {
                   <button
                     type="button"
                     disabled={isTranslating}
-                    className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-2 text-left transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised/60 disabled:pointer-events-none disabled:opacity-60"
+                    className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-2 text-left transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover/60 disabled:pointer-events-none disabled:opacity-60"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-ws-primary">
+                      <p className="text-14 font-medium text-fg">
                         Display language
                       </p>
-                      <p className="text-[13px] text-ws-muted">
+                      <p className="text-[13px] text-fg-muted">
                         {isTranslating
                           ? "Applying translation…"
                           : "Pick from 100+ languages."}
                       </p>
                     </div>
-                    <span className="flex shrink-0 items-center gap-2 text-sm text-ws-muted">
+                    <span className="flex shrink-0 items-center gap-2 text-14 text-fg-muted">
                       <span
-                        className="inline-flex h-4 items-center rounded-xs bg-ws-chip px-1 text-[9px] font-semibold uppercase tracking-wide text-ws-muted notranslate"
+                        className="inline-flex h-4 items-center rounded-xs bg-surface-strong px-1 text-[9px] font-semibold uppercase tracking-wide text-fg-muted notranslate"
                         translate="no"
                       >
                         {currentLanguage.code}
@@ -145,7 +145,7 @@ export default function SettingsPage() {
                       <span className="notranslate" translate="no">
                         {currentLanguage.name}
                       </span>
-                      <ChevronRight className="h-4 w-4 text-ws-subtle" />
+                      <ChevronRight className="h-4 w-4 text-fg-muted" />
                     </span>
                   </button>
                 )}
@@ -159,20 +159,20 @@ export default function SettingsPage() {
             >
               <Link
                 href="/dashboard/profile"
-                className="flex min-h-14 items-center gap-3 px-5 py-2 transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised/60"
+                className="flex min-h-14 items-center gap-3 px-5 py-2 transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover/60"
               >
                 <RowChip>
                   <UserRound className="h-[18px] w-[18px]" />
                 </RowChip>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-ws-primary">
+                  <p className="text-14 font-medium text-fg">
                     Edit profile
                   </p>
-                  <p className="text-[13px] text-ws-muted">
+                  <p className="text-[13px] text-fg-muted">
                     Name, photo, bio and signature.
                   </p>
                 </div>
-                <ChevronRight className="h-4 w-4 shrink-0 text-ws-subtle" />
+                <ChevronRight className="h-4 w-4 shrink-0 text-fg-muted" />
               </Link>
 
               <div className="flex min-h-14 items-center gap-3 px-5 py-2">
@@ -180,12 +180,12 @@ export default function SettingsPage() {
                   <Mail className="h-[18px] w-[18px]" />
                 </RowChip>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-ws-primary">Email</p>
-                  <p className="text-[13px] text-ws-muted">
+                  <p className="text-14 font-medium text-fg">Email</p>
+                  <p className="text-[13px] text-fg-muted">
                     Managed by your WorldStreet account.
                   </p>
                 </div>
-                <span className="truncate text-[13px] text-ws-muted">
+                <span className="truncate text-[13px] text-fg-muted">
                   {user.email}
                 </span>
               </div>
@@ -201,20 +201,20 @@ export default function SettingsPage() {
                   <button
                     type="button"
                     onClick={openDialog}
-                    className="flex min-h-14 w-full items-center gap-3 px-5 py-2 text-left transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised/60"
+                    className="flex min-h-14 w-full items-center gap-3 px-5 py-2 text-left transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover/60"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ws-danger/10 text-ws-danger">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-error-bg-subtle text-error-text">
                       <LogOut className="h-[18px] w-[18px]" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-ws-danger">
+                      <p className="text-14 font-medium text-error-text">
                         Log out
                       </p>
-                      <p className="text-[13px] text-ws-muted">
+                      <p className="text-[13px] text-fg-muted">
                         You will be returned to the login page.
                       </p>
                     </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-ws-subtle" />
+                    <ChevronRight className="h-4 w-4 shrink-0 text-fg-muted" />
                   </button>
                 )}
               </LogoutConfirmDialog>

@@ -49,9 +49,9 @@ export function TodoQueue({ items, unread, now }: { items: TodoItem[]; unread: n
   return (
     <CardShell>
       <div className="flex items-center gap-2.5 px-4 py-3.5 sm:px-5">
-        <h2 className="text-[15px] font-semibold leading-tight">To do</h2>
+        <h2 className="text-[15px] font-semibold leading-[1.25]">To do</h2>
         {rows.length > 0 && (
-          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-ws-chip px-1.5 text-[11px] font-semibold tabular-nums text-muted-foreground">
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-surface-strong px-1.5 text-[11px] font-semibold tabular-nums text-muted-foreground">
             {rows.length}
           </span>
         )}
@@ -71,12 +71,12 @@ export function TodoQueue({ items, unread, now }: { items: TodoItem[]; unread: n
               <li key={row.key}>
                 <Link
                   href={row.href}
-                  className="flex min-h-14 items-center gap-3 px-4 py-3 transition-colors duration-[var(--ws-motion-fast)] hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none sm:px-5"
+                  className="flex min-h-14 items-center gap-3 px-4 py-3 transition-colors duration-[var(--ws-duration-fast)] hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none sm:px-5"
                 >
                   <span
                     className={cn(
                       "flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px]",
-                      tone === "danger" ? "bg-ws-danger/10 text-ws-danger" : "bg-ws-chip text-muted-foreground"
+                      tone === "danger" ? "bg-error-bg-subtle text-error-text" : "bg-surface-strong text-muted-foreground"
                     )}
                   >
                     <Icon size={17} strokeWidth={2} aria-hidden />

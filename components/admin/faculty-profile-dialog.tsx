@@ -53,7 +53,7 @@ export function FacultyProfileDialog({ userId, onClose }: { userId: string; onCl
         ) : data ? (
           <FacultyProfileEditor profile={data} onClose={onClose} />
         ) : (
-          <p className="text-sm text-ws-danger">Only instructors and admins have a faculty profile.</p>
+          <p className="text-14 text-error-text">Only instructors and admins have a faculty profile.</p>
         )}
       </DialogContent>
     </Dialog>
@@ -82,10 +82,10 @@ function FacultyProfileEditor({ profile, onClose }: { profile: AdminFacultyProfi
 
   return (
     <>
-      <div className="flex items-start justify-between gap-4 rounded-md bg-ws-sunken p-3">
+      <div className="flex items-start justify-between gap-4 rounded-md bg-surface-default p-3">
         <div className="space-y-0.5">
           <Label htmlFor="admin-faculty-featured">Featured</Label>
-          <p className="text-[11px] text-ws-muted">Featured faculty are listed first on /faculty and the homepage.</p>
+          <p className="text-[11px] text-fg-muted">Featured faculty are listed first on /faculty and the homepage.</p>
         </div>
         <Switch
           id="admin-faculty-featured"
@@ -101,7 +101,7 @@ function FacultyProfileEditor({ profile, onClose }: { profile: AdminFacultyProfi
         idPrefix="admin-faculty"
         disabled={save.isPending}
       />
-      {error && <p className="text-xs text-ws-danger">{error}</p>}
+      {error && <p className="text-12 text-error-text">{error}</p>}
       <DialogFooter>
         <Button variant="outline" size="sm" onClick={onClose}>
           Cancel

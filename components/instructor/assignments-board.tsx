@@ -71,8 +71,8 @@ export function AssignmentsBoard({ rows, programs }: { rows: FacultyAssignmentRo
                     <span className="truncate text-[12px] text-muted-foreground">{meta(r)}</span>
                   </span>
                   <span className="flex shrink-0 flex-wrap items-center gap-2">
-                    {r.waiting > 0 && <span className={`${CHIP} bg-ws-warning/10 text-ws-warning`}>{r.waiting} waiting</span>}
-                    <span className={`${CHIP} bg-ws-chip text-muted-foreground`}>
+                    {r.waiting > 0 && <span className={`${CHIP} bg-warning-bg-subtle text-warning-text`}>{r.waiting} waiting</span>}
+                    <span className={`${CHIP} bg-surface-strong text-muted-foreground`}>
                       {r.submissions === 1 ? "1 submission" : `${r.submissions} submissions`}
                     </span>
                   </span>

@@ -169,14 +169,14 @@ function ExamRunner({
       <div className="sticky top-16 z-30 -mx-1 px-1 space-y-2">
         <div
           className={`flex items-center justify-between rounded-lg border px-4 py-2.5 ${
-            urgent ? "border-destructive/40 bg-destructive/10" : "border-ws-hairline bg-ws-surface"
+            urgent ? "border-destructive/40 bg-destructive/10" : "border-line-subtle bg-surface-elevated"
           }`}
         >
-          <span className="text-xs font-medium">
+          <span className="text-12 font-medium">
             {answeredCount}/{runner.questions.length} answered
           </span>
           <span
-            className={`inline-flex items-center gap-1.5 text-sm font-semibold tabular-nums ${
+            className={`inline-flex items-center gap-1.5 text-14 font-semibold tabular-nums ${
               urgent ? "text-destructive" : ""
             }`}
           >
@@ -186,7 +186,7 @@ function ExamRunner({
         </div>
 
         {/* Question navigator — answered = gold, unanswered = chip, current = ring */}
-        <div className="flex flex-wrap gap-1.5 rounded-lg border border-ws-hairline bg-ws-surface px-3 py-2">
+        <div className="flex flex-wrap gap-1.5 rounded-lg border border-line-subtle bg-surface-elevated px-3 py-2">
           {runner.questions.map((q, qi) => {
             const answered = (answers[q.id] ?? []).length > 0
             const isCurrent = qi === currentQ
@@ -196,11 +196,11 @@ function ExamRunner({
                 type="button"
                 aria-label={`Go to question ${qi + 1}${answered ? " (answered)" : ""}`}
                 onClick={() => jumpToQuestion(qi)}
-                className={`h-7 w-7 rounded-sm text-[11px] font-semibold tabular-nums transition-colors duration-[var(--ws-motion-fast)] ${
+                className={`h-7 w-7 rounded-sm text-[11px] font-semibold tabular-nums transition-colors duration-[var(--ws-duration-fast)] ${
                   answered
-                    ? "bg-ws-brand text-ws-brand-on"
-                    : "bg-ws-chip text-ws-muted hover:text-ws-primary"
-                } ${isCurrent ? "ring-2 ring-ws-brand" : ""}`}
+                    ? "bg-brand-solid text-brand-on-solid"
+                    : "bg-surface-strong text-fg-muted hover:text-fg"
+                } ${isCurrent ? "ring-2 ring-brand-solid" : ""}`}
               >
                 {qi + 1}
               </button>
@@ -216,7 +216,7 @@ function ExamRunner({
           <Card key={q.id} id={`exam-question-${qi}`} className="scroll-mt-40">
             <CardContent className="p-4 space-y-3">
               <div className="flex items-start justify-between gap-3">
-                <p className="text-sm font-medium leading-relaxed">
+                <p className="text-14 font-medium leading-[1.625]">
                   <span className="text-muted-foreground mr-1.5">{qi + 1}.</span>
                   {q.prompt}
                 </p>
@@ -236,10 +236,10 @@ function ExamRunner({
                         setAnswer(q.id, q.type, opt.id)
                         setCurrentQ(qi)
                       }}
-                      className={`w-full flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-xs transition-colors ${
+                      className={`w-full flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-12 transition-colors ${
                         selected
                           ? "border-primary bg-primary/5 font-medium"
-                          : "border-ws-hairline hover:bg-muted/50"
+                          : "border-line-subtle hover:bg-muted/50"
                       }`}
                     >
                       <span
@@ -259,7 +259,7 @@ function ExamRunner({
         )
       })}
 
-      {error && <p className="text-xs text-destructive text-center">{error}</p>}
+      {error && <p className="text-12 text-destructive text-center">{error}</p>}
 
       <Button className="w-full" disabled={submitting} onClick={() => setConfirmOpen(true)}>
         {submitting ? "Submitting…" : "Submit exam"}
@@ -314,10 +314,10 @@ function optionTone(q: ExamReviewQuestion, optionId: string): "right" | "wrong" 
 }
 
 const OPTION_TONE_CLASS = {
-  right: "border-ws-success/50 bg-ws-success/5",
+  right: "border-success-default/50 bg-success-bg-subtle",
   wrong: "border-destructive/40 bg-destructive/5",
   chosen: "border-primary bg-primary/5",
-  plain: "border-ws-hairline",
+  plain: "border-line-subtle",
 } as const
 
 function ExamReview({ result }: { result: ExamResult }) {
@@ -327,15 +327,15 @@ function ExamReview({ result }: { result: ExamResult }) {
   return (
     <section aria-labelledby="exam-review-heading" className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="exam-review-heading" className="text-sm font-semibold">
+        <h2 id="exam-review-heading" className="text-14 font-semibold">
           Your answers
         </h2>
-        <p className="text-xs tabular-nums text-muted-foreground">
+        <p className="text-12 tabular-nums text-muted-foreground">
           {rightCount} of {result.review.length} right
         </p>
       </div>
       {!result.answersRevealed && (
-        <p className="rounded-lg border border-ws-hairline bg-ws-surface px-3 py-2 text-xs text-muted-foreground">
+        <p className="rounded-lg border border-line-subtle bg-surface-elevated px-3 py-2 text-12 text-muted-foreground">
           Each question shows whether your answer was right. The correct answers appear once you pass.
         </p>
       )}
@@ -344,13 +344,13 @@ function ExamReview({ result }: { result: ExamResult }) {
         <Card key={q.id}>
           <CardContent className="space-y-3 p-4">
             <div className="flex items-start justify-between gap-3">
-              <p className="text-sm font-medium leading-relaxed">
+              <p className="text-14 font-medium leading-[1.625]">
                 <span className="mr-1.5 text-muted-foreground">{qi + 1}.</span>
                 {q.prompt}
               </p>
               <span
                 className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                  q.correct ? "bg-ws-success/10 text-ws-success" : "bg-destructive/10 text-destructive"
+                  q.correct ? "bg-success-bg-subtle text-success-text" : "bg-destructive/10 text-destructive"
                 }`}
               >
                 <RenderIcon icon={q.correct ? CheckIcon : XIcon} size={12} />
@@ -369,7 +369,7 @@ function ExamReview({ result }: { result: ExamResult }) {
                 return (
                   <li
                     key={opt.id}
-                    className={`flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-xs ${OPTION_TONE_CLASS[tone]}`}
+                    className={`flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-12 ${OPTION_TONE_CLASS[tone]}`}
                   >
                     <span
                       aria-hidden
@@ -381,9 +381,9 @@ function ExamReview({ result }: { result: ExamResult }) {
                     </span>
                     <span className="min-w-0 flex-1">{opt.text}</span>
                     {(chosen || isKey) && (
-                      <span className="flex shrink-0 flex-col items-end gap-0.5 text-right text-[10px] leading-tight">
+                      <span className="flex shrink-0 flex-col items-end gap-0.5 text-right text-[10px] leading-[1.25]">
                         {chosen && <span className="text-muted-foreground">Your answer</span>}
-                        {isKey && <span className="font-semibold text-ws-success">Correct answer</span>}
+                        {isKey && <span className="font-semibold text-success-text">Correct answer</span>}
                       </span>
                     )}
                   </li>
@@ -404,7 +404,7 @@ export default function CourseExamPage() {
     <React.Suspense
       fallback={
         <div className="flex min-h-[40dvh] items-center justify-center">
-          <LoaderCircle className="h-5 w-5 animate-spin text-ws-muted" aria-label="Loading exam" />
+          <LoaderCircle className="h-5 w-5 animate-spin text-fg-muted" aria-label="Loading exam" />
         </div>
       }
     >
@@ -482,7 +482,7 @@ function CourseExamPageInner() {
               <CardContent className="p-6 text-center space-y-4">
                 <div
                   className={`mx-auto h-14 w-14 rounded-full flex items-center justify-center ${
-                    result.passed ? "bg-ws-success/10 text-ws-success" : "bg-destructive/10 text-destructive"
+                    result.passed ? "bg-success-bg-subtle text-success-text" : "bg-destructive/10 text-destructive"
                   }`}
                 >
                   <RenderIcon icon={result.passed ? CircleCheckBigIcon : XIcon}
@@ -490,11 +490,11 @@ function CourseExamPageInner() {
                     size={28} />
                 </div>
                 <div>
-                  <h1 className="text-lg font-semibold">
+                  <h1 className="text-16 font-semibold">
                     {result.passed ? "You passed!" : "Not this time"}
                   </h1>
-                  <p className="text-3xl font-bold mt-2">{result.scorePercent}%</p>
-                  <p className="text-xs text-muted-foreground mt-1">
+                  <p className="text-32 font-semibold mt-2">{result.scorePercent}%</p>
+                  <p className="text-12 text-muted-foreground mt-1">
                     {result.pointsEarned}/{result.pointsTotal} points · pass mark{" "}
                     {result.passMarkPercent}%
                   </p>
@@ -503,7 +503,7 @@ function CourseExamPageInner() {
                 {result.passed ? (
                   <div className="space-y-2">
                     {!lessonId && result.courseCompleted && (
-                      <p className="text-xs text-ws-success font-medium">
+                      <p className="text-12 text-success-text font-medium">
                         Course completed — your certificate is ready.
                       </p>
                     )}
@@ -527,7 +527,7 @@ function CourseExamPageInner() {
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-12 text-muted-foreground">
                       {result.attemptsLeft === null
                         ? "You can retake the exam any time."
                         : result.attemptsLeft > 0
@@ -565,7 +565,7 @@ function CourseExamPageInner() {
           <div className="max-w-md mx-auto pt-8">
             <Card>
               <CardContent className="p-6 text-center space-y-3">
-                <p className="text-sm font-medium">No exam for this course</p>
+                <p className="text-14 font-medium">No exam for this course</p>
                 <Button size="sm" variant="outline" onClick={() => router.push(`/dashboard/courses/${courseId}`)}>
                   Back to course
                 </Button>
@@ -585,9 +585,9 @@ function CourseExamPageInner() {
                         ? "Required for certificate"
                         : "Optional assessment"}
                   </Badge>
-                  <h1 className="text-lg font-semibold">{status.title}</h1>
+                  <h1 className="text-16 font-semibold">{status.title}</h1>
                   {status.instructions && (
-                    <p className="text-xs text-muted-foreground mt-2 whitespace-pre-wrap">
+                    <p className="text-12 text-muted-foreground mt-2 whitespace-pre-wrap">
                       {status.instructions}
                     </p>
                   )}
@@ -595,21 +595,21 @@ function CourseExamPageInner() {
 
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-lg bg-muted/50 py-2.5">
-                    <p className="text-sm font-semibold">{status.questionCount}</p>
+                    <p className="text-14 font-semibold">{status.questionCount}</p>
                     <p className="text-[10px] text-muted-foreground">Questions</p>
                   </div>
                   <div className="rounded-lg bg-muted/50 py-2.5">
-                    <p className="text-sm font-semibold">{status.durationMinutes}m</p>
+                    <p className="text-14 font-semibold">{status.durationMinutes}m</p>
                     <p className="text-[10px] text-muted-foreground">Time limit</p>
                   </div>
                   <div className="rounded-lg bg-muted/50 py-2.5">
-                    <p className="text-sm font-semibold">{status.passMarkPercent}%</p>
+                    <p className="text-14 font-semibold">{status.passMarkPercent}%</p>
                     <p className="text-[10px] text-muted-foreground">Pass mark</p>
                   </div>
                 </div>
 
                 {status.examPassed && (
-                  <p className="text-xs text-ws-success text-center font-medium">
+                  <p className="text-12 text-success-text text-center font-medium">
                     Already passed{status.bestScorePercent != null ? ` — best score ${status.bestScorePercent}%` : ""}
                   </p>
                 )}
@@ -638,7 +638,7 @@ function CourseExamPageInner() {
                   />
                 ) : !status.eligible ? (
                   <div className="text-center space-y-2">
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-12 text-muted-foreground">
                       Finish all lessons to unlock the exam — you&apos;re at {status.progress}%.
                     </p>
                     <Button size="sm" variant="outline" render={<Link href={`/dashboard/courses/${courseId}`} />}>
@@ -647,7 +647,7 @@ function CourseExamPageInner() {
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    {startError && <p className="text-xs text-destructive text-center">{startError}</p>}
+                    {startError && <p className="text-12 text-destructive text-center">{startError}</p>}
                     {/* 2026-11-12: a learner back on a final they had passed was offered only
                         "Take again" — the certificate it opened was nowhere on the page. */}
                     {!lessonId && status.examPassed && !status.activeAttemptId && (

@@ -1,321 +1,27 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-/* The WorldStreet design system (2026-10-06), vendored into ds/ by
-   `pnpm ds:sync` — never edit ds/. Tokens, the .cx-* kit and the WorldStreet
-   brand, in Tailwind's components layer so utilities on a kit element still
-   win; then its Tailwind v4 utilities (bg-ember, text-muted, rounded-card …). */
-@import "../ds/styles/index.css" layer(components);
-@import "../ds/styles/theme.css";
-/* The system's shadcn bridge (--primary, --card … and the common --ws-*
-   names). @import has to sit up here, so the Academy's superset below — same
-   selector, later in the file — wins where they overlap. */
-@import "../ds/styles/shadcn-bridge.css";
-
-/* The system scopes `dark:` to .cx-dark; next-themes puts .dark (and
-   data-theme) on <html>, so the variant answers to both. */
-@custom-variant dark (&:is(.dark *, .cx-dark *));
+/* Joshua Miller's WorldStreet design system (adopted 7 Dec 2026): tokens, type, motion, fonts and
+   base styles, plus the shadcn names (--background, --primary …) the components use. worldstreet/ is
+   synced from the @worldstreet registry (`pnpm exec shadcn add @worldstreet/foundation --overwrite`):
+   never edit it here. The Academy's brand comes from data-platform="academy" on <html> (app/layout.tsx). */
+@import "../worldstreet/styles/index.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  /* Certificate-only script face — a sanctioned print-artifact exception;
-     nothing else in the DS uses a cursive (or any mono) family. */
+  /* Certificate-only script face, a sanctioned print-artifact exception. */
   --font-cursive: var(--font-cursive);
-  /* Display/brand voice per the WorldStreet design system (Manrope). */
-  --font-display: var(--font-display);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  /* Exact design-system ladder (01-foundations): xs 4 · sm 7 · md 10 · lg 13.
-     Not derived by calc() because the system's steps aren't evenly spaced. */
-  --radius-xs: 4px;
-  --radius-sm: 7px;
-  --radius-md: 10px;
-  --radius-lg: 13px;
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-
-  /* Semantic design-system colors, exposed as Tailwind utilities:
-     bg-ws-page, bg-ws-surface, bg-ws-raised, text-ws-muted, bg-ws-brand … */
-  --color-ws-page: var(--ws-bg-page);
-  --color-ws-sunken: var(--ws-bg-sunken);
-  --color-ws-surface: var(--ws-bg-surface);
-  --color-ws-raised: var(--ws-bg-raised);
-  --color-ws-chip: var(--ws-bg-chip);
-  --color-ws-track: var(--ws-bg-track);
-  --color-ws-hairline: var(--ws-border-hairline);
-  --color-ws-primary: var(--ws-text-primary);
-  --color-ws-muted: var(--ws-text-muted);
-  --color-ws-subtle: var(--ws-text-subtle);
-  --color-ws-brand: var(--ws-brand-primary);
-  --color-ws-brand-active: var(--ws-brand-active);
-  --color-ws-brand-on: var(--ws-brand-on-primary);
-  --color-ws-gold: var(--ws-brand-gold-text);
-  --color-ws-success: var(--ws-status-success);
-  --color-ws-warning: var(--ws-status-warning);
-  --color-ws-danger: var(--ws-status-danger);
-  --color-ws-academy: var(--ws-accent-academy);
-  /* Accent hues (13% washes behind icons only — never large fills). */
-  --color-ws-forex: var(--ws-accent-forex);
-  --color-ws-crypto: var(--ws-accent-crypto);
-  /* Course ratings are always orange, filled (01-foundations). */
-  --color-ws-rating: var(--ws-accent-star);
-
-  /* DS v2 kit bridges — the hub's utility vocabulary (bg-credit-chip,
-     text-debit, bg-surface-sunken …) used by components/ui/system.tsx. Each
-     points at a design-system token that already covers BOTH modes
-     (dark 500s @14% chips, light 700s @10%); no values live here. */
-  --color-credit: var(--credit);
-  --color-credit-chip: var(--credit-chip);
-  --color-debit: var(--debit);
-  --color-debit-chip: var(--debit-chip);
-  --color-convert-chip: var(--convert-chip);
-  --color-warning: var(--warning);
-  --color-warning-chip: var(--warning-chip);
-  --color-surface-sunken: var(--surface-sunken);
-  --color-subtle: var(--subtle);
-  /* Ambient gold glow. The token file has no --sidebar-glow/--sidebar-bleed
-     (the hub's rail crown wash); --ws-glow-brand is its one ambient glow
-     token (gold @7% dark / dim-gold @5% light). Radials only, never a fill. */
-  --color-ws-glow: var(--ws-glow-brand);
 }
 
-/* ── The Academy's vocabulary, pointed at the design system ─────────────
-   The Academy wears the WorldStreet brand (data-brand on <body>, see
-   app/layout.tsx); dark is the default and light is supported (data-theme on
-   <html>, set by next-themes). Every shadcn token and every legacy --ws-*
-   name the components still use resolves to a --cx-* value HERE, on the
-   brand element — the brand re-points --cx-* on that element, so a mapping
-   on :root would resolve against the kit's default palette. A "dark island"
-   (a section that stays dark in light mode) carries data-theme="dark" AND
-   data-brand="worldstreet", so this block re-evaluates there.
-   New code reaches for the system's names directly (bg-ember, text-muted,
-   bg-surface-2, rounded-card, <Card/> from @/ds/components). */
-[data-brand="worldstreet"] {
-  /* Manrope everywhere; Noto Sans fills only the ₦ glyph Manrope lacks. */
-  --cx-font: var(--font-manrope), var(--font-noto), system-ui, sans-serif;
-  --font-sans: var(--cx-font);
-  --font-display: var(--cx-font);
-
-  --background: var(--cx-bg);
-  --foreground: var(--cx-text);
-  --card: var(--cx-elevated);
-  --card-foreground: var(--cx-text);
-  --popover: var(--cx-elevated);
-  --popover-foreground: var(--cx-text);
-  --primary: var(--cx-ember);
-  --primary-foreground: var(--cx-on-primary);
-  --secondary: var(--cx-surface-2);
-  --secondary-foreground: var(--cx-text);
-  --muted: var(--cx-surface-2);
-  --muted-foreground: var(--cx-text-muted);
-  --accent: var(--cx-surface-2);
-  --accent-foreground: var(--cx-text);
-  --destructive: var(--cx-loss);
-  --border: var(--cx-hairline);
-  --input: var(--cx-field-border);
-  --ring: var(--cx-ember-press);
-  --chart-1: var(--cx-chart-1);
-  --chart-2: var(--cx-chart-2);
-  --chart-3: var(--cx-chart-3);
-  --chart-4: var(--cx-chart-4);
-  --chart-5: var(--cx-chart-5);
-  --surface-sunken: var(--cx-surface);
-  --subtle: var(--cx-text-3);
-  --warning: var(--cx-warning);
-  --warning-chip: var(--cx-warning-wash);
-
-  --sidebar: var(--cx-bg);
-  --sidebar-foreground: var(--cx-text);
-  --sidebar-primary: var(--cx-ember);
-  --sidebar-primary-foreground: var(--cx-on-primary);
-  --sidebar-accent: var(--cx-surface-2);
-  --sidebar-accent-foreground: var(--cx-text);
-  --sidebar-border: var(--cx-hairline);
-  --sidebar-ring: var(--cx-ember-press);
-
-  /* Legacy --ws-* names the bridge doesn't carry. Colours, motion and radii
-     follow the system; spacing, z-order and the product accent hues keep the
-     values they had in the retired token file (they don't change with the
-     theme). Never add a raw palette hex outside this block. */
-  --ws-status-success: var(--cx-gain);
-  --ws-status-danger: var(--cx-loss);
-  --ws-status-warning: var(--cx-warning);
-  --ws-status-warning-chip: var(--cx-warning-wash);
-  --ws-bg-chip: var(--cx-surface-3);
-  --ws-bg-track: var(--cx-surface-3);
-  --ws-brand-active: var(--cx-ember-press);
-  --ws-brand-dim: var(--cx-ember-text);
-  --ws-glow-brand: var(--cx-brand-wash);
-  --ws-focus-ring: var(--cx-focus-ring);
-  --ws-money-convert: var(--cx-ember-text);
-  --ws-money-convert-chip: var(--cx-brand-wash);
-  --ws-overlay-scrim: rgba(0, 0, 0, 0.6);
-  --ws-font-display: var(--cx-font);
-  --ws-font-ui: var(--cx-font);
-  --ws-ease: var(--cx-ease);
-  --ws-ease-rise: var(--cx-spring);
-  --ws-motion-fast: var(--cx-dur-fast);
-  --ws-motion-base: var(--cx-dur);
-  --ws-motion-slow: var(--cx-dur-slow);
-  --ws-radius-sm: var(--cx-r-sm);
-  --ws-radius-md: var(--cx-r-md);
-  --ws-radius-lg: var(--cx-r-lg);
-  --ws-radius-xl: var(--cx-r-card);
-  --ws-radius-pill: var(--cx-r-pill);
-  --ws-shadow-nav: var(--cx-shadow-md);
-  --ws-shadow-sheet: var(--cx-shadow-lg);
-  --ws-accent-academy: #10b981;
-  --ws-accent-community: #10b981;
-  --ws-accent-crypto: #8b5cf6;
-  --ws-accent-forex: #3b82f6;
-  --ws-accent-prediction: #14b8a6;
-  --ws-accent-shop: #f59e0b;
-  --ws-accent-social: #6366f1;
-  --ws-accent-star: #f97316;
-  --ws-accent-vision: #f43f5e;
-  --ws-accent-vivid: var(--cx-ember);
-  --ws-accent-xtreme: #f97316;
-  --ws-space-1: 4px;
-  --ws-space-2: 8px;
-  --ws-space-3: 12px;
-  --ws-space-4: 16px;
-  --ws-space-6: 24px;
-  --ws-space-8: 32px;
-  --ws-z-sticky: 100;
-  --ws-z-dropdown: 400;
-  --ws-z-modal: 800;
-  --ws-z-toast: 1200;
-  --ws-bp-sm: 640px;
-  --ws-bp-lg: 1024px;
-  --ws-bp-xl: 1280px;
-  --ws-container-max: 1280px;
-  --ws-feed-width: 620px;
-}
-
-/* ── Academy green (Owen, 2026-12-01) ────────────────────────────────────
-   The Academy's own colour, taken from its new logo (app icon #16A863), on a
-   calm white base. WorldStreet gold is WorldStreet's only (same rule as
-   WorldHealth): at most a tiny WorldStreet mark — use --ws-gold for that, never
-   for Academy UI. The kit keeps data-brand="worldstreet" (every mapping above
-   hangs off it); these lines re-point its accent slots from gold to green.
-   Unlayered, so they beat the kit's layered brand file in both themes.
-   Buttons fill with 600, not the logo's 500: white on 500 is only 3.1:1, on
-   600 it's 4.6:1. 500 is for the mark, icons, bars and washes. */
-[data-brand="worldstreet"] {
-  --ac-green-50: #ECFBF3;
-  --ac-green-100: #D3F5E3;
-  --ac-green-200: #A8EBC8;
-  --ac-green-300: #6FDBA6;
-  --ac-green-400: #34C47F;
-  --ac-green-500: #16A863;
-  --ac-green-600: #0D874F;
-  --ac-green-700: #0B6E41;
-  --ac-green-800: #0A5735;
-  --ac-green-900: #08442A;
-  /* The sidebar's primary card (Join Live Cohort): white text stays ≥ 4.5:1 across it. */
-  --ac-cta-gradient: linear-gradient(135deg, var(--ac-green-600) 0%, var(--ac-green-800) 100%);
-
-  /* Dark values: dormant while LIGHT_ONLY (lib/theme.ts), green for when dark returns. */
-  --cx-ember: var(--ac-green-500);
-  --cx-ember-50: #16A86380;
-  --cx-flame: var(--ac-green-400);
-  --cx-amber: var(--ac-green-400);
-  --cx-peach: var(--ac-green-200);
-  --cx-ember-text: var(--ac-green-400);
-  --cx-ember-press: var(--ac-green-600);
-  --cx-on-primary: #04140C;
-  --cx-brand-wash: rgba(22, 168, 99, 0.16);
-  --cx-wash: linear-gradient(124deg, #16A863 0%, rgba(22, 168, 99, 0.3) 100%);
-  --cx-halo: rgba(52, 196, 127, 0.32);
-  --cx-glow-cta: 0 8px 32px -6px rgba(22, 168, 99, 0.6);
-  --cx-focus-ring: 0 0 0 2px var(--cx-bg), 0 0 0 4px var(--ac-green-300);
-  --cx-focus-border: rgba(111, 219, 166, 0.6);
-  --cx-focus-halo: 0 0 0 3px rgba(22, 168, 99, 0.25);
-  --cx-aurora-core: rgba(211, 245, 227, 0.95);
-  --cx-aurora-mid: rgba(22, 168, 99, 0.75);
-  --cx-aurora-edge: rgba(11, 110, 65, 0.35);
-  --cx-ridge-line: var(--ac-green-200);
-  --cx-spot: rgba(52, 196, 127, 0.14);
-  --cx-chart-1: var(--ac-green-400);
-  --cx-chart-2: var(--ac-green-500);
-  --cx-chart-3: var(--ac-green-200);
-  --cx-chart-4: var(--ac-green-700);
-  --cx-accent-rgb: 22, 168, 99;
-  --cx-accent-shade: 6, 80, 45;
-  --cx-metal-hi: var(--ac-green-50);
-  --cx-metal-top: var(--ac-green-300);
-  --cx-metal: var(--ac-green-500);
-  --cx-metal-lo: var(--ac-green-700);
-  --cx-metal-ink: var(--ac-green-900);
-  --cx-metal-chip: linear-gradient(135deg, #F0FDF6, #7FD8A9 45%, #D3F5E3);
-  --cx-icon-from: var(--ac-green-400);
-  --cx-icon-to: var(--ac-green-600);
-  --ws-accent-academy: var(--ac-green-500);
-  --ws-accent-community: var(--ac-green-500);
-}
-[data-theme="light"] [data-brand="worldstreet"]:not([data-theme="dark"], [data-theme="dark"] *) {
-  /* Airy: a barely-tinted page so white cards lift off it without heavy borders. */
-  --cx-bg: #F7F9F8;
-  --cx-elevated: #FFFFFF;
-  --cx-ember: var(--ac-green-600);
-  --cx-ember-text: var(--ac-green-700);
-  --cx-ember-press: var(--ac-green-700);
-  --cx-on-primary: #FFFFFF;
-  --cx-brand-wash: rgba(22, 168, 99, 0.10);
-  --cx-halo: rgba(22, 168, 99, 0.22);
-  --cx-glow-cta: 0 8px 28px -8px rgba(13, 135, 79, 0.45);
-  --cx-focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--ac-green-500);
-  --cx-focus-border: rgba(22, 168, 99, 0.6);
-  --cx-focus-halo: 0 0 0 3px rgba(22, 168, 99, 0.22);
-  --cx-aurora-core: rgba(111, 219, 166, 0.55);
-  --cx-aurora-mid: rgba(22, 168, 99, 0.3);
-  --cx-aurora-edge: rgba(13, 135, 79, 0.12);
-  --cx-ridge-line: var(--ac-green-700);
-  --cx-spot: rgba(22, 168, 99, 0.08);
-  --cx-icon-from: var(--ac-green-500);
-  --cx-icon-to: var(--ac-green-700);
-  --sidebar: #FFFFFF;
+/* The Academy's few own values, on the design system's green ramp. */
+:root {
+  /* The sidebar's primary card and Vivid's badge: white text stays >= 4.5:1 across it. */
+  --ac-cta-gradient: linear-gradient(135deg, var(--color-green-600) 0%, var(--color-green-800) 100%);
+  /* @worldstreet/icons draw their duotone gradient from these (WorldStreet gold by default). */
+  --ws-icon-from: var(--color-green-400);
+  --ws-icon-to: var(--color-green-600);
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-
   /* ── Mobile viewport foundation ──────────────────────────────────────────
      A single stray wide child used to drag the whole document sideways, which
      on a phone reads as "the page is broken" — every section shifts and the
@@ -448,20 +154,13 @@
   display: none;
 }
 
-/* ── Duotone icons on gold and on meaning (design system, 2026-10-06) ─────
-   Every icon is the system's duotone glyph (components/icons.tsx), drawn in
-   the WorldStreet gold gradient by default. On a gold fill (a primary button,
-   an active gold chip) the gradient would paint gold on gold and vanish, so
-   the glyph takes the surface's own foreground (ink) instead. `.ws-icon-mono`
-   on the ELEMENT WRAPPING an icon does the same where the icon's colour
-   carries information (an eye that reads gold when hidden, muted when shown).
-   Un-layered on purpose: the kit's icon rules sit in the components layer. */
-:is(.bg-primary, .bg-ws-brand, .ws-icon-mono) .cx-icon--gradient .b,
-:is(.bg-primary, .bg-ws-brand, .ws-icon-mono) .cx-icon--gradient .s {
-  fill: currentColor;
-}
-:is(.bg-primary, .bg-ws-brand, .ws-icon-mono) .cx-icon--gradient .f {
-  stroke: currentColor;
+/* ── Duotone icons on a brand fill and on meaning ──────────────────────────
+   On a brand fill (a primary button, an active chip) the gradient would paint green on green and
+   vanish, so the glyph takes the surface's own foreground instead. `.ws-icon-mono` on the ELEMENT
+   WRAPPING an icon does the same where the icon's colour carries information. */
+:is(.bg-primary, .bg-brand-solid, .ws-icon-mono) {
+  --ws-icon-from: currentColor;
+  --ws-icon-to: currentColor;
 }
 
 /* ---- Custom thin scrollbars ---- */
@@ -497,7 +196,7 @@
 }
 
 /* ── WorldStreet motion language ──────────────────────────────────────────
-   The canonical vocabulary only: 120/200/320ms on var(--ws-ease), opacity and
+   The canonical vocabulary only: 120/200/320ms on var(--ease-standard), opacity and
    small transforms. Entrances are reserved for one hero element per page —
    grids and sections render instantly; hover feedback stays chromatic
    (lighten one ladder step), never scale or shadow. */
@@ -514,9 +213,9 @@
   to { opacity: 1; transform: scale(1); }
 }
 
-.ws-animate-in { animation: ws-fade-up var(--ws-motion-slow) var(--ws-ease) both; }
-.ws-animate-fade { animation: ws-fade-in var(--ws-motion-base) var(--ws-ease) both; }
-.ws-animate-scale { animation: ws-scale-in var(--ws-motion-base) var(--ws-ease) both; }
+.ws-animate-in { animation: ws-fade-up var(--ws-duration-slow) var(--ease-standard) both; }
+.ws-animate-fade { animation: ws-fade-in var(--ws-duration-standard) var(--ease-standard) both; }
+.ws-animate-scale { animation: ws-scale-in var(--ws-duration-standard) var(--ease-standard) both; }
 
 @media (prefers-reduced-motion: reduce) {
   .ws-animate-in,
@@ -545,7 +244,7 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 .rise {
-  animation: rise-in 0.45s var(--ws-ease-rise) backwards;
+  animation: rise-in 0.45s var(--ease-standard) backwards;
   animation-delay: var(--rise-delay, 0ms);
 }
 
@@ -561,11 +260,11 @@
 }
 .ws-seal-ring {
   stroke-dasharray: 176;
-  animation: ws-seal-ring 620ms var(--ws-ease) 120ms both;
+  animation: ws-seal-ring 620ms var(--ease-standard) 120ms both;
 }
 .ws-seal-tick {
   stroke-dasharray: 36;
-  animation: ws-seal-tick 320ms var(--ws-ease) 640ms both;
+  animation: ws-seal-tick 320ms var(--ease-standard) 640ms both;
 }
 
 /* RollingAmount — the balance odometer. Adjacent digits roll in opposite
@@ -697,7 +396,7 @@
 .ws-school:focus-visible .ws-school-glyph {
   animation: var(--ws-school-motion, ws-school-tick)
              var(--ws-school-duration, 520ms)
-             var(--ws-ease);
+             var(--ease-standard);
 }
 
 .ws-school[data-school="trading-financial-markets"] {
@@ -788,7 +487,7 @@
 }
 
 .animate-float-up {
-  animation: float-up 600ms var(--ws-ease) forwards;
+  animation: float-up 600ms var(--ease-standard) forwards;
 }
 
 /* ── Google Translate — permanently hide ALL default UI ──
@@ -892,7 +591,7 @@ body {
 
 .ac-switch-pop[data-open] {
   animation:
-    ac-switch-stretch 640ms var(--cx-spring-bouncy) backwards,
+    ac-switch-stretch 640ms var(--ease-standard) backwards,
     ac-switch-fade 140ms ease-out backwards;
 }
 .ac-switch-pop[data-closed] {
@@ -915,11 +614,11 @@ body {
   }
 }
 .ac-switch-pop [data-switch-row] {
-  animation: ac-switch-row 420ms var(--cx-spring) backwards;
+  animation: ac-switch-row 420ms var(--ease-standard) backwards;
   animation-delay: calc(70ms + var(--i, 0) * 24ms);
 }
 .ac-switch-pop [data-switch-chip] {
-  animation: ac-switch-chip 560ms var(--cx-spring-bouncy) backwards;
+  animation: ac-switch-chip 560ms var(--ease-standard) backwards;
   animation-delay: calc(110ms + var(--i, 0) * 24ms);
 }
 

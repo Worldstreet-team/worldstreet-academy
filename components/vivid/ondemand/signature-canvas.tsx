@@ -40,7 +40,7 @@ export function SignatureCanvasUI() {
     <div className="space-y-4">
       <canvas
         ref={canvasRef}
-        className="w-full h-40 rounded-lg border border-ws-hairline bg-ws-sunken cursor-crosshair touch-none"
+        className="w-full h-40 rounded-lg border border-line-subtle bg-surface-default cursor-crosshair touch-none"
         onMouseDown={(e) => {
           isDrawing.current = true
           const ctx = getCtx()
@@ -84,7 +84,7 @@ export function SignatureCanvasUI() {
               ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height)
             }
           }}
-          className="flex-1 py-2.5 px-3 rounded-lg text-sm font-medium bg-accent/40
+          className="flex-1 py-2.5 px-3 rounded-lg text-14 font-medium bg-accent/40
                      hover:bg-accent/60 transition-colors"
         >
           Clear
@@ -99,7 +99,7 @@ export function SignatureCanvasUI() {
               vivid.resolveUI({ signatureDataUrl: dataUrl })
             }
           }}
-          className="flex-1 py-2.5 px-3 rounded-lg text-sm font-medium bg-foreground text-background
+          className="flex-1 py-2.5 px-3 rounded-lg text-14 font-medium bg-foreground text-background
                      hover:bg-foreground/90 transition-colors flex items-center justify-center gap-2
                      disabled:opacity-50"
         >

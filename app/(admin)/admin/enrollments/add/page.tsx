@@ -46,11 +46,11 @@ const LAGOS_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", y
 const todayInLagos = () => LAGOS_DAY.format(new Date())
 
 const OUTCOME_TONE: Record<PaidLearnerOutcome, string> = {
-  opened: "text-ws-success",
+  opened: "text-success-text",
   waiting: "text-foreground",
   already_has_access: "text-muted-foreground",
   already_waiting: "text-muted-foreground",
-  error: "text-ws-danger",
+  error: "text-error-text",
 }
 
 const STATUS_FILTERS: { value: AccessGrantStatus | "all"; label: string }[] = [
@@ -286,11 +286,11 @@ function OneLearnerForm({ programs }: { programs: PaidLearnerProgram[] }) {
   }
 
   return (
-    <section aria-labelledby="one-learner-heading" className="rounded-lg border border-ws-hairline bg-ws-surface p-4 sm:p-5">
-      <h2 id="one-learner-heading" className="text-sm font-semibold">
+    <section aria-labelledby="one-learner-heading" className="rounded-lg border border-line-subtle bg-surface-elevated p-4 sm:p-5">
+      <h2 id="one-learner-heading" className="text-14 font-semibold">
         One learner
       </h2>
-      <p className="mt-1 text-xs text-muted-foreground">
+      <p className="mt-1 text-12 text-muted-foreground">
         Use the email they will sign in with. If they already have an account, the program opens now; if not, we email
         them and it opens the first time they sign in.
       </p>
@@ -382,7 +382,7 @@ function OneLearnerForm({ programs }: { programs: PaidLearnerProgram[] }) {
             {add.isPending ? "Adding…" : "Add learner"}
           </Button>
           {result && (
-            <p role="status" id="pl-result" className={`text-xs ${result.tone}`}>
+            <p role="status" id="pl-result" className={`text-12 ${result.tone}`}>
               {result.text}
             </p>
           )}
@@ -456,9 +456,9 @@ function ListUpload({ programs }: { programs: PaidLearnerProgram[] }) {
   const problems = rows.filter((r) => r.problem).length
 
   return (
-    <section aria-labelledby="list-heading" className="rounded-lg border border-ws-hairline bg-ws-surface p-4 sm:p-5">
+    <section aria-labelledby="list-heading" className="rounded-lg border border-line-subtle bg-surface-elevated p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="list-heading" className="text-sm font-semibold">
+        <h2 id="list-heading" className="text-14 font-semibold">
           A list (CSV)
         </h2>
         <Button type="button" size="xs" variant="ghost" onClick={downloadTemplate}>
@@ -466,14 +466,14 @@ function ListUpload({ programs }: { programs: PaidLearnerProgram[] }) {
           Download the template
         </Button>
       </div>
-      <p className="mt-1 text-xs text-muted-foreground">
+      <p className="mt-1 text-12 text-muted-foreground">
         One row per learner and program, with the header{" "}
-        <code className="rounded bg-ws-chip px-1 py-0.5 text-[11px]">{CSV_HEADER.join(",")}</code>. Program is its
+        <code className="rounded-xs bg-surface-strong px-1 py-0.5 text-[11px]">{CSV_HEADER.join(",")}</code>. Program is its
         name as listed below; plan is basic, standard or executive; amount_usd blank means today&apos;s price for the
         plan; paid_by is bank, usdt_trc20, usdt_bep20 or espees; paid_on is a date like 2026-10-12 (blank means today).
         Nothing is saved until you press Add.
       </p>
-      <details className="mt-2 text-xs text-muted-foreground">
+      <details className="mt-2 text-12 text-muted-foreground">
         <summary className="cursor-pointer select-none">Program names</summary>
         <ul className="mt-1 list-disc pl-5">
           {programs.map((p) => (
@@ -498,17 +498,17 @@ function ListUpload({ programs }: { programs: PaidLearnerProgram[] }) {
           <UploadIcon size={14} />
           {fileName ? "Choose another file" : "Choose a CSV file"}
         </Button>
-        {fileName && <span className="text-xs text-muted-foreground">{fileName}</span>}
+        {fileName && <span className="text-12 text-muted-foreground">{fileName}</span>}
       </div>
-      {fileError && <p className="mt-2 text-xs text-ws-danger">{fileError}</p>}
+      {fileError && <p className="mt-2 text-12 text-error-text">{fileError}</p>}
 
       {rows.length > 0 && (
         <>
-          <p className="mt-4 text-xs text-muted-foreground" id="pl-file-summary">
+          <p className="mt-4 text-12 text-muted-foreground" id="pl-file-summary">
             {rows.length} row{rows.length === 1 ? "" : "s"} · {rows.length - problems} ready
             {problems > 0 ? ` · ${problems} to fix in the file` : ""}
           </p>
-          <div className="mt-2 overflow-x-auto rounded-lg border border-ws-hairline">
+          <div className="mt-2 overflow-x-auto rounded-lg border border-line-subtle">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -523,14 +523,14 @@ function ListUpload({ programs }: { programs: PaidLearnerProgram[] }) {
                   const done = results.get(r.line)
                   return (
                     <TableRow key={r.line} data-line={r.line}>
-                      <TableCell className="text-xs tabular-nums text-muted-foreground">{r.line}</TableCell>
-                      <TableCell className="text-sm">{r.email || "—"}</TableCell>
-                      <TableCell className="text-xs">{r.summary || "—"}</TableCell>
-                      <TableCell className="text-xs">
+                      <TableCell className="text-12 tabular-nums text-muted-foreground">{r.line}</TableCell>
+                      <TableCell className="text-14">{r.email || "—"}</TableCell>
+                      <TableCell className="text-12">{r.summary || "—"}</TableCell>
+                      <TableCell className="text-12">
                         {done ? (
                           <span className={OUTCOME_TONE[done.outcome]}>{done.message}</span>
                         ) : r.problem ? (
-                          <span className="text-ws-danger">{r.problem}</span>
+                          <span className="text-error-text">{r.problem}</span>
                         ) : (
                           <span className="text-muted-foreground">Ready</span>
                         )}
@@ -550,7 +550,7 @@ function ListUpload({ programs }: { programs: PaidLearnerProgram[] }) {
                   ? `Add ${ready.length} learner${ready.length === 1 ? "" : "s"}`
                   : "All added"}
             </Button>
-            {runError && <p className="text-xs text-ws-danger">{runError}</p>}
+            {runError && <p className="text-12 text-error-text">{runError}</p>}
           </div>
         </>
       )}
@@ -585,8 +585,8 @@ function RecordedList() {
     onSuccess: (res, vars) => {
       setActionMessage(
         res.success
-          ? { tone: "text-ws-success", text: vars.action === "open" ? "Opened." : vars.action === "email" ? "Emailed." : "Cancelled." }
-          : { tone: "text-ws-danger", text: res.error ?? "That didn't work" }
+          ? { tone: "text-success-text", text: vars.action === "open" ? "Opened." : vars.action === "email" ? "Emailed." : "Cancelled." }
+          : { tone: "text-error-text", text: res.error ?? "That didn't work" }
       )
       queryClient.invalidateQueries({ queryKey: ["admin", "paid-learners"] })
       queryClient.invalidateQueries({ queryKey: ["admin", "enrollments"] })
@@ -595,7 +595,7 @@ function RecordedList() {
 
   return (
     <section aria-labelledby="recorded-heading" className="space-y-3">
-      <h2 id="recorded-heading" className="text-sm font-semibold">
+      <h2 id="recorded-heading" className="text-14 font-semibold">
         Recorded payments
       </h2>
       <div className="flex flex-wrap items-center gap-3">
@@ -606,7 +606,7 @@ function RecordedList() {
             setPage(1)
           }}
           placeholder="Search email, name or reference…"
-          className="h-10 max-w-xs text-sm"
+          className="h-10 max-w-xs text-14"
           aria-label="Search recorded payments"
         />
         <FilterChips
@@ -619,7 +619,7 @@ function RecordedList() {
         />
       </div>
       {actionMessage && (
-        <p role="status" className={`text-xs ${actionMessage.tone}`}>
+        <p role="status" className={`text-12 ${actionMessage.tone}`}>
           {actionMessage.text}
         </p>
       )}
@@ -634,7 +634,7 @@ function RecordedList() {
         <EmptyState icon={UserPlusIcon} title="Nothing here" description="Payments you record show up here." />
       ) : (
         <>
-          <div className="overflow-x-auto rounded-lg border border-ws-hairline">
+          <div className="overflow-x-auto rounded-lg border border-line-subtle">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -650,14 +650,14 @@ function RecordedList() {
                 {data.rows.map((r) => (
                   <TableRow key={r.id} data-grant={r.id}>
                     <TableCell>
-                      <p className="text-sm font-medium">{r.name || r.email}</p>
-                      {r.name && <p className="text-xs text-muted-foreground">{r.email}</p>}
+                      <p className="text-14 font-medium">{r.name || r.email}</p>
+                      {r.name && <p className="text-12 text-muted-foreground">{r.email}</p>}
                     </TableCell>
                     <TableCell>
-                      <p className="text-sm">{r.courseTitle}</p>
+                      <p className="text-14">{r.courseTitle}</p>
                       {r.packageName && <p className="text-[10px] text-muted-foreground">{r.packageName}</p>}
                     </TableCell>
-                    <TableCell className="text-xs">
+                    <TableCell className="text-12">
                       <p className="tabular-nums">
                         {money(r.amount)} · {r.methodLabel}
                       </p>
@@ -666,7 +666,7 @@ function RecordedList() {
                         {r.reference ? ` · ${r.reference}` : ""}
                       </p>
                     </TableCell>
-                    <TableCell className="text-xs">
+                    <TableCell className="text-12">
                       <StatusBadge status={r.status} />
                       <p className="mt-0.5 max-w-56 text-[10px] text-muted-foreground">
                         {r.status === "opened"
@@ -681,9 +681,9 @@ function RecordedList() {
                                 : "No account yet · not emailed"
                             : "Withdrawn"}
                       </p>
-                      {r.lastError && <p className="mt-0.5 max-w-56 text-[10px] text-ws-danger">{r.lastError}</p>}
+                      {r.lastError && <p className="mt-0.5 max-w-56 text-[10px] text-error-text">{r.lastError}</p>}
                     </TableCell>
-                    <TableCell className="text-xs text-muted-foreground">
+                    <TableCell className="text-12 text-muted-foreground">
                       {formatDate(r.createdAt)}
                       <p className="text-[10px]">by {r.addedByName}</p>
                     </TableCell>
@@ -742,7 +742,7 @@ export default function AddPaidLearnersPage() {
           {isLoading ? (
             <Skeleton className="h-72 rounded-lg" />
           ) : !programs || programs.length === 0 ? (
-            <p className="rounded-lg border border-ws-hairline bg-ws-surface p-4 text-sm text-muted-foreground">
+            <p className="rounded-lg border border-line-subtle bg-surface-elevated p-4 text-14 text-muted-foreground">
               No Academy program is on sale yet, so there is nothing to add learners to.
             </p>
           ) : (

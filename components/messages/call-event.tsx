@@ -102,7 +102,7 @@ export function CallEvent({ content, isOwn, timestamp, onCallback }: CallEventPr
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1">
             <StatusIcon  size={10} className={isNegative ? "text-destructive" : "text-muted-foreground"} />
-            <span className="text-xs font-medium">
+            <span className="text-12 font-medium">
               {type === "video" ? "Video" : "Voice"} call
             </span>
           </div>

@@ -79,13 +79,13 @@ function Person({ name, email, avatarUrl }: { name: string; email: string; avata
     <div className="flex min-w-0 items-center gap-3">
       <Avatar className="h-8 w-8 shrink-0">
         {avatarUrl && <AvatarImage src={avatarUrl} />}
-        <AvatarFallback className="bg-ws-chip text-[11px] text-ws-primary">
+        <AvatarFallback className="bg-surface-strong text-[11px] text-fg">
           {name[0]?.toUpperCase() ?? "?"}
         </AvatarFallback>
       </Avatar>
       <div className="min-w-0">
-        <p className="truncate text-sm font-medium">{name}</p>
-        <p className="truncate text-xs text-ws-muted">{email}</p>
+        <p className="truncate text-14 font-medium">{name}</p>
+        <p className="truncate text-12 text-fg-muted">{email}</p>
       </div>
     </div>
   )
@@ -97,7 +97,7 @@ function grantLine(m: TeamMember): string {
   return m.granted.byName ? `Granted by ${m.granted.byName} · ${date}` : `Granted by the bootstrap script · ${date}`
 }
 
-const SECTION = "rounded-[20px] border border-ws-hairline bg-ws-surface p-5"
+const SECTION = "rounded-[20px] border border-line-subtle bg-surface-elevated p-5"
 
 export function TeamConsole() {
   const queryClient = useQueryClient()
@@ -167,7 +167,7 @@ export function TeamConsole() {
           />
 
           <section className={SECTION}>
-            <h2 className="text-sm font-semibold">Add an admin</h2>
+            <h2 className="text-14 font-semibold">Add an admin</h2>
             <form onSubmit={find} className="mt-3 flex flex-wrap items-end gap-3">
               <div className="w-full max-w-sm space-y-1.5">
                 <Label htmlFor="team-email">Email address</Label>
@@ -179,22 +179,22 @@ export function TeamConsole() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="h-10 text-sm"
+                  className="h-10 text-14"
                 />
               </div>
               <Button type="submit" variant="outline" disabled={finding || !email.trim()}>
                 {finding ? "Finding…" : "Find account"}
               </Button>
             </form>
-            {findError && <p className="mt-2 text-xs text-ws-danger">{findError}</p>}
+            {findError && <p className="mt-2 text-12 text-error-text">{findError}</p>}
             {found && (
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-ws-hairline p-3">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-line-subtle p-3">
                 <div className="min-w-0">
                   <Person name={found.name} email={found.email} avatarUrl={found.avatarUrl} />
-                  <p className="mt-1 pl-11 text-[11px] capitalize text-ws-muted">{found.role.toLowerCase()}</p>
+                  <p className="mt-1 pl-11 text-[11px] capitalize text-fg-muted">{found.role.toLowerCase()}</p>
                 </div>
                 {found.role === "ADMIN" ? (
-                  <p className="text-sm text-ws-muted">Already an admin.</p>
+                  <p className="text-14 text-fg-muted">Already an admin.</p>
                 ) : (
                   <Button onClick={() => ask("grant", found.id, found.name)}>Make admin</Button>
                 )}
@@ -203,14 +203,14 @@ export function TeamConsole() {
           </section>
 
           <section className={SECTION}>
-            <h2 className="text-sm font-semibold">
+            <h2 className="text-14 font-semibold">
               Admins · <span className="tabular-nums">{data?.success ? members.length : "—"}</span>
             </h2>
-            <div className="mt-3 divide-y divide-ws-hairline">
+            <div className="mt-3 divide-y divide-line-subtle">
               {isLoading ? (
                 Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="my-2 h-14 rounded-lg" />)
               ) : data && !data.success ? (
-                <p className="py-3 text-sm text-ws-danger">{data.error}</p>
+                <p className="py-3 text-14 text-error-text">{data.error}</p>
               ) : (
                 members.map((m) => (
                   <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
@@ -222,7 +222,7 @@ export function TeamConsole() {
                           {m.adminLevel === "super" ? "Super admin" : "Admin"}
                         </Badge>
                       </div>
-                      <p className="pl-11 text-[11px] text-ws-muted">{grantLine(m)}</p>
+                      <p className="pl-11 text-[11px] text-fg-muted">{grantLine(m)}</p>
                     </div>
                     {!m.isYou && (
                       <div className="flex flex-wrap gap-2">
@@ -247,17 +247,17 @@ export function TeamConsole() {
           </section>
 
           <section className={SECTION}>
-            <h2 className="text-sm font-semibold">Audit trail</h2>
+            <h2 className="text-14 font-semibold">Audit trail</h2>
             {isLoading ? (
               <Skeleton className="mt-3 h-20 rounded-lg" />
             ) : audit.length === 0 ? (
-              <p className="mt-3 text-sm text-ws-muted">No admin changes recorded yet.</p>
+              <p className="mt-3 text-14 text-fg-muted">No admin changes recorded yet.</p>
             ) : (
               <ul className="mt-3 space-y-2">
                 {audit.map((row, i) => (
-                  <li key={`${row.at}-${i}`} className="text-sm">
+                  <li key={`${row.at}-${i}`} className="text-14">
                     <span className="font-medium">{row.actorName ?? "The bootstrap script"}</span> {phrase(row)}
-                    <span className="text-ws-muted"> · {formatDateTime(row.at)}</span>
+                    <span className="text-fg-muted"> · {formatDateTime(row.at)}</span>
                   </li>
                 ))}
               </ul>
@@ -274,7 +274,7 @@ export function TeamConsole() {
                 <DialogTitle>{copy.title(pending.name)}</DialogTitle>
                 <DialogDescription>{copy.body}</DialogDescription>
               </DialogHeader>
-              {actionError && <p className="text-xs text-ws-danger">{actionError}</p>}
+              {actionError && <p className="text-12 text-error-text">{actionError}</p>}
               <DialogFooter>
                 <Button variant="outline" size="sm" onClick={() => setPending(null)}>
                   Cancel

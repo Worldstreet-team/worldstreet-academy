@@ -103,13 +103,13 @@ import { datetimeLocalValue } from "@/lib/utils"
 function LinkRow({ label, href }: { label: string; href?: string }) {
   if (!href) return null
   return (
-    <div className="flex items-center justify-between gap-2 text-xs">
+    <div className="flex items-center justify-between gap-2 text-12">
       <span className="text-muted-foreground">{label}</span>
       <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-ws-gold hover:underline truncate max-w-[240px]"
+        className="text-brand-text hover:underline truncate max-w-[240px]"
       >
         {href.replace(/^https?:\/\//, "")}
       </a>
@@ -160,18 +160,18 @@ function DocumentRow({
 
   return (
     <div className="space-y-1">
-      <div className="flex items-center justify-between gap-2 text-xs">
+      <div className="flex items-center justify-between gap-2 text-12">
         <span className="text-muted-foreground">{label}</span>
         <button
           type="button"
           onClick={open}
           disabled={busy}
-          className="text-ws-gold hover:underline disabled:opacity-60 disabled:no-underline"
+          className="text-brand-text hover:underline disabled:opacity-60 disabled:no-underline"
         >
           {busy ? "Opening…" : action}
         </button>
       </div>
-      {error && <p className="text-right text-[11px] text-ws-danger">{error}</p>}
+      {error && <p className="text-right text-[11px] text-error-text">{error}</p>}
     </div>
   )
 }
@@ -385,24 +385,24 @@ export default function AdminApplicationDetailPage() {
         ) : (
           <>
             {/* Applicant header */}
-            <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
+            <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4">
                 <div className="flex items-start justify-between gap-3 flex-wrap">
                   <div className="flex items-center gap-3 min-w-0">
                     <Avatar className="h-12 w-12">
                       {app.applicantAvatar && <AvatarImage src={app.applicantAvatar} />}
-                      <AvatarFallback className="bg-ws-chip text-ws-primary">
+                      <AvatarFallback className="bg-surface-strong text-fg">
                         {app.applicantName[0]?.toUpperCase() ?? "?"}
                       </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h1 className="text-base font-semibold truncate">{app.applicantName}</h1>
+                        <h1 className="text-16 font-semibold truncate">{app.applicantName}</h1>
                         <StatusBadge status={app.status} />
                         <Badge variant="outline" className="text-[10px]">
                           Staff tutor job application
                         </Badge>
                       </div>
-                      <p className="text-xs text-muted-foreground truncate">{app.applicantEmail}</p>
+                      <p className="text-12 text-muted-foreground truncate">{app.applicantEmail}</p>
                       <p className="text-[11px] text-muted-foreground mt-0.5">
                         {app.applicantJoinedAt ? `Joined ${formatDate(app.applicantJoinedAt)} · ` : ""}
                         {app.applicantEnrollments} enrollment{app.applicantEnrollments === 1 ? "" : "s"} ·
@@ -497,8 +497,8 @@ export default function AdminApplicationDetailPage() {
                   )}
                 </div>
                 {app.proposedSlots.length > 0 && !app.interview && (
-                  <div className="mt-3 rounded-lg border border-ws-hairline bg-ws-raised px-3 py-2.5">
-                    <p className="text-xs font-semibold">
+                  <div className="mt-3 rounded-lg border border-line-subtle bg-surface-hover px-3 py-2.5">
+                    <p className="text-12 font-semibold">
                       Waiting on the applicant to pick a slot
                       {app.plannedInterview.mode === "office" ? " (at the office)" : " (online)"}
                     </p>
@@ -519,14 +519,14 @@ export default function AdminApplicationDetailPage() {
                   </p>
                 )}
                 {actionError && (
-                  <p className="text-xs text-ws-danger mt-2">{actionError}</p>
+                  <p className="text-12 text-error-text mt-2">{actionError}</p>
                 )}
                 {/* 2026-11-12: only while the application is open; a rejected one still read "Office
                     interview scheduled" (the timeline keeps the booking). Was:
                 {app.interview?.mode === "office" && ( */}
                 {isActive && app.interview?.mode === "office" && (
-                  <div className="mt-3 rounded-lg border border-ws-brand/25 bg-ws-brand/10 px-3 py-2.5">
-                    <p className="text-xs font-semibold">Office interview scheduled</p>
+                  <div className="mt-3 rounded-lg border border-brand-solid/25 bg-brand-bg-subtle px-3 py-2.5">
+                    <p className="text-12 font-semibold">Office interview scheduled</p>
                     <p className="text-[11px] text-muted-foreground">
                       {new Date(app.interview.scheduledAt).toLocaleString("en-US", {
                         dateStyle: "full",
@@ -538,9 +538,9 @@ export default function AdminApplicationDetailPage() {
                   </div>
                 )}
                 {app.interview?.mode === "online" && (
-                  <div className="mt-3 rounded-lg border border-ws-brand/25 bg-ws-brand/10 px-3 py-2.5 flex items-center justify-between gap-3 flex-wrap">
+                  <div className="mt-3 rounded-lg border border-brand-solid/25 bg-brand-bg-subtle px-3 py-2.5 flex items-center justify-between gap-3 flex-wrap">
                     <div>
-                      <p className="text-xs font-semibold">Online interview scheduled</p>
+                      <p className="text-12 font-semibold">Online interview scheduled</p>
                       <p className="text-[11px] text-muted-foreground">
                         {app.interview.scheduledAt
                           ? new Date(app.interview.scheduledAt).toLocaleString("en-US", {
@@ -560,7 +560,7 @@ export default function AdminApplicationDetailPage() {
                   </div>
                 )}
                 {app.status === "rejected" && app.decisionNote && (
-                  <p className="text-xs text-muted-foreground mt-2 border-l-2 border-ws-danger/40 pl-2">
+                  <p className="text-12 text-muted-foreground mt-2 border-l-2 border-error-border pl-2">
                     Decision note: {app.decisionNote}
                   </p>
                 )}
@@ -569,12 +569,12 @@ export default function AdminApplicationDetailPage() {
             <div className="grid lg:grid-cols-5 gap-4">
               {/* Answers */}
               <div className="lg:col-span-3 space-y-4">
-                <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4 space-y-4">
+                <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4 space-y-4">
                     <div>
                       <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">
                         Headline
                       </p>
-                      <p className="text-sm font-medium">{app.answers.headline}</p>
+                      <p className="text-14 font-medium">{app.answers.headline}</p>
                     </div>
                     <div>
                       <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1.5">
@@ -597,7 +597,7 @@ export default function AdminApplicationDetailPage() {
                       <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">
                         Can interview
                       </p>
-                      <p className="text-sm">
+                      <p className="text-14">
                         {app.answers.interviewPreference
                           ? INTERVIEW_PREFERENCE_LABEL[app.answers.interviewPreference]
                           : "Not asked (applied before office interviews) — confirm with the applicant"}
@@ -609,10 +609,10 @@ export default function AdminApplicationDetailPage() {
                           Would teach
                         </p>
                         {app.answers.school && (
-                          <p className="text-sm font-medium">{SCHOOL_BY_SLUG[app.answers.school].name}</p>
+                          <p className="text-14 font-medium">{SCHOOL_BY_SLUG[app.answers.school].name}</p>
                         )}
                         {app.answers.teachingTopic && (
-                          <p className="text-sm whitespace-pre-wrap leading-relaxed">{app.answers.teachingTopic}</p>
+                          <p className="text-14 whitespace-pre-wrap leading-[1.625]">{app.answers.teachingTopic}</p>
                         )}
                       </div>
                     )}
@@ -620,7 +620,7 @@ export default function AdminApplicationDetailPage() {
                       <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">
                         Experience
                       </p>
-                      <p className="text-sm whitespace-pre-wrap leading-relaxed">
+                      <p className="text-14 whitespace-pre-wrap leading-[1.625]">
                         {app.answers.experience}
                       </p>
                     </div>
@@ -628,7 +628,7 @@ export default function AdminApplicationDetailPage() {
                       <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">
                         Motivation
                       </p>
-                      <p className="text-sm whitespace-pre-wrap leading-relaxed">
+                      <p className="text-14 whitespace-pre-wrap leading-[1.625]">
                         {app.answers.motivation}
                       </p>
                     </div>
@@ -637,7 +637,7 @@ export default function AdminApplicationDetailPage() {
                         <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">
                           Passionate about teaching it
                         </p>
-                        <p className="text-sm">
+                        <p className="text-14">
                           <span className="font-medium">{app.answers.passion === "yes" ? "Yes" : "Somewhat"}</span>
                           {app.answers.passionReason && (
                             <span className="text-muted-foreground"> · {app.answers.passionReason}</span>
@@ -650,10 +650,10 @@ export default function AdminApplicationDetailPage() {
                         <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">
                           Ready to bring learners to real understanding
                         </p>
-                        <p className="text-sm">{app.answers.readyToCommit ? "Confirmed" : "Not confirmed"}</p>
+                        <p className="text-14">{app.answers.readyToCommit ? "Confirmed" : "Not confirmed"}</p>
                       </div>
                     )}
-                    <div className="space-y-1.5 pt-1 border-t border-ws-hairline">
+                    <div className="space-y-1.5 pt-1 border-t border-line-subtle">
                       <LinkRow label="Portfolio" href={app.answers.portfolioUrl} />
                       <LinkRow label="Sample video" href={app.answers.sampleVideoUrl} />
                       {/* 2026-11-12: an uploaded PDF is private, opened through a signed link; a
@@ -686,9 +686,9 @@ export default function AdminApplicationDetailPage() {
               <div className="lg:col-span-2 space-y-4">
                 {/* Interview scorecard */}
                 {isActive && (
-                  <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4 space-y-3">
+                  <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4 space-y-3">
                       <div className="flex items-center justify-between">
-                        <h2 className="text-sm font-semibold">Interview scorecard</h2>
+                        <h2 className="text-14 font-semibold">Interview scorecard</h2>
                         {app.scorecard && (
                           <span className="text-[10px] text-muted-foreground">
                             {app.scorecard.byName}
@@ -703,7 +703,7 @@ export default function AdminApplicationDetailPage() {
                         ] as const
                       ).map(([label, value, setter]) => (
                         <div key={label} className="flex items-center justify-between gap-2">
-                          <span className="text-xs">{label}</span>
+                          <span className="text-12">{label}</span>
                           <div className="flex items-center gap-1">
                             {[1, 2, 3, 4, 5].map((n) => (
                               <button
@@ -712,8 +712,8 @@ export default function AdminApplicationDetailPage() {
                                 onClick={() => setter(n)}
                                 className={`h-6 w-6 rounded-xs text-[10px] font-semibold border transition-colors ${
                                   value >= n
-                                    ? "bg-ws-brand text-ws-brand-on border-transparent"
-                                    : "border-ws-hairline text-ws-muted hover:bg-ws-raised"
+                                    ? "bg-brand-solid text-brand-on-solid border-transparent"
+                                    : "border-line-subtle text-fg-muted hover:bg-surface-hover"
                                 }`}
                               >
                                 {n}
@@ -730,14 +730,14 @@ export default function AdminApplicationDetailPage() {
                             key={r}
                             type="button"
                             onClick={() => setScRec(r)}
-                            className={`text-xs px-2.5 py-1 rounded-full border capitalize transition-colors ${
+                            className={`text-12 px-2.5 py-1 rounded-full border capitalize transition-colors ${
                               scRec === r
                                 ? r === "approve"
-                                  ? "bg-ws-success/15 text-ws-success border-ws-success/40 font-medium"
+                                  ? "bg-success-bg-subtle text-success-text border-success-border font-medium"
                                   : r === "reject"
-                                    ? "bg-ws-danger/15 text-ws-danger border-ws-danger/40 font-medium"
-                                    : "bg-ws-brand text-ws-brand-on border-transparent font-medium"
-                                : "border-ws-hairline text-ws-muted hover:bg-ws-raised hover:text-ws-primary"
+                                    ? "bg-error-bg-subtle text-error-text border-error-border font-medium"
+                                    : "bg-brand-solid text-brand-on-solid border-transparent font-medium"
+                                : "border-line-subtle text-fg-muted hover:bg-surface-hover hover:text-fg"
                             }`}
                           >
                             {r}
@@ -748,7 +748,7 @@ export default function AdminApplicationDetailPage() {
                         value={scNotes}
                         onChange={(e) => setScNotes(e.target.value)}
                         placeholder="Interview impressions…"
-                        className="text-xs min-h-14"
+                        className="text-12 min-h-14"
                       />
                       <Button
                         size="sm"
@@ -771,15 +771,15 @@ export default function AdminApplicationDetailPage() {
                   />
                 )}
 
-                <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
-                    <h2 className="text-sm font-semibold mb-2">Reviewer notes</h2>
+                <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4">
+                    <h2 className="text-14 font-semibold mb-2">Reviewer notes</h2>
                     <div className="space-y-2 mb-3">
                       {app.reviewerNotes.length === 0 ? (
-                        <p className="text-xs text-muted-foreground">No notes yet.</p>
+                        <p className="text-12 text-muted-foreground">No notes yet.</p>
                       ) : (
                         app.reviewerNotes.map((n, i) => (
-                          <div key={i} className="rounded-lg bg-ws-raised px-2.5 py-2">
-                            <p className="text-xs whitespace-pre-wrap">{n.note}</p>
+                          <div key={i} className="rounded-lg bg-surface-hover px-2.5 py-2">
+                            <p className="text-12 whitespace-pre-wrap">{n.note}</p>
                             <p className="text-[10px] text-muted-foreground mt-1">
                               {n.byName} · {formatDateTime(n.at)}
                             </p>
@@ -791,7 +791,7 @@ export default function AdminApplicationDetailPage() {
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
                       placeholder="Add an internal note…"
-                      className="text-xs min-h-16"
+                      className="text-12 min-h-16"
                     />
                     <Button
                       size="sm"
@@ -804,14 +804,14 @@ export default function AdminApplicationDetailPage() {
                     </Button>
                 </div>
 
-                <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
-                    <h2 className="text-sm font-semibold mb-2">Timeline</h2>
+                <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4">
+                    <h2 className="text-14 font-semibold mb-2">Timeline</h2>
                     <div className="space-y-2">
                       {app.history.map((h, i) => (
                         <div key={i} className="flex items-start gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-ws-brand mt-1.5 shrink-0" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-brand-solid mt-1.5 shrink-0" />
                           <div className="min-w-0">
-                            <p className="text-xs font-medium capitalize">
+                            <p className="text-12 font-medium capitalize">
                               {h.status.replace(/_/g, " ")}
                               {h.by ? ` — ${h.by}` : ""}
                             </p>
@@ -884,7 +884,7 @@ export default function AdminApplicationDetailPage() {
             onChange={(e) => setScheduleAt(e.target.value)}
             min={scheduleMin}
           />
-          {scheduleError && <p className="text-xs text-ws-danger">{scheduleError}</p>}
+          {scheduleError && <p className="text-12 text-error-text">{scheduleError}</p>}
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setScheduleOpen(false)}>
               Cancel
@@ -935,7 +935,7 @@ export default function AdminApplicationDetailPage() {
               />
             ))}
           </div>
-          {proposeError && <p className="text-xs text-ws-danger">{proposeError}</p>}
+          {proposeError && <p className="text-12 text-error-text">{proposeError}</p>}
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setProposeOpen(false)}>
               Cancel
@@ -979,9 +979,9 @@ export default function AdminApplicationDetailPage() {
                 ? "Optional welcome note (included in the email)…"
                 : "Reason details (required — included in the email)…"
             }
-            className="text-xs min-h-20"
+            className="text-12 min-h-20"
           />
-          {actionError && <p className="text-xs text-ws-danger">{actionError}</p>}
+          {actionError && <p className="text-12 text-error-text">{actionError}</p>}
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setDecisionDialog(null)}>
               Cancel

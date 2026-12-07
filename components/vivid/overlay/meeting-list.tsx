@@ -24,21 +24,21 @@ export function MeetingList({ data }: { data: unknown }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.04 }}
-          className="flex items-center gap-3 p-3.5 rounded-lg bg-card/50 border border-ws-hairline
-                     hover:border-foreground/10 hover:bg-card/70 transition-all duration-[var(--ws-motion-base)]"
+          className="flex items-center gap-3 p-3.5 rounded-lg bg-card/50 border border-line-subtle
+                     hover:border-foreground/10 hover:bg-card/70 transition-all duration-[var(--ws-duration-standard)]"
         >
           <div className="p-2 rounded-lg bg-accent/30">
             <UsersIcon  size={16} className="text-foreground/70" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium truncate">{m.title}</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-14 font-medium truncate">{m.title}</p>
+            <p className="text-12 text-muted-foreground">
               {m.hostName} · {m.participantCount || 0} participants
             </p>
           </div>
           <span className={`text-[11px] px-2.5 py-1 rounded-lg font-medium ${
-            m.status === "active" ? "bg-ws-success/15 text-ws-success" :
-            m.status === "waiting" ? "bg-ws-warning/15 text-ws-warning" :
+            m.status === "active" ? "bg-success-bg-subtle text-success-text" :
+            m.status === "waiting" ? "bg-warning-bg-subtle text-warning-text" :
             "bg-accent/30 text-muted-foreground"
           }`}>
             {m.status}
@@ -46,7 +46,7 @@ export function MeetingList({ data }: { data: unknown }) {
         </motion.div>
       ))}
       {items.length === 0 && (
-        <p className="text-sm text-muted-foreground">No active meetings.</p>
+        <p className="text-14 text-muted-foreground">No active meetings.</p>
       )}
     </div>
   )

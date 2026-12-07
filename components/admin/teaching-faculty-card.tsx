@@ -30,7 +30,7 @@ import {
  * (lib/teaching.ts); ownership and the sales share stay with its owner.
  */
 
-const SECTION = "rounded-[20px] border border-ws-hairline bg-ws-surface p-5"
+const SECTION = "rounded-[20px] border border-line-subtle bg-surface-elevated p-5"
 
 export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: string; courseTitle: string }) {
   const queryClient = useQueryClient()
@@ -82,34 +82,34 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
 
   return (
     <section aria-labelledby="teaching-faculty-heading" className={SECTION}>
-      <h2 id="teaching-faculty-heading" className="text-sm font-semibold">
+      <h2 id="teaching-faculty-heading" className="text-14 font-semibold">
         Teaching faculty · <span className="tabular-nums">{data?.success ? members.length : "—"}</span>
       </h2>
-      <p className="mt-1 text-[13px] text-ws-muted">
+      <p className="mt-1 text-[13px] text-fg-muted">
         Assigned faculty run this program&apos;s classes, mentorship and grading. The program&apos;s owner and its sales
         share don&apos;t change.
       </p>
 
-      <div className="mt-3 divide-y divide-ws-hairline">
+      <div className="mt-3 divide-y divide-line-subtle">
         {isLoading ? (
           Array.from({ length: 2 }).map((_, i) => <Skeleton key={i} className="my-2 h-12 rounded-lg" />)
         ) : data && !data.success ? (
-          <p className="py-3 text-sm text-ws-danger">{data.error}</p>
+          <p className="py-3 text-14 text-error-text">{data.error}</p>
         ) : members.length === 0 ? (
-          <p className="py-3 text-sm text-ws-muted">No faculty assigned yet.</p>
+          <p className="py-3 text-14 text-fg-muted">No faculty assigned yet.</p>
         ) : (
           members.map((m) => (
             <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
               <div className="flex min-w-0 items-center gap-3">
                 <Avatar className="h-8 w-8 shrink-0">
                   {m.avatarUrl && <AvatarImage src={m.avatarUrl} alt="" />}
-                  <AvatarFallback className="bg-ws-chip text-[11px] text-ws-primary">
+                  <AvatarFallback className="bg-surface-strong text-[11px] text-fg">
                     {m.name[0]?.toUpperCase() ?? "?"}
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium">{m.name}</p>
-                  <p className="truncate text-xs text-ws-muted">{m.email}</p>
+                  <p className="truncate text-14 font-medium">{m.name}</p>
+                  <p className="truncate text-12 text-fg-muted">{m.email}</p>
                 </div>
                 {!m.teaching && (
                   <Badge variant="outline" className="text-[10px]">
@@ -143,7 +143,7 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@example.com"
-            className="h-10 text-sm"
+            className="h-10 text-14"
           />
         </div>
         <Button type="submit" variant="outline" disabled={add.isPending || !email.trim()}>
@@ -152,7 +152,7 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
         </Button>
       </form>
       {addError && (
-        <p role="alert" className="mt-2 text-xs text-ws-danger">
+        <p role="alert" className="mt-2 text-12 text-error-text">
           {addError}
         </p>
       )}
@@ -169,7 +169,7 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
                   add them again later.
                 </DialogDescription>
               </DialogHeader>
-              {removeError && <p className="text-xs text-ws-danger">{removeError}</p>}
+              {removeError && <p className="text-12 text-error-text">{removeError}</p>}
               <DialogFooter>
                 <Button variant="outline" size="sm" disabled={remove.isPending} onClick={() => setRemoving(null)}>
                   Cancel

@@ -25,14 +25,14 @@ export function ContactCardUI({ ui }: { ui: OnDemandUI }) {
             </div>
           )}
         </div>
-        <p className="text-base font-semibold text-foreground">{config.userName || "User"}</p>
+        <p className="text-16 font-semibold text-foreground">{config.userName || "User"}</p>
         {config.role && (
           <span className="text-[11px] uppercase tracking-wider text-muted-foreground mt-0.5 px-2 py-0.5 rounded-md bg-accent/30">
             {config.role}
           </span>
         )}
         {config.bio && (
-          <p className="text-xs text-muted-foreground mt-2 leading-relaxed line-clamp-3 max-w-65">
+          <p className="text-12 text-muted-foreground mt-2 leading-[1.625] line-clamp-3 max-w-65">
             {config.bio}
           </p>
         )}
@@ -44,7 +44,7 @@ export function ContactCardUI({ ui }: { ui: OnDemandUI }) {
           whileTap={{ scale: 0.98 }}
           onClick={() => vivid.resolveUI({ action: "message", userId: config.userId })}
           className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-lg
-                     text-sm font-medium bg-accent/40 hover:bg-accent/60 transition-colors"
+                     text-14 font-medium bg-accent/40 hover:bg-accent/60 transition-colors"
         >
           <MessageCircleIcon  size={16} />
           Message
@@ -53,7 +53,7 @@ export function ContactCardUI({ ui }: { ui: OnDemandUI }) {
           whileTap={{ scale: 0.98 }}
           onClick={() => vivid.resolveUI({ action: "call", userId: config.userId, callType: "audio" })}
           className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-lg
-                     text-sm font-medium bg-foreground text-background hover:bg-foreground/90
+                     text-14 font-medium bg-foreground text-background hover:bg-foreground/90
                      transition-colors"
         >
           <PhoneIcon  size={16} />
@@ -64,7 +64,7 @@ export function ContactCardUI({ ui }: { ui: OnDemandUI }) {
         whileTap={{ scale: 0.98 }}
         onClick={() => vivid.resolveUI({ action: "video-call", userId: config.userId, callType: "video" })}
         className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg
-                   text-sm font-medium bg-accent/20 hover:bg-accent/40 transition-colors"
+                   text-14 font-medium bg-accent/20 hover:bg-accent/40 transition-colors"
       >
         <RotateCcwIcon  size={16} />
         Video Call

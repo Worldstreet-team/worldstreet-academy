@@ -44,7 +44,7 @@ export function AboutBand() {
             <SectionLabel>Our philosophy</SectionLabel>
             <h2
               id="about-heading"
-              className="mt-3 font-display text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ws-primary"
+              className="mt-3 font-display text-[17px] font-semibold leading-[1.375] tracking-[-0.01em] text-fg"
             >
               Wealth Liquefaction
             </h2>
@@ -52,7 +52,7 @@ export function AboutBand() {
 
           <div className="min-w-0">
             {/* The statement */}
-            <Reveal as="p" className="text-[15px] text-ws-muted">
+            <Reveal as="p" className="text-[15px] text-fg-muted">
               Our purpose is simple:
             </Reveal>
             <LitStatement text={PURPOSE} />
@@ -73,18 +73,18 @@ export function AboutBand() {
                       {i > 0 && (
                         <span
                           aria-hidden
-                          className="mx-4 hidden h-px w-12 bg-ws-hairline sm:block md:w-20 lg:w-28"
+                          className="mx-4 hidden h-px w-12 bg-line-subtle sm:block md:w-20 lg:w-28"
                         />
                       )}
                       <span className="flex items-center gap-2.5">
                         <span
                           aria-hidden
-                          className={cn("size-1.5 rounded-full", last ? "bg-ws-brand" : "bg-ws-subtle")}
+                          className={cn("size-1.5 rounded-full", last ? "bg-brand-solid" : "bg-fg-muted")}
                         />
                         <span
                           className={cn(
                             "font-display text-[15px] font-semibold tracking-[-0.01em] md:text-[16px]",
-                            last ? "text-ws-gold" : "text-ws-primary"
+                            last ? "text-brand-text" : "text-fg"
                           )}
                         >
                           {stop}
@@ -97,17 +97,17 @@ export function AboutBand() {
             </Reveal>
 
             {/* The argument — two body columns under one hairline. */}
-            <div className="mt-12 grid gap-x-12 gap-y-6 border-t border-ws-hairline pt-10 md:mt-14 md:grid-cols-2">
-              <Reveal delay={0.05} className="space-y-4 text-[15px] leading-relaxed text-ws-muted md:text-[16px]">
+            <div className="mt-12 grid gap-x-12 gap-y-6 border-t border-line-subtle pt-10 md:mt-14 md:grid-cols-2">
+              <Reveal delay={0.05} className="space-y-4 text-[15px] leading-[1.625] text-fg-muted md:text-[16px]">
                 <p>{WEALTH_LIQUEFACTION_DEFINITION}</p>
-                <p className="font-semibold text-ws-primary">{VALUE_LINE}</p>
+                <p className="font-semibold text-fg">{VALUE_LINE}</p>
                 <Link
                   href="/academy"
-                  className="group inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                  className="group inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                 >
                   <span className="relative">
                     About the Academy
-                    <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-ws-primary transition-transform duration-200 ease-[var(--ws-ease)] group-hover:scale-x-100" />
+                    <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-fg transition-transform duration-200 ease-[var(--ease-standard)] group-hover:scale-x-100" />
                   </span>
                   <ArrowRightIcon
                     size={14}
@@ -116,7 +116,7 @@ export function AboutBand() {
                   />
                 </Link>
               </Reveal>
-              <Reveal delay={0.1} className="text-[15px] leading-relaxed text-ws-muted md:text-[16px]">
+              <Reveal delay={0.1} className="text-[15px] leading-[1.625] text-fg-muted md:text-[16px]">
                 <p>
                   This Academy is not simply an online course platform. It is designed to function as a modern
                   institution of learning, combining:
@@ -124,7 +124,7 @@ export function AboutBand() {
                 <ul className="mt-4 grid gap-x-6 gap-y-2 text-[14px] sm:grid-cols-2">
                   {COMBINES.map((item) => (
                     <li key={item} className="flex gap-2.5">
-                      <span aria-hidden className="mt-[0.6em] size-1 shrink-0 rounded-full bg-ws-subtle" />
+                      <span aria-hidden className="mt-[0.6em] size-1 shrink-0 rounded-full bg-fg-muted" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -149,7 +149,7 @@ function LitStatement({ text }: { text: string }) {
   return (
     <p
       ref={ref}
-      className="mt-4 max-w-4xl font-display text-[clamp(1.75rem,3.6vw,3.25rem)] font-light leading-[1.18] tracking-[-0.02em] text-ws-primary"
+      className="mt-4 max-w-4xl font-display text-[clamp(1.75rem,3.6vw,3.25rem)] font-light leading-[1.18] tracking-[-0.02em] text-fg"
     >
       {words.map((word, i) => {
         // Word i's slice of the run; the slices overlap so the light travels, not steps.

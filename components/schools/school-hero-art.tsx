@@ -58,7 +58,7 @@ export function SchoolHeroArt({ src, framed = false }: { src: string; framed?: b
   if (framed) {
     return (
       <MotionConfig reducedMotion="user">
-        <div aria-hidden className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-ws-sunken lg:order-2 lg:aspect-[5/4]">
+        <div aria-hidden className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-surface-default lg:order-2 lg:aspect-[5/4]">
           <motion.div
             className="absolute inset-0"
             initial={{ scale: 1.06 }}
@@ -85,7 +85,7 @@ export function SchoolHeroArt({ src, framed = false }: { src: string; framed?: b
       <div
         ref={ref}
         aria-hidden
-        className="relative aspect-[16/10] overflow-hidden bg-black sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto dark:bg-ws-page"
+        className="relative aspect-[16/10] overflow-hidden bg-black sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto dark:bg-canvas"
       >
         <motion.div className="absolute inset-0 lg:left-[40%] xl:left-[36%]" style={ok ? { y, scale } : undefined}>
           <motion.div
@@ -105,12 +105,12 @@ export function SchoolHeroArt({ src, framed = false }: { src: string; framed?: b
             />
           </motion.div>
           {/* lg: the render's left edge feathers into the stage. */}
-          <span className="absolute inset-y-0 left-0 hidden w-2/5 bg-linear-to-r from-black to-transparent lg:block dark:from-ws-page" />
+          <span className="absolute inset-y-0 left-0 hidden w-2/5 bg-linear-to-r from-black to-transparent lg:block dark:from-canvas" />
         </motion.div>
 
         {/* lg: a foot under the fact strip. Below lg: the render's foot melts into the page. */}
-        <span className="absolute inset-x-0 bottom-0 hidden h-2/5 bg-linear-to-t from-black/85 to-transparent lg:block dark:from-ws-page/90" />
-        <span className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-ws-page to-transparent lg:hidden" />
+        <span className="absolute inset-x-0 bottom-0 hidden h-2/5 bg-linear-to-t from-black/85 to-transparent lg:block dark:from-canvas/90" />
+        <span className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-canvas to-transparent lg:hidden" />
         {ok && <motion.span className="absolute inset-0 bg-black" style={{ opacity: dim }} />}
       </div>
     </MotionConfig>

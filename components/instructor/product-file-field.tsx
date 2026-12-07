@@ -86,11 +86,11 @@ export function ProductFileField({
       />
 
       {value ? (
-        <div className="flex items-center gap-3 rounded-[20px] border border-ws-hairline p-4">
+        <div className="flex items-center gap-3 rounded-[20px] border border-line-subtle p-4">
           <FileIcon size={20} />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium">{value.filename}</p>
-            <p className="text-xs tabular-nums text-muted-foreground">
+            <p className="truncate text-14 font-medium">{value.filename}</p>
+            <p className="text-12 tabular-nums text-muted-foreground">
               {[productTypeLabel(value.mimeType), fileSizeLabel(value.sizeBytes)].filter(Boolean).join(" · ")}
             </p>
           </div>
@@ -99,10 +99,10 @@ export function ProductFileField({
           </Button>
         </div>
       ) : (
-        <div className="rounded-[20px] border border-dashed border-ws-hairline p-5 text-center space-y-3">
+        <div className="rounded-[20px] border border-dashed border-line-subtle p-5 text-center space-y-3">
           <UploadIcon size={22} className="mx-auto" />
-          <p className="text-sm font-medium">No {label} file yet</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-14 font-medium">No {label} file yet</p>
+          <p className="text-12 text-muted-foreground">
             One file, delivered after purchase: PDF, EPUB, Word, Excel, PowerPoint, CSV or ZIP, up to 100 MB. It&apos;s
             stored privately; only buyers can download it.
           </p>
@@ -112,9 +112,9 @@ export function ProductFileField({
         </div>
       )}
 
-      {uploading && <p className="text-xs text-muted-foreground">Uploading {uploading}…</p>}
+      {uploading && <p className="text-12 text-muted-foreground">Uploading {uploading}…</p>}
       {error && (
-        <p role="alert" className="text-xs text-ws-danger">
+        <p role="alert" className="text-12 text-error-text">
           {error}
         </p>
       )}

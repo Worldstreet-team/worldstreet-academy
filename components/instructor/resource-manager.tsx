@@ -118,8 +118,8 @@ export function ResourceManager({ courseId }: { courseId: string }) {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-sm font-semibold">Resources & downloads</h3>
-        <p className="text-xs text-muted-foreground">
+        <h3 className="text-14 font-semibold">Resources & downloads</h3>
+        <p className="text-12 text-muted-foreground">
           PDFs, eBooks, worksheets, templates and slide decks. Only enrolled students can download
           them — unless you mark one as a free preview.
         </p>
@@ -130,7 +130,7 @@ export function ResourceManager({ courseId }: { courseId: string }) {
           {resources.map((r) => (
             <div
               key={r.id}
-              className="flex items-center gap-3 rounded-lg border border-ws-hairline bg-card px-3 py-2"
+              className="flex items-center gap-3 rounded-lg border border-line-subtle bg-card px-3 py-2"
             >
               <RenderIcon icon={r.kind === "link" ? LinkIcon : FileIcon}
                 
@@ -138,7 +138,7 @@ export function ResourceManager({ courseId }: { courseId: string }) {
                 className="shrink-0 text-muted-foreground" />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <p className="truncate text-sm font-medium">{r.title}</p>
+                  <p className="truncate text-14 font-medium">{r.title}</p>
                   {r.isFree && (
                     <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
                       Free
@@ -157,7 +157,7 @@ export function ResourceManager({ courseId }: { courseId: string }) {
                 onClick={() => handleDelete(r.id)}
                 aria-label={`Delete ${r.title}`}
               >
-                <Trash2Icon  size={14} className="text-ws-danger" />
+                <Trash2Icon  size={14} className="text-error-text" />
               </Button>
             </div>
           ))}
@@ -165,14 +165,14 @@ export function ResourceManager({ courseId }: { courseId: string }) {
       )}
 
       {error && (
-        <div className="rounded-lg bg-ws-danger/10 border border-ws-danger/20 px-3 py-2">
-          <p className="text-xs text-ws-danger">{error}</p>
+        <div className="rounded-lg bg-error-bg-subtle border border-error-border px-3 py-2">
+          <p className="text-12 text-error-text">{error}</p>
         </div>
       )}
 
       <div className="space-y-3 rounded-lg border border-dashed border-border p-3">
         <div className="space-y-1.5">
-          <Label htmlFor="resourceTitle" className="text-xs">
+          <Label htmlFor="resourceTitle" className="text-12">
             Title (optional — defaults to the filename)
           </Label>
           <Input
@@ -180,11 +180,11 @@ export function ResourceManager({ courseId }: { courseId: string }) {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Chart Patterns Cheat Sheet"
-            className="h-11 text-base md:h-9 md:text-sm"
+            className="h-11 text-16 md:h-9 md:text-14"
           />
         </div>
 
-        <label className="flex items-center gap-2 text-xs text-muted-foreground">
+        <label className="flex items-center gap-2 text-12 text-muted-foreground">
           <input
             type="checkbox"
             checked={isFree}
@@ -210,7 +210,7 @@ export function ResourceManager({ courseId }: { courseId: string }) {
             size="sm"
             disabled={busy}
             onClick={() => fileRef.current?.click()}
-            className="gap-1.5 text-xs"
+            className="gap-1.5 text-12"
           >
             {busy ? (
               <LoaderCircleIcon  size={13} className="animate-spin" />
@@ -225,7 +225,7 @@ export function ResourceManager({ courseId }: { courseId: string }) {
               value={linkUrl}
               onChange={(e) => setLinkUrl(e.target.value)}
               placeholder="…or paste a link"
-              className="h-11 text-base md:h-9 md:text-sm"
+              className="h-11 text-16 md:h-9 md:text-14"
             />
             <Button variant="outline" size="sm" disabled={busy || !linkUrl.trim()} onClick={handleAddLink}>
               Add

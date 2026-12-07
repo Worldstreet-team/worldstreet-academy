@@ -25,18 +25,18 @@ export function FacultyTeaser({ faculty }: { faculty: FacultyMember[] }) {
           <SectionTitle id="faculty-teaser-heading" className="mt-4 max-w-2xl">
             Learn from experienced instructors
           </SectionTitle>
-          <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ws-muted md:text-[17px]">
+          <p className="mt-4 max-w-xl text-[16px] leading-[1.625] text-fg-muted md:text-[17px]">
             Behind every great learning experience is a great teacher. {BRAND.name} brings together
             instructors and practitioners across technology, financial markets, digital business and
             creative industries.
           </p>
         </RevealGroup>
 
-        <Reveal className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-ws-hairline pt-6 md:mt-12">
-          <p className="font-display text-lg font-semibold tracking-[-0.01em] text-ws-primary">Meet our faculty</p>
+        <Reveal className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line-subtle pt-6 md:mt-12">
+          <p className="font-display text-16 font-semibold tracking-[-0.01em] text-fg">Meet our faculty</p>
           <Link
             href="/faculty"
-            className="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+            className="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
           >
             View faculty
             <ArrowRightIcon size={14} aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5" />

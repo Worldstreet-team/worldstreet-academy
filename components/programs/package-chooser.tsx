@@ -40,7 +40,7 @@ const SERVICE_ICON: Record<ServiceKey, IconComponent> = {
 }
 
 const GOLD_CTA =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ws-brand px-6 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ws-surface active:translate-y-px"
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-solid px-6 text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated active:translate-y-px"
 
 /**
  * `#packages` — spec §6 "Choose your learning experience", as a choice rather
@@ -86,7 +86,7 @@ export function PackageChooser({
       </h2>
       {multiTier ? (
         <>
-          <p className="mt-2 max-w-2xl text-pretty text-[15px] leading-relaxed text-ws-muted">
+          <p className="mt-2 max-w-2xl text-pretty text-[15px] leading-[1.625] text-fg-muted">
             {packages.length === 3 ? "Three" : "Two"} ways to take {programTitle}. Choose one to see everything it
             includes — you pay for exactly that at checkout.
           </p>
@@ -174,18 +174,18 @@ function OptionCard({ pkg, selected, onSelect }: { pkg: PublicPackage; selected:
   return (
     <label
       className={cn(
-        "group relative flex cursor-pointer items-start gap-4 rounded-[20px] border p-5 transition-colors duration-[var(--ws-motion-fast)] sm:p-6",
-        "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ws-brand/70",
+        "group relative flex cursor-pointer items-start gap-4 rounded-[20px] border p-5 transition-colors duration-[var(--ws-duration-fast)] sm:p-6",
+        "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-solid/70",
         selected
           ? "border-transparent"
-          : "border-ws-hairline bg-ws-surface hover:bg-ws-raised/70 dark:border-transparent"
+          : "border-line-subtle bg-surface-elevated hover:bg-surface-hover/70 dark:border-transparent"
       )}
     >
       {selected && (
         <motion.span
           layoutId="package-option-selected"
           aria-hidden
-          className="absolute inset-0 z-[1] bg-ws-raised ring-1 ring-ws-brand/60"
+          className="absolute inset-0 z-[1] bg-surface-hover ring-1 ring-brand-solid/60"
           style={{ borderRadius: 20 }}
           transition={ok ? { duration: 0.46, ease: EASE_LUX } : { duration: 0 }}
         />
@@ -201,13 +201,13 @@ function OptionCard({ pkg, selected, onSelect }: { pkg: PublicPackage; selected:
       <span
         aria-hidden
         className={cn(
-          "relative z-10 flex size-5 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-colors duration-[var(--ws-motion-base)]",
-          selected ? "border-ws-brand bg-ws-brand" : "border-ws-subtle/70 group-hover:border-ws-muted"
+          "relative z-10 flex size-5 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-colors duration-[var(--ws-duration-standard)]",
+          selected ? "border-brand-solid bg-brand-solid" : "border-fg-muted/70 group-hover:border-fg-muted"
         )}
       >
         <span
           className={cn(
-            "size-2 rounded-full bg-ws-brand-on transition-transform duration-[var(--ws-motion-base)] ease-[var(--ws-ease)] motion-reduce:transition-none",
+            "size-2 rounded-full bg-brand-on-solid transition-transform duration-[var(--ws-duration-standard)] ease-[var(--ease-standard)] motion-reduce:transition-none",
             selected ? "scale-100" : "scale-0"
           )}
         />
@@ -217,25 +217,25 @@ function OptionCard({ pkg, selected, onSelect }: { pkg: PublicPackage; selected:
         <span className="flex min-h-5 flex-wrap items-center gap-x-2.5 gap-y-1.5">
           <span
             className={cn(
-              "text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-[var(--ws-motion-base)]",
-              selected ? "text-ws-primary" : "text-ws-muted"
+              "text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-[var(--ws-duration-standard)]",
+              selected ? "text-fg" : "text-fg-muted"
             )}
           >
             {PACKAGE_LABEL[pkg.key]}
           </span>
-          {pkg.tagline && <span className={cn("text-[13px] font-medium normal-case tracking-normal", selected ? "text-ws-primary" : "text-ws-muted")}>— {pkg.tagline}</span>}
+          {pkg.tagline && <span className={cn("text-[13px] font-medium normal-case tracking-normal", selected ? "text-fg" : "text-fg-muted")}>— {pkg.tagline}</span>}
           {pkg.highlight && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-ws-brand/[0.12] px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ws-gold">
+            <span className="inline-flex items-center gap-1 rounded-full bg-brand-solid/[0.12] px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-brand-text">
               <StarIcon size={10} fill="currentColor" aria-hidden />
               Most popular
             </span>
           )}
         </span>
         <span className="mt-2 flex items-baseline justify-between gap-4">
-          <span className="min-w-0 font-display text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ws-primary">
+          <span className="min-w-0 font-display text-[17px] font-semibold leading-[1.375] tracking-[-0.01em] text-fg">
             {pkg.name}
           </span>
-          <span className="shrink-0 font-display text-[26px] font-light leading-none tabular-nums tracking-[-0.02em] text-ws-primary">
+          <span className="shrink-0 font-display text-[26px] font-light leading-none tabular-nums tracking-[-0.02em] text-fg">
             {packagePriceLabel(pkg.price)}
           </span>
         </span>
@@ -265,19 +265,19 @@ function Breakdown({
   onToggleInherited: (key: PackageKey) => void
 }) {
   return (
-    <div className="overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface dark:border-transparent">
+    <div className="overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated dark:border-transparent">
       <div className="p-5 sm:p-8">
         {/* Title block: one per tier, crossfading. */}
         <Stack selectedKey={selected.key} packages={packages}>
           {(pkg) => (
             <>
               <p className="flex flex-wrap items-baseline gap-x-2">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ws-muted">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
                   {PACKAGE_LABEL[pkg.key]} plan
                 </span>
-                {pkg.tagline && <span className="text-[13px] font-medium normal-case tracking-normal text-ws-muted">— {pkg.tagline}</span>}
+                {pkg.tagline && <span className="text-[13px] font-medium normal-case tracking-normal text-fg-muted">— {pkg.tagline}</span>}
               </p>
-              <h3 className="mt-2 font-display text-[26px] font-semibold leading-tight tracking-[-0.02em] text-ws-primary">
+              <h3 className="mt-2 font-display text-[26px] font-semibold leading-[1.25] tracking-[-0.02em] text-fg">
                 {pkg.name}
               </h3>
               <PackageDuration duration={pkg.duration} className="mt-3" />
@@ -292,7 +292,7 @@ function Breakdown({
         <OfferTerms pkg={selected} comingSoon={comingSoon} className="mt-4" />
       </div>
 
-      <div className="border-t border-ws-hairline p-5 sm:p-8">
+      <div className="border-t border-line-subtle p-5 sm:p-8">
         <Stack selectedKey={selected.key} packages={packages}>
           {(pkg) => {
             const b = breakdowns[pkg.key]
@@ -302,11 +302,11 @@ function Breakdown({
                 <ServiceGrid packages={packages} tierCount={tierCount} pkg={pkg} />
 
                 <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h4 className="font-display text-[16px] font-semibold tracking-[-0.01em] text-ws-primary">
+                  <h4 className="font-display text-[16px] font-semibold tracking-[-0.01em] text-fg">
                     Everything it includes
                   </h4>
                   {lessonsText && (
-                    <p className="inline-flex items-center gap-1.5 text-[13px] tabular-nums text-ws-muted">
+                    <p className="inline-flex items-center gap-1.5 text-[13px] tabular-nums text-fg-muted">
                       <ListVideoIcon size={14} aria-hidden />
                       {lessonsText}
                     </p>
@@ -326,9 +326,9 @@ function Breakdown({
                     {b.own.map((line, i) => (
                       <li
                         key={`${pkg.key}-${i}`}
-                        className="flex items-start gap-2.5 text-[14.5px] leading-snug text-ws-primary/90"
+                        className="flex items-start gap-2.5 text-[14.5px] leading-[1.375] text-fg/90"
                       >
-                        <CheckIcon size={16} className="mt-[1px] shrink-0 text-ws-muted" aria-hidden />
+                        <CheckIcon size={16} className="mt-[1px] shrink-0 text-fg-muted" aria-hidden />
                         {line}
                       </li>
                     ))}
@@ -395,8 +395,8 @@ function Stack({
             className={cn(
               "min-w-0 motion-reduce:transition-none",
               active
-                ? "visible relative translate-y-0 opacity-100 transition-[opacity,transform] delay-[90ms] duration-[var(--ws-motion-slow)] ease-[var(--ws-ease)]"
-                : "invisible absolute inset-x-0 top-0 translate-y-1.5 opacity-0 transition-[opacity,transform,visibility] duration-[var(--ws-motion-fast)] ease-[var(--ws-ease)]"
+                ? "visible relative translate-y-0 opacity-100 transition-[opacity,transform] delay-[90ms] duration-[var(--ws-duration-slow)] ease-[var(--ease-standard)]"
+                : "invisible absolute inset-x-0 top-0 translate-y-1.5 opacity-0 transition-[opacity,transform,visibility] duration-[var(--ws-duration-fast)] ease-[var(--ease-standard)]"
             )}
           >
             {children(pkg)}
@@ -423,24 +423,24 @@ function Inherited({
 }) {
   const ok = useMotionOK()
   return (
-    <div className="mt-4 rounded-[14px] bg-ws-raised/60">
+    <div className="mt-4 rounded-[14px] bg-surface-hover/60">
       <button
         type="button"
         aria-expanded={open}
         aria-controls={id}
         onClick={onToggle}
-        className="flex w-full items-center gap-3 rounded-[14px] px-3.5 py-3 text-left sm:px-4 transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ws-brand/40"
+        className="flex w-full items-center gap-3 rounded-[14px] px-3.5 py-3 text-left sm:px-4 transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-solid/40"
       >
-        <LayersIcon size={16} className="shrink-0 text-ws-muted" aria-hidden />
-        <span className="min-w-0 flex-1 text-[14.5px] font-semibold text-ws-primary">{line}</span>
-        <span className="shrink-0 text-[13px] tabular-nums text-ws-muted">
+        <LayersIcon size={16} className="shrink-0 text-fg-muted" aria-hidden />
+        <span className="min-w-0 flex-1 text-[14.5px] font-semibold text-fg">{line}</span>
+        <span className="shrink-0 text-[13px] tabular-nums text-fg-muted">
           {items.length} {open ? "included" : "more"}
         </span>
         <ChevronDownIcon
           size={16}
           aria-hidden
           className={cn(
-            "shrink-0 text-ws-muted transition-transform duration-[var(--ws-motion-base)] ease-[var(--ws-ease)] motion-reduce:transition-none",
+            "shrink-0 text-fg-muted transition-transform duration-[var(--ws-duration-standard)] ease-[var(--ease-standard)] motion-reduce:transition-none",
             open && "rotate-180"
           )}
         />
@@ -455,8 +455,8 @@ function Inherited({
       >
         <ul className="grid gap-x-8 gap-y-2.5 px-4 pb-4 pt-1 sm:grid-cols-2">
           {items.map((item, i) => (
-            <li key={`${id}-${i}`} className="flex items-start gap-2.5 text-[14px] leading-snug text-ws-muted">
-              <CheckIcon size={15} className="mt-[1px] shrink-0 text-ws-subtle" aria-hidden />
+            <li key={`${id}-${i}`} className="flex items-start gap-2.5 text-[14px] leading-[1.375] text-fg-muted">
+              <CheckIcon size={15} className="mt-[1px] shrink-0 text-fg-muted" aria-hidden />
               {item}
             </li>
           ))}
@@ -499,17 +499,17 @@ function ServiceGrid({
             <span
               className={cn(
                 "flex size-8 shrink-0 items-center justify-center rounded-[9px] sm:size-9",
-                on ? "bg-ws-raised text-ws-primary" : "border border-dashed border-ws-hairline text-ws-subtle"
+                on ? "bg-surface-hover text-fg" : "border border-dashed border-line-subtle text-fg-muted"
               )}
             >
               <Icon size={16} aria-hidden />
             </span>
             {/* Phones: one row, the note at the end. From sm: the note under the name. */}
-            <span className="flex min-w-0 flex-1 items-baseline justify-between gap-3 leading-tight sm:block">
-              <span className={cn("min-w-0 text-[14px] font-medium sm:block", on ? "text-ws-primary" : "text-ws-subtle")}>
+            <span className="flex min-w-0 flex-1 items-baseline justify-between gap-3 leading-[1.25] sm:block">
+              <span className={cn("min-w-0 text-[14px] font-medium sm:block", on ? "text-fg" : "text-fg-muted")}>
                 {label}
               </span>
-              {note && <span className="shrink-0 text-[12.5px] text-ws-muted sm:mt-0.5 sm:block">{note}</span>}
+              {note && <span className="shrink-0 text-[12.5px] text-fg-muted sm:mt-0.5 sm:block">{note}</span>}
             </span>
           </li>
         )
@@ -526,7 +526,7 @@ function ServiceGrid({
 function OfferAction({ pkg, single, comingSoon }: { pkg: PublicPackage; single: boolean; comingSoon: boolean }) {
   if (comingSoon) {
     return (
-      <p className="inline-flex h-12 items-center justify-center rounded-full bg-ws-chip px-6 text-[15px] font-semibold text-ws-muted">
+      <p className="inline-flex h-12 items-center justify-center rounded-full bg-surface-strong px-6 text-[15px] font-semibold text-fg-muted">
         Available at launch
       </p>
     )
@@ -587,17 +587,17 @@ function SingleOffer({
 
   const offer = (
     <>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ws-muted">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
         {pkg.name}
       </p>
-      <p className="mt-3 font-display text-[52px] font-light leading-none tabular-nums tracking-[-0.03em] text-ws-primary">
+      <p className="mt-3 font-display text-[52px] font-light leading-none tabular-nums tracking-[-0.03em] text-fg">
         {packagePriceLabel(pkg.price)}
       </p>
       <PackageDiscount pkg={pkg} className="mt-3 flex text-[14px]" />
-      {pkg.tagline && <p className="mt-3 text-pretty text-[14.5px] leading-relaxed text-ws-muted">{pkg.tagline}</p>}
+      {pkg.tagline && <p className="mt-3 text-pretty text-[14.5px] leading-[1.625] text-fg-muted">{pkg.tagline}</p>}
       <PackageDuration duration={pkg.duration} className="mt-3" />
       {lessonsText && (
-        <p className="mt-3 inline-flex items-center gap-1.5 text-[13px] tabular-nums text-ws-muted">
+        <p className="mt-3 inline-flex items-center gap-1.5 text-[13px] tabular-nums text-fg-muted">
           <ListVideoIcon size={14} aria-hidden />
           {lessonsText}
         </p>
@@ -616,10 +616,10 @@ function SingleOffer({
   // carries, the action — rather than a split card with an empty half.
   if (features.length === 0) {
     return (
-      <div className="mt-8 grid gap-8 rounded-[20px] border border-ws-hairline bg-ws-surface p-6 sm:p-8 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_17rem] lg:items-center lg:gap-12 dark:border-transparent">
+      <div className="mt-8 grid gap-8 rounded-[20px] border border-line-subtle bg-surface-elevated p-6 sm:p-8 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_17rem] lg:items-center lg:gap-12 dark:border-transparent">
         <div>{offer}</div>
         {hasServices ? (
-          <div className="border-t border-ws-hairline pt-7 lg:border-l lg:border-t-0 lg:py-2 lg:pl-12 lg:pt-2">
+          <div className="border-t border-line-subtle pt-7 lg:border-l lg:border-t-0 lg:py-2 lg:pl-12 lg:pt-2">
             <ServiceGrid packages={packages} tierCount={tierCount} pkg={pkg} />
           </div>
         ) : (
@@ -631,22 +631,22 @@ function SingleOffer({
   }
 
   return (
-    <div className="mt-8 grid overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] dark:border-transparent">
-      <div className="p-6 sm:p-8 md:bg-ws-raised/40">
+    <div className="mt-8 grid overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] dark:border-transparent">
+      <div className="p-6 sm:p-8 md:bg-surface-hover/40">
         {offer}
         <div className="mt-7">{action}</div>
       </div>
 
-      <div className="space-y-8 border-t border-ws-hairline p-6 sm:p-8 md:border-l md:border-t-0">
+      <div className="space-y-8 border-t border-line-subtle p-6 sm:p-8 md:border-l md:border-t-0">
         {hasServices && <ServiceGrid packages={packages} tierCount={tierCount} pkg={pkg} />}
         <div>
-          <h3 className="font-display text-[16px] font-semibold tracking-[-0.01em] text-ws-primary">
+          <h3 className="font-display text-[16px] font-semibold tracking-[-0.01em] text-fg">
             Everything it includes
           </h3>
           <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {features.map((line, i) => (
-              <li key={`${pkg.key}-${i}`} className="flex items-start gap-2.5 text-[14.5px] leading-snug text-ws-primary/90">
-                <CheckIcon size={16} className="mt-[1px] shrink-0 text-ws-muted" aria-hidden />
+              <li key={`${pkg.key}-${i}`} className="flex items-start gap-2.5 text-[14.5px] leading-[1.375] text-fg/90">
+                <CheckIcon size={16} className="mt-[1px] shrink-0 text-fg-muted" aria-hidden />
                 {line}
               </li>
             ))}

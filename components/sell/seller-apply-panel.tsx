@@ -22,7 +22,7 @@ import { QUALITY_CRITERIA, SELLER_HOME } from "@/lib/marketplace"
 import { COHORT_TIME_ZONE } from "@/lib/cohort"
 
 /* The student shell's v2 surfaces (as on /dashboard/become-instructor). */
-const PANEL = "rounded-[20px] border border-ws-hairline bg-card dark:border-transparent"
+const PANEL = "rounded-[20px] border border-line-subtle bg-card dark:border-transparent"
 
 // 2026-11-12: pinned to Lagos. This panel is first rendered on the server (UTC) with the
 // application's date, so between midnight and 1am Lagos the two renders disagreed (a hydration error).
@@ -56,7 +56,7 @@ function Field({
       </Label>
       {children}
       {(hint || count) && (
-        <div className="flex items-start justify-between gap-4 text-[12.5px] leading-relaxed text-muted-foreground">
+        <div className="flex items-start justify-between gap-4 text-[12.5px] leading-[1.625] text-muted-foreground">
           <span>{hint}</span>
           {count && <span className="shrink-0 tabular-nums">{count}</span>}
         </div>
@@ -83,7 +83,7 @@ function StatusPanel({
       </div>
       <div className="space-y-1.5">
         <p className="text-[15px] font-semibold text-foreground">{title}</p>
-        <div className="text-[14px] leading-relaxed text-muted-foreground">{children}</div>
+        <div className="text-[14px] leading-[1.625] text-muted-foreground">{children}</div>
       </div>
       {action}
     </section>
@@ -217,11 +217,11 @@ function ApplicationForm({
         />
       </Field>
 
-      <div className="space-y-3 rounded-[14px] bg-surface-sunken p-4">
+      <div className="space-y-3 rounded-[14px] bg-surface-default p-4">
         <p className="text-[13px] font-semibold text-foreground">Every course is reviewed against these standards</p>
         <ul className="space-y-1.5">
           {QUALITY_CRITERIA.map((c) => (
-            <li key={c.title} className="flex gap-2 text-[13px] leading-relaxed text-muted-foreground">
+            <li key={c.title} className="flex gap-2 text-[13px] leading-[1.625] text-muted-foreground">
               <Glyph icon={CheckmarkCircle02Icon} className="mt-0.5 size-4 shrink-0 text-primary" />
               <span>
                 <span className="font-medium text-foreground">{c.title}.</span> {c.body}
@@ -231,7 +231,7 @@ function ApplicationForm({
         </ul>
         <label htmlFor={ids.agree} className="flex cursor-pointer items-start gap-3 border-t border-border pt-3">
           <Checkbox id={ids.agree} checked={agreed} onCheckedChange={(v) => setAgreed(Boolean(v))} className="mt-0.5" />
-          <span className="text-[13px] leading-relaxed text-foreground">
+          <span className="text-[13px] leading-[1.625] text-foreground">
             I agree to the quality standards and the revenue split. {splitNote}
           </span>
         </label>

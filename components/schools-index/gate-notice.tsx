@@ -15,18 +15,18 @@ export function GateNotice({ firstName, className }: { firstName: string; classN
     <div
       role="status"
       className={cn(
-        "rise mb-10 flex items-start gap-4 rounded-[20px] border border-ws-hairline bg-ws-surface p-4 dark:border-transparent md:mb-14 md:items-center md:p-5 md:pr-7",
+        "rise mb-10 flex items-start gap-4 rounded-[20px] border border-line-subtle bg-surface-elevated p-4 dark:border-transparent md:mb-14 md:items-center md:p-5 md:pr-7",
         className
       )}
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-ws-chip text-ws-primary">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-surface-strong text-fg">
         <CompassIcon size={18} aria-hidden />
       </span>
       <div className="min-w-0">
-        <p className="font-display text-[16px] font-semibold leading-snug text-ws-primary">
+        <p className="font-display text-[16px] font-semibold leading-[1.375] text-fg">
           {firstName ? `Welcome, ${firstName}. ` : null}Next, choose your program
         </p>
-        <p className="mt-1 text-pretty text-[14px] leading-relaxed text-ws-muted">
+        <p className="mt-1 text-pretty text-[14px] leading-[1.625] text-fg-muted">
           You&apos;re signed in with your WorldStreet account. Choose a program and a plan, then pay from your
           WorldStreet wallet. Your dashboard opens once you&apos;re enrolled.
         </p>

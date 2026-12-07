@@ -31,7 +31,7 @@ export function CourseGrid({ data }: { data: unknown }) {
         <div className="p-4 rounded-lg bg-accent/20 mb-4">
           <GraduationCapIcon  size={28} className="text-muted-foreground/50" />
         </div>
-        <p className="text-muted-foreground text-sm">No courses found.</p>
+        <p className="text-muted-foreground text-14">No courses found.</p>
       </div>
     )
   }
@@ -44,8 +44,8 @@ export function CourseGrid({ data }: { data: unknown }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
-          className="rounded-lg bg-card/50 border border-ws-hairline
-                     hover:border-foreground/10 hover:bg-card/70 transition-all duration-[var(--ws-motion-base)]
+          className="rounded-lg bg-card/50 border border-line-subtle
+                     hover:border-foreground/10 hover:bg-card/70 transition-all duration-[var(--ws-duration-standard)]
                      group cursor-pointer overflow-hidden"
         >
           {/* Thumbnail banner */}
@@ -55,17 +55,17 @@ export function CourseGrid({ data }: { data: unknown }) {
                 src={course.thumbnailUrl}
                 alt={course.title}
                 fill
-                className="object-cover transition-transform duration-[var(--ws-motion-slow)] ease-out"
+                className="object-cover transition-transform duration-[var(--ws-duration-slow)] ease-standard"
                 sizes="400px"
               />
               {/* Price badge — top right */}
               <div className="absolute top-2.5 right-2.5">
                 {course.pricing === "free" ? (
-                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-ws-success/90 text-white">
+                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-success-solid/90 text-white">
                     Free
                   </span>
                 ) : course.price ? (
-                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-background/80 text-foreground border border-ws-hairline">
+                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-background/80 text-foreground border border-line-subtle">
                     ${course.price}
                   </span>
                 ) : null}
@@ -73,7 +73,7 @@ export function CourseGrid({ data }: { data: unknown }) {
               {/* Level badge — top left */}
               {course.level && (
                 <div className="absolute top-2.5 left-2.5">
-                  <span className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-background/70 text-foreground/80 border border-ws-hairline capitalize">
+                  <span className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-background/70 text-foreground/80 border border-line-subtle capitalize">
                     {course.level}
                   </span>
                 </div>
@@ -87,7 +87,7 @@ export function CourseGrid({ data }: { data: unknown }) {
 
           {/* Content */}
           <div className="p-3.5 space-y-2.5">
-            <p className="text-sm font-semibold text-foreground leading-snug line-clamp-2">
+            <p className="text-14 font-semibold text-foreground leading-[1.375] line-clamp-2">
               {course.title}
             </p>
 
@@ -99,13 +99,13 @@ export function CourseGrid({ data }: { data: unknown }) {
                 </div>
               ) : course.instructorName ? (
                 <div className="w-5 h-5 rounded-full bg-accent/40 flex items-center justify-center shrink-0">
-                  <span className="text-[9px] font-bold text-foreground/50">
+                  <span className="text-[9px] font-semibold text-foreground/50">
                     {course.instructorName[0]?.toUpperCase()}
                   </span>
                 </div>
               ) : null}
               {course.instructorName && (
-                <span className="text-xs text-muted-foreground truncate">{course.instructorName}</span>
+                <span className="text-12 text-muted-foreground truncate">{course.instructorName}</span>
               )}
             </div>
 
@@ -126,7 +126,7 @@ export function CourseGrid({ data }: { data: unknown }) {
             {/* Meta row */}
             <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
               {(course.rating ?? 0) > 0 && (
-                <span className="flex items-center gap-0.5 text-ws-warning">
+                <span className="flex items-center gap-0.5 text-warning-text">
                   <StarIcon  size={11} className="fill-current" />
                   {(course.rating ?? 0).toFixed(1)}
                 </span>

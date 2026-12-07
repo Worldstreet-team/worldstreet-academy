@@ -25,11 +25,11 @@ import { PackageDiscount } from "@/components/programs/package-offer"
 export function ProgramThumb({ program, sizes, className }: { program: ProgramDetail; sizes: string; className?: string }) {
   const school = program.school ? SCHOOL_BY_SLUG[program.school] : null
   return (
-    <span className={cn("relative block overflow-hidden bg-ws-raised", className)}>
+    <span className={cn("relative block overflow-hidden bg-surface-hover", className)}>
       {program.thumbnailUrl ? (
         <Image src={program.thumbnailUrl} alt="" fill sizes={sizes} className="object-cover" priority />
       ) : (
-        <span className="absolute inset-0 flex items-center justify-center text-ws-muted">
+        <span className="absolute inset-0 flex items-center justify-center text-fg-muted">
           <SchoolIcon name={school?.icon ?? "graduation-cap"} size={28} aria-hidden />
         </span>
       )}
@@ -55,23 +55,23 @@ export function PackageRow({
         {(line.label || pkg.highlight) && (
           <p className="flex flex-wrap items-center gap-2">
             {line.label && (
-              <span className="rounded-full bg-ws-brand/[0.12] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ws-gold">
+              <span className="rounded-full bg-brand-solid/[0.12] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-text">
                 {line.label}
               </span>
             )}
-            {line.label && pkg.tagline && <span className="text-[13px] font-medium normal-case tracking-normal text-ws-muted">— {pkg.tagline}</span>}
-            {pkg.highlight && line.label && <span className="text-[12px] font-medium text-ws-muted">Most popular</span>}
+            {line.label && pkg.tagline && <span className="text-[13px] font-medium normal-case tracking-normal text-fg-muted">— {pkg.tagline}</span>}
+            {pkg.highlight && line.label && <span className="text-[12px] font-medium text-fg-muted">Most popular</span>}
           </p>
         )}
-        <p className={cn("font-semibold text-ws-primary", compact ? "mt-1.5 text-[15px]" : "mt-2 text-[17px]")}>{line.name}</p>
+        <p className={cn("font-semibold text-fg", compact ? "mt-1.5 text-[15px]" : "mt-2 text-[17px]")}>{line.name}</p>
         {pkg.tagline && !line.label && (
-          <p className={cn("mt-0.5 leading-snug text-ws-muted", compact ? "text-[13px]" : "text-[14px]")}>{pkg.tagline}</p>
+          <p className={cn("mt-0.5 leading-[1.375] text-fg-muted", compact ? "text-[13px]" : "text-[14px]")}>{pkg.tagline}</p>
         )}
       </div>
       <div className="flex shrink-0 flex-col items-end">
         <span
           className={cn(
-            "font-display font-light leading-none tracking-[-0.02em] tabular-nums text-ws-primary",
+            "font-display font-light leading-none tracking-[-0.02em] tabular-nums text-fg",
             compact ? "text-[22px]" : "text-[30px]"
           )}
         >
@@ -81,7 +81,7 @@ export function PackageRow({
         {changeHref && (
           <Link
             href={changeHref}
-            className="mt-2 rounded-full text-[13px] font-medium text-ws-muted underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+            className="mt-2 rounded-full text-[13px] font-medium text-fg-muted underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:text-fg hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
           >
             Change<span className="sr-only"> plan</span>
           </Link>
@@ -112,26 +112,26 @@ export function OrderCard({
   return (
     <section
       aria-label="Your order"
-      className="overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface dark:border-transparent"
+      className="overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated dark:border-transparent"
     >
       <div className="flex items-center gap-5 p-5 sm:p-6">
         <ProgramThumb program={program} sizes="160px" className="aspect-[16/10] w-40 shrink-0 rounded-[14px]" />
         <div className="min-w-0 flex-1">
           {school && (
-            <p className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ws-muted">
+            <p className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-fg-muted">
               <SchoolIcon name={school.icon} size={13} aria-hidden />
               <span className="truncate">{school.short}</span>
             </p>
           )}
-          <h2 className="mt-1.5 font-display text-[22px] font-semibold leading-tight tracking-[-0.015em] text-ws-primary">
+          <h2 className="mt-1.5 font-display text-[22px] font-semibold leading-[1.25] tracking-[-0.015em] text-fg">
             {program.title}
           </h2>
-          <p className="mt-1 truncate text-[13.5px] text-ws-muted">
+          <p className="mt-1 truncate text-[13.5px] text-fg-muted">
             {LEVEL_LABEL[program.level]} · by {program.instructorName}
           </p>
         </div>
       </div>
-      <div className="border-t border-ws-hairline px-5 py-5 sm:px-6">
+      <div className="border-t border-line-subtle px-5 py-5 sm:px-6">
         <PackageRow pkg={pkg} line={line} changeHref={changeHref} />
         {reservedSeat && <ReservedSeatNote />}
         {upgradeFrom && <UpgradeNote from={upgradeFrom} />}
@@ -167,28 +167,28 @@ export function MobileSummary({
   const [open, setOpen] = React.useState(false)
   const school = program.school ? SCHOOL_BY_SLUG[program.school] : null
   return (
-    <div className="border-b border-ws-hairline bg-ws-sunken lg:hidden">
+    <div className="border-b border-line-subtle bg-surface-default lg:hidden">
       <button
         type="button"
         aria-expanded={open}
         aria-controls="order-summary-panel"
         onClick={() => setOpen((v) => !v)}
-        className="mx-auto flex w-full max-w-[1120px] items-center gap-3 px-4 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ws-brand/40 sm:px-6"
+        className="mx-auto flex w-full max-w-[1120px] items-center gap-3 px-4 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-solid/40 sm:px-6"
       >
-        <ReceiptTextIcon size={17} className="shrink-0 text-ws-muted" aria-hidden />
-        <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[14px] font-medium text-ws-primary">
+        <ReceiptTextIcon size={17} className="shrink-0 text-fg-muted" aria-hidden />
+        <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[14px] font-medium text-fg">
           {open ? "Hide order summary" : "Show order summary"}
           <ChevronDownIcon
             size={16}
             aria-hidden
             className={cn(
-              "shrink-0 text-ws-muted transition-transform duration-[var(--ws-motion-slow)] ease-[var(--ws-ease)] motion-reduce:transition-none",
+              "shrink-0 text-fg-muted transition-transform duration-[var(--ws-duration-slow)] ease-[var(--ease-standard)] motion-reduce:transition-none",
               open && "rotate-180"
             )}
           />
         </span>
         {/* 2026-11-12: an upgrade's bar shows the difference due. Was: {wholeUsd(pkg.price)} */}
-        <span className="shrink-0 font-display text-[19px] font-normal tabular-nums text-ws-primary">{total ?? wholeUsd(pkg.price)}</span>
+        <span className="shrink-0 font-display text-[19px] font-normal tabular-nums text-fg">{total ?? wholeUsd(pkg.price)}</span>
       </button>
       <motion.div
         id="order-summary-panel"
@@ -208,13 +208,13 @@ export function MobileSummary({
             <ProgramThumb program={program} sizes="96px" className="aspect-[16/10] w-24 shrink-0 rounded-[12px]" />
             <div className="min-w-0 flex-1">
               {school && (
-                <p className="truncate text-[11px] font-semibold uppercase tracking-[0.12em] text-ws-muted">{school.short}</p>
+                <p className="truncate text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">{school.short}</p>
               )}
-              <p className="mt-0.5 font-display text-[17px] font-semibold leading-tight text-ws-primary">{program.title}</p>
-              <p className="mt-0.5 truncate text-[12.5px] text-ws-muted">by {program.instructorName}</p>
+              <p className="mt-0.5 font-display text-[17px] font-semibold leading-[1.25] text-fg">{program.title}</p>
+              <p className="mt-0.5 truncate text-[12.5px] text-fg-muted">by {program.instructorName}</p>
             </div>
           </div>
-          <div className="mt-4 rounded-[14px] bg-ws-surface p-4">
+          <div className="mt-4 rounded-[14px] bg-surface-elevated p-4">
             <PackageRow pkg={pkg} line={line} changeHref={changeHref} compact />
             {reservedSeat && <ReservedSeatNote />}
             {upgradeFrom && <UpgradeNote from={upgradeFrom} />}
@@ -228,7 +228,7 @@ export function MobileSummary({
 /** An upgrade (2026-11-12): the learner moves up from the plan they hold and pays only the difference. */
 export function UpgradeNote({ from }: { from: string }) {
   return (
-    <p className="mt-4 flex items-center gap-2 text-[13px] text-ws-muted">
+    <p className="mt-4 flex items-center gap-2 text-[13px] text-fg-muted">
       <BadgeCheckIcon size={14} className="shrink-0" aria-hidden />
       Upgrading from {from}: what you&apos;ve paid counts in full.
     </p>
@@ -238,7 +238,7 @@ export function UpgradeNote({ from }: { from: string }) {
 /** A pre-launch reservation on this program: paying turns it into the enrollment. */
 export function ReservedSeatNote() {
   return (
-    <p className="mt-4 flex items-center gap-2 text-[13px] text-ws-muted">
+    <p className="mt-4 flex items-center gap-2 text-[13px] text-fg-muted">
       <BadgeCheckIcon size={14} className="shrink-0" aria-hidden />
       You reserved a seat before launch — paying activates it.
     </p>

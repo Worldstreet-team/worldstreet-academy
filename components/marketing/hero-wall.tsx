@@ -152,7 +152,7 @@ export function HeroWall({
 
   const cta = school ? `Explore the ${school.name}` : "Explore the Academy"
   const secondary =
-    "inline-flex h-12 w-full items-center justify-center rounded-full border border-ws-hairline px-7 text-[15px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 hover:text-ws-gold sm:w-auto"
+    "inline-flex h-12 w-full items-center justify-center rounded-full border border-line-subtle px-7 text-[15px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:border-brand-solid/40 hover:text-brand-text sm:w-auto"
 
   return (
     <section
@@ -172,7 +172,7 @@ export function HeroWall({
         data-theme={LIGHT_ONLY ? undefined : "dark"}
         data-brand="worldstreet"
         className={cn(
-          "relative isolate overflow-hidden bg-ws-page text-ws-primary [--band:26rem] sm:[--band:24rem] md:[--band:27rem]",
+          "relative isolate overflow-hidden bg-canvas text-fg [--band:26rem] sm:[--band:24rem] md:[--band:27rem]",
           !LIGHT_ONLY && "rounded-[20px]"
         )}
       >
@@ -199,9 +199,9 @@ export function HeroWall({
               the ramp to the band's FOOT instead of its proportions: the
               picture stays clear down to 12rem above the foot, and the
               veil is dense where the copy overlaps (the last 6.5rem). */}
-          <div className="absolute inset-x-0 top-0 h-[calc(var(--band)+12rem)] bg-[linear-gradient(to_bottom,transparent_0,transparent_calc(var(--band)*0.3),color-mix(in_oklab,var(--ws-bg-page)_55%,transparent)_calc(var(--band)*0.48),color-mix(in_oklab,var(--ws-bg-page)_88%,transparent)_calc(var(--band)*0.64),var(--ws-bg-page)_calc(var(--band)*0.86))] max-sm:bg-[linear-gradient(to_bottom,transparent_0,transparent_calc(var(--band)-12rem),color-mix(in_oklab,var(--ws-bg-page)_55%,transparent)_calc(var(--band)-8.5rem),color-mix(in_oklab,var(--ws-bg-page)_88%,transparent)_calc(var(--band)-6rem),var(--ws-bg-page)_calc(var(--band)-2.5rem))] lg:hidden" />
-          <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--ws-bg-page)_0%,var(--ws-bg-page)_34%,color-mix(in_oklab,var(--ws-bg-page)_82%,transparent)_48%,color-mix(in_oklab,var(--ws-bg-page)_30%,transparent)_62%,transparent_74%)] lg:block xl:bg-[linear-gradient(90deg,var(--ws-bg-page)_0%,var(--ws-bg-page)_26%,color-mix(in_oklab,var(--ws-bg-page)_82%,transparent)_40%,color-mix(in_oklab,var(--ws-bg-page)_34%,transparent)_54%,transparent_66%)]" />
-          <div className="absolute inset-x-0 bottom-0 hidden h-2/5 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--ws-bg-page)_70%,transparent),transparent)] lg:block" />
+          <div className="absolute inset-x-0 top-0 h-[calc(var(--band)+12rem)] bg-[linear-gradient(to_bottom,transparent_0,transparent_calc(var(--band)*0.3),color-mix(in_oklab,var(--color-canvas)_55%,transparent)_calc(var(--band)*0.48),color-mix(in_oklab,var(--color-canvas)_88%,transparent)_calc(var(--band)*0.64),var(--color-canvas)_calc(var(--band)*0.86))] max-sm:bg-[linear-gradient(to_bottom,transparent_0,transparent_calc(var(--band)-12rem),color-mix(in_oklab,var(--color-canvas)_55%,transparent)_calc(var(--band)-8.5rem),color-mix(in_oklab,var(--color-canvas)_88%,transparent)_calc(var(--band)-6rem),var(--color-canvas)_calc(var(--band)-2.5rem))] lg:hidden" />
+          <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-canvas)_0%,var(--color-canvas)_34%,color-mix(in_oklab,var(--color-canvas)_82%,transparent)_48%,color-mix(in_oklab,var(--color-canvas)_30%,transparent)_62%,transparent_74%)] lg:block xl:bg-[linear-gradient(90deg,var(--color-canvas)_0%,var(--color-canvas)_26%,color-mix(in_oklab,var(--color-canvas)_82%,transparent)_40%,color-mix(in_oklab,var(--color-canvas)_34%,transparent)_54%,transparent_66%)]" />
+          <div className="absolute inset-x-0 bottom-0 hidden h-2/5 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--color-canvas)_70%,transparent),transparent)] lg:block" />
         </div>
 
         {/* ── The copy ──
@@ -251,7 +251,7 @@ export function HeroWall({
                   transition={{ layout: ok ? GLIDE : { duration: 0 } }}
                   // A pill like every other CTA (Owen, 2026-12-01); set inline so the layout reshape keeps it round.
                   style={{ borderRadius: 999 }}
-                  className="relative inline-flex min-h-14 w-full items-center justify-center overflow-hidden rounded-full bg-ws-brand px-6 py-2.5 text-center text-[15px] font-semibold leading-[1.2] text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ws-page sm:min-h-12 sm:w-auto sm:px-8"
+                  className="relative inline-flex min-h-14 w-full items-center justify-center overflow-hidden rounded-full bg-brand-solid px-6 py-2.5 text-center text-[15px] font-semibold leading-[1.2] text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas sm:min-h-12 sm:w-auto sm:px-8"
                 >
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span
@@ -288,7 +288,7 @@ export function HeroWall({
               <motion.div
                 ref={pickRef}
                 // Secondary (Owen, 2026-12-01): under the CTAs, past a hairline, its label muted.
-                className="mt-8 border-t border-ws-hairline pt-5 focus-within:opacity-100! max-sm:hidden"
+                className="mt-8 border-t border-line-subtle pt-5 focus-within:opacity-100! max-sm:hidden"
                 style={ok ? { y: leave.pickY, opacity: leave.pickOpacity } : STILL}
                 onPointerEnter={holdOn}
                 onPointerLeave={holdOff}
@@ -296,7 +296,7 @@ export function HeroWall({
                 {/* "Clear" sits right after the question, inside the copy
                     column — never out over the picture. */}
                 <div className="flex h-6 items-center gap-3">
-                  <p id="hero-pick" className="text-[14px] font-medium text-ws-muted">
+                  <p id="hero-pick" className="text-[14px] font-medium text-fg-muted">
                     What do you want to master?
                   </p>
                   <AnimatePresence initial={false}>
@@ -310,7 +310,7 @@ export function HeroWall({
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: 6 }}
                         transition={{ duration: ok ? 0.2 : 0, ease: EASE_INERTIA }}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/50"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/50"
                       >
                         Clear
                         <XIcon size={14} aria-hidden />
@@ -330,13 +330,13 @@ export function HeroWall({
                         aria-pressed={on}
                         onClick={() => choose(s.slug)}
                         className={cn(
-                          "group relative h-10 shrink-0 rounded-full px-3.5 text-[13px] font-medium transition-colors duration-[var(--ws-motion-base)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/50",
-                          on ? "text-ws-primary" : "text-ws-muted hover:text-ws-primary"
+                          "group relative h-10 shrink-0 rounded-full px-3.5 text-[13px] font-medium transition-colors duration-[var(--ws-duration-standard)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/50",
+                          on ? "text-fg" : "text-fg-muted hover:text-fg"
                         )}
                       >
                         <span
                           aria-hidden
-                          className="absolute inset-0 rounded-full bg-ws-surface ring-1 ring-inset ring-ws-hairline transition-colors duration-[var(--ws-motion-fast)] group-hover:bg-ws-raised"
+                          className="absolute inset-0 rounded-full bg-surface-elevated ring-1 ring-inset ring-line-subtle transition-colors duration-[var(--ws-duration-fast)] group-hover:bg-surface-hover"
                         />
                         <AnimatePresence>
                           {on && (
@@ -344,7 +344,7 @@ export function HeroWall({
                               key="pill"
                               layoutId="hero-chip-pill"
                               aria-hidden
-                              className="absolute inset-0 bg-ws-raised ring-1 ring-inset ring-ws-primary/30"
+                              className="absolute inset-0 bg-surface-hover ring-1 ring-inset ring-fg/30"
                               style={{ borderRadius: 999 }}
                               initial={{ opacity: 0 }}
                               animate={{ opacity: 1 }}

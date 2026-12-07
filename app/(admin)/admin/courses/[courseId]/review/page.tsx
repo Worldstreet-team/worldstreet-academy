@@ -45,7 +45,7 @@ export default async function AdminCourseReviewPage({ params }: { params: Promis
           <div className="space-y-3">
             <Link
               href="/admin/courses?review=pending"
-              className="inline-flex items-center gap-1 text-[13px] font-medium text-ws-muted hover:text-ws-primary"
+              className="inline-flex items-center gap-1 text-[13px] font-medium text-fg-muted hover:text-fg"
             >
               <ChevronLeftIcon size={14} aria-hidden />
               Review queue
@@ -60,38 +60,38 @@ export default async function AdminCourseReviewPage({ params }: { params: Promis
 
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
             <section aria-labelledby="what-to-review" className="space-y-4">
-              <h2 id="what-to-review" className="font-display text-lg font-semibold text-ws-primary">
+              <h2 id="what-to-review" className="font-display text-16 font-semibold text-fg">
                 What to review
               </h2>
-              <div className="rounded-[20px] border border-ws-hairline bg-ws-surface p-5 space-y-4">
+              <div className="rounded-[20px] border border-line-subtle bg-surface-elevated p-5 space-y-4">
                 {fileFormat ? (
                   review.productFile ? (
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[9px] bg-ws-chip">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[9px] bg-surface-strong">
                           <FileIcon size={20} aria-hidden />
                         </span>
-                        <p className="text-[15px] text-ws-primary tabular-nums">
+                        <p className="text-[15px] text-fg tabular-nums">
                           {review.productFile.typeLabel} · {fileSizeLabel(review.productFile.sizeBytes)}
                         </p>
                       </div>
                       <ProductDownloadButton courseId={review.id} label="Download file" variant="outline" />
                     </div>
                   ) : (
-                    <p className="text-[15px] text-ws-muted">No file has been uploaded.</p>
+                    <p className="text-[15px] text-fg-muted">No file has been uploaded.</p>
                   )
                 ) : review.lessons.length > 0 ? (
                   <ol className="space-y-2">
                     {review.lessons.map((l, i) => (
                       <li key={l.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px]">
-                        <span className="w-6 shrink-0 text-ws-muted tabular-nums">{i + 1}.</span>
-                        <span className="min-w-0 flex-1 text-ws-primary">{l.title}</span>
-                        <span className="text-[13px] capitalize text-ws-muted">{l.type}</span>
+                        <span className="w-6 shrink-0 text-fg-muted tabular-nums">{i + 1}.</span>
+                        <span className="min-w-0 flex-1 text-fg">{l.title}</span>
+                        <span className="text-[13px] capitalize text-fg-muted">{l.type}</span>
                         {duration(l.durationSec) && (
-                          <span className="text-[13px] text-ws-muted tabular-nums">{duration(l.durationSec)}</span>
+                          <span className="text-[13px] text-fg-muted tabular-nums">{duration(l.durationSec)}</span>
                         )}
                         {l.isFree && (
-                          <span className="rounded-full bg-ws-chip px-2 py-0.5 text-[11px] font-medium text-ws-primary">
+                          <span className="rounded-full bg-surface-strong px-2 py-0.5 text-[11px] font-medium text-fg">
                             Free preview
                           </span>
                         )}
@@ -99,7 +99,7 @@ export default async function AdminCourseReviewPage({ params }: { params: Promis
                     ))}
                   </ol>
                 ) : (
-                  <p className="text-[15px] text-ws-muted">No lessons have been added.</p>
+                  <p className="text-[15px] text-fg-muted">No lessons have been added.</p>
                 )}
                 <Button variant="outline" render={<Link href={`/admin/courses/${review.id}/edit`} />}>
                   Open in the editor

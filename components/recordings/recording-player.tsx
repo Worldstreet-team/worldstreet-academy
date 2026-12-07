@@ -73,7 +73,7 @@ export function RecordingPlayer({ recordingId }: { recordingId: string }) {
   const error = stopped ?? (data && !data.success ? data.error : null)
   if (error || !data?.success) {
     return (
-      <div className="flex aspect-video w-full items-center justify-center rounded-md bg-ws-sunken px-6 text-center text-sm text-ws-muted">
+      <div className="flex aspect-video w-full items-center justify-center rounded-md bg-surface-default px-6 text-center text-14 text-fg-muted">
         {error ?? "Couldn't open this recording"}
       </div>
     )

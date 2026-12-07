@@ -29,9 +29,9 @@ export function SchoolFreeLessons({ previews }: { previews: ProgramPreview[] }) 
           <li key={lesson.id}>
             <PreviewTrigger
               lessonId={lesson.id}
-              className="group block w-full rounded-[20px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-4 focus-visible:ring-offset-ws-page"
+              className="group block w-full rounded-[20px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
             >
-              <span className="relative block aspect-video overflow-hidden rounded-[20px] bg-ws-sunken">
+              <span className="relative block aspect-video overflow-hidden rounded-[20px] bg-surface-default">
                 {lesson.posterUrl && (
                   <Image
                     src={lesson.posterUrl}
@@ -42,7 +42,7 @@ export function SchoolFreeLessons({ previews }: { previews: ProgramPreview[] }) 
                   />
                 )}
                 <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent" />
-                <span aria-hidden className="absolute inset-0 bg-black/0 transition-colors duration-[var(--ws-motion-fast)] group-hover:bg-black/15" />
+                <span aria-hidden className="absolute inset-0 bg-black/0 transition-colors duration-[var(--ws-duration-fast)] group-hover:bg-black/15" />
                 <span aria-hidden className="absolute inset-0 flex items-center justify-center">
                   <span className="flex size-14 items-center justify-center rounded-full bg-white text-black">
                     <PlayIcon size={20} fill="currentColor" className="ml-0.5" />
@@ -54,10 +54,10 @@ export function SchoolFreeLessons({ previews }: { previews: ProgramPreview[] }) 
                   </span>
                 )}
               </span>
-              <span className="mt-4 block font-display text-[16px] font-semibold leading-snug text-ws-primary">
+              <span className="mt-4 block font-display text-[16px] font-semibold leading-[1.375] text-fg">
                 {lesson.title}
               </span>
-              {lesson.program && <span className="mt-1 block text-[13.5px] text-ws-muted">{lesson.program}</span>}
+              {lesson.program && <span className="mt-1 block text-[13.5px] text-fg-muted">{lesson.program}</span>}
             </PreviewTrigger>
           </li>
         ))}

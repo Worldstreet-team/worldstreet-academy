@@ -26,13 +26,13 @@ export function BrowseAll({
       {total > 0 && (
         <Link
           href="/programs"
-          className="group grid grid-cols-[minmax(0,1fr)] gap-8 overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface p-6 transition-colors duration-[var(--ws-motion-base)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 dark:border-transparent sm:p-8 md:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12"
+          className="group grid grid-cols-[minmax(0,1fr)] gap-8 overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated p-6 transition-colors duration-[var(--ws-duration-standard)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 dark:border-transparent sm:p-8 md:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12"
         >
           <div>
-            <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ws-primary">
+            <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-fg">
               Every program in one list
             </h2>
-            <p className="mt-3 max-w-lg text-pretty text-[15px] leading-relaxed text-ws-muted md:text-[16px]">
+            <p className="mt-3 max-w-lg text-pretty text-[15px] leading-[1.625] text-fg-muted md:text-[16px]">
               See all {plural(total, "program")} side by side, with each one&apos;s level and price, and open the
               one you want.
             </p>
@@ -44,7 +44,7 @@ export function BrowseAll({
                   <span
                     key={src}
                     className={cn(
-                      "relative -ml-6 aspect-[16/10] w-20 overflow-hidden rounded-[12px] bg-ws-sunken ring-4 ring-ws-surface transition-[transform,box-shadow] duration-[var(--ws-motion-base)] ease-[var(--ws-ease)] first:ml-0 group-hover:ring-ws-raised sm:w-24 motion-safe:group-hover:-translate-y-1",
+                      "relative -ml-6 aspect-[16/10] w-20 overflow-hidden rounded-[12px] bg-surface-default ring-4 ring-surface-elevated transition-[transform,box-shadow] duration-[var(--ws-duration-standard)] ease-[var(--ease-standard)] first:ml-0 group-hover:ring-surface-hover sm:w-24 motion-safe:group-hover:-translate-y-1",
                       // A phone shows three; the band never outgrows its card.
                       i >= 3 && "hidden sm:block"
                     )}
@@ -61,13 +61,13 @@ export function BrowseAll({
                 ))}
               </span>
             )}
-            <span className="inline-flex shrink-0 items-center gap-3 text-[14.5px] font-semibold text-ws-primary">
+            <span className="inline-flex shrink-0 items-center gap-3 text-[14.5px] font-semibold text-fg">
               <span className="sr-only sm:not-sr-only">Browse all</span>
-              <span className="flex size-10 items-center justify-center rounded-full bg-ws-primary/[0.08] ring-1 ring-ws-primary/10 transition-colors duration-[var(--ws-motion-base)] group-hover:bg-ws-primary/[0.16]">
+              <span className="flex size-10 items-center justify-center rounded-full bg-fg/[0.08] ring-1 ring-fg/10 transition-colors duration-[var(--ws-duration-standard)] group-hover:bg-fg/[0.16]">
                 <ArrowRightIcon
                   size={16}
                   aria-hidden
-                  className="transition-transform duration-200 ease-[var(--ws-ease)] group-hover:translate-x-0.5"
+                  className="transition-transform duration-200 ease-[var(--ease-standard)] group-hover:translate-x-0.5"
                 />
               </span>
             </span>
@@ -75,20 +75,20 @@ export function BrowseAll({
         </Link>
       )}
 
-      <p className="mt-8 text-center text-[14px] leading-loose text-ws-muted">
+      <p className="mt-8 text-center text-[14px] leading-[2] text-fg-muted">
         <span className="block sm:inline">Questions before you choose?</span>{" "}
         <Link
           href="/#faq"
-          className="whitespace-nowrap font-semibold text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors hover:decoration-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+          className="whitespace-nowrap font-semibold text-fg underline decoration-line-subtle underline-offset-4 transition-colors hover:decoration-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
         >
           Read the FAQ
         </Link>
         {showFaculty && (
           <>
-            <span aria-hidden className="mx-2 text-ws-subtle">·</span>
+            <span aria-hidden className="mx-2 text-fg-muted">·</span>
             <Link
               href="/faculty"
-              className="whitespace-nowrap font-semibold text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors hover:decoration-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+              className="whitespace-nowrap font-semibold text-fg underline decoration-line-subtle underline-offset-4 transition-colors hover:decoration-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
             >
               Meet the faculty
             </Link>

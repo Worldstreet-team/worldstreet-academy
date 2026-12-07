@@ -157,9 +157,9 @@ function NavBadge({
   tone?: "neutral" | "brand" | "live"
 }) {
   const tones = {
-    neutral: "bg-ws-chip text-ws-muted",
-    brand: "bg-ws-brand text-ws-brand-on",
-    live: "bg-ws-success/15 text-ws-success",
+    neutral: "bg-surface-strong text-fg-muted",
+    brand: "bg-brand-solid text-brand-on-solid",
+    live: "bg-success-bg-subtle text-success-text",
   }
   return (
     <span
@@ -188,12 +188,12 @@ function NavRow({
         /* `!` overrides are deliberate: SidebarMenuButton's base cva sets
            `h-8` and `[&_svg]:size-4`; the system wants 40px hit targets and
            20px rail icons. */
-        className="!h-10 gap-3 rounded-full px-3 text-[15px] font-medium transition-colors duration-[var(--ws-motion-fast)] data-[active=true]:bg-ws-chip data-[active=true]:font-semibold [&_svg]:!size-5"
+        className="!h-10 gap-3 rounded-full px-3 text-[15px] font-medium transition-colors duration-[var(--ws-duration-fast)] data-[active=true]:bg-surface-strong data-[active=true]:font-semibold [&_svg]:!size-5"
       >
         <Icon
           size={20}
           strokeWidth={2}
-          className={active ? "text-ws-gold" : "text-ws-muted"}
+          className={active ? "text-brand-text" : "text-fg-muted"}
         />
         <span className="truncate">{item.title}</span>
         {badge}
@@ -243,7 +243,7 @@ export function InstructorSidebar({ seller = false }: { seller?: boolean }) {
             <SidebarMenuButton
               size="lg"
               render={<Link href="/" aria-label={`${BRAND.name} home`} />}
-              className="rounded-md transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip"
+              className="rounded-md transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-strong"
             >
               {/* Unified lockup: the green Academy mark 26px + "WorldStreet"
                   Manrope SemiBold 15 + green app eyebrow (2026-12-01). */}
@@ -310,13 +310,13 @@ export function InstructorSidebar({ seller = false }: { seller?: boolean }) {
               type="button"
               onClick={() => setAppsOpen((v) => !v)}
               aria-expanded={appsOpen}
-              className="flex h-10 w-full items-center gap-2 rounded-full px-3 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip hover:text-ws-primary"
+              className="flex h-10 w-full items-center gap-2 rounded-full px-3 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-strong hover:text-fg"
             >
               <span>WorldStreet apps</span>
               <ChevronDown
                 size={14}
                 strokeWidth={2}
-                className={`ml-auto transition-transform duration-[var(--ws-motion-base)] ${appsOpen ? "rotate-180" : ""}`}
+                className={`ml-auto transition-transform duration-[var(--ws-duration-standard)] ${appsOpen ? "rotate-180" : ""}`}
               />
             </button>
             {appsOpen && (
@@ -325,7 +325,7 @@ export function InstructorSidebar({ seller = false }: { seller?: boolean }) {
                   <SidebarMenuItem key={app.title}>
                     <SidebarMenuButton
                       render={<a href={app.href} target="_blank" rel="noopener noreferrer" />}
-                      className="!h-10 rounded-full px-3 text-[13px] text-ws-muted"
+                      className="!h-10 rounded-full px-3 text-[13px] text-fg-muted"
                     >
                       <span className="truncate">{app.title}</span>
                     </SidebarMenuButton>
@@ -348,15 +348,15 @@ export function InstructorSidebar({ seller = false }: { seller?: boolean }) {
               >
                 <Avatar className="h-7 w-7 shrink-0">
                   {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
-                  <AvatarFallback className="bg-ws-chip text-xs text-ws-primary">
+                  <AvatarFallback className="bg-surface-strong text-12 text-fg">
                     {userInitials}
                   </AvatarFallback>
                 </Avatar>
-                <div className="grid min-w-0 flex-1 text-left leading-tight">
-                  <span className="truncate text-xs font-medium text-ws-primary">
+                <div className="grid min-w-0 flex-1 text-left leading-[1.25]">
+                  <span className="truncate text-12 font-medium text-fg">
                     {user.firstName} {user.lastName}
                   </span>
-                  <span className="truncate text-[10px] text-ws-subtle">{user.email}</span>
+                  <span className="truncate text-[10px] text-fg-muted">{user.email}</span>
                 </div>
               </Link>
               <div className="flex shrink-0 items-center">
@@ -366,7 +366,7 @@ export function InstructorSidebar({ seller = false }: { seller?: boolean }) {
                       type="button"
                       onClick={openLogout}
                       aria-label="Log out"
-                      className="flex h-9 w-9 items-center justify-center rounded-full text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip hover:text-ws-primary"
+                      className="flex h-9 w-9 items-center justify-center rounded-full text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-strong hover:text-fg"
                     >
                       <LogOut size={16} strokeWidth={2} />
                     </button>

@@ -51,8 +51,8 @@ export function HeroPauseToggle({ paused, onToggle }: { paused: boolean; onToggl
       type="button"
       onClick={onToggle}
       className={cn(
-        "absolute right-3 top-3 z-10 inline-flex h-9 items-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-ws-raised px-3.5 text-[13px] font-medium text-ws-primary ring-1 ring-inset ring-ws-primary/15",
-        "[clip-path:inset(50%)] focus-visible:[clip-path:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/60"
+        "absolute right-3 top-3 z-10 inline-flex h-9 items-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-surface-hover px-3.5 text-[13px] font-medium text-fg ring-1 ring-inset ring-fg/15",
+        "[clip-path:inset(50%)] focus-visible:[clip-path:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/60"
       )}
     >
       {paused ? <PlayIcon size={14} aria-hidden /> : <PauseIcon size={14} aria-hidden />}

@@ -345,7 +345,7 @@ export function FinaleCta({
     <section
       ref={ref}
       id="finale"
-      className="relative isolate overflow-hidden border-t border-ws-hairline py-24 text-center md:py-32"
+      className="relative isolate overflow-hidden border-t border-line-subtle py-24 text-center md:py-32"
     >
       {/* Still values (not `undefined`) when motion is off: motion keeps the
           last inline value it wrote, and the first client pass always runs
@@ -356,13 +356,13 @@ export function FinaleCta({
         className="absolute left-1/2 top-[42%] h-[36rem] w-[70rem] max-w-[180vw] -translate-x-1/2 -translate-y-1/2"
         style={{
           background:
-            "radial-gradient(closest-side, var(--ws-glow-brand), var(--ws-glow-brand) 30%, transparent)",
+            "radial-gradient(closest-side, var(--color-brand-bg-subtle), var(--color-brand-bg-subtle) 30%, transparent)",
           ...(ok ? { scale: glowScale, opacity: glowOpacity } : { scale: 1, opacity: 1 }),
         }}
       />
       <div className="relative mx-auto max-w-3xl px-6">
         <motion.h2
-          className="font-display text-[clamp(2rem,4.6vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-balance text-ws-primary"
+          className="font-display text-[clamp(2rem,4.6vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-balance text-fg"
           style={{ scale: ok ? headScale : 1 }}
         >
           <motion.span
@@ -372,7 +372,7 @@ export function FinaleCta({
             Your next level starts with
           </motion.span>
           <motion.span
-            className="block text-ws-gold"
+            className="block text-brand-text"
             style={ok ? { y: lineTwoY, opacity: lineTwoOpacity } : { y: 0, opacity: 1 }}
           >
             what you learn today.
@@ -383,7 +383,7 @@ export function FinaleCta({
             as="p"
             amount={0.2}
             delay={0.1}
-            className="mx-auto mt-7 max-w-xl text-[15px] leading-relaxed text-ws-muted md:text-[16px]"
+            className="mx-auto mt-7 max-w-xl text-[15px] leading-[1.625] text-fg-muted md:text-[16px]"
           >
             The world is changing. Technology is changing. Business is changing.
             The way people create careers and opportunities is changing. The
@@ -394,7 +394,7 @@ export function FinaleCta({
             as="p"
             amount={0.2}
             delay={0.14}
-            className="mx-auto mt-5 max-w-md font-display text-[16px] font-semibold leading-relaxed tracking-[-0.01em] text-ws-primary md:text-[17px]"
+            className="mx-auto mt-5 max-w-md font-display text-[16px] font-semibold leading-[1.625] tracking-[-0.01em] text-fg md:text-[17px]"
           >
             {/* Spec §16 sets these as four lines. */}
             <span className="block">Choose a skill.</span>
@@ -407,10 +407,10 @@ export function FinaleCta({
             as="p"
             amount={0.2}
             delay={0.17}
-            className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ws-muted md:text-[16px]"
+            className="mx-auto mt-5 max-w-xl text-[15px] leading-[1.625] text-fg-muted md:text-[16px]"
           >
             {BIGGER_VISION.question}{" "}
-            <span className="font-semibold text-ws-primary">{ACADEMY_LINE}</span>
+            <span className="font-semibold text-fg">{ACADEMY_LINE}</span>
           </Reveal>
           {/* Phones: one column of equal-width buttons, not two ragged centred pills. */}
           <Reveal
@@ -420,14 +420,14 @@ export function FinaleCta({
           >
             <Link
               href="/schools"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-ws-brand px-9 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-brand-solid px-9 text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90"
             >
               Explore the Academy
             </Link>
             {signedIn ? (
               <Link
                 href="/dashboard/courses"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-ws-hairline px-8 text-[15px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 hover:text-ws-gold"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-line-subtle px-8 text-[15px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:border-brand-solid/40 hover:text-brand-text"
               >
                 Enrol now
               </Link>
@@ -437,7 +437,7 @@ export function FinaleCta({
               // words (2026-11-11).
               <a
                 href={registerUrl}
-                className="inline-flex h-12 items-center justify-center rounded-full border border-ws-hairline px-8 text-[15px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 hover:text-ws-gold"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-line-subtle px-8 text-[15px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:border-brand-solid/40 hover:text-brand-text"
               >
                 Join {BRAND.shortName}
               </a>
@@ -449,7 +449,7 @@ export function FinaleCta({
             as="p"
             amount={0.2}
             delay={0.24}
-            className="mx-auto mt-12 max-w-xl text-balance text-[12px] font-semibold uppercase tracking-[0.14em] text-ws-muted md:text-[13px]"
+            className="mx-auto mt-12 max-w-xl text-balance text-[12px] font-semibold uppercase tracking-[0.14em] text-fg-muted md:text-[13px]"
           >
             {CLOSING_BANNER}
           </Reveal>
@@ -466,33 +466,33 @@ export function FinaleCta({
  */
 function ReviewCard({ review }: { review: LandingReview }) {
   return (
-    <figure className="flex h-full flex-col rounded-[20px] border border-ws-hairline bg-ws-surface p-6 transition-colors duration-[var(--ws-motion-base)] hover:bg-ws-raised dark:border-transparent sm:p-7">
+    <figure className="flex h-full flex-col rounded-[20px] border border-line-subtle bg-surface-elevated p-6 transition-colors duration-[var(--ws-duration-standard)] hover:bg-surface-hover dark:border-transparent sm:p-7">
       <div className="flex items-center gap-0.5" aria-label={`${review.rating} out of 5 stars`}>
         {Array.from({ length: review.rating }).map((_, i) => (
-          <StarIcon key={i} size={13} fill="currentColor" className="text-ws-rating" />
+          <StarIcon key={i} size={13} fill="currentColor" className="text-orange-500" />
         ))}
       </div>
       {review.title && (
-        <p className="mt-4 font-display text-[16px] font-semibold tracking-[-0.01em] text-ws-primary">{review.title}</p>
+        <p className="mt-4 font-display text-[16px] font-semibold tracking-[-0.01em] text-fg">{review.title}</p>
       )}
       <blockquote
         className={cn(
-          "mb-5 line-clamp-5 text-[15px] leading-[1.65] text-ws-primary/90",
+          "mb-5 line-clamp-5 text-[15px] leading-[1.65] text-fg/90",
           review.title ? "mt-2" : "mt-4"
         )}
       >
         {review.content}
       </blockquote>
-      <figcaption className="mt-auto flex items-center gap-3 border-t border-ws-hairline pt-4">
+      <figcaption className="mt-auto flex items-center gap-3 border-t border-line-subtle pt-4">
         {review.reviewerAvatarUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={review.reviewerAvatarUrl}
             alt=""
-            className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-ws-hairline"
+            className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-line-subtle"
           />
         ) : (
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ws-chip text-[11px] font-semibold text-ws-muted">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-strong text-[11px] font-semibold text-fg-muted">
             {review.reviewerName
               .split(" ")
               .map((n) => n[0])
@@ -503,15 +503,15 @@ function ReviewCard({ review }: { review: LandingReview }) {
         )}
         {/* Spec §14: Name · Country · Program — country only when the student set one. */}
         <span className="min-w-0">
-          <span className="block truncate text-[13.5px] font-medium text-ws-primary">
+          <span className="block truncate text-[13.5px] font-medium text-fg">
             {review.reviewerName}
             {review.country && (
-              <span className="font-normal text-ws-muted">{` · ${review.country}`}</span>
+              <span className="font-normal text-fg-muted">{` · ${review.country}`}</span>
             )}
           </span>
           <Link
             href={`/programs/${review.courseSlug}`}
-            className="block truncate text-[12.5px] text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary"
+            className="block truncate text-[12.5px] text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg"
           >
             {review.courseTitle}
           </Link>

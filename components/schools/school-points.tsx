@@ -26,8 +26,8 @@ export function SchoolPoints({
       {layout === "list" ? (
         <ul className="mt-10 grid gap-x-10 gap-y-4 md:grid-cols-2">
           {items.map((item) => (
-            <li key={item} className="flex items-start gap-3 text-[16px] leading-snug text-ws-primary">
-              <span aria-hidden className="mt-[0.45em] size-2 shrink-0 rounded-full ring-[1.5px] ring-ws-muted" />
+            <li key={item} className="flex items-start gap-3 text-[16px] leading-[1.375] text-fg">
+              <span aria-hidden className="mt-[0.45em] size-2 shrink-0 rounded-full ring-[1.5px] ring-fg-muted" />
               {item}
             </li>
           ))}
@@ -37,10 +37,10 @@ export function SchoolPoints({
           {items.map((item, i) => (
             <li
               key={item}
-              className="rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:border-transparent"
+              className="rounded-[20px] border border-line-subtle bg-surface-elevated p-6 dark:border-transparent"
             >
-              <span className="text-[13px] tabular-nums text-ws-muted">{String(i + 1).padStart(2, "0")}</span>
-              <p className="mt-3 text-[16px] leading-snug text-ws-primary">{item}</p>
+              <span className="text-[13px] tabular-nums text-fg-muted">{String(i + 1).padStart(2, "0")}</span>
+              <p className="mt-3 text-[16px] leading-[1.375] text-fg">{item}</p>
             </li>
           ))}
         </ol>

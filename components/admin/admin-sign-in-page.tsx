@@ -36,23 +36,23 @@ export async function AdminSignInPage({
         <Link href="/" className="inline-flex">
           <BrandLockup eyebrow={level === "super" ? "Super admin" : "Admin"} alt={BRAND.name} />
         </Link>
-        <section className="space-y-5 rounded-[20px] border border-ws-hairline bg-ws-surface p-6">
+        <section className="space-y-5 rounded-[20px] border border-line-subtle bg-surface-elevated p-6">
           <header className="space-y-1.5">
-            <h1 className="text-xl font-semibold text-ws-primary">
+            <h1 className="text-20 font-semibold text-fg">
               {level === "super" ? "Super admin sign in" : "Admin sign in"}
             </h1>
-            <p className="text-sm text-ws-muted">Use the email and password of your WorldStreet admin account.</p>
+            <p className="text-14 text-fg-muted">Use the email and password of your WorldStreet admin account.</p>
           </header>
           {signedInAs && (
-            <p className="rounded-[12px] bg-ws-chip px-3 py-2 text-xs text-ws-muted">
+            <p className="rounded-[12px] bg-surface-strong px-3 py-2 text-12 text-fg-muted">
               You&apos;re signed in as {signedInAs}. Signing in here switches this browser to the admin account.
             </p>
           )}
           <AdminLoginForm level={level} next={returnPath} />
           {/* Most admins sign in to WorldStreet with Google and have no password (checked
               2026-11-11): they use the hub's sign-in, which returns them here. */}
-          <div className="space-y-2.5 border-t border-ws-hairline pt-4">
-            <p className="text-xs text-ws-muted">
+          <div className="space-y-2.5 border-t border-line-subtle pt-4">
+            <p className="text-12 text-fg-muted">
               Sign in to WorldStreet with Google, or use two-step sign-in? Use the WorldStreet sign-in instead. It brings
               you back here.
             </p>
@@ -61,14 +61,14 @@ export async function AdminSignInPage({
             </Button>
           </div>
         </section>
-        <p className="text-center text-xs text-ws-muted">
+        <p className="text-center text-12 text-fg-muted">
           {level === "super" ? (
             <>
-              Regular admin? <Link href={ADMIN_LOGIN_PATH} className="text-ws-primary underline-offset-4 hover:underline">Admin sign in</Link>
+              Regular admin? <Link href={ADMIN_LOGIN_PATH} className="text-fg underline-offset-4 hover:underline">Admin sign in</Link>
             </>
           ) : (
             <>
-              Super admin? <Link href={SUPER_ADMIN_LOGIN_PATH} className="text-ws-primary underline-offset-4 hover:underline">Super admin sign in</Link>
+              Super admin? <Link href={SUPER_ADMIN_LOGIN_PATH} className="text-fg underline-offset-4 hover:underline">Super admin sign in</Link>
             </>
           )}
         </p>

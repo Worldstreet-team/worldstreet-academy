@@ -175,8 +175,8 @@ function PeopleTab({
                 {isHost && <span className="text-[10px] text-muted-foreground/60">Host</span>}
               </div>
               <div className="flex items-center gap-1">
-                {myHandRaised && <HandIcon size={12} className="text-ws-warning" />}
-                {isMuted && <MicOffIcon  size={13} className="text-ws-danger/80" />}
+                {myHandRaised && <HandIcon size={12} className="text-warning-text" />}
+                {isMuted && <MicOffIcon  size={13} className="text-error-text" />}
               </div>
             </div>
           )}
@@ -198,8 +198,8 @@ function PeopleTab({
                   {isParticipantHost && <span className="text-[10px] text-muted-foreground/60">Host</span>}
                 </div>
                 <div className="flex items-center gap-1">
-                  {raisedHands.has(pUid) && <HandIcon size={12} className="text-ws-warning" />}
-                  {!audioEnabled && <MicOffIcon  size={13} className="text-ws-danger/80" />}
+                  {raisedHands.has(pUid) && <HandIcon size={12} className="text-warning-text" />}
+                  {!audioEnabled && <MicOffIcon  size={13} className="text-error-text" />}
                 </div>
                 {isHost && !isParticipantHost && (
                   <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -214,13 +214,13 @@ function PeopleTab({
                       </button>
                     )}
                     <button onClick={() => onToggleScreenSharePerm(pUid)} title="Screen share" className="w-6 h-6 rounded-md flex items-center justify-center hover:bg-muted/80 transition-colors">
-                      <ScreenShareIcon  size={13} className={screenSharePermissions.get(pUid) === false ? "text-ws-danger/80" : "text-muted-foreground"} />
+                      <ScreenShareIcon  size={13} className={screenSharePermissions.get(pUid) === false ? "text-error-text" : "text-muted-foreground"} />
                     </button>
                     <button onClick={() => onRemoveFromStage(pUid)} title="Move to audience" className="w-6 h-6 rounded-md flex items-center justify-center hover:bg-muted/80 transition-colors">
                       <ChevronRightIcon  size={13} className="text-muted-foreground rotate-90" />
                     </button>
-                    <button onClick={() => onKick(pUid)} title="Remove" className="w-6 h-6 rounded-md flex items-center justify-center hover:bg-ws-danger/10 transition-colors">
-                      <XIcon  size={13} className="text-ws-danger/70" />
+                    <button onClick={() => onKick(pUid)} title="Remove" className="w-6 h-6 rounded-md flex items-center justify-center hover:bg-error-bg-subtle transition-colors">
+                      <XIcon  size={13} className="text-error-text" />
                     </button>
                   </div>
                 )}
@@ -268,14 +268,14 @@ function PeopleTab({
                     </AvatarFallback>
                   </Avatar>
                   <span className="text-[13px] text-foreground truncate flex-1">{name}</span>
-                  {raisedHands.has(pUid) && <HandIcon size={12} className="text-ws-warning" />}
+                  {raisedHands.has(pUid) && <HandIcon size={12} className="text-warning-text" />}
                   {isHost && (
                     <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                       <button onClick={() => onInviteToStage(pUid)} title="Add to stage" className="h-6 px-2.5 rounded-md text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors">
                         Add
                       </button>
-                      <button onClick={() => onKick(pUid)} title="Remove" className="w-6 h-6 rounded-md flex items-center justify-center hover:bg-ws-danger/10 transition-colors">
-                        <XIcon  size={12} className="text-ws-danger/70" />
+                      <button onClick={() => onKick(pUid)} title="Remove" className="w-6 h-6 rounded-md flex items-center justify-center hover:bg-error-bg-subtle transition-colors">
+                        <XIcon  size={12} className="text-error-text" />
                       </button>
                     </div>
                   )}
@@ -337,7 +337,7 @@ function ChatTab({
             <MessageCircleIcon  size={28} />
             <div className="text-center">
               <p className="text-[13px] font-medium text-muted-foreground/60">No messages yet</p>
-              <p className="text-xs text-muted-foreground/40">Be the first to say hello</p>
+              <p className="text-12 text-muted-foreground/40">Be the first to say hello</p>
             </div>
           </div>
         )}
@@ -359,7 +359,7 @@ function ChatTab({
                   </div>
                   {msg.message && (
                     <div className={cn(
-                      "px-3 py-2 rounded-lg text-sm leading-relaxed",
+                      "px-3 py-2 rounded-lg text-14 leading-[1.625]",
                       isMe
                         ? "bg-foreground text-background rounded-br-md"
                         : "bg-muted/70 text-foreground rounded-bl-md",
@@ -387,7 +387,7 @@ function ChatTab({
             onChange={(e) => onChatInputChange(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && onSendChat()}
             placeholder="Type a message..."
-            className="flex-1 h-8 text-sm bg-transparent border-0 focus-visible:ring-0 shadow-none"
+            className="flex-1 h-8 text-14 bg-transparent border-0 focus-visible:ring-0 shadow-none"
           />
           <button
             onClick={onSendChat}
@@ -455,7 +455,7 @@ function PollsTab({
             <ChartColumnIcon  size={28} />
             <div className="text-center">
               <p className="text-[13px] font-medium text-muted-foreground/60">No polls yet</p>
-              {isHost && <p className="text-xs text-muted-foreground/40">Create one to engage participants</p>}
+              {isHost && <p className="text-12 text-muted-foreground/40">Create one to engage participants</p>}
             </div>
           </div>
         )}
@@ -468,7 +468,7 @@ function PollsTab({
           return (
             <div key={poll.id} className="rounded-lg bg-muted/20 p-3.5 space-y-2.5">
               <div className="flex items-start justify-between gap-2">
-                <p className="text-[13px] font-semibold text-foreground leading-snug">{poll.question}</p>
+                <p className="text-[13px] font-semibold text-foreground leading-[1.375]">{poll.question}</p>
                 {hasVoted && (
                   <div className="shrink-0 w-5 h-5 rounded-full bg-muted/60 flex items-center justify-center">
                     <CheckIcon  size={12} className="text-foreground/70" />
@@ -493,12 +493,12 @@ function PollsTab({
                         )}
                       >
                         {showResults && (
-                          <div className="absolute inset-y-0 left-0 bg-foreground/8 transition-all duration-[var(--ws-motion-slow)] ease-out" style={{ width: `${pct}%` }} />
+                          <div className="absolute inset-y-0 left-0 bg-foreground/8 transition-all duration-[var(--ws-duration-slow)] ease-standard" style={{ width: `${pct}%` }} />
                         )}
                         <div className="relative flex items-center justify-between">
-                          <span className="text-sm text-foreground">{opt}</span>
+                          <span className="text-14 text-foreground">{opt}</span>
                           {showResults && (
-                            <span className="text-xs font-semibold text-muted-foreground tabular-nums">
+                            <span className="text-12 font-semibold text-muted-foreground tabular-nums">
                               {pct}% {isHost && count > 0 && `(${count})`}
                             </span>
                           )}
@@ -552,7 +552,7 @@ function PollsTab({
               value={pollQuestion}
               onChange={(e) => onPollQuestionChange(e.target.value)}
               placeholder="Ask a question..."
-              className="h-9 text-sm bg-transparent border-muted/60"
+              className="h-9 text-14 bg-transparent border-muted/60"
               autoFocus
             />
             <div className="space-y-2">
@@ -562,7 +562,7 @@ function PollsTab({
                     value={opt}
                     onChange={(e) => onPollOptionChange(i, e.target.value)}
                     placeholder={`Option ${i + 1}`}
-                    className="h-8 text-sm bg-transparent border-muted/60 flex-1"
+                    className="h-8 text-14 bg-transparent border-muted/60 flex-1"
                   />
                   {pollOptions.length > 2 && (
                     <button onClick={() => onRemovePollOption(i)} className="w-8 h-8 rounded-md flex items-center justify-center hover:bg-muted/60 transition-colors">
@@ -573,7 +573,7 @@ function PollsTab({
               ))}
             </div>
             {pollOptions.length < 6 && (
-              <button onClick={onAddPollOption} className="text-xs font-medium text-foreground/70 hover:text-foreground transition-colors">
+              <button onClick={onAddPollOption} className="text-12 font-medium text-foreground/70 hover:text-foreground transition-colors">
                 + Add another option
               </button>
             )}
@@ -710,7 +710,7 @@ export function MeetingSidePanel({
   } as const
   
   return (
-    <div className="fixed md:absolute inset-0 md:inset-auto md:top-12 md:right-3 md:bottom-24 z-40 md:w-85 md:rounded-lg flex flex-col overflow-hidden animate-in slide-in-from-right-4 fade-in duration-[var(--ws-motion-base)] bg-ws-surface border border-ws-hairline shadow-[var(--ws-shadow-nav)]">
+    <div className="fixed md:absolute inset-0 md:inset-auto md:top-12 md:right-3 md:bottom-24 z-40 md:w-85 md:rounded-lg flex flex-col overflow-hidden animate-in slide-in-from-right-4 fade-in duration-[var(--ws-duration-standard)] bg-surface-elevated border border-line-subtle shadow-[var(--ws-shadow-raised)]">
       {/* Header with tabs */}
       <div className="flex items-center justify-between px-1 pt-[max(0.5rem,env(safe-area-inset-top))] md:pt-1.5 pb-0">
         <div className="flex-1 flex">
@@ -719,7 +719,7 @@ export function MeetingSidePanel({
               key={tab}
               onClick={() => onTabChange(tab)}
               className={cn(
-                "flex-1 flex items-center justify-center gap-1.5 py-3 text-xs font-semibold capitalize transition-all relative",
+                "flex-1 flex items-center justify-center gap-1.5 py-3 text-12 font-semibold capitalize transition-all relative",
                 activeTab === tab
                   ? "text-foreground"
                   : "text-muted-foreground/70 hover:text-muted-foreground",
@@ -730,12 +730,12 @@ export function MeetingSidePanel({
               
               {/* Badge */}
               {tab === "people" && stageRequestCount > 0 && activeTab !== "people" && (
-                <span className="absolute top-2 right-2 xs:right-1/4 min-w-4.5 h-4.5 px-1 rounded-full bg-foreground text-[10px] flex items-center justify-center text-background font-bold">
+                <span className="absolute top-2 right-2 xs:right-1/4 min-w-4.5 h-4.5 px-1 rounded-full bg-foreground text-[10px] flex items-center justify-center text-background font-semibold">
                   {stageRequestCount}
                 </span>
               )}
               {tab === "chat" && unreadChat > 0 && activeTab !== "chat" && (
-                <span className="absolute top-2 right-2 xs:right-1/4 min-w-4.5 h-4.5 px-1 rounded-full bg-foreground text-[10px] flex items-center justify-center text-background font-bold">
+                <span className="absolute top-2 right-2 xs:right-1/4 min-w-4.5 h-4.5 px-1 rounded-full bg-foreground text-[10px] flex items-center justify-center text-background font-semibold">
                   {unreadChat > 9 ? "9+" : unreadChat}
                 </span>
               )}

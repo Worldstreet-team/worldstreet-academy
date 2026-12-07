@@ -88,14 +88,14 @@ export function NotificationRow({
     <>
       <span className="relative mt-0.5 shrink-0">
         {n.course?.thumbnailUrl ? (
-          <span className="relative block size-10 overflow-hidden rounded-[10px] bg-surface-sunken">
+          <span className="relative block size-10 overflow-hidden rounded-[10px] bg-surface-default">
             <Image src={n.course.thumbnailUrl} alt="" fill sizes="40px" className="object-cover" />
           </span>
         ) : (
           <span
             className={cn(
               "flex size-10 items-center justify-center rounded-[10px]",
-              n.category === "courses" ? "bg-primary/[0.12] text-primary" : "bg-surface-sunken text-muted-foreground"
+              n.category === "courses" ? "bg-primary/[0.12] text-primary" : "bg-surface-default text-muted-foreground"
             )}
           >
             <Glyph icon={kind.icon} className="size-[18px]" />
@@ -117,7 +117,7 @@ export function NotificationRow({
         <span className="mt-0.5 flex items-start gap-2">
           <span
             className={cn(
-              "min-w-0 text-[14px] leading-snug text-foreground",
+              "min-w-0 text-[14px] leading-[1.375] text-foreground",
               n.read ? "font-medium" : "font-semibold",
               compact ? "truncate" : "line-clamp-2"
             )}
@@ -127,7 +127,7 @@ export function NotificationRow({
         </span>
         <span
           className={cn(
-            "mt-0.5 block text-[13px] leading-snug text-muted-foreground",
+            "mt-0.5 block text-[13px] leading-[1.375] text-muted-foreground",
             compact ? "line-clamp-1" : "line-clamp-2"
           )}
         >
@@ -145,7 +145,7 @@ export function NotificationRow({
   )
 
   const rowClass = cn(
-    "flex w-full items-start gap-3.5 px-4 py-3.5 text-left transition-colors duration-[var(--ws-motion-fast)] hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none",
+    "flex w-full items-start gap-3.5 px-4 py-3.5 text-left transition-colors duration-[var(--ws-duration-fast)] hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none",
     !n.read && "bg-primary/[0.035]"
   )
 

@@ -23,23 +23,23 @@ export default function AdminError({
   return (
     <div className="flex-1 px-4 sm:px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 md:px-8 md:pb-12 lg:px-12">
       <div className="mx-auto w-full max-w-7xl">
-        <div className="mx-auto mt-16 max-w-md rounded-lg border border-ws-hairline bg-ws-surface p-8 text-center">
-          <h1 className="font-display text-xl font-semibold text-ws-primary">
+        <div className="mx-auto mt-16 max-w-md rounded-lg border border-line-subtle bg-surface-elevated p-8 text-center">
+          <h1 className="font-display text-20 font-semibold text-fg">
             Something went wrong
           </h1>
-          <p className="mt-2 text-[13px] leading-relaxed text-ws-muted">
+          <p className="mt-2 text-[13px] leading-[1.625] text-fg-muted">
             The admin console hit an unexpected error. Nothing was saved — try
             again, and if it keeps happening check the server logs.
           </p>
           {error.digest && (
-            <p className="mt-2 tabular-nums text-[10px] text-ws-subtle">
+            <p className="mt-2 tabular-nums text-[10px] text-fg-muted">
               digest: {error.digest}
             </p>
           )}
           <button
             type="button"
             onClick={reset}
-            className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-ws-brand px-5 text-sm font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90"
+            className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-brand-solid px-5 text-14 font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90"
           >
             <RotateCcw size={16} strokeWidth={2} />
             Try again

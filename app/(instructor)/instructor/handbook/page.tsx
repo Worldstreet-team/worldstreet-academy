@@ -22,7 +22,7 @@ export default async function HandbookPage() {
             subline="Teaching standards, curriculum guidelines and platform training. Read each one and acknowledge it."
             action={
               !HANDBOOK_APPROVED ? (
-                <span className="rounded-full bg-surface-sunken px-3 py-1 text-[12px] text-muted-foreground">
+                <span className="rounded-full bg-surface-default px-3 py-1 text-[12px] text-muted-foreground">
                   Draft · awaiting approval
                 </span>
               ) : undefined
@@ -38,7 +38,7 @@ export default async function HandbookPage() {
                     <p className="text-[14px] text-muted-foreground">{page.summary}</p>
                     {at ? (
                       <p className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
-                        <CircleCheckBigIcon size={14} className="text-ws-success" />
+                        <CircleCheckBigIcon size={14} className="text-success-text" />
                         Acknowledged {SHORT.format(new Date(at))}
                       </p>
                     ) : (

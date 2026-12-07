@@ -78,7 +78,7 @@ export function Faq() {
                 <br />
                 you ask.
               </SectionTitle>
-              <p className="mt-4 max-w-sm text-[16px] leading-relaxed text-ws-muted md:text-[17px]">
+              <p className="mt-4 max-w-sm text-[16px] leading-[1.625] text-fg-muted md:text-[17px]">
                 The short version of how joining, learning, paying and
                 certificates work here.
               </p>
@@ -94,7 +94,7 @@ export function Faq() {
               <Reveal key={faq.q} delay={i * 0.05} y={14} duration={0.55}>
                 <div
                   className={cn(
-                    "border-t border-ws-hairline",
+                    "border-t border-line-subtle",
                     i === FAQS.length - 1 && "border-b"
                   )}
                 >
@@ -104,8 +104,8 @@ export function Faq() {
                     aria-controls={`faq-panel-${i}`}
                     onClick={() => setOpen((prev) => (prev === i ? null : i))}
                     className={cn(
-                      "flex w-full items-center justify-between gap-6 py-6 text-left transition-colors duration-[var(--ws-motion-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40",
-                      expanded ? "text-ws-primary" : "text-ws-primary/80 hover:text-ws-primary"
+                      "flex w-full items-center justify-between gap-6 py-6 text-left transition-colors duration-[var(--ws-duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40",
+                      expanded ? "text-fg" : "text-fg/80 hover:text-fg"
                     )}
                   >
                     <span className="font-display text-[16px] font-semibold tracking-[-0.01em] md:text-[18px]">
@@ -113,15 +113,15 @@ export function Faq() {
                     </span>
                     <span
                       className={cn(
-                        "flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-[var(--ws-motion-fast)]",
-                        expanded ? "bg-ws-raised text-ws-primary" : "text-ws-muted"
+                        "flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-[var(--ws-duration-fast)]",
+                        expanded ? "bg-surface-hover text-fg" : "text-fg-muted"
                       )}
                     >
                       <PlusIcon
                         size={16}
                         aria-hidden
                         className={cn(
-                          "transition-transform duration-200 ease-[var(--ws-ease)]",
+                          "transition-transform duration-200 ease-[var(--ease-standard)]",
                           expanded && "rotate-45"
                         )}
                       />
@@ -137,7 +137,7 @@ export function Faq() {
                     }}
                     transition={{ duration: ok ? 0.3 : 0, ease: EASE_LUX }}
                   >
-                    <p className="max-w-xl pb-6 pr-12 text-[15px] leading-relaxed text-ws-muted">
+                    <p className="max-w-xl pb-6 pr-12 text-[15px] leading-[1.625] text-fg-muted">
                       {faq.a}
                     </p>
                   </motion.div>

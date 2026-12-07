@@ -61,11 +61,11 @@ const EMPTY_COPY: Record<Tab, { title: string; description: string }> = {
 function RowSkeleton() {
   return (
     <div className="flex items-start gap-3.5 px-4 py-3.5">
-      <div className="size-10 shrink-0 rounded-[10px] bg-surface-sunken" />
+      <div className="size-10 shrink-0 rounded-[10px] bg-surface-default" />
       <div className="flex-1 space-y-2 pt-1">
-        <div className="h-2.5 w-1/4 rounded bg-surface-sunken" />
-        <div className="h-3 w-2/3 rounded bg-surface-sunken" />
-        <div className="h-2.5 w-1/2 rounded bg-surface-sunken" />
+        <div className="h-2.5 w-1/4 rounded-xs bg-surface-default" />
+        <div className="h-3 w-2/3 rounded-xs bg-surface-default" />
+        <div className="h-2.5 w-1/2 rounded-xs bg-surface-default" />
       </div>
     </div>
   )
@@ -213,8 +213,8 @@ export default function NotificationsPage() {
                   className={cn(
                     "h-9 rounded-full px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     activeProgram === "all"
-                      ? "bg-[var(--ac-green-50)] text-[var(--ac-green-700)] ring-1 ring-inset ring-[var(--ac-green-200)] dark:bg-foreground dark:text-background dark:ring-0"
-                      : "bg-surface-sunken text-muted-foreground hover:text-foreground"
+                      ? "bg-[var(--color-green-50)] text-[var(--color-green-700)] ring-1 ring-inset ring-[var(--color-green-200)] dark:bg-foreground dark:text-background dark:ring-0"
+                      : "bg-surface-default text-muted-foreground hover:text-foreground"
                   )}
                 >
                   All programs
@@ -229,8 +229,8 @@ export default function NotificationsPage() {
                     className={cn(
                       "flex h-9 max-w-[16rem] items-center gap-2 rounded-full pl-1.5 pr-3.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                       activeProgram === p.id
-                        ? "bg-[var(--ac-green-50)] text-[var(--ac-green-700)] ring-1 ring-inset ring-[var(--ac-green-200)] dark:bg-foreground dark:text-background dark:ring-0"
-                        : "bg-surface-sunken text-muted-foreground hover:text-foreground"
+                        ? "bg-[var(--color-green-50)] text-[var(--color-green-700)] ring-1 ring-inset ring-[var(--color-green-200)] dark:bg-foreground dark:text-background dark:ring-0"
+                        : "bg-surface-default text-muted-foreground hover:text-foreground"
                     )}
                   >
                     <span className="relative size-6 shrink-0 overflow-hidden rounded-full bg-card">

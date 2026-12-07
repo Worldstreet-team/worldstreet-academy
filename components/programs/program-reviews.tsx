@@ -79,7 +79,7 @@ export function ProgramReviews({
 
         <div className="min-w-0">
           {reviews.length === 0 ? (
-            <p className="rounded-[20px] border border-dashed border-ws-hairline px-6 py-8 text-[15px] text-ws-muted">
+            <p className="rounded-[20px] border border-dashed border-line-subtle px-6 py-8 text-[15px] text-fg-muted">
               No written reviews yet.
             </p>
           ) : (
@@ -97,15 +97,15 @@ export function ProgramReviews({
                     type="button"
                     onClick={loadMore}
                     disabled={loading}
-                    className="inline-flex h-11 items-center justify-center rounded-full border border-ws-hairline px-6 text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 disabled:opacity-60"
+                    className="inline-flex h-11 items-center justify-center rounded-full border border-line-subtle px-6 text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 disabled:opacity-60"
                   >
                     {loading ? "Loading reviews…" : "Show more reviews"}
                   </button>
                   {remaining > 0 && !failed && (
-                    <span className="text-[13px] tabular-nums text-ws-muted">{remaining.toLocaleString("en-US")} more</span>
+                    <span className="text-[13px] tabular-nums text-fg-muted">{remaining.toLocaleString("en-US")} more</span>
                   )}
                   {failed && (
-                    <span role="status" className="text-[13px] text-ws-muted">
+                    <span role="status" className="text-[13px] text-fg-muted">
                       Couldn&apos;t load more reviews. Try again.
                     </span>
                   )}
@@ -127,13 +127,13 @@ export function RatingSummary({ summary }: { summary: NonNullable<ProgramReviews
   return (
     <div>
       <p className="flex items-end gap-3">
-        <span className="font-display text-[4.5rem] font-light leading-[0.85] tabular-nums tracking-[-0.04em] text-ws-primary">
+        <span className="font-display text-[4.5rem] font-light leading-[0.85] tabular-nums tracking-[-0.04em] text-fg">
           {summary.average.toFixed(1)}
         </span>
-        <span className="pb-1 text-[14px] text-ws-muted">out of 5</span>
+        <span className="pb-1 text-[14px] text-fg-muted">out of 5</span>
       </p>
       <Stars rating={summary.average} size={20} label={`Rated ${summary.average.toFixed(1)} out of 5`} className="mt-4" />
-      <p className="mt-2 text-[14px] tabular-nums text-ws-muted">{plural(summary.count, "rating")}</p>
+      <p className="mt-2 text-[14px] tabular-nums text-fg-muted">{plural(summary.count, "rating")}</p>
 
       {counted > 0 && (
         <ul className="mt-7 space-y-2.5" aria-label="Rating distribution">
@@ -141,11 +141,11 @@ export function RatingSummary({ summary }: { summary: NonNullable<ProgramReviews
             const pct = Math.round((count / counted) * 100)
             return (
               <li key={star} className="flex items-center gap-3 text-[13px]">
-                <span className="w-12 shrink-0 tabular-nums text-ws-muted">{plural(star, "star")}</span>
-                <span className="relative h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-ws-track" aria-hidden>
-                  <span className="absolute inset-y-0 left-0 rounded-full bg-ws-muted" style={{ width: `${(count / counted) * 100}%` }} />
+                <span className="w-12 shrink-0 tabular-nums text-fg-muted">{plural(star, "star")}</span>
+                <span className="relative h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-surface-strong" aria-hidden>
+                  <span className="absolute inset-y-0 left-0 rounded-full bg-fg-muted" style={{ width: `${(count / counted) * 100}%` }} />
                 </span>
-                <span className="w-10 shrink-0 text-right tabular-nums text-ws-primary">{pct}%</span>
+                <span className="w-10 shrink-0 text-right tabular-nums text-fg">{pct}%</span>
                 <span className="sr-only">
                   {plural(count, "rating")} of {plural(star, "star")}
                 </span>
@@ -173,44 +173,44 @@ export function ReviewCard({
   program?: { title: string; slug: string }
 }) {
   return (
-    <article className="flex w-full flex-col rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:border-transparent">
+    <article className="flex w-full flex-col rounded-[20px] border border-line-subtle bg-surface-elevated p-6 dark:border-transparent">
       <header className="flex items-center gap-3">
         <Avatar className="size-10 shrink-0">
           {review.reviewerAvatarUrl && <AvatarImage src={review.reviewerAvatarUrl} alt="" />}
-          <AvatarFallback className="bg-ws-raised text-[13px] font-semibold text-ws-primary">
+          <AvatarFallback className="bg-surface-hover text-[13px] font-semibold text-fg">
             {initialsOf(review.reviewerName)}
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0">
-          <p className="truncate text-[15px] font-semibold text-ws-primary">{review.reviewerName}</p>
-          {review.country && <p className="truncate text-[13px] text-ws-muted">{review.country}</p>}
+          <p className="truncate text-[15px] font-semibold text-fg">{review.reviewerName}</p>
+          {review.country && <p className="truncate text-[13px] text-fg-muted">{review.country}</p>}
         </div>
       </header>
       <div className="mt-4 flex items-center gap-3">
         <Stars rating={review.rating} size={15} label={`${review.rating} out of 5 stars`} />
-        <time dateTime={review.createdAt} className="text-[13px] tabular-nums text-ws-muted">
+        <time dateTime={review.createdAt} className="text-[13px] tabular-nums text-fg-muted">
           {monthYear(review.createdAt)}
         </time>
       </div>
       {review.title && (
-        <h3 className="mt-3 font-display text-[16px] font-semibold leading-snug text-ws-primary">{review.title}</h3>
+        <h3 className="mt-3 font-display text-[16px] font-semibold leading-[1.375] text-fg">{review.title}</h3>
       )}
       {review.content && (
         <div className={review.title ? "mt-1.5" : "mt-3"}>
           <ClampedText
             text={review.content}
             lines={wide ? 5 : 6}
-            className={cn("leading-relaxed text-ws-primary/85", wide ? "max-w-3xl text-[17px]" : "text-[15px]")}
+            className={cn("leading-[1.625] text-fg/85", wide ? "max-w-3xl text-[17px]" : "text-[15px]")}
           />
         </div>
       )}
       {program && (
         <div className="mt-auto pt-5">
-          <p className="border-t border-ws-hairline pt-4 text-[13px] text-ws-muted">
+          <p className="border-t border-line-subtle pt-4 text-[13px] text-fg-muted">
             On{" "}
             <Link
               href={`/programs/${program.slug}`}
-              className="rounded-sm font-semibold text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+              className="rounded-sm font-semibold text-fg underline decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
             >
               {program.title}
             </Link>

@@ -35,7 +35,7 @@ export function FreeLessons({ lessons }: { lessons: FreePreview[] }) {
         <SectionTitle id="free-lessons-heading" className="max-w-2xl text-balance">
           Watch a free lesson before you choose
         </SectionTitle>
-        <p className="mt-4 max-w-xl text-pretty text-[16px] leading-relaxed text-ws-muted md:text-[17px]">
+        <p className="mt-4 max-w-xl text-pretty text-[16px] leading-[1.625] text-fg-muted md:text-[17px]">
           {plural(lessons.length, "lesson")} instructors have opened to everyone. No account needed.
         </p>
         <ul className="mt-10 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
@@ -44,21 +44,21 @@ export function FreeLessons({ lessons }: { lessons: FreePreview[] }) {
               <PreviewTrigger
                 lessonId={lesson.lessonId}
                 label={`Play ${lesson.lessonTitle}`}
-                className="group block w-full rounded-[20px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-4 focus-visible:ring-offset-ws-page"
+                className="group block w-full rounded-[20px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
               >
-                <span className="relative block aspect-video overflow-hidden rounded-[20px] bg-ws-sunken">
+                <span className="relative block aspect-video overflow-hidden rounded-[20px] bg-surface-default">
                   {lesson.posterUrl && (
                     <Image
                       src={lesson.posterUrl}
                       alt=""
                       fill
                       sizes="(min-width: 1280px) 397px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-600 ease-[var(--ws-ease-rise)] motion-safe:group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-600 ease-[var(--ease-standard)] motion-safe:group-hover:scale-[1.03]"
                     />
                   )}
                   <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent" />
                   <span aria-hidden className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex size-14 items-center justify-center rounded-full bg-white text-black transition-transform duration-200 ease-[var(--ws-ease)] motion-safe:group-hover:scale-105">
+                    <span className="flex size-14 items-center justify-center rounded-full bg-white text-black transition-transform duration-200 ease-[var(--ease-standard)] motion-safe:group-hover:scale-105">
                       <PlayIcon size={20} fill="currentColor" className="ml-0.5" />
                     </span>
                   </span>
@@ -68,15 +68,15 @@ export function FreeLessons({ lessons }: { lessons: FreePreview[] }) {
                     </span>
                   )}
                 </span>
-                <span className="mt-4 block font-display text-[16px] font-semibold leading-snug text-ws-primary">
+                <span className="mt-4 block font-display text-[16px] font-semibold leading-[1.375] text-fg">
                   {lesson.lessonTitle}
                 </span>
               </PreviewTrigger>
-              <p className="mt-1 text-[13.5px] text-ws-muted">
+              <p className="mt-1 text-[13.5px] text-fg-muted">
                 From{" "}
                 <Link
                   href={`/programs/${lesson.courseSlug}`}
-                  className="font-medium text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors hover:decoration-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                  className="font-medium text-fg underline decoration-line-subtle underline-offset-4 transition-colors hover:decoration-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                 >
                   {lesson.courseTitle}
                 </Link>

@@ -135,18 +135,18 @@ function ProgramNotFound() {
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-24">
       <div className="flex max-w-sm flex-col items-center text-center">
-        <span className="flex size-12 items-center justify-center rounded-full bg-ws-surface text-ws-muted">
+        <span className="flex size-12 items-center justify-center rounded-full bg-surface-elevated text-fg-muted">
           <ReceiptTextIcon size={20} aria-hidden />
         </span>
-        <h1 className="mt-5 font-display text-[22px] font-semibold tracking-[-0.015em] text-ws-primary">
+        <h1 className="mt-5 font-display text-[22px] font-semibold tracking-[-0.015em] text-fg">
           This order isn&apos;t available
         </h1>
-        <p className="mt-2 text-[14px] leading-relaxed text-ws-muted">
+        <p className="mt-2 text-[14px] leading-[1.625] text-fg-muted">
           The program in this link couldn&apos;t be found, or it isn&apos;t open for enrollment. Nothing has been charged.
         </p>
         <Link
           href="/programs"
-          className="mt-6 flex h-11 items-center justify-center rounded-full bg-ws-brand px-6 text-[14px] font-semibold text-ws-brand-on transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ws-page"
+          className="mt-6 flex h-11 items-center justify-center rounded-full bg-brand-solid px-6 text-[14px] font-semibold text-brand-on-solid transition-colors duration-[var(--ws-duration-fast)] hover:bg-brand-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         >
           Browse programs
         </Link>

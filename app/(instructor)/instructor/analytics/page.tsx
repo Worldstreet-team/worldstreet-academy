@@ -115,7 +115,7 @@ export default function AnalyticsPage() {
           {isAnyLoading ? (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="overflow-hidden rounded-lg border border-ws-hairline bg-ws-surface">
+                <div key={i} className="overflow-hidden rounded-lg border border-line-subtle bg-surface-elevated">
                   <Skeleton className="aspect-video w-full rounded-none" />
                   <div className="space-y-2 p-4">
                     <Skeleton className="h-4 w-3/4" />
@@ -143,10 +143,10 @@ export default function AnalyticsPage() {
                 return (
                   <div
                     key={course.id}
-                    className="overflow-hidden rounded-lg border border-ws-hairline bg-ws-surface"
+                    className="overflow-hidden rounded-lg border border-line-subtle bg-surface-elevated"
                   >
                     {/* Course thumbnail */}
-                    <div className="relative aspect-video w-full overflow-hidden bg-ws-raised">
+                    <div className="relative aspect-video w-full overflow-hidden bg-surface-hover">
                       {course.thumbnailUrl ? (
                         <Image
                           src={course.thumbnailUrl}
@@ -157,7 +157,7 @@ export default function AnalyticsPage() {
                         />
                       ) : (
                         <div className="absolute inset-0 flex items-center justify-center">
-                          <span className="text-xs text-ws-subtle">No thumbnail</span>
+                          <span className="text-12 text-fg-muted">No thumbnail</span>
                         </div>
                       )}
                       <span className="absolute right-2 top-2 rounded-full bg-black/70 px-2 py-0.5 text-[10px] capitalize text-white">
@@ -166,38 +166,38 @@ export default function AnalyticsPage() {
                     </div>
 
                     <div className="space-y-3 p-4">
-                      <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-ws-primary">
+                      <h3 className="line-clamp-2 text-14 font-semibold leading-[1.375] text-fg">
                         {course.title}
                       </h3>
 
                       {/* Stats grid */}
                       <div className="grid grid-cols-3 gap-3 text-center">
                         <div>
-                          <p className="font-display text-lg font-semibold tabular-nums text-ws-primary">
+                          <p className="font-display text-16 font-semibold tabular-nums text-fg">
                             {course.enrolledCount}
                           </p>
-                          <p className="text-[11px] text-ws-muted">Students</p>
+                          <p className="text-[11px] text-fg-muted">Students</p>
                         </div>
                         <div>
-                          <p className="font-display text-lg font-semibold tabular-nums text-ws-primary">
+                          <p className="font-display text-16 font-semibold tabular-nums text-fg">
                             {certificates}
                           </p>
-                          <p className="text-[11px] text-ws-muted">Certificates</p>
+                          <p className="text-[11px] text-fg-muted">Certificates</p>
                         </div>
                         <div>
-                          <p className="font-display text-lg font-semibold tabular-nums text-ws-primary">
+                          <p className="font-display text-16 font-semibold tabular-nums text-fg">
                             {course.pricing === "paid"
                               ? earnings
                                 ? formatMinor(netByCourse.get(course.id) ?? 0)
                                 : "—"
                               : "Free"}
                           </p>
-                          <p className="text-[11px] text-ws-muted">Revenue (net)</p>
+                          <p className="text-[11px] text-fg-muted">Revenue (net)</p>
                         </div>
                       </div>
 
                       {/* Rating */}
-                      <div className="flex items-center justify-between border-t border-ws-hairline pt-3">
+                      <div className="flex items-center justify-between border-t border-line-subtle pt-3">
                         <div className="flex items-center gap-1">
                           {[1, 2, 3, 4, 5].map((star) => (
                             <Star
@@ -207,16 +207,16 @@ export default function AnalyticsPage() {
                               fill={star <= Math.round(ratingAvg) ? "currentColor" : "none"}
                               className={
                                 star <= Math.round(ratingAvg)
-                                  ? "text-ws-rating"
-                                  : "text-ws-subtle/40"
+                                  ? "text-orange-500"
+                                  : "text-fg-muted/40"
                               }
                             />
                           ))}
                         </div>
-                        <span className="text-xs text-ws-muted">
+                        <span className="text-12 text-fg-muted">
                           {ratingCount > 0 ? (
                             <>
-                              <span className="font-semibold tabular-nums text-ws-primary">
+                              <span className="font-semibold tabular-nums text-fg">
                                 {ratingAvg.toFixed(1)}
                               </span>{" "}
                               ({ratingCount} {ratingCount === 1 ? "review" : "reviews"})

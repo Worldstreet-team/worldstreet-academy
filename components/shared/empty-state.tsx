@@ -44,25 +44,25 @@ export function EmptyState({ art, icon, title, description, actionLabel, actionH
               className="absolute -inset-6 rounded-full"
               style={{
                 background:
-                  "radial-gradient(closest-side, color-mix(in srgb, var(--ws-brand-primary) 7%, transparent), transparent)",
+                  "radial-gradient(closest-side, color-mix(in srgb, var(--color-brand-solid) 7%, transparent), transparent)",
               }}
             />
-            <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-ws-hairline bg-ws-raised">
-              <RenderIcon icon={icon}  size={26} className="text-ws-muted" />
+            <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-line-subtle bg-surface-hover">
+              <RenderIcon icon={icon}  size={26} className="text-fg-muted" />
             </div>
           </div>
         )
       )}
 
-      <h3 className="text-base font-semibold text-ws-primary">{title}</h3>
-      <p className="mt-1.5 max-w-[36ch] text-[13px] leading-relaxed text-ws-muted">
+      <h3 className="text-16 font-semibold text-fg">{title}</h3>
+      <p className="mt-1.5 max-w-[36ch] text-[13px] leading-[1.625] text-fg-muted">
         {description}
       </p>
 
       {actionLabel && actionHref && (
         <Link
           href={actionHref}
-          className="mt-6 inline-flex h-10 items-center justify-center rounded-full bg-ws-brand px-5 text-sm font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90"
+          className="mt-6 inline-flex h-10 items-center justify-center rounded-full bg-brand-solid px-5 text-14 font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90"
         >
           {actionLabel}
         </Link>

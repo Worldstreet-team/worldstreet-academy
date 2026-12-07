@@ -144,7 +144,7 @@ export function ConversationList({
       {/* List */}
       <ScrollArea className="flex-1">
         {filtered.length === 0 ? (
-          <div className="p-8 text-center text-muted-foreground text-sm">
+          <div className="p-8 text-center text-muted-foreground text-14">
             {search ? "No results" : "No conversations"}
           </div>
         ) : (
@@ -176,17 +176,17 @@ export function ConversationList({
                     <AvatarFallback>{c.name[0]?.toUpperCase()}</AvatarFallback>
                   </Avatar>
                   {activeCallConversationId === c.id ? (
-                    <div className="absolute -bottom-0.5 -right-0.5 flex items-center justify-center h-4 w-4 bg-ws-success rounded-full border-2 border-background">
+                    <div className="absolute -bottom-0.5 -right-0.5 flex items-center justify-center h-4 w-4 bg-success-solid rounded-full border-2 border-background">
                       <PhoneIcon  size={8} className="text-white" />
                     </div>
                   ) : c.isOnline ? (
-                    <div className="absolute bottom-0 right-0 h-3 w-3 bg-ws-success rounded-full border-2 border-background" />
+                    <div className="absolute bottom-0 right-0 h-3 w-3 bg-success-solid rounded-full border-2 border-background" />
                   ) : null}
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
-                    <span className={cn("font-medium text-sm truncate", c.unread > 0 && "font-semibold")}>
+                    <span className={cn("font-medium text-14 truncate", c.unread > 0 && "font-semibold")}>
                       {c.name}
                     </span>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -194,14 +194,14 @@ export function ConversationList({
                         {formatTime(c.timestamp)}
                       </span>
                       {c.unread > 0 && (
-                        <div className="h-5 min-w-5 px-1.5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center font-medium">
+                        <div className="h-5 min-w-5 px-1.5 rounded-full bg-primary text-primary-foreground text-12 flex items-center justify-center font-medium">
                           {c.unread > 99 ? "99+" : c.unread}
                         </div>
                       )}
                     </div>
                   </div>
                   <p className={cn(
-                    "text-sm truncate mt-0.5",
+                    "text-14 truncate mt-0.5",
                     c.unread > 0 ? "text-foreground" : "text-muted-foreground"
                   )}>
                     {getMessagePreview(c)}

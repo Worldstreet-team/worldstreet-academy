@@ -53,7 +53,7 @@ export function CourseResources({ courseId, lessonId }: { courseId: string; less
 
   if (isLoading) {
     return (
-      <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground">
+      <div className="flex items-center gap-2 py-4 text-14 text-muted-foreground">
         <LoaderCircleIcon  size={14} className="animate-spin" />
         Loading resources…
       </div>
@@ -95,11 +95,11 @@ export function CourseResources({ courseId, lessonId }: { courseId: string; less
 
   return (
     <div className="space-y-3">
-      <h3 className="text-sm font-semibold">Resources</h3>
+      <h3 className="text-14 font-semibold">Resources</h3>
 
       {error && (
-        <div className="rounded-lg bg-ws-danger/10 border border-ws-danger/20 px-3 py-2">
-          <p className="text-xs text-ws-danger">{error}</p>
+        <div className="rounded-lg bg-error-bg-subtle border border-error-border px-3 py-2">
+          <p className="text-12 text-error-text">{error}</p>
         </div>
       )}
 
@@ -109,7 +109,7 @@ export function CourseResources({ courseId, lessonId }: { courseId: string; less
           return (
             <div
               key={r.id}
-              className="flex items-center gap-3 rounded-lg border border-ws-hairline bg-card px-3 py-2.5"
+              className="flex items-center gap-3 rounded-lg border border-line-subtle bg-card px-3 py-2.5"
             >
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted">
                 <RenderIcon icon={r.locked ? LockIcon : Icon}
@@ -119,7 +119,7 @@ export function CourseResources({ courseId, lessonId }: { courseId: string; less
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <p className="truncate text-sm font-medium">{r.title}</p>
+                  <p className="truncate text-14 font-medium">{r.title}</p>
                   {r.isFree && (
                     <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
                       Free
@@ -137,7 +137,7 @@ export function CourseResources({ courseId, lessonId }: { courseId: string; less
                 size="sm"
                 disabled={r.locked || busyId === r.id}
                 onClick={() => download(r.id)}
-                className="shrink-0 gap-1.5 text-xs"
+                className="shrink-0 gap-1.5 text-12"
               >
                 {busyId === r.id ? (
                   <LoaderCircleIcon  size={13} className="animate-spin" />

@@ -201,19 +201,19 @@ export default function WithdrawPage() {
           {isLoading ? (
             <Skeleton className="h-36 rounded-lg" />
           ) : (
-            <section className="rounded-card border border-ws-hairline bg-ws-surface p-6">
-              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-ws-muted">
+            <section className="rounded-card border border-line-subtle bg-surface-elevated p-6">
+              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-fg-muted">
                 Available to withdraw
               </p>
               <p
-                className="mt-2 font-display text-4xl font-semibold tabular-nums tracking-[-0.02em] text-ws-primary"
+                className="mt-2 font-display text-40 font-semibold tabular-nums tracking-[-0.02em] text-fg"
                 style={NAIRA_FONT.display}
               >
                 {fmtMoney(overview?.ngn?.availableMinor ?? 0, "NGN")}
               </p>
-              <div className="mt-5 flex items-center justify-between gap-4 border-t border-ws-hairline pt-4 text-[13px]">
-                <span className="text-ws-muted">USD balance · payouts coming soon</span>
-                <span className="font-semibold tabular-nums text-ws-primary">
+              <div className="mt-5 flex items-center justify-between gap-4 border-t border-line-subtle pt-4 text-[13px]">
+                <span className="text-fg-muted">USD balance · payouts coming soon</span>
+                <span className="font-semibold tabular-nums text-fg">
                   {fmtMoney(overview?.usd?.availableMinor ?? 0, "USD")}
                 </span>
               </div>
@@ -222,27 +222,27 @@ export default function WithdrawPage() {
 
           {/* KYC gate */}
           {kycBlocked && (
-            <section className="rounded-card border border-ws-hairline bg-ws-surface p-5">
+            <section className="rounded-card border border-line-subtle bg-surface-elevated p-5">
               <div className="flex items-center gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ws-raised">
-                  <ShieldCheck size={18} strokeWidth={2} className="text-ws-gold" aria-hidden />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-hover">
+                  <ShieldCheck size={18} strokeWidth={2} className="text-brand-text" aria-hidden />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[14px] font-medium text-ws-primary">
+                  <p className="text-[14px] font-medium text-fg">
                     Identity verification required for withdrawals
                   </p>
-                  <p className="text-[13px] text-ws-muted">
+                  <p className="text-[13px] text-fg-muted">
                     One-time check with a government ID (~2 minutes), powered by Didit.
                   </p>
                 </div>
               </div>
-              {kycMsg && <p className="mt-2 text-[13px] text-ws-gold">{kycMsg}</p>}
+              {kycMsg && <p className="mt-2 text-[13px] text-brand-text">{kycMsg}</p>}
               <div className="mt-4 flex items-center gap-2">
                 <button
                   type="button"
                   disabled={startKyc.isPending}
                   onClick={() => startKyc.mutate()}
-                  className="h-9 rounded-sm border border-ws-hairline px-4 text-[13px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised disabled:pointer-events-none disabled:opacity-50"
+                  className="h-9 rounded-sm border border-line-subtle px-4 text-[13px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover disabled:pointer-events-none disabled:opacity-50"
                 >
                   {startKyc.isPending ? "Starting…" : kyc?.status === "in_progress" ? "Resume verification" : "Verify identity"}
                 </button>
@@ -251,7 +251,7 @@ export default function WithdrawPage() {
                     type="button"
                     disabled={syncKyc.isPending}
                     onClick={() => syncKyc.mutate()}
-                    className="h-9 rounded-sm px-4 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary disabled:pointer-events-none disabled:opacity-50"
+                    className="h-9 rounded-sm px-4 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg disabled:pointer-events-none disabled:opacity-50"
                   >
                     {syncKyc.isPending ? "Checking…" : "I've finished — check status"}
                   </button>
@@ -261,13 +261,13 @@ export default function WithdrawPage() {
           )}
 
           {/* Banks */}
-          <section className="rounded-card border border-ws-hairline bg-ws-surface p-5">
+          <section className="rounded-card border border-line-subtle bg-surface-elevated p-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-[15px] font-semibold text-ws-primary">Destination bank</h2>
+              <h2 className="text-[15px] font-semibold text-fg">Destination bank</h2>
               <button
                 type="button"
                 onClick={() => setAddOpen(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-ws-hairline px-3 text-xs font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line-subtle px-3 text-12 font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg"
               >
                 <Plus size={13} strokeWidth={2} aria-hidden />
                 Add bank
@@ -276,7 +276,7 @@ export default function WithdrawPage() {
             {banksLoading ? (
               <Skeleton className="mt-3 h-14 rounded-md" />
             ) : savedBanks.length === 0 ? (
-              <p className="py-8 text-center text-[13px] text-ws-muted">
+              <p className="py-8 text-center text-[13px] text-fg-muted">
                 No saved banks yet — add the account you want to receive payouts on.
               </p>
             ) : (
@@ -284,29 +284,29 @@ export default function WithdrawPage() {
                 {savedBanks.map((b) => (
                   <div
                     key={b.id}
-                    className={`flex min-h-14 cursor-pointer items-center gap-3.5 rounded-md border px-3.5 py-2.5 transition-colors duration-[var(--ws-motion-fast)] ${
+                    className={`flex min-h-14 cursor-pointer items-center gap-3.5 rounded-md border px-3.5 py-2.5 transition-colors duration-[var(--ws-duration-fast)] ${
                       selectedBankId === b.id
-                        ? "border-ws-brand bg-ws-brand/5"
-                        : "border-ws-hairline hover:bg-ws-raised/60"
+                        ? "border-brand-solid bg-brand-bg-subtle"
+                        : "border-line-subtle hover:bg-surface-hover/60"
                     }`}
                     onClick={() => {
                       if (selectedBankId !== b.id) attemptKeyRef.current = null
                       setSelectedBankId(b.id)
                     }}
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ws-raised">
-                      <Landmark size={17} strokeWidth={2} className="text-ws-muted" aria-hidden />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-hover">
+                      <Landmark size={17} strokeWidth={2} className="text-fg-muted" aria-hidden />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[14px] font-medium text-ws-primary">{b.accountName}</p>
-                      <p className="text-[13px] tabular-nums text-ws-muted">
+                      <p className="truncate text-[14px] font-medium text-fg">{b.accountName}</p>
+                      <p className="text-[13px] tabular-nums text-fg-muted">
                         {b.bankName} · ····{b.accountNumber.slice(-4)}
                       </p>
                     </div>
                     <button
                       type="button"
                       aria-label="Remove bank"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ws-subtle transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-danger"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-error-text"
                       onClick={(e) => {
                         e.stopPropagation()
                         removeBank.mutate(b.id)
@@ -321,16 +321,16 @@ export default function WithdrawPage() {
           </section>
 
           {/* Amount + submit */}
-          <section className="space-y-5 rounded-card border border-ws-hairline bg-ws-surface p-6">
+          <section className="space-y-5 rounded-card border border-line-subtle bg-surface-elevated p-6">
             <div className="space-y-4">
               <label
                 htmlFor="withdraw-amount"
-                className="block text-center text-[11px] font-medium uppercase tracking-[0.08em] text-ws-muted"
+                className="block text-center text-[11px] font-medium uppercase tracking-[0.08em] text-fg-muted"
               >
                 Amount (NGN)
               </label>
               <div className="flex items-baseline justify-center gap-1">
-                <span className="font-display text-2xl font-medium text-ws-muted" style={NAIRA_FONT.display}>₦</span>
+                <span className="font-display text-24 font-medium text-fg-muted" style={NAIRA_FONT.display}>₦</span>
                 <input
                   id="withdraw-amount"
                   inputMode="numeric"
@@ -341,18 +341,18 @@ export default function WithdrawPage() {
                   }}
                   placeholder="0"
                   size={Math.max(amount.length, 4)}
-                  className="min-w-0 bg-transparent text-center font-display text-4xl font-semibold tabular-nums text-ws-primary outline-none [field-sizing:content] placeholder:text-ws-subtle"
+                  className="min-w-0 bg-transparent text-center font-display text-40 font-semibold tabular-nums text-fg outline-none [field-sizing:content] placeholder:text-fg-muted"
                 />
               </div>
-              <p className="text-center text-xs text-ws-subtle">
+              <p className="text-center text-12 text-fg-muted">
                 The recipient gets the full amount; the bank transfer fee is charged on top of it.
               </p>
             </div>
             {error && error !== "kyc_required" && (
-              <p className="text-center text-[13px] text-ws-danger">{error}</p>
+              <p className="text-center text-[13px] text-error-text">{error}</p>
             )}
             {successMsg && (
-              <p className="text-center text-[13px] text-ws-success" style={NAIRA_FONT.sans}>
+              <p className="text-center text-[13px] text-success-text" style={NAIRA_FONT.sans}>
                 {successMsg}
               </p>
             )}
@@ -360,7 +360,7 @@ export default function WithdrawPage() {
               type="button"
               disabled={!amount || !selectedBankId || withdraw.isPending}
               onClick={() => withdraw.mutate()}
-              className="h-[52px] w-full rounded-sm bg-ws-brand text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 disabled:pointer-events-none disabled:opacity-50"
+              className="h-[52px] w-full rounded-sm bg-brand-solid text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 disabled:pointer-events-none disabled:opacity-50"
             >
               {withdraw.isPending ? "Sending…" : "Withdraw"}
             </button>
@@ -381,10 +381,10 @@ export default function WithdrawPage() {
           <div className="space-y-4">
             {/* Bank picker */}
             <div className="space-y-1.5">
-              <label className="text-[13px] font-medium text-ws-primary">Bank</label>
+              <label className="text-[13px] font-medium text-fg">Bank</label>
               {chosenBank ? (
-                <div className="flex items-center justify-between rounded-md border border-ws-hairline px-3.5 py-2.5">
-                  <span className="text-[13px] font-medium text-ws-primary">{chosenBank.name}</span>
+                <div className="flex items-center justify-between rounded-md border border-line-subtle px-3.5 py-2.5">
+                  <span className="text-[13px] font-medium text-fg">{chosenBank.name}</span>
                   <Button size="xs" variant="ghost" onClick={() => { setChosenBank(null); setVerifiedName(null) }}>
                     Change
                   </Button>
@@ -396,19 +396,19 @@ export default function WithdrawPage() {
                     onChange={(e) => setBankSearch(e.target.value)}
                     placeholder="Search banks…"
                   />
-                  <div className="max-h-40 divide-y divide-ws-hairline overflow-y-auto rounded-md border border-ws-hairline">
+                  <div className="max-h-40 divide-y divide-line-subtle overflow-y-auto rounded-md border border-line-subtle">
                     {filteredDirectory.slice(0, 40).map((b) => (
                       <button
                         key={`${b.code}-${b.name}`}
                         type="button"
-                        className="w-full px-3.5 py-2.5 text-left text-[13px] text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+                        className="w-full px-3.5 py-2.5 text-left text-[13px] text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover"
                         onClick={() => setChosenBank({ code: b.code, name: b.name })}
                       >
                         {b.name}
                       </button>
                     ))}
                     {filteredDirectory.length === 0 && (
-                      <p className="px-3 py-4 text-center text-[13px] text-ws-muted">
+                      <p className="px-3 py-4 text-center text-[13px] text-fg-muted">
                         {directory.length === 0 ? "Loading banks…" : "No match"}
                       </p>
                     )}
@@ -419,7 +419,7 @@ export default function WithdrawPage() {
 
             {/* Account number */}
             <div className="space-y-1.5">
-              <label className="text-[13px] font-medium text-ws-primary">Account number</label>
+              <label className="text-[13px] font-medium text-fg">Account number</label>
               <Input
                 inputMode="numeric"
                 maxLength={10}
@@ -434,12 +434,12 @@ export default function WithdrawPage() {
             </div>
 
             {verifiedName && (
-              <div className="rounded-md border border-ws-success/25 bg-ws-success/10 px-3.5 py-2.5">
-                <p className="text-[13px] font-semibold text-ws-success">{verifiedName}</p>
-                <p className="text-xs text-ws-muted">Account name confirmed by the bank</p>
+              <div className="rounded-md border border-success-border bg-success-bg-subtle px-3.5 py-2.5">
+                <p className="text-[13px] font-semibold text-success-text">{verifiedName}</p>
+                <p className="text-12 text-fg-muted">Account name confirmed by the bank</p>
               </div>
             )}
-            {addError && <p className="text-[13px] text-ws-danger">{addError}</p>}
+            {addError && <p className="text-[13px] text-error-text">{addError}</p>}
           </div>
 
           <DialogFooter>

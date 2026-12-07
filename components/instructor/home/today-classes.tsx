@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils"
 const CALENDAR_HREF = "/instructor/calendar"
 
 const PILL =
-  "inline-flex h-8 shrink-0 items-center rounded-full border border-border px-3.5 text-[13px] font-medium transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+  "inline-flex h-8 shrink-0 items-center rounded-full border border-border px-3.5 text-[13px] font-medium transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
 
 function TodayRow({ entry, now }: { entry: HomeEntry; now: number }) {
   const live = entry.state === "live"
@@ -31,13 +31,13 @@ function TodayRow({ entry, now }: { entry: HomeEntry; now: number }) {
     <li className={cn("flex min-w-0 items-center gap-3 px-4 py-3 sm:px-5", ended && "opacity-60")}>
       <span className="w-[4.5rem] shrink-0 text-[13px] font-semibold tabular-nums">{timeLabel(entry.start)}</span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-[14px] font-medium leading-snug">{title}</span>
+        <span className="truncate text-[14px] font-medium leading-[1.375]">{title}</span>
         <span className="truncate text-[12px] text-muted-foreground">{meta}</span>
       </span>
       {live ? (
         <span className="flex shrink-0 items-center gap-2">
-          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-ws-danger">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ws-danger" />
+          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-error-text">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-error-solid" />
             Live
           </span>
           <Link href={entry.joinHref} className={PILL}>
@@ -69,7 +69,7 @@ export function TodayClasses({ entries, now }: { entries: HomeEntry[]; now: numb
     <CardShell>
       <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
         <div className="flex min-w-0 flex-col">
-          <h2 className="text-[15px] font-semibold leading-tight">Today&apos;s classes</h2>
+          <h2 className="text-[15px] font-semibold leading-[1.25]">Today&apos;s classes</h2>
           <span className="text-[13px] text-muted-foreground tabular-nums">
             {entries.length === 0 ? "Nothing scheduled today" : `${entries.length} today`}
           </span>

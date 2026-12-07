@@ -184,7 +184,7 @@ function ShareLink({ url, note }: { url: string; note: string }) {
     <div className="space-y-1.5 rounded-md border p-3">
       <Label htmlFor="ed-share">Your link</Label>
       <div className="flex gap-2">
-        <Input id="ed-share" value={url} readOnly onFocus={(e) => e.currentTarget.select()} className="text-xs" />
+        <Input id="ed-share" value={url} readOnly onFocus={(e) => e.currentTarget.select()} className="text-12" />
         <Button
           type="button"
           variant="outline"
@@ -246,7 +246,7 @@ function ReviewState({
   }
   if (review.status === "changes_requested") {
     return (
-      <div className="space-y-1 rounded-md border border-ws-warning/40 p-3 text-[11px]">
+      <div className="space-y-1 rounded-md border border-warning-border p-3 text-[11px]">
         <p className="font-semibold text-foreground">Changes requested</p>
         {review.note && <p className="whitespace-pre-line text-muted-foreground">{review.note}</p>}
         {seller && <p className="text-muted-foreground">Make the changes, then choose Save &amp; submit for review.</p>}
@@ -537,7 +537,7 @@ export function CourseEditor({
             Courses
           </Button>
           <Separator orientation="vertical" className="!h-4" />
-          <span className="text-sm font-semibold">
+          <span className="text-14 font-semibold">
             {isEdit ? "Edit Course" : "Create New Course"}
           </span>
         </div>
@@ -585,7 +585,7 @@ export function CourseEditor({
 
             <DropdownMenu>
               <DropdownMenuTrigger
-                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-ws-brand px-4 text-sm font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 disabled:opacity-50"
+                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-brand-solid px-4 text-14 font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 disabled:opacity-50"
               >
                 {isPending ? "Saving…" : "Save"}
                 <ChevronDownIcon  size={14} />
@@ -596,7 +596,7 @@ export function CourseEditor({
                     a draft until it is submitted for review. */}
                 {sellerMode && status === "published" && (
                   <DropdownMenuItem
-                    className="text-sm gap-2"
+                    className="text-14 gap-2"
                     onClick={() => {
                       setSubmitForReview(false)
                       requestAnimationFrame(() => {
@@ -609,7 +609,7 @@ export function CourseEditor({
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem
-                  className="text-sm gap-2"
+                  className="text-14 gap-2"
                   onClick={() => {
                     setStatus("draft")
                     setSubmitForReview(false)
@@ -626,7 +626,7 @@ export function CourseEditor({
                 </DropdownMenuItem>
                 {sellerMode && status !== "published" && review.status !== "pending" && (
                   <DropdownMenuItem
-                    className="text-sm gap-2"
+                    className="text-14 gap-2"
                     onClick={() => {
                       setStatus("draft")
                       setSubmitForReview(true)
@@ -641,7 +641,7 @@ export function CourseEditor({
                 )}
                 {!sellerMode && (
                   <DropdownMenuItem
-                    className="text-sm gap-2"
+                    className="text-14 gap-2"
                     onClick={() => {
                       setStatus("published")
                       requestAnimationFrame(() => {
@@ -662,7 +662,7 @@ export function CourseEditor({
                   (["suspended", "closed"] as const).map((s) => (
                     <DropdownMenuItem
                       key={s}
-                      className="text-sm gap-2"
+                      className="text-14 gap-2"
                       onClick={() => {
                         setStatus(s)
                         requestAnimationFrame(() => {
@@ -685,7 +685,7 @@ export function CourseEditor({
 
       {/* ─── Error banner ─── */}
       {(state.error || Object.keys(state.fieldErrors).length > 0) && (
-        <div className="bg-destructive/10 border-b border-destructive/20 px-5 py-2 text-xs text-destructive">
+        <div className="bg-destructive/10 border-b border-destructive/20 px-5 py-2 text-12 text-destructive">
           {state.error ??
             Object.values(state.fieldErrors).join(" · ")}
         </div>
@@ -802,7 +802,7 @@ export function CourseEditor({
               className="min-h-16"
             />
             {state.fieldErrors.shortDescription && (
-              <p className="text-xs text-destructive">{state.fieldErrors.shortDescription}</p>
+              <p className="text-12 text-destructive">{state.fieldErrors.shortDescription}</p>
             )}
           </div>
 
@@ -836,7 +836,7 @@ export function CourseEditor({
               Where this course&apos;s learners meet — WhatsApp, Telegram, Discord or WorldStreet Social.
             </p>
             {state.fieldErrors.communityUrl && (
-              <p className="text-xs text-destructive">{state.fieldErrors.communityUrl}</p>
+              <p className="text-12 text-destructive">{state.fieldErrors.communityUrl}</p>
             )}
           </div>
 
@@ -850,7 +850,7 @@ export function CourseEditor({
             onGetPresignedUrl={getCourseThumbnailPresignedUrl}
           />
           {uploadError && (
-            <p className="text-sm text-destructive">{uploadError}</p>
+            <p className="text-14 text-destructive">{uploadError}</p>
           )}
 
           <SectionDivider label="Level & Status" />
@@ -891,7 +891,7 @@ export function CourseEditor({
                   </SelectContent>
                 </Select>
                 {state.fieldErrors.school && (
-                  <p className="text-xs text-destructive">{state.fieldErrors.school}</p>
+                  <p className="text-12 text-destructive">{state.fieldErrors.school}</p>
                 )}
               </div>
             )}
@@ -938,14 +938,14 @@ export function CourseEditor({
                 with a live countdown, and flips to Live on its own — no further action.
               </p>
               {state.fieldErrors.availableAt && (
-                <p className="text-xs text-destructive">{state.fieldErrors.availableAt}</p>
+                <p className="text-12 text-destructive">{state.fieldErrors.availableAt}</p>
               )}
             </div>
 
             {availableAtLocal && (
               <div className="flex items-center justify-between rounded-md border p-3">
                 <div className="space-y-0.5">
-                  <p className="text-sm font-medium">Allow pre-launch enrollment</p>
+                  <p className="text-14 font-medium">Allow pre-launch enrollment</p>
                   <p className="text-[10px] text-muted-foreground">
                     Customers can enroll free before launch and are asked to pay
                     only once the course is live.
@@ -968,14 +968,14 @@ export function CourseEditor({
             <p className="rounded-md border p-3 text-[11px] text-muted-foreground">
               {kind === "marketplace" ? "Marketplace" : "New Economy"} courses sell at one price — no plans.
               {packages.length > 0 && (
-                <span className="mt-1 block text-ws-warning">
+                <span className="mt-1 block text-warning-text">
                   Saving removes this course&apos;s {packages.length === 1 ? "plan" : `${packages.length} plans`}.
                 </span>
               )}
             </p>
           )}
           {ladderActive && orphanedTierLessons > 0 && (
-            <p className="text-[11px] text-ws-warning">
+            <p className="text-[11px] text-warning-text">
               {orphanedTierLessons === 1 ? "1 lesson requires" : `${orphanedTierLessons} lessons require`} a plan
               this course no longer sells. Saving opens {orphanedTierLessons === 1 ? "it" : "them"} to every enrolment.
             </p>
@@ -991,7 +991,7 @@ export function CourseEditor({
           ) : (
           <div className="space-y-3">
             {ladderActive && (
-              <p className="text-[11px] text-ws-warning">
+              <p className="text-[11px] text-warning-text">
                 Academy programs sell through their plans at the price list ({PROGRAM_PRICE_LIST_LINE}).
                 Turn on at least one plan above. No course on the Academy is free.
               </p>
@@ -1000,7 +1000,7 @@ export function CourseEditor({
               <div className="space-y-1.5">
                 <Label htmlFor="ed-price">Price (USD)</Label>
                 <div className="relative max-w-[180px]">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-14 text-muted-foreground">
                     $
                   </span>
                   <Input
@@ -1031,7 +1031,7 @@ export function CourseEditor({
             <>
               <SectionDivider label="Product file" />
               {lessons.length > 0 && (
-                <p className="text-xs text-ws-warning">
+                <p className="text-12 text-warning-text">
                   Saving removes this draft&apos;s {lessons.length === 1 ? "1 lesson" : `${lessons.length} lessons`}. A{" "}
                   {FORMAT_LABEL[format].toLowerCase()} is one file, with no lessons.
                 </p>
@@ -1043,7 +1043,7 @@ export function CourseEditor({
           <SectionDivider label="Curriculum" />
 
           {lessons.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-ws-hairline">
+            <div className="rounded-lg border border-dashed border-line-subtle">
               <EmptyState
                 art={<ArtCourses />}
                 title="No lessons yet"
@@ -1077,7 +1077,7 @@ export function CourseEditor({
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium truncate">
+                          <p className="text-14 font-medium truncate">
                             {lesson.title || "Untitled Lesson"}
                           </p>
                           <div className="flex items-center gap-1.5 mt-0.5">
@@ -1112,7 +1112,7 @@ export function CourseEditor({
                           
                           size={16}
                           className={cn(
-                            "text-muted-foreground transition-transform duration-[var(--ws-motion-base)] shrink-0",
+                            "text-muted-foreground transition-transform duration-[var(--ws-duration-standard)] shrink-0",
                             isExpanded && "rotate-180"
                           )} />
                       </CollapsibleTrigger>
@@ -1190,7 +1190,7 @@ export function CourseEditor({
                                   }
                                   className="w-16 tabular-nums"
                                 />
-                                <span className="text-xs text-muted-foreground">h</span>
+                                <span className="text-12 text-muted-foreground">h</span>
                                 <Input
                                   type="number"
                                   inputMode="numeric"
@@ -1207,7 +1207,7 @@ export function CourseEditor({
                                   }
                                   className="w-16 tabular-nums"
                                 />
-                                <span className="text-xs text-muted-foreground">m</span>
+                                <span className="text-12 text-muted-foreground">m</span>
                               </div>
                               {/* Auto-detect from video checkbox */}
                               {lesson.type === "video" && (
@@ -1323,7 +1323,7 @@ export function CourseEditor({
                           {/* Free preview toggle */}
                           <div className="flex items-center justify-between rounded-lg border bg-background px-3 py-2.5">
                             <div className="space-y-0.5">
-                              <Label className="text-xs font-medium">
+                              <Label className="text-12 font-medium">
                                 Free Preview
                               </Label>
                               <p className="text-[10px] text-muted-foreground">
@@ -1419,13 +1419,13 @@ export function CourseEditor({
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-muted-foreground/40 text-xs">
+                  <span className="text-muted-foreground/40 text-12">
                     No thumbnail
                   </span>
                 </div>
               )}
               <Badge
-                className="absolute top-2.5 left-2.5 text-[10px] z-10 shadow-sm"
+                className="absolute top-2.5 left-2.5 text-[10px] z-10 shadow-raised"
                 variant="secondary"
               >
                 {Number(effectivePrice) > 0 ? `$${effectivePrice}` : "No price yet"}
@@ -1435,13 +1435,13 @@ export function CourseEditor({
               <Badge variant="secondary" className="text-[10px] capitalize">
                 {level}
               </Badge>
-              <h3 className="font-semibold text-sm leading-snug line-clamp-2">
+              <h3 className="font-semibold text-14 leading-[1.375] line-clamp-2">
                 {title || "Course Title"}
               </h3>
-              <p className="text-xs text-muted-foreground line-clamp-2">
+              <p className="text-12 text-muted-foreground line-clamp-2">
                 {description || "Course description will appear here."}
               </p>
-              <div className="flex items-center justify-between pt-2 border-t text-xs text-muted-foreground">
+              <div className="flex items-center justify-between pt-2 border-t text-12 text-muted-foreground">
                 {/* 2026-11-12: the name learners see (courseCredit: the Academy for programs, the
                     owner for a marketplace course), not the signed-in editor's. Was:
                 <div className="flex items-center gap-2">
@@ -1479,7 +1479,7 @@ export function CourseEditor({
                     className="flex items-center gap-3 py-2 border-b border-dashed border-border last:border-b-0"
                   >
                     {/* Thumbnail with number badge */}
-                    <div className="relative w-12 h-8 rounded overflow-hidden shrink-0 bg-muted">
+                    <div className="relative w-12 h-8 rounded-xs overflow-hidden shrink-0 bg-muted">
                       {lesson.thumbnailUrl ? (
                         <Image
                           src={lesson.thumbnailUrl}
@@ -1500,7 +1500,7 @@ export function CourseEditor({
                         {i + 1}
                       </div>
                     </div>
-                    <span className="text-xs truncate flex-1">
+                    <span className="text-12 truncate flex-1">
                       {lesson.title}
                     </span>
                     {lesson.duration && (
@@ -1526,11 +1526,11 @@ export function CourseEditor({
           <SectionDivider label="Course Info" />
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-lg border p-3 text-center">
-              <p className="text-lg font-bold">{lessons.length}</p>
+              <p className="text-16 font-semibold">{lessons.length}</p>
               <p className="text-[10px] text-muted-foreground">Lessons</p>
             </div>
             <div className="rounded-lg border p-3 text-center">
-              <p className="text-lg font-bold">
+              <p className="text-16 font-semibold">
                 {formatDurationHuman(
                   lessons.reduce(
                     (s, l) => s + (parseInt(l.duration) || 0),

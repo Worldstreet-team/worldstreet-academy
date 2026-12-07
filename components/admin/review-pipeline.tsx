@@ -19,11 +19,11 @@ import { COHORT_TIME_ZONE } from "@/lib/cohort"
 const STATE_LABEL = { none: "Not submitted", pending: "In review", approved: "Approved", changes_requested: "Changes requested" } as const
 
 const CHIP_TONE: Record<ReviewCheckStatus | "none" | "stale", string> = {
-  none: "bg-ws-chip text-ws-muted",
-  stale: "bg-ws-warning/15 text-ws-warning",
-  passed: "bg-ws-success/15 text-ws-success",
-  "n/a": "bg-ws-chip text-ws-primary",
-  changes: "bg-ws-danger/15 text-ws-danger",
+  none: "bg-surface-strong text-fg-muted",
+  stale: "bg-warning-bg-subtle text-warning-text",
+  passed: "bg-success-bg-subtle text-success-text",
+  "n/a": "bg-surface-strong text-fg",
+  changes: "bg-error-bg-subtle text-error-text",
 }
 
 // 2026-11-12: pinned to Lagos. This client component is first rendered on the server (UTC),
@@ -79,7 +79,7 @@ export function ReviewPipeline({ review }: { review: AdminCourseReview }) {
 
   return (
     <section aria-labelledby="quality-control" className="space-y-4">
-      <h2 id="quality-control" className="font-display text-lg font-semibold text-ws-primary">
+      <h2 id="quality-control" className="font-display text-16 font-semibold text-fg">
         Quality control
       </h2>
 
@@ -88,9 +88,9 @@ export function ReviewPipeline({ review }: { review: AdminCourseReview }) {
           const detail = REVIEW_CHECK_DETAILS[c.key]
           const tone = c.stale ? "stale" : (c.status ?? "none")
           return (
-            <li key={c.key} className="rounded-[20px] border border-ws-hairline bg-ws-surface p-5 space-y-3">
+            <li key={c.key} className="rounded-[20px] border border-line-subtle bg-surface-elevated p-5 space-y-3">
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <h3 className="text-[15px] font-semibold text-ws-primary">
+                <h3 className="text-[15px] font-semibold text-fg">
                   <span className="tabular-nums">{i + 1}.</span> {detail.title}
                   {detail.qualifier ? ` · ${detail.qualifier}` : ""}
                 </h3>
@@ -98,15 +98,15 @@ export function ReviewPipeline({ review }: { review: AdminCourseReview }) {
                   {c.stale ? "Re-check: the content changed" : CHECK_STATUS_LABEL[c.status ?? "none"]}
                 </span>
               </div>
-              <p className="text-[14px] text-ws-muted">{detail.body}</p>
+              <p className="text-[14px] text-fg-muted">{detail.body}</p>
               {c.status && (c.byName || c.at || c.note) && (
-                <div className="text-[13px] text-ws-muted">
+                <div className="text-[13px] text-fg-muted">
                   {(c.byName || c.at) && (
                     <p>
                       {[c.byName, c.at ? day(c.at) : null].filter(Boolean).join(" · ")}
                     </p>
                   )}
-                  {c.note && <p className="mt-1 whitespace-pre-line text-ws-primary">{c.note}</p>}
+                  {c.note && <p className="mt-1 whitespace-pre-line text-fg">{c.note}</p>}
                 </div>
               )}
               {open && (
@@ -138,7 +138,7 @@ export function ReviewPipeline({ review }: { review: AdminCourseReview }) {
       </ol>
 
       {error && (
-        <p role="alert" className="text-[13px] text-ws-danger">
+        <p role="alert" className="text-[13px] text-error-text">
           {error}
         </p>
       )}
@@ -149,13 +149,13 @@ export function ReviewPipeline({ review }: { review: AdminCourseReview }) {
             {pending ? "Working…" : "Approve & publish"}
           </Button>
           {togo > 0 && (
-            <span className="text-[13px] text-ws-muted">
+            <span className="text-[13px] text-fg-muted">
               <span className="tabular-nums">{togo}</span> {togo === 1 ? "check" : "checks"} to go
             </span>
           )}
         </div>
       ) : (
-        <p className="text-[14px] text-ws-muted">
+        <p className="text-[14px] text-fg-muted">
           This course isn&apos;t waiting for review · {STATE_LABEL[review.review.status]}
         </p>
       )}

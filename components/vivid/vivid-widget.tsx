@@ -111,7 +111,7 @@ function FullPageExperience() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.32, ease: [0.2, 0, 0, 1] }}
-      className="fixed inset-0 z-70 flex flex-col bg-ws-page"
+      className="fixed inset-0 z-70 flex flex-col bg-canvas"
       style={{ borderRadius: 0 }}
     >
       {/* Top bar */}
@@ -126,7 +126,7 @@ function FullPageExperience() {
             <LiveOrb />
             <motion.p
               animate={{ opacity: 0.5 }}
-              className="text-xs text-muted-foreground font-medium mt-1"
+              className="text-12 text-muted-foreground font-medium mt-1"
             >
               {stateLabel(vivid.state)}
             </motion.p>
@@ -144,11 +144,11 @@ function FullPageExperience() {
               transition={{ duration: 0.32, ease: [0.2, 0, 0, 1] }}
               className={[
                 // Desktop: full-height side panel
-                "md:w-105 md:border-l md:border-ws-hairline",
+                "md:w-105 md:border-l md:border-line-subtle",
                 // Mobile: bottom card
-                "max-md:mx-4 max-md:mb-4 max-md:rounded-lg max-md:border max-md:border-ws-hairline max-md:max-h-[60dvh]",
+                "max-md:mx-4 max-md:mb-4 max-md:rounded-lg max-md:border max-md:border-line-subtle max-md:max-h-[60dvh]",
                 // Shared
-                "bg-ws-surface overflow-y-auto",
+                "bg-surface-elevated overflow-y-auto",
                 "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden!",
               ].join(" ")}
             >

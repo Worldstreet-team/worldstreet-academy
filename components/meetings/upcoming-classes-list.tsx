@@ -32,12 +32,12 @@ export function UpcomingClassesList({ onJoin }: { onJoin: (meetingId: string) =>
               onClick={() => onJoin(c.id)}
               className={TILE_ROW}
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-ws-brand/10">
-                <CalendarClockIcon size={16} className="text-ws-gold" aria-hidden />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-brand-bg-subtle">
+                <CalendarClockIcon size={16} className="text-brand-text" aria-hidden />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[14px] font-medium text-ws-primary">{c.title}</span>
-                <span className="block truncate text-[12.5px] text-ws-muted">
+                <span className="block truncate text-[14px] font-medium text-fg">{c.title}</span>
+                <span className="block truncate text-[12.5px] text-fg-muted">
                   {new Date(c.scheduledAt).getTime() <= now ? (
                     "Waiting for your instructor"
                   ) : (
@@ -48,7 +48,7 @@ export function UpcomingClassesList({ onJoin }: { onJoin: (meetingId: string) =>
                   {c.courseTitle ? ` · ${c.courseTitle}` : ""}
                 </span>
               </span>
-              <ChevronRightIcon size={14} className="shrink-0 text-ws-subtle" aria-hidden />
+              <ChevronRightIcon size={14} className="shrink-0 text-fg-muted" aria-hidden />
             </button>
           </li>
         ))}

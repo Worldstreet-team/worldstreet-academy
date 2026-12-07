@@ -75,12 +75,12 @@ export function ProgramHero({
     certificate ? { icon: AwardIcon, label: "Certificate" } : null,
   ].filter(Boolean) as Array<{ icon: typeof AwardIcon; label: string; capitalize?: boolean }>
 
-  const crumb = "rounded-sm transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+  const crumb = "rounded-sm transition-colors duration-[var(--ws-duration-fast)] hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
 
   return (
     <div>
       <nav aria-label="Breadcrumb">
-        <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 text-[13px] font-medium text-ws-muted">
+        <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 text-[13px] font-medium text-fg-muted">
           <li>
             <Link href={home.href} className={crumb}>
               {home.label}
@@ -88,15 +88,15 @@ export function ProgramHero({
           </li>
           {school && home.schoolHref && (
             <>
-              <li aria-hidden className="text-ws-subtle">
+              <li aria-hidden className="text-fg-muted">
                 <ChevronRightIcon size={14} />
               </li>
               <li>
                 <Link
                   href={home.schoolHref(school.slug)}
-                  className="inline-flex items-center gap-2 rounded-full bg-ws-surface py-1 pl-1 pr-3 text-ws-primary ring-1 ring-ws-hairline transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 dark:ring-transparent"
+                  className="inline-flex items-center gap-2 rounded-full bg-surface-elevated py-1 pl-1 pr-3 text-fg ring-1 ring-line-subtle transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 dark:ring-transparent"
                 >
-                  <span className="flex size-6 items-center justify-center rounded-full bg-ws-raised text-ws-primary">
+                  <span className="flex size-6 items-center justify-center rounded-full bg-surface-hover text-fg">
                     <SchoolIcon name={school.icon} size={13} aria-hidden />
                   </span>
                   {school.name}
@@ -109,19 +109,19 @@ export function ProgramHero({
 
       {badge && (
         <p className="mt-6">
-          <span className="inline-flex items-center rounded-full bg-ws-chip px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-ws-primary">
+          <span className="inline-flex items-center rounded-full bg-surface-strong px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-fg">
             {badge}
           </span>
         </p>
       )}
       <h1
-        className={`${badge ? "mt-4" : "mt-6"} max-w-[20ch] text-balance font-display font-semibold leading-[1.04] tracking-[-0.025em] text-ws-primary`}
+        className={`${badge ? "mt-4" : "mt-6"} max-w-[20ch] text-balance font-display font-semibold leading-[1.04] tracking-[-0.025em] text-fg`}
         style={{ fontSize: "clamp(2.125rem, 4.4vw, 3.5rem)" }}
       >
         {program.title}
       </h1>
       {program.shortDescription && (
-        <p className="mt-5 max-w-2xl text-pretty text-[17px] leading-relaxed text-ws-primary/85 sm:text-[19px]">
+        <p className="mt-5 max-w-2xl text-pretty text-[17px] leading-[1.625] text-fg/85 sm:text-[19px]">
           {program.shortDescription}
         </p>
       )}
@@ -131,23 +131,23 @@ export function ProgramHero({
           {rated && program.rating !== null && (
             <a
               href="#reviews"
-              className="group inline-flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+              className="group inline-flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
             >
-              <span className="font-semibold tabular-nums text-ws-primary">{program.rating.toFixed(1)}</span>
+              <span className="font-semibold tabular-nums text-fg">{program.rating.toFixed(1)}</span>
               <Stars rating={program.rating} size={15} />
-              <span className="tabular-nums text-ws-muted underline decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] group-hover:text-ws-primary group-hover:decoration-current">
+              <span className="tabular-nums text-fg-muted underline decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] group-hover:text-fg group-hover:decoration-current">
                 ({plural(program.ratingCount, "rating")})
               </span>
             </a>
           )}
           {program.enrolledCount > 0 && (
-            <span className="inline-flex items-center gap-1.5 text-ws-muted">
+            <span className="inline-flex items-center gap-1.5 text-fg-muted">
               <UsersIcon size={15} aria-hidden />
               <span className="tabular-nums">{plural(program.enrolledCount, "learner")}</span>
             </span>
           )}
           {access.kind === "coming_soon" && program.availableAt && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-ws-chip px-3 py-1 text-[12.5px] font-semibold text-ws-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-strong px-3 py-1 text-[12.5px] font-semibold text-fg">
               <CalendarClockIcon size={13} aria-hidden />
               Opens in <AvailabilityCountdown availableAt={program.availableAt} variant="compact" />
             </span>
@@ -159,33 +159,33 @@ export function ProgramHero({
         <div className="mt-6 flex items-center gap-3 text-[14px]">
           <Avatar className="size-9 shrink-0">
             {program.instructorAvatarUrl && <AvatarImage src={program.instructorAvatarUrl} alt="" />}
-            <AvatarFallback className="bg-ws-raised text-[12px] font-semibold text-ws-primary">
+            <AvatarFallback className="bg-surface-hover text-[12px] font-semibold text-fg">
               {initialsOf(program.sellerName)}
             </AvatarFallback>
           </Avatar>
-          <p className="min-w-0 text-ws-muted">
-            By <span className="font-semibold text-ws-primary">{program.sellerName}</span>
+          <p className="min-w-0 text-fg-muted">
+            By <span className="font-semibold text-fg">{program.sellerName}</span>
           </p>
         </div>
       ) : FACULTY_PUBLIC ? (
         <div className="mt-6 flex items-center gap-3 text-[14px]">
           <Avatar className="size-9 shrink-0">
             {program.instructorAvatarUrl && <AvatarImage src={program.instructorAvatarUrl} alt="" />}
-            <AvatarFallback className="bg-ws-raised text-[12px] font-semibold text-ws-primary">
+            <AvatarFallback className="bg-surface-hover text-[12px] font-semibold text-fg">
               {initialsOf(program.instructorName)}
             </AvatarFallback>
           </Avatar>
-          <p className="min-w-0 text-ws-muted">
+          <p className="min-w-0 text-fg-muted">
             Taught by{" "}
             {profileHref ? (
               <Link
                 href={profileHref}
-                className="rounded-sm font-semibold text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                className="rounded-sm font-semibold text-fg underline decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
               >
                 {program.instructorName}
               </Link>
             ) : (
-              <span className="font-semibold text-ws-primary">{program.instructorName}</span>
+              <span className="font-semibold text-fg">{program.instructorName}</span>
             )}
             {program.instructorHeadline && (
               <span className="hidden sm:inline"> · {program.instructorHeadline}</span>
@@ -195,17 +195,17 @@ export function ProgramHero({
       ) : (
         <div className="mt-6 flex items-center gap-3 text-[14px]">
           <AcademyMark size={36} />
-          <p className="min-w-0 text-ws-muted">
-            Taught by <span className="font-semibold text-ws-primary">{ACADEMY_FACULTY}</span>
+          <p className="min-w-0 text-fg-muted">
+            Taught by <span className="font-semibold text-fg">{ACADEMY_FACULTY}</span>
           </p>
         </div>
       )}
 
-      <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3 border-t border-ws-hairline pt-6 text-[14px] text-ws-muted">
+      <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3 border-t border-line-subtle pt-6 text-[14px] text-fg-muted">
         {meta.map(({ icon: Icon, label, capitalize }) => (
           <li key={label} className="inline-flex items-center gap-2">
-            <Icon size={16} className="shrink-0 text-ws-subtle" aria-hidden />
-            <span className={capitalize ? "capitalize text-ws-primary" : "tabular-nums text-ws-primary"}>{label}</span>
+            <Icon size={16} className="shrink-0 text-fg-muted" aria-hidden />
+            <span className={capitalize ? "capitalize text-fg" : "tabular-nums text-fg"}>{label}</span>
           </li>
         ))}
       </ul>

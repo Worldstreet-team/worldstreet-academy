@@ -68,7 +68,7 @@ export default function AdminPartnersPage() {
             }
           />
 
-          {exportError && <p className="text-xs text-destructive">{exportError}</p>}
+          {exportError && <p className="text-12 text-destructive">{exportError}</p>}
 
           {isLoading ? (
             <div className="space-y-2">
@@ -89,7 +89,7 @@ export default function AdminPartnersPage() {
               description="Partners appear here once someone opens their link or joins through it."
             />
           ) : (
-            <div className="rounded-[20px] border border-ws-hairline bg-ws-surface overflow-x-auto">
+            <div className="rounded-[20px] border border-line-subtle bg-surface-elevated overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>

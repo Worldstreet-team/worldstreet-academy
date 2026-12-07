@@ -119,8 +119,8 @@ function LessonTierSelect({
         }}
       >
         {/* 2026-11-12: 9rem cut "Executive and up" to "Executive and i…". */}
-        {/* <SelectTrigger className="h-7 w-[9rem] text-xs" aria-label="Minimum plan"> */}
-        <SelectTrigger className="h-7 w-[10.5rem] text-xs" aria-label="Minimum plan">
+        {/* <SelectTrigger className="h-7 w-[9rem] text-12" aria-label="Minimum plan"> */}
+        <SelectTrigger className="h-7 w-[10.5rem] text-12" aria-label="Minimum plan">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -132,7 +132,7 @@ function LessonTierSelect({
           ))}
         </SelectContent>
       </Select>
-      {error && <p className="text-[10px] text-ws-danger">{error}</p>}
+      {error && <p className="text-[10px] text-error-text">{error}</p>}
     </div>
   )
 }
@@ -166,7 +166,7 @@ function MoveLessonButtons({
     })
   }
   const arrow =
-    "flex h-6 w-8 items-center justify-center rounded-md sm:h-5 sm:w-7 text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary disabled:pointer-events-none disabled:opacity-30"
+    "flex h-6 w-8 items-center justify-center rounded-md sm:h-5 sm:w-7 text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg disabled:pointer-events-none disabled:opacity-30"
   return (
     <div className="flex flex-col items-center" title={error ?? undefined}>
       <button
@@ -213,7 +213,7 @@ function DeleteLessonButton({
           <button
             type="button"
             aria-label={`Delete lesson “${lessonTitle}”`}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-danger"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-error-text"
           />
         }
       >
@@ -243,7 +243,7 @@ function DeleteLessonButton({
 }
 
 function FieldError({ message }: { message?: string | null }) {
-  return message ? <p className="text-xs text-ws-danger">{message}</p> : null
+  return message ? <p className="text-12 text-error-text">{message}</p> : null
 }
 
 /** Whole hours and the minutes left over, from seconds ("" when not stated). */
@@ -409,7 +409,7 @@ function LessonForm({
       {/* The video's length, or a text lesson's reading time (the course editor's
           "Reading time" — the same stored field, so editing keeps it). */}
       <fieldset className="space-y-1.5">
-        <legend className="text-sm font-medium text-ws-primary">{type === "video" ? "Video length" : "Reading time"}</legend>
+        <legend className="text-14 font-medium text-fg">{type === "video" ? "Video length" : "Reading time"}</legend>
         <div className="flex items-center gap-2">
           <Input
             aria-label="Hours"
@@ -423,7 +423,7 @@ function LessonForm({
             onChange={(e) => setHours(e.target.value)}
             className="w-20 tabular-nums"
           />
-          <span className="text-sm text-ws-muted">hours</span>
+          <span className="text-14 text-fg-muted">hours</span>
           <Input
             aria-label="Minutes"
             name="lengthMinutes"
@@ -436,9 +436,9 @@ function LessonForm({
             onChange={(e) => setMinutes(e.target.value)}
             className="w-20 tabular-nums"
           />
-          <span className="text-sm text-ws-muted">minutes</span>
+          <span className="text-14 text-fg-muted">minutes</span>
         </div>
-        <p className="text-[11px] text-ws-muted">
+        <p className="text-[11px] text-fg-muted">
           {type === "video" ? (
             <>
               How long the recorded video runs. Uploading fills this in from the file; change it if it&apos;s wrong.
@@ -481,17 +481,17 @@ function LessonForm({
           name="isFree"
           value="true"
           defaultChecked={lesson?.isFree ?? false}
-          className="rounded"
+          className="rounded-xs"
         />
         <Label htmlFor="lesson-free" className="font-normal">
           Free preview (available to non-enrolled students)
         </Label>
       </div>
 
-      <div className="h-px bg-ws-hairline" />
+      <div className="h-px bg-line-subtle" />
 
       {state.error && (
-        <p role="alert" className="text-sm text-ws-danger">
+        <p role="alert" className="text-14 text-error-text">
           {state.error}
         </p>
       )}
@@ -501,7 +501,7 @@ function LessonForm({
         <Button
           type="submit"
           disabled={isPending || (type === "video" && videoUploading)}
-          className="bg-ws-brand text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:bg-ws-brand hover:opacity-90"
+          className="bg-brand-solid text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:bg-brand-solid hover:opacity-90"
         >
           {isPending ? "Saving…" : type === "video" && videoUploading ? "Uploading video…" : editing ? "Save lesson" : "Add Lesson"}
         </Button>
@@ -532,7 +532,7 @@ function LessonDialog({
             <button
               type="button"
               aria-label={`Edit lesson “${lesson.title}”`}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg"
             />
           }
         >
@@ -588,7 +588,7 @@ export function LessonManager({
     <div className="space-y-4">
       {/* Lesson List */}
       {lessons.length === 0 ? (
-        <div className="rounded-lg border border-ws-hairline bg-ws-surface">
+        <div className="rounded-lg border border-line-subtle bg-surface-elevated">
           <EmptyState
             art={<ArtCourses />}
             title="No lessons yet"
@@ -605,11 +605,11 @@ export function LessonManager({
               return (
                 <div
                   key={lesson.id}
-                  className="rounded-lg border border-ws-hairline bg-ws-surface p-3 transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+                  className="rounded-lg border border-line-subtle bg-surface-elevated p-3 transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover"
                 >
                   {/* Phones: the controls take a second line, so the title keeps its room. */}
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <div className="flex shrink-0 items-center gap-2 text-ws-subtle">
+                    <div className="flex shrink-0 items-center gap-2 text-fg-muted">
                       {/* <GripVertical size={14} strokeWidth={2} /> */}
                       <MoveLessonButtons
                         courseId={courseId}
@@ -618,19 +618,19 @@ export function LessonManager({
                         isFirst={index === 0}
                         isLast={index === sorted.length - 1}
                       />
-                      <span className="w-5 text-center tabular-nums text-xs tabular-nums">
+                      <span className="w-5 text-center tabular-nums text-12 tabular-nums">
                         {index + 1}
                       </span>
                     </div>
-                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-ws-raised">
-                      <TypeIcon size={14} strokeWidth={2} className="text-ws-muted" />
+                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-surface-hover">
+                      <TypeIcon size={14} strokeWidth={2} className="text-fg-muted" />
                     </div>
                     <div className="min-w-0 flex-1 basis-40">
-                      <p className="truncate text-sm font-medium text-ws-primary">
+                      <p className="truncate text-14 font-medium text-fg">
                         {lesson.title}
                       </p>
-                      <div className="flex items-center gap-2 text-[11px] text-ws-muted">
-                        <span className="rounded-full bg-ws-chip px-1.5 py-px text-[9px] font-medium capitalize">
+                      <div className="flex items-center gap-2 text-[11px] text-fg-muted">
+                        <span className="rounded-full bg-surface-strong px-1.5 py-px text-[9px] font-medium capitalize">
                           {lesson.type}
                         </span>
                         {length ? (
@@ -639,7 +639,7 @@ export function LessonManager({
                           <span>Length not set</span>
                         ) : null}
                         {lesson.isFree && (
-                          <span className="rounded-full border border-ws-hairline px-1.5 py-px text-[9px] font-medium">
+                          <span className="rounded-full border border-line-subtle px-1.5 py-px text-[9px] font-medium">
                             Free Preview
                           </span>
                         )}
@@ -659,7 +659,7 @@ export function LessonManager({
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-7 px-2 text-xs"
+                          className="h-7 px-2 text-12"
                           render={
                             <Link href={`/instructor/courses/${courseId}/exam?lesson=${lesson.id}`} />
                           }

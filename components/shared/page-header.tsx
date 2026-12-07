@@ -25,10 +25,10 @@ export function PageHeader({
       )}
     >
       <div className="min-w-0">
-        <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em] text-ws-primary">
+        <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em] text-fg">
           {title}
         </h1>
-        {subline && <p className="mt-1 text-[15px] text-ws-muted">{subline}</p>}
+        {subline && <p className="mt-1 text-[15px] text-fg-muted">{subline}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>

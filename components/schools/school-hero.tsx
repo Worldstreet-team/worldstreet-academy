@@ -61,8 +61,8 @@ export function SchoolHero({
   const body = school.tagline ? (school.intro ?? school.blurb) : school.intro
 
   const crumb = cn(
-    "rounded-sm transition-colors duration-[var(--ws-motion-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40",
-    onArt ? "hover:text-ws-primary lg:hover:text-white" : "hover:text-ws-primary"
+    "rounded-sm transition-colors duration-[var(--ws-duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40",
+    onArt ? "hover:text-fg lg:hover:text-white" : "hover:text-fg"
   )
 
   return (
@@ -81,7 +81,7 @@ export function SchoolHero({
         <nav aria-label="Breadcrumb" className={cn("rise", onArt && "lg:pt-8")} style={rise(0)}>
           <ol
             className={cn(
-              "flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-ws-muted",
+              "flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-fg-muted",
               onArt && "lg:text-white/60"
             )}
           >
@@ -90,10 +90,10 @@ export function SchoolHero({
                 All schools
               </Link>
             </li>
-            <li aria-hidden className={cn("text-ws-subtle", onArt && "lg:text-white/35")}>
+            <li aria-hidden className={cn("text-fg-muted", onArt && "lg:text-white/35")}>
               <ChevronRightIcon size={14} />
             </li>
-            <li aria-current="page" className={cn("text-ws-primary", onArt && "lg:text-white/90")}>
+            <li aria-current="page" className={cn("text-fg", onArt && "lg:text-white/90")}>
               {school.short}
             </li>
           </ol>
@@ -109,13 +109,13 @@ export function SchoolHero({
             <p className="rise flex items-center gap-3" style={rise(1)}>
               <span
                 className={cn(
-                  "flex size-10 shrink-0 items-center justify-center rounded-full bg-ws-chip text-ws-primary ring-1 ring-ws-hairline",
+                  "flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-strong text-fg ring-1 ring-line-subtle",
                   onArt && "lg:bg-white/10 lg:text-white lg:ring-white/15"
                 )}
               >
                 <SchoolIcon name={school.icon} size={18} aria-hidden />
               </span>
-              <span className={cn("text-[13px] font-medium text-ws-muted", onArt && "lg:text-white/70")}>
+              <span className={cn("text-[13px] font-medium text-fg-muted", onArt && "lg:text-white/70")}>
                 School <span className="tabular-nums">{two(school.order)}</span> of{" "}
                 <span className="tabular-nums">{two(SCHOOLS.length)}</span>
               </span>
@@ -124,7 +124,7 @@ export function SchoolHero({
             <h1
               id="school-title"
               className={cn(
-                "rise mt-5 text-balance font-display font-semibold leading-[1.02] tracking-[-0.03em] text-ws-primary sm:mt-6",
+                "rise mt-5 text-balance font-display font-semibold leading-[1.02] tracking-[-0.03em] text-fg sm:mt-6",
                 onArt && "lg:text-white"
               )}
               style={{ ...rise(2), fontSize: "clamp(2.375rem, 4.2vw, 4rem)" }}
@@ -134,7 +134,7 @@ export function SchoolHero({
 
             <p
               className={cn(
-                "rise mt-4 max-w-[36rem] text-pretty font-display text-[19px] font-medium leading-snug tracking-[-0.01em] text-ws-primary/90 sm:mt-5 sm:text-[21px]",
+                "rise mt-4 max-w-[36rem] text-pretty font-display text-[19px] font-medium leading-[1.375] tracking-[-0.01em] text-fg/90 sm:mt-5 sm:text-[21px]",
                 onArt && "lg:text-white/90"
               )}
               style={rise(3)}
@@ -144,7 +144,7 @@ export function SchoolHero({
             {body && (
               <p
                 className={cn(
-                  "rise mt-4 max-w-[36rem] text-pretty text-[15px] leading-relaxed text-ws-muted sm:text-[16px]",
+                  "rise mt-4 max-w-[36rem] text-pretty text-[15px] leading-[1.625] text-fg-muted sm:text-[16px]",
                   onArt && "lg:text-white/65"
                 )}
                 style={rise(4)}
@@ -161,7 +161,7 @@ export function SchoolHero({
                 <CtaLink
                   cta={secondary}
                   className={cn(
-                    "inline-flex h-12 items-center justify-center rounded-full border border-ws-hairline px-6 text-[15px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 active:translate-y-px",
+                    "inline-flex h-12 items-center justify-center rounded-full border border-line-subtle px-6 text-[15px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 active:translate-y-px",
                     onArt && "lg:border-white/25 lg:text-white lg:hover:bg-white/10"
                   )}
                 >
@@ -209,9 +209,9 @@ function HeroFacts({
     ).values(),
   ]
 
-  const label = cn("text-[12.5px] font-medium text-ws-muted", onArt && "lg:text-white/55")
+  const label = cn("text-[12.5px] font-medium text-fg-muted", onArt && "lg:text-white/55")
   const value = cn(
-    "mt-1.5 flex min-w-0 items-center gap-2 font-display text-[19px] font-medium leading-tight tracking-[-0.01em] text-ws-primary",
+    "mt-1.5 flex min-w-0 items-center gap-2 font-display text-[19px] font-medium leading-[1.25] tracking-[-0.01em] text-fg",
     onArt && "lg:text-white"
   )
 
@@ -225,7 +225,7 @@ function HeroFacts({
           // One run of text, so a narrow cell wraps it instead of overflowing.
           <span className="min-w-0">
             {LEVEL_LABEL[levels[0]]}{" "}
-            <span aria-hidden className={cn("text-ws-subtle", onArt && "lg:text-white/40")}>
+            <span aria-hidden className={cn("text-fg-muted", onArt && "lg:text-white/40")}>
               →
             </span>
             <span className="sr-only">to</span> {LEVEL_LABEL[levels[levels.length - 1]]}
@@ -276,7 +276,7 @@ function HeroFacts({
               <>
                 <Avatar className="size-6 shrink-0">
                   {instructors[0].avatarUrl && <AvatarImage src={instructors[0].avatarUrl} alt="" />}
-                  <AvatarFallback className="bg-ws-raised text-[10px] font-semibold text-ws-primary">
+                  <AvatarFallback className="bg-surface-hover text-[10px] font-semibold text-fg">
                     {initialsOf(instructors[0].name)}
                   </AvatarFallback>
                 </Avatar>
@@ -296,7 +296,7 @@ function HeroFacts({
             value: (
               <>
                 <span className="tabular-nums">{rating.average.toFixed(1)}</span>
-                <StarIcon size={15} fill="currentColor" strokeWidth={0} className="text-ws-rating" aria-hidden />
+                <StarIcon size={15} fill="currentColor" strokeWidth={0} className="text-orange-500" aria-hidden />
                 <span className="sr-only">out of 5</span>
               </>
             ),
@@ -312,7 +312,7 @@ function HeroFacts({
   return (
     <div
       className={cn(
-        "rise mt-10 border-t border-ws-hairline pt-6",
+        "rise mt-10 border-t border-line-subtle pt-6",
         row && "lg:overflow-hidden",
         onArt && "lg:mt-0 lg:border-white/12 lg:pb-8 lg:pt-6"
       )}
@@ -327,7 +327,7 @@ function HeroFacts({
         {facts.map((fact) => (
           <div
             key={fact.key}
-            className={cn("min-w-0", fact.className, row && "lg:border-l lg:border-ws-hairline lg:px-7", onArt && "lg:border-white/12")}
+            className={cn("min-w-0", fact.className, row && "lg:border-l lg:border-line-subtle lg:px-7", onArt && "lg:border-white/12")}
           >
             <dt className={label}>{fact.label}</dt>
             <dd className={value}>{fact.value}</dd>

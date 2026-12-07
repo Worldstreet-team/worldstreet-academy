@@ -64,7 +64,7 @@ export function dropDateLabel(availableAt: string): string {
  * Fills its grid cell (`w-full`); the caller's grid owns the sizing. Hover is
  * chromatic (border → ws-brand/40) plus the one sanctioned zoom exception:
  * the thumbnail eases 1→1.03 inside its clipped frame over 600ms
- * `--ws-ease-rise` — the image moves, the card chrome stays static.
+ * `--ease-standard` — the image moves, the card chrome stays static.
  *
  * The art carries the school's label; on hover the first three outcomes
  * slide up over it (hidden when the program has none). The footer names the
@@ -91,32 +91,32 @@ export function MarketingCourseCard({
         // v2 card, and a full-height flex column so every card in a grid row
         // shares the row's height with its footer on the same baseline — a
         // three-line title no longer makes one card taller than its neighbours.
-        "group relative flex h-full w-full flex-col overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface transition-colors duration-[var(--ws-motion-base)] hover:bg-ws-raised dark:border-transparent",
+        "group relative flex h-full w-full flex-col overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated transition-colors duration-[var(--ws-duration-standard)] hover:bg-surface-hover dark:border-transparent",
         className
       )}
     >
       <Link
         href={`/programs/${course.slug}`}
-        className="flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ws-brand/40"
+        className="flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-solid/40"
         onClick={() => {
           if (signedIn) void autoBookmark(course.id)
         }}
         draggable={false}
       >
         {/* Clipped thumbnail frame */}
-        <div className="relative aspect-video w-full overflow-hidden bg-ws-sunken">
+        <div className="relative aspect-video w-full overflow-hidden bg-surface-default">
           {course.thumbnailUrl ? (
             <Image
               src={course.thumbnailUrl}
               alt=""
               fill
               draggable={false}
-              className="object-cover transition-transform duration-600 ease-[var(--ws-ease-rise)] group-hover:scale-[1.03]"
+              className="object-cover transition-transform duration-600 ease-[var(--ease-standard)] group-hover:scale-[1.03]"
               sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 416px"
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center bg-ws-raised">
-              <AcademyLogo size={32} className="text-ws-subtle" />
+            <div className="absolute inset-0 flex items-center justify-center bg-surface-hover">
+              <AcademyLogo size={32} className="text-fg-muted" />
             </div>
           )}
           {/* One line, always: truncated short of the wishlist button
@@ -125,7 +125,7 @@ export function MarketingCourseCard({
           {course.school && (
             <span
               title={SCHOOL_BY_SLUG[course.school].short}
-              className="absolute left-3 top-3 max-w-[calc(100%-4rem)] truncate rounded-full bg-ws-surface px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-ws-primary"
+              className="absolute left-3 top-3 max-w-[calc(100%-4rem)] truncate rounded-full bg-surface-elevated px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-fg"
             >
               {SCHOOL_BY_SLUG[course.school].short}
             </span>
@@ -133,7 +133,7 @@ export function MarketingCourseCard({
           {/* A program with its own start date (`availableAt`): when its
               cohort starts, as the school page's program cards show it. */}
           {drop && course.availableAt && (
-            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ws-surface px-2.5 py-1 text-[11px] font-semibold text-ws-primary">
+            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-surface-elevated px-2.5 py-1 text-[11px] font-semibold text-fg">
               <CalendarClockIcon size={12} aria-hidden />
               Starts {dropDateLabel(course.availableAt)}
             </span>
@@ -145,12 +145,12 @@ export function MarketingCourseCard({
           {course.outcomes.length > 0 && (
             <div
               aria-hidden
-              className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-ws-raised px-4 py-3 transition-transform duration-[320ms] ease-[var(--ws-ease-rise)] group-hover:translate-y-0 group-focus-within:translate-y-0 motion-reduce:transition-none md:block"
+              className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-surface-hover px-4 py-3 transition-transform duration-[320ms] ease-[var(--ease-standard)] group-hover:translate-y-0 group-focus-within:translate-y-0 motion-reduce:transition-none md:block"
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ws-subtle">You&apos;ll learn</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-fg-muted">You&apos;ll learn</p>
               <ul className="mt-1.5 space-y-1">
                 {course.outcomes.map((line, i) => (
-                  <li key={i} className="line-clamp-1 text-[12.5px] text-ws-primary">
+                  <li key={i} className="line-clamp-1 text-[12.5px] text-fg">
                     {line}
                   </li>
                 ))}
@@ -164,7 +164,7 @@ export function MarketingCourseCard({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               {course.kind === "marketplace" && (
-                <span className="rounded-full bg-ws-chip px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-ws-primary">
+                <span className="rounded-full bg-surface-strong px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-fg">
                   {FORMAT_LABEL[course.format ?? "course"]}
                 </span>
               )}
@@ -178,7 +178,7 @@ export function MarketingCourseCard({
             {/* The price, always — a program with its own start date too
                 (team, 2026-11-04: "the drop Nov should be the price just like
                 others"); its date sits on the art. */}
-            <span className="inline-flex items-baseline gap-1.5 text-[13px] font-semibold tabular-nums text-ws-primary">
+            <span className="inline-flex items-baseline gap-1.5 text-[13px] font-semibold tabular-nums text-fg">
               {programPriceLabel(course)}
               <PackageDiscount
                 pkg={{ price: course.price ?? 0, listPrice: course.listPrice }}
@@ -188,12 +188,12 @@ export function MarketingCourseCard({
             </span>
           </div>
 
-          <h3 className="mb-3 mt-2.5 line-clamp-2 min-h-[2.6em] font-display text-[16px] font-semibold leading-[1.3] text-ws-primary">
+          <h3 className="mb-3 mt-2.5 line-clamp-2 min-h-[2.6em] font-display text-[16px] font-semibold leading-[1.3] text-fg">
             {course.title}
           </h3>
 
           {/* min-h: a card with no rating yet must not be a line shorter than its neighbours. */}
-          <div className="mt-auto flex min-h-[calc(0.75rem+1.25rem)] items-center justify-between gap-2 border-t border-ws-hairline pt-3">
+          <div className="mt-auto flex min-h-[calc(0.75rem+1.25rem)] items-center justify-between gap-2 border-t border-line-subtle pt-3">
             {/* No lesson/duration counts: brand-new programs read "0 lessons"
                 and that is worse than saying nothing. */}
             {course.sellerName ? (
@@ -202,7 +202,7 @@ export function MarketingCourseCard({
                   {course.instructorAvatarUrl && <AvatarImage src={course.instructorAvatarUrl} alt="" />}
                   <AvatarFallback className="text-[9px]">{initials(course.sellerName)}</AvatarFallback>
                 </Avatar>
-                <span className="truncate text-[12px] text-ws-muted">by {course.sellerName}</span>
+                <span className="truncate text-[12px] text-fg-muted">by {course.sellerName}</span>
               </span>
             ) : FACULTY_PUBLIC ? (
               <span className="flex min-w-0 items-center gap-2">
@@ -210,26 +210,26 @@ export function MarketingCourseCard({
                   {course.instructorAvatarUrl && <AvatarImage src={course.instructorAvatarUrl} alt="" />}
                   <AvatarFallback className="text-[9px]">{initials(course.instructorName)}</AvatarFallback>
                 </Avatar>
-                <span className="truncate text-[12px] text-ws-muted">{course.instructorName}</span>
+                <span className="truncate text-[12px] text-fg-muted">{course.instructorName}</span>
               </span>
             ) : (
               <span className="flex min-w-0 items-center gap-2">
                 <AcademyMark size={20} />
-                <span className="truncate text-[12px] text-ws-muted">{ACADEMY_FACULTY_SHORT}</span>
+                <span className="truncate text-[12px] text-fg-muted">{ACADEMY_FACULTY_SHORT}</span>
               </span>
             )}
             <span className="flex items-center gap-2">
               {course.tierCount > 1 && (
-                <span className="text-[11px] tabular-nums text-ws-subtle">{course.tierCount} plans</span>
+                <span className="text-[11px] tabular-nums text-fg-muted">{course.tierCount} plans</span>
               )}
               {course.rating !== null && (
-                <span className="inline-flex items-center gap-1 text-[12px] tabular-nums text-ws-muted">
-                  <StarIcon size={11} fill="currentColor" className="text-ws-rating" />
+                <span className="inline-flex items-center gap-1 text-[12px] tabular-nums text-fg-muted">
+                  <StarIcon size={11} fill="currentColor" className="text-orange-500" />
                   {course.rating}
                 </span>
               )}
               {drop && course.preEnrollEnabled && (
-                <span className="text-[11px] font-medium text-ws-gold">Reserve a seat</span>
+                <span className="text-[11px] font-medium text-brand-text">Reserve a seat</span>
               )}
             </span>
           </div>

@@ -128,21 +128,21 @@ export default async function MarketplacePage({ searchParams }: Search) {
     <div className="mx-auto max-w-7xl px-6 pb-24 pt-10 md:pb-32 md:pt-16">
       <header className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div className="max-w-3xl">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-ws-muted">Academy Marketplace</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-fg-muted">Academy Marketplace</p>
           <h1
-            className="mt-3 font-display font-semibold leading-[1.05] tracking-[-0.02em] text-ws-primary"
+            className="mt-3 font-display font-semibold leading-[1.05] tracking-[-0.02em] text-fg"
             style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
           >
             Learn from practitioners — on your schedule
           </h1>
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ws-muted md:text-[17px]">
+          <p className="mt-4 max-w-2xl text-[15px] leading-[1.625] text-fg-muted md:text-[17px]">
             Pre-recorded courses from people who do the work, each one reviewed by our team before it goes live. Buy
             once, learn at your own pace.
           </p>
         </div>
         <Link
           href="/sell"
-          className="inline-flex h-11 items-center justify-center gap-2 self-start rounded-full border border-ws-hairline px-5 text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-surface lg:self-end"
+          className="inline-flex h-11 items-center justify-center gap-2 self-start rounded-full border border-line-subtle px-5 text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-elevated lg:self-end"
         >
           <StoreIcon size={16} aria-hidden />
           Sell your course
@@ -155,7 +155,7 @@ export default async function MarketplacePage({ searchParams }: Search) {
 
       {catalogue.length > 0 && (
         <p className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[13px]">
-          <span className="tabular-nums text-ws-muted">
+          <span className="tabular-nums text-fg-muted">
             {filters.format
               ? formatCount(courses.length, filters.format)
               : courses.length === 1
@@ -164,12 +164,12 @@ export default async function MarketplacePage({ searchParams }: Search) {
             {filters.q && (
               <>
                 {" "}
-                for <span className="font-medium text-ws-primary">“{filters.q}”</span>
+                for <span className="font-medium text-fg">“{filters.q}”</span>
               </>
             )}
           </span>
           {filtering && (
-            <Link href={marketplaceHref({ sort: filters.sort })} className="font-semibold text-ws-primary underline-offset-4 hover:underline">
+            <Link href={marketplaceHref({ sort: filters.sort })} className="font-semibold text-fg underline-offset-4 hover:underline">
               Clear filters
             </Link>
           )}
@@ -187,17 +187,17 @@ export default async function MarketplacePage({ searchParams }: Search) {
       )}
 
       {catalogue.length > 0 && courses.length === 0 && (
-        <div className="mt-10 rounded-[20px] border border-dashed border-ws-hairline p-10 text-center">
-          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-ws-surface text-ws-muted">
+        <div className="mt-10 rounded-[20px] border border-dashed border-line-subtle p-10 text-center">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-surface-elevated text-fg-muted">
             <SearchIcon size={20} aria-hidden />
           </span>
-          <p className="mt-4 font-display text-lg font-semibold text-ws-primary">No courses match these filters</p>
-          <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ws-muted">
+          <p className="mt-4 font-display text-16 font-semibold text-fg">No courses match these filters</p>
+          <p className="mx-auto mt-2 max-w-md text-[14px] leading-[1.625] text-fg-muted">
             Try another topic or level, or search for a Marketplace Creator&rsquo;s name.
           </p>
           <Link
             href={marketplaceHref({})}
-            className="mt-6 inline-flex h-11 items-center justify-center rounded-full border border-ws-hairline px-6 text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-surface"
+            className="mt-6 inline-flex h-11 items-center justify-center rounded-full border border-line-subtle px-6 text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-elevated"
           >
             Clear filters
           </Link>
@@ -205,25 +205,25 @@ export default async function MarketplacePage({ searchParams }: Search) {
       )}
 
       {catalogue.length === 0 && (
-        <div className="mt-12 rounded-[20px] border border-dashed border-ws-hairline p-10 text-center md:p-14">
-          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-ws-surface text-ws-muted">
+        <div className="mt-12 rounded-[20px] border border-dashed border-line-subtle p-10 text-center md:p-14">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-surface-elevated text-fg-muted">
             <StoreIcon size={20} aria-hidden />
           </span>
-          <p className="mt-4 font-display text-xl font-semibold text-ws-primary">The first courses are in review</p>
-          <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ws-muted">
+          <p className="mt-4 font-display text-20 font-semibold text-fg">The first courses are in review</p>
+          <p className="mx-auto mt-2 max-w-md text-[14px] leading-[1.625] text-fg-muted">
             Every marketplace course is checked by our team before it goes live. While the shelf fills up, explore
             the schools — or be one of the first Marketplace Creators.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/schools"
-              className="inline-flex h-11 items-center justify-center rounded-full border border-ws-hairline px-6 text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-surface"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-line-subtle px-6 text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-elevated"
             >
               Explore the schools
             </Link>
             <Link
               href="/sell"
-              className="inline-flex h-11 items-center justify-center rounded-full border border-ws-hairline px-6 text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-surface"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-line-subtle px-6 text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-elevated"
             >
               Sell your course
             </Link>
@@ -234,20 +234,20 @@ export default async function MarketplacePage({ searchParams }: Search) {
       {/* The way in for sellers — the page's one gold action. */}
       <section
         aria-labelledby="sell-heading"
-        className="mt-20 grid gap-6 rounded-[20px] border border-ws-hairline bg-ws-surface p-7 md:mt-28 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-10 dark:border-transparent"
+        className="mt-20 grid gap-6 rounded-[20px] border border-line-subtle bg-surface-elevated p-7 md:mt-28 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-10 dark:border-transparent"
       >
         <div>
-          <h2 id="sell-heading" className="font-display text-[clamp(1.5rem,2.6vw,2rem)] font-semibold tracking-[-0.015em] text-ws-primary">
+          <h2 id="sell-heading" className="font-display text-[clamp(1.5rem,2.6vw,2rem)] font-semibold tracking-[-0.015em] text-fg">
             Teach what you know
           </h2>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ws-muted">
+          <p className="mt-2 max-w-2xl text-[15px] leading-[1.625] text-fg-muted">
             Approved Marketplace Creators keep {sharePercent(MARKETPLACE_SHARE_OWN_LINK)} of every sale through their own link
             and {sharePercent(MARKETPLACE_SHARE_ACADEMY)} of the sales we make for them.
           </p>
         </div>
         <Link
           href="/sell"
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ws-brand px-7 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-solid px-7 text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90"
         >
           Sell your course
           <ArrowRightIcon size={16} aria-hidden />

@@ -114,7 +114,7 @@ export function CourseCard({
       href={href}
       className="group block h-full rounded-[20px] outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <article className="flex h-full flex-col overflow-hidden rounded-[20px] border border-border bg-card transition-colors duration-[var(--ws-motion-fast)] group-hover:bg-accent dark:border-transparent">
+      <article className="flex h-full flex-col overflow-hidden rounded-[20px] border border-border bg-card transition-colors duration-[var(--ws-duration-fast)] group-hover:bg-accent dark:border-transparent">
         {/* Cover */}
         <div className="relative aspect-[2/1] w-full overflow-hidden">
           <ProgramCover
@@ -132,7 +132,7 @@ export function CourseCard({
             <span className={cn(COVER_CHIP, "text-white")}>{statusLabel}</span>
           ) : comingSoonAt ? (
             // Light green: in light mode text-primary is green-600, too dark on the black chip.
-            <span className={cn(COVER_CHIP, "text-[var(--ac-green-300)]")}>Not live yet</span>
+            <span className={cn(COVER_CHIP, "text-[var(--color-green-300)]")}>Not live yet</span>
           ) : null}
 
           {/* Lessons · duration */}
@@ -160,7 +160,7 @@ export function CourseCard({
                 e.stopPropagation()
                 onToggleBookmark()
               }}
-              className="ws-touch-target ws-icon-mono absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white transition-colors duration-[var(--ws-motion-fast)] hover:bg-black/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70"
+              className="ws-touch-target ws-icon-mono absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white transition-colors duration-[var(--ws-duration-fast)] hover:bg-black/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70"
             >
               <Glyph
                 icon={Bookmark01Icon}
@@ -229,12 +229,12 @@ export function CourseCard({
                   </span>
                   {rating ? (
                     <span className="inline-flex items-center gap-1">
-                      <Glyph icon={StarIcon} fill="currentColor" className="h-3 w-3 text-ws-rating" aria-hidden />
+                      <Glyph icon={StarIcon} fill="currentColor" className="h-3 w-3 text-orange-500" aria-hidden />
                       <span className="text-[13px] tabular-nums text-muted-foreground">{rating}</span>
                     </span>
                   ) : null}
                   {enrolledCount ? (
-                    <span className="hidden text-[11px] tabular-nums text-subtle sm:inline">
+                    <span className="hidden text-[11px] tabular-nums text-fg-muted sm:inline">
                       {abbreviateCount(enrolledCount)} enrolled
                     </span>
                   ) : null}
@@ -268,7 +268,7 @@ function FooterAction({ label, muted = false }: { label: string; muted?: boolean
       {label}
       <Glyph
         icon={ArrowRight01Icon}
-        className="h-3.5 w-3.5 transition-transform duration-[var(--ws-motion-fast)] group-hover:translate-x-0.5"
+        className="h-3.5 w-3.5 transition-transform duration-[var(--ws-duration-fast)] group-hover:translate-x-0.5"
         aria-hidden
       />
     </span>

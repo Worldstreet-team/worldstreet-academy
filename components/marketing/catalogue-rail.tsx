@@ -112,7 +112,7 @@ function CataloguePanel({ courses, signedIn }: { courses: BrowseCourse[]; signed
     <section className="relative isolate pb-16 pt-10 md:pb-24 md:pt-14">
       <motion.div
         ref={panelRef}
-        className={`relative overflow-hidden bg-ws-glow lg:grid lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] lg:items-center ${GROW_VARS} ${ok ? "[--pad-x:var(--grow-x)]" : "[--pad-x:0px]"}`}
+        className={`relative overflow-hidden bg-brand-bg-subtle lg:grid lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] lg:items-center ${GROW_VARS} ${ok ? "[--pad-x:var(--grow-x)]" : "[--pad-x:0px]"}`}
         style={ok ? { clipPath } : STILL_CARD}
       >
         {/* Dot mesh — left half, 70%, dissolving toward the rows. */}
@@ -121,7 +121,7 @@ function CataloguePanel({ courses, signedIn }: { courses: BrowseCourse[]; signed
           className="pointer-events-none absolute inset-y-0 left-0 w-full opacity-70 lg:w-1/2"
           style={{
             backgroundImage:
-              "radial-gradient(circle, color-mix(in oklab, var(--ac-green-600) 28%, transparent) 1.5px, transparent 1.5px)",
+              "radial-gradient(circle, color-mix(in oklab, var(--color-green-600) 28%, transparent) 1.5px, transparent 1.5px)",
             backgroundSize: "20px 20px",
             maskImage: "linear-gradient(to right, black, transparent 85%)",
             WebkitMaskImage: "linear-gradient(to right, black, transparent 85%)",
@@ -134,12 +134,12 @@ function CataloguePanel({ courses, signedIn }: { courses: BrowseCourse[]; signed
             {/* The landing's one heading pattern (Owen, 2026-12-01): label → section title → lead. */}
             <SectionLabel>Featured programs</SectionLabel>
             <SectionTitle className="mt-4 max-w-lg">Browse it all before you sign up.</SectionTitle>
-            <p className="mt-4 max-w-md text-[16px] leading-relaxed text-ws-muted md:text-[17px]">
+            <p className="mt-4 max-w-md text-[16px] leading-[1.625] text-fg-muted md:text-[17px]">
               Straight from the live catalogue — levels and prices as they are.
             </p>
             <Link
               href="/programs"
-              className="mt-7 inline-flex h-12 items-center justify-center rounded-full bg-ws-brand px-8 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-2 sm:mt-8"
+              className="mt-7 inline-flex h-12 items-center justify-center rounded-full bg-brand-solid px-8 text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 focus-visible:ring-offset-2 sm:mt-8"
             >
               Browse all programs
             </Link>
@@ -249,7 +249,7 @@ function ScrollRail({ courses, signedIn }: { courses: BrowseCourse[]; signedIn: 
         {/* End-cap: the rail resolves into the full catalogue. */}
         <Link
           href="/programs"
-          className="row-span-2 flex w-[10rem] snap-start items-center justify-center rounded-[20px] border border-ws-hairline bg-ws-surface text-[15px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 sm:w-[12rem]"
+          className="row-span-2 flex w-[10rem] snap-start items-center justify-center rounded-[20px] border border-line-subtle bg-surface-elevated text-[15px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:border-brand-solid/40 sm:w-[12rem]"
         >
           View all →
         </Link>
@@ -262,7 +262,7 @@ function ScrollRail({ courses, signedIn }: { courses: BrowseCourse[]; signedIn: 
           aria-label="Previous programs"
           onClick={() => page(-1)}
           disabled={atStart}
-          className="flex size-11 items-center justify-center rounded-full border border-ws-hairline bg-ws-surface text-ws-primary transition-[border-color,opacity] duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 disabled:pointer-events-none disabled:opacity-35"
+          className="flex size-11 items-center justify-center rounded-full border border-line-subtle bg-surface-elevated text-fg transition-[border-color,opacity] duration-[var(--ws-duration-fast)] hover:border-brand-solid/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 disabled:pointer-events-none disabled:opacity-35"
         >
           <ChevronLeftIcon size={18} aria-hidden />
         </button>
@@ -271,7 +271,7 @@ function ScrollRail({ courses, signedIn }: { courses: BrowseCourse[]; signedIn: 
           aria-label="More programs"
           onClick={() => page(1)}
           disabled={atEnd}
-          className="flex size-11 items-center justify-center rounded-full border border-ws-hairline bg-ws-surface text-ws-primary transition-[border-color,opacity] duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 disabled:pointer-events-none disabled:opacity-35"
+          className="flex size-11 items-center justify-center rounded-full border border-line-subtle bg-surface-elevated text-fg transition-[border-color,opacity] duration-[var(--ws-duration-fast)] hover:border-brand-solid/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 disabled:pointer-events-none disabled:opacity-35"
         >
           <ChevronRightIcon size={18} aria-hidden />
         </button>

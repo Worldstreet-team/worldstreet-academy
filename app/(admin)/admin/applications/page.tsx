@@ -98,10 +98,10 @@ export default function AdminApplicationsPage() {
                 setPage(1)
               }}
               // 2026-11-12: whitespace-nowrap — on a phone the label broke over two lines.
-              className={`whitespace-nowrap text-xs px-2.5 py-1 rounded-full border transition-colors ${
+              className={`whitespace-nowrap text-12 px-2.5 py-1 rounded-full border transition-colors ${
                 mine
-                  ? "bg-ws-brand text-ws-brand-on border-transparent font-medium"
-                  : "border-ws-hairline text-ws-muted hover:bg-ws-raised hover:text-ws-primary"
+                  ? "bg-brand-solid text-brand-on-solid border-transparent font-medium"
+                  : "border-line-subtle text-fg-muted hover:bg-surface-hover hover:text-fg"
               }`}
             >
               Assigned to me
@@ -113,7 +113,7 @@ export default function AdminApplicationsPage() {
                 setPage(1)
               }}
               placeholder="Filter by expertise…"
-              className="h-10 w-44 text-sm"
+              className="h-10 w-44 text-14"
             />
             <Button
               size="xs"
@@ -149,22 +149,22 @@ export default function AdminApplicationsPage() {
                 <Link
                   key={a.id}
                   href={`/admin/applications/${a.id}`}
-                  className="flex items-center gap-3 rounded-lg border border-ws-hairline bg-ws-surface px-3 py-3 transition-colors hover:bg-ws-raised"
+                  className="flex items-center gap-3 rounded-lg border border-line-subtle bg-surface-elevated px-3 py-3 transition-colors hover:bg-surface-hover"
                 >
                   <Avatar className="h-9 w-9 shrink-0">
                     {a.applicantAvatar && <AvatarImage src={a.applicantAvatar} />}
-                    <AvatarFallback className="text-xs bg-ws-chip text-ws-primary">
+                    <AvatarFallback className="text-12 bg-surface-strong text-fg">
                       {a.applicantName[0]?.toUpperCase() ?? "?"}
                     </AvatarFallback>
                   </Avatar>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-medium truncate">{a.applicantName}</p>
+                      <p className="text-14 font-medium truncate">{a.applicantName}</p>
                       <span className="text-[11px] text-muted-foreground truncate hidden sm:inline">
                         {a.applicantEmail}
                       </span>
                     </div>
-                    <p className="text-xs text-muted-foreground truncate">{a.headline}</p>
+                    <p className="text-12 text-muted-foreground truncate">{a.headline}</p>
                     <div className="flex items-center gap-1 mt-1 flex-wrap">
                       {a.expertise.slice(0, 3).map((tag) => (
                         <Badge key={tag} variant="outline" className="text-[9px] px-1.5">

@@ -112,7 +112,7 @@ function buildCrumbs(pathname: string, overrides?: Record<string, string>) {
 
 /** One 40px round target for every icon control in the bar (44px hit area on touch). */
 const ICON_TARGET =
-  "ws-touch-target inline-flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 disabled:pointer-events-none disabled:opacity-50"
+  "ws-touch-target inline-flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors duration-[var(--ws-duration-fast)] hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 disabled:pointer-events-none disabled:opacity-50"
 
 const subscribeNever = () => () => {}
 
@@ -216,7 +216,7 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
                         {!isLast ? (
                           <BreadcrumbLink
                             render={<Link href={crumb.href} />}
-                            className="text-[13px] text-muted-foreground transition-colors duration-[var(--ws-motion-fast)] hover:text-foreground"
+                            className="text-[13px] text-muted-foreground transition-colors duration-[var(--ws-duration-fast)] hover:text-foreground"
                           >
                             {crumb.label}
                           </BreadcrumbLink>
@@ -241,7 +241,7 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
           )}
 
           {/* Mobile: page title only */}
-          <span className="truncate text-sm font-semibold text-foreground md:hidden">
+          <span className="truncate text-14 font-semibold text-foreground md:hidden">
             {title ?? crumbs[crumbs.length - 1]?.label ?? "Dashboard"}
           </span>
         </div>
@@ -252,10 +252,10 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
           <button
             type="button"
             onClick={triggerSearch}
-            className="group flex h-10 w-full max-w-md items-center gap-2.5 rounded-full bg-surface-sunken pl-4 pr-2 text-left outline-none ring-1 ring-border/70 transition-colors duration-[var(--ws-motion-fast)] hover:bg-accent focus-visible:ring-2 focus-visible:ring-primary/40"
+            className="group flex h-10 w-full max-w-md items-center gap-2.5 rounded-full bg-surface-default pl-4 pr-2 text-left outline-none ring-1 ring-border/70 transition-colors duration-[var(--ws-duration-fast)] hover:bg-accent focus-visible:ring-2 focus-visible:ring-primary/40"
           >
             <Glyph icon={Search01Icon} className="size-4 shrink-0 text-muted-foreground" />
-            <span className="flex-1 truncate text-[13px] text-muted-foreground transition-colors duration-[var(--ws-motion-fast)] group-hover:text-foreground">
+            <span className="flex-1 truncate text-[13px] text-muted-foreground transition-colors duration-[var(--ws-duration-fast)] group-hover:text-foreground">
               {variant === "admin" ? "Search…" : "Search programs, instructors…"}
             </span>
             <kbd className="pointer-events-none hidden shrink-0 items-center rounded-md bg-background px-1.5 py-0.5 font-sans text-[10px] font-semibold text-muted-foreground ring-1 ring-border lg:inline-flex">
@@ -321,7 +321,7 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
             <DropdownMenuTrigger
               ref={accountRef}
               aria-label="Account menu"
-              className="ws-touch-target flex size-10 shrink-0 items-center justify-center rounded-full outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-accent focus-visible:ring-2 focus-visible:ring-primary/40"
+              className="ws-touch-target flex size-10 shrink-0 items-center justify-center rounded-full outline-none transition-colors duration-[var(--ws-duration-fast)] hover:bg-accent focus-visible:ring-2 focus-visible:ring-primary/40"
             >
               <Avatar className="size-8 ring-1 ring-border">
                 {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt={user.firstName} />}
@@ -333,8 +333,8 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
             <DropdownMenuContent side="bottom" align="end" sideOffset={8} className="w-56">
               <DropdownMenuLabel>
                 <div className="flex flex-col space-y-1">
-                  <p className="text-sm font-medium text-foreground">{user.firstName} {user.lastName}</p>
-                  <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+                  <p className="text-14 font-medium text-foreground">{user.firstName} {user.lastName}</p>
+                  <p className="truncate text-12 text-muted-foreground">{user.email}</p>
                 </div>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />

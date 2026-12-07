@@ -117,7 +117,7 @@ export function AdminBottomNav() {
   const moreActive = shownMore.some((item) => item.match?.(pathname) ?? pathname === item.href)
 
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-50 border-t border-ws-hairline bg-ws-surface md:hidden safe-area-bottom">
+    <nav className="fixed bottom-0 inset-x-0 z-50 border-t border-line-subtle bg-surface-elevated md:hidden safe-area-bottom">
       <div className="flex items-end justify-around px-2 pt-1 pb-2">
         {navItems.map((item) => {
           const active = item.match?.(pathname) ?? pathname === item.href
@@ -129,8 +129,8 @@ export function AdminBottomNav() {
               className={cn(
                 "flex min-h-11 flex-col items-center justify-center gap-0.5 py-1.5 px-3 text-[10px] transition-colors",
                 active
-                  ? "text-ws-gold font-medium"
-                  : "text-ws-muted hover:text-ws-primary"
+                  ? "text-brand-text font-medium"
+                  : "text-fg-muted hover:text-fg"
               )}
             >
               <Icon size={20} strokeWidth={2} />
@@ -147,8 +147,8 @@ export function AdminBottomNav() {
                 className={cn(
                   "flex min-h-11 flex-col items-center justify-center gap-0.5 py-1.5 px-3 text-[10px] transition-colors",
                   moreActive
-                    ? "text-ws-gold font-medium"
-                    : "text-ws-muted hover:text-ws-primary"
+                    ? "text-brand-text font-medium"
+                    : "text-fg-muted hover:text-fg"
                 )}
               />
             }
@@ -165,7 +165,7 @@ export function AdminBottomNav() {
                   <Icon
                     size={16}
                     strokeWidth={2}
-                    className={active ? "text-ws-gold" : "text-ws-muted"}
+                    className={active ? "text-brand-text" : "text-fg-muted"}
                   />
                   {item.title}
                 </DropdownMenuItem>

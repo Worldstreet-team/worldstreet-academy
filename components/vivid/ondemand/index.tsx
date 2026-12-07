@@ -27,7 +27,7 @@ export function OnDemandUIPanel({ ui }: { ui: OnDemandUI }) {
   return (
     <div className="p-6 space-y-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-foreground tracking-tight">{ui.title}</h3>
+        <h3 className="text-16 font-semibold text-foreground tracking-tight">{ui.title}</h3>
         <motion.button
           whileTap={{ scale: 0.98 }}
           onClick={() => vivid.dismissUI()}
@@ -37,7 +37,7 @@ export function OnDemandUIPanel({ ui }: { ui: OnDemandUI }) {
         </motion.button>
       </div>
       {ui.description && (
-        <p className="text-sm text-muted-foreground leading-relaxed">{ui.description}</p>
+        <p className="text-14 text-muted-foreground leading-[1.625]">{ui.description}</p>
       )}
 
       <AnimatePresence mode="wait">
@@ -77,6 +77,6 @@ function OnDemandUIContent({ ui }: { ui: OnDemandUI }) {
     case "friend-search":
       return <FriendSearchUI />
     default:
-      return <p className="text-sm text-muted-foreground">Unknown UI type.</p>
+      return <p className="text-14 text-muted-foreground">Unknown UI type.</p>
   }
 }

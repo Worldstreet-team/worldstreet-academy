@@ -44,11 +44,11 @@ export function CourseTeaser({
             <SectionTitle id={`${id}-heading`} className="mt-4 max-w-2xl">
               {title}
             </SectionTitle>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ws-muted md:text-[16px]">{body}</p>
+            <p className="mt-4 max-w-xl text-[15px] leading-[1.625] text-fg-muted md:text-[16px]">{body}</p>
           </RevealGroup>
           <Link
             href={href}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-[14px] font-semibold text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-[14px] font-semibold text-fg underline decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
           >
             {linkLabel}
             <ArrowRightIcon size={15} aria-hidden />

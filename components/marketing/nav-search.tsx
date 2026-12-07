@@ -43,7 +43,7 @@ function SearchField({ className, inputClassName, onSubmit, query }: NavSearchPr
       <SearchIcon
         aria-hidden
         size={16}
-        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ws-subtle"
+        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-muted"
       />
       <input
         // Remount on a new query so the field follows back/forward and
@@ -59,7 +59,7 @@ function SearchField({ className, inputClassName, onSubmit, query }: NavSearchPr
         className={cn(
           // Light: a sunken well with a hairline. Dark: fill, not border — one
           // step above the page, a step more on hover.
-          "h-10 w-full rounded-full bg-ws-sunken pl-10 pr-4 text-sm text-ws-primary outline-none ring-1 ring-inset ring-ws-hairline transition-[background-color,box-shadow] duration-[var(--ws-motion-fast)] placeholder:text-ws-subtle hover:bg-ws-surface focus-visible:bg-ws-surface focus-visible:ring-2 focus-visible:ring-ws-primary/25 dark:bg-ws-surface dark:ring-transparent dark:hover:bg-ws-raised dark:focus-visible:bg-ws-surface dark:focus-visible:ring-ws-primary/25 [&::-webkit-search-cancel-button]:appearance-none",
+          "h-10 w-full rounded-full bg-surface-default pl-10 pr-4 text-14 text-fg outline-none ring-1 ring-inset ring-line-subtle transition-[background-color,box-shadow] duration-[var(--ws-duration-fast)] placeholder:text-fg-muted hover:bg-surface-elevated focus-visible:bg-surface-elevated focus-visible:ring-2 focus-visible:ring-fg/25 dark:bg-surface-elevated dark:ring-transparent dark:hover:bg-surface-hover dark:focus-visible:bg-surface-elevated dark:focus-visible:ring-fg/25 [&::-webkit-search-cancel-button]:appearance-none",
           inputClassName
         )}
       />

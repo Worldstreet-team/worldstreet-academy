@@ -16,12 +16,12 @@ export const metadata: Metadata = {
 }
 
 const GOLD_CTA =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ws-brand px-7 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90"
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-solid px-7 text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90"
 
 const OUTLINE_CTA =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-ws-hairline px-7 text-[15px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line-subtle px-7 text-[15px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover"
 
-const CARD = "rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:border-transparent"
+const CARD = "rounded-[20px] border border-line-subtle bg-surface-elevated p-6 dark:border-transparent"
 
 /** What a staff tutor does for the Academy's official students. */
 const ROLE = [
@@ -71,16 +71,16 @@ const HIRING_STEPS = [
 export default function CareersPage() {
   return (
     <div className="pb-24 md:pb-32">
-      <section className="border-b border-ws-hairline bg-ws-glow/50 dark:border-transparent">
+      <section className="border-b border-line-subtle bg-brand-bg-subtle/50 dark:border-transparent">
         <div className="mx-auto max-w-7xl px-6 py-14 md:py-24">
           <SectionLabel>Careers</SectionLabel>
           <h1
-            className="mt-4 max-w-[22ch] font-display font-semibold leading-[1.04] tracking-[-0.025em] text-ws-primary"
+            className="mt-4 max-w-[22ch] font-display font-semibold leading-[1.04] tracking-[-0.025em] text-fg"
             style={{ fontSize: "clamp(2.25rem, 5vw, 4rem)" }}
           >
             Work with {BRAND.wordmark}.
           </h1>
-          <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-ws-muted md:text-[18px]">
+          <p className="mt-5 max-w-2xl text-[16px] leading-[1.625] text-fg-muted md:text-[18px]">
             We hire a small teaching staff for the Academy&rsquo;s official students. When we need someone, the
             vacancy is posted here.
           </p>
@@ -99,7 +99,7 @@ export default function CareersPage() {
               <SectionTitle id="vacancy-heading" className="mt-3">
                 Become an Instructor
               </SectionTitle>
-              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ws-muted md:text-[16px]">
+              <p className="mt-4 max-w-xl text-[15px] leading-[1.625] text-fg-muted md:text-[16px]">
                 Qualified people can apply to teach the Academy&rsquo;s students. A few positions, office-based or
                 remote. This is a job: we take on only a handful of tutors, and every shortlisted applicant is
                 interviewed before we decide. Pay and working terms are discussed at interview.
@@ -113,10 +113,10 @@ export default function CareersPage() {
             </div>
             <div className="grid gap-4">
               <div className={CARD}>
-                <p className="text-[15px] font-semibold text-ws-primary">The role</p>
+                <p className="text-[15px] font-semibold text-fg">The role</p>
                 <ul className="mt-3 space-y-2.5">
                   {ROLE.map((line) => (
-                    <li key={line} className="flex gap-3 text-[14px] leading-relaxed text-ws-muted">
+                    <li key={line} className="flex gap-3 text-[14px] leading-[1.625] text-fg-muted">
                       <CheckIcon size={16} aria-hidden className="mt-0.5 shrink-0" />
                       {line}
                     </li>
@@ -124,10 +124,10 @@ export default function CareersPage() {
                 </ul>
               </div>
               <div className={CARD}>
-                <p className="text-[15px] font-semibold text-ws-primary">Who we&rsquo;re looking for</p>
+                <p className="text-[15px] font-semibold text-fg">Who we&rsquo;re looking for</p>
                 <ul className="mt-3 space-y-2.5">
                   {LOOKING_FOR.map((line) => (
-                    <li key={line} className="flex gap-3 text-[14px] leading-relaxed text-ws-muted">
+                    <li key={line} className="flex gap-3 text-[14px] leading-[1.625] text-fg-muted">
                       <CheckIcon size={16} aria-hidden className="mt-0.5 shrink-0" />
                       {line}
                     </li>
@@ -146,7 +146,7 @@ export default function CareersPage() {
             <SectionTitle id="vacancy-heading" className="mt-3">
               No openings right now.
             </SectionTitle>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ws-muted md:text-[16px]">
+            <p className="mt-4 max-w-xl text-[15px] leading-[1.625] text-fg-muted md:text-[16px]">
               Our teaching staff is full for now. We hire only a few tutors at a time, and the next vacancy will be
               posted on this page.
             </p>
@@ -160,7 +160,7 @@ export default function CareersPage() {
               <SectionTitle id="hiring-heading" className="mt-3">
                 From application to your first class.
               </SectionTitle>
-              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ws-muted md:text-[16px]">
+              <p className="mt-4 max-w-xl text-[15px] leading-[1.625] text-fg-muted md:text-[16px]">
                 You can follow your application at every step from your dashboard. Every application goes through
                 internal review, selection and approval, including an interview, before anyone is appointed as an
                 Academy instructor.
@@ -168,13 +168,13 @@ export default function CareersPage() {
             </div>
             <ol className="space-y-3">
               {HIRING_STEPS.map((step, i) => (
-                <li key={step.title} className="flex gap-4 rounded-[20px] border border-ws-hairline bg-ws-surface p-5 dark:border-transparent">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ws-chip text-[13px] font-semibold tabular-nums text-ws-primary">
+                <li key={step.title} className="flex gap-4 rounded-[20px] border border-line-subtle bg-surface-elevated p-5 dark:border-transparent">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-strong text-[13px] font-semibold tabular-nums text-fg">
                     {i + 1}
                   </span>
                   <div>
-                    <p className="text-[15px] font-semibold text-ws-primary">{step.title}</p>
-                    <p className="mt-1 text-[14px] leading-relaxed text-ws-muted">{step.body}</p>
+                    <p className="text-[15px] font-semibold text-fg">{step.title}</p>
+                    <p className="mt-1 text-[14px] leading-[1.625] text-fg-muted">{step.body}</p>
                   </div>
                 </li>
               ))}
@@ -185,13 +185,13 @@ export default function CareersPage() {
         {/* The other door: selling your own course is not a job here. */}
         <section
           aria-labelledby="sell-heading"
-          className="grid gap-6 rounded-[20px] border border-ws-hairline bg-ws-surface p-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-10 dark:border-transparent"
+          className="grid gap-6 rounded-[20px] border border-line-subtle bg-surface-elevated p-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-10 dark:border-transparent"
         >
           <div>
-            <h2 id="sell-heading" className="font-display text-[clamp(1.5rem,2.6vw,2rem)] font-semibold tracking-[-0.015em] text-ws-primary">
+            <h2 id="sell-heading" className="font-display text-[clamp(1.5rem,2.6vw,2rem)] font-semibold tracking-[-0.015em] text-fg">
               Want to sell your own course instead?
             </h2>
-            <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ws-muted">
+            <p className="mt-2 max-w-2xl text-[15px] leading-[1.625] text-fg-muted">
               That&rsquo;s the marketplace, a separate online sign-up. Creators publish and sell their own courses
               and are approved on the details they send. It isn&rsquo;t a job with the Academy and doesn&rsquo;t
               make you one of our tutors.

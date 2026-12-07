@@ -20,21 +20,21 @@ export function FaqList({ faqs }: { faqs: readonly Faq[] }) {
       {faqs.map((faq) => (
         <Collapsible key={faq.question}>
           <dt>
-            <CollapsibleTrigger className="group flex min-h-14 w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-[14px] font-medium transition-colors duration-[var(--ws-motion-fast)] hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40">
+            <CollapsibleTrigger className="group flex min-h-14 w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-[14px] font-medium transition-colors duration-[var(--ws-duration-fast)] hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40">
               <span className="min-w-0">{faq.question}</span>
               <Glyph
                 icon={ArrowDown01Icon}
                 aria-hidden
-                className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-[var(--ws-motion-base)] ease-[var(--ws-ease)] group-data-[panel-open]:rotate-180 motion-reduce:transition-none"
+                className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-[var(--ws-duration-standard)] ease-[var(--ease-standard)] group-data-[panel-open]:rotate-180 motion-reduce:transition-none"
               />
             </CollapsibleTrigger>
           </dt>
           <CollapsibleContent
             hiddenUntilFound
             render={<dd />}
-            className="transition-opacity duration-[var(--ws-motion-base)] ease-[var(--ws-ease)] data-[starting-style]:opacity-0 motion-reduce:transition-none"
+            className="transition-opacity duration-[var(--ws-duration-standard)] ease-[var(--ease-standard)] data-[starting-style]:opacity-0 motion-reduce:transition-none"
           >
-            <p className="px-4 pb-4 text-[13px] leading-relaxed text-muted-foreground">{faq.answer}</p>
+            <p className="px-4 pb-4 text-[13px] leading-[1.625] text-muted-foreground">{faq.answer}</p>
           </CollapsibleContent>
         </Collapsible>
       ))}

@@ -75,11 +75,11 @@ export function CourseSchedulingCta({
       <div className="flex w-full flex-col gap-2">
         <Link
           href={`/dashboard/checkout?courseId=${courseId}`}
-          className="flex h-11 flex-1 items-center justify-center rounded-full bg-ws-brand px-5 text-sm font-semibold text-ws-brand-on transition-opacity hover:opacity-90"
+          className="flex h-11 flex-1 items-center justify-center rounded-full bg-brand-solid px-5 text-14 font-semibold text-brand-on-solid transition-opacity hover:opacity-90"
         >
           Start Course{isPaid && price ? ` — Pay $${price}` : ""}
         </Link>
-        <p className="text-center text-[11px] text-ws-muted">
+        <p className="text-center text-[11px] text-fg-muted">
           Your seat is reserved{isPaid ? " — payment completes your access." : "."}
         </p>
       </div>
@@ -88,15 +88,15 @@ export function CourseSchedulingCta({
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <div className="rounded-md border border-ws-hairline bg-ws-surface p-3">
-        <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-ws-gold">
+      <div className="rounded-md border border-line-subtle bg-surface-elevated p-3">
+        <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-brand-text">
           <CalendarClockIcon size={13} />
           {isPreEnrolled ? "Not live yet" : "Coming soon"}
         </p>
         {availableAt && (
           <>
-            <p className="mt-1 text-xs text-ws-muted">
-              Available on <span className="font-medium text-ws-primary" suppressHydrationWarning>{formatLaunch(availableAt)}</span>
+            <p className="mt-1 text-12 text-fg-muted">
+              Available on <span className="font-medium text-fg" suppressHydrationWarning>{formatLaunch(availableAt)}</span>
             </p>
             <AvailabilityCountdown availableAt={availableAt} className="mt-2" />
           </>
@@ -104,8 +104,8 @@ export function CourseSchedulingCta({
       </div>
 
       {isPreEnrolled ? (
-        <div className="flex h-11 items-center justify-center gap-1.5 rounded-sm bg-ws-chip text-sm font-semibold text-ws-primary">
-          <CheckIcon size={15} className="text-ws-success" />
+        <div className="flex h-11 items-center justify-center gap-1.5 rounded-sm bg-surface-strong text-14 font-semibold text-fg">
+          <CheckIcon size={15} className="text-success-text" />
           Enrolled
         </div>
       ) : preEnrollEnabled ? (
@@ -114,30 +114,30 @@ export function CourseSchedulingCta({
             type="button"
             onClick={handlePreEnroll}
             disabled={pending}
-            className="flex h-11 cursor-pointer items-center justify-center rounded-full bg-ws-brand px-5 text-sm font-semibold text-ws-brand-on transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="flex h-11 cursor-pointer items-center justify-center rounded-full bg-brand-solid px-5 text-14 font-semibold text-brand-on-solid transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {pending ? "Reserving…" : "Reserve your seat — pay at launch"}
           </button>
         ) : (
           <a
             href={loginUrl(pathname)}
-            className="flex h-11 items-center justify-center rounded-full bg-ws-brand px-5 text-sm font-semibold text-ws-brand-on transition-opacity hover:opacity-90"
+            className="flex h-11 items-center justify-center rounded-full bg-brand-solid px-5 text-14 font-semibold text-brand-on-solid transition-opacity hover:opacity-90"
           >
             Sign in to enrol
           </a>
         )
       ) : (
-        <div className="flex h-11 items-center justify-center rounded-sm bg-ws-chip text-sm font-medium text-ws-muted">
+        <div className="flex h-11 items-center justify-center rounded-sm bg-surface-strong text-14 font-medium text-fg-muted">
           Enrollment opens at launch
         </div>
       )}
 
       {isPreEnrolled && isPaid && price ? (
-        <p className="text-center text-[11px] text-ws-muted">
+        <p className="text-center text-[11px] text-fg-muted">
           No payment yet — you&apos;ll be asked for ${price} when the course goes live.
         </p>
       ) : null}
-      {error && <p className="text-center text-xs text-ws-danger">{error}</p>}
+      {error && <p className="text-center text-12 text-error-text">{error}</p>}
     </div>
   )
 }

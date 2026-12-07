@@ -84,14 +84,14 @@ export function PackageLadder({
   return (
     <section
       id="packages"
-      className={cn("mt-16 scroll-mt-24 border-t border-ws-hairline pt-10", className)}
+      className={cn("mt-16 scroll-mt-24 border-t border-line-subtle pt-10", className)}
       aria-labelledby="packages-heading"
     >
       <h2 id="packages-heading" className={PROGRAM_H2}>
         {multiTier ? "Choose your learning experience" : "Enrol in this program"}
       </h2>
       {multiTier && (
-        <p className="mt-2 max-w-xl text-[15px] text-ws-muted">
+        <p className="mt-2 max-w-xl text-[15px] text-fg-muted">
           Every plan opens the full curriculum. What changes is how much of the
           faculty&apos;s time and assessment comes with it.
         </p>
@@ -107,12 +107,12 @@ export function PackageLadder({
               className={cn(
                 "relative flex h-full flex-col overflow-hidden rounded-[20px]",
                 pkg.highlight
-                  ? "bg-ws-raised ring-1 ring-ws-brand/40"
-                  : "border border-ws-hairline bg-ws-surface dark:border-transparent"
+                  ? "bg-surface-hover ring-1 ring-brand-solid/40"
+                  : "border border-line-subtle bg-surface-elevated dark:border-transparent"
               )}
             >
               {pkg.highlight && (
-                <p className="flex items-center justify-center gap-1.5 bg-ws-brand/[0.12] py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-ws-gold">
+                <p className="flex items-center justify-center gap-1.5 bg-brand-solid/[0.12] py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-brand-text">
                   <StarIcon size={11} fill="currentColor" aria-hidden />
                   Most popular
                 </p>
@@ -120,17 +120,17 @@ export function PackageLadder({
               <div className="flex flex-1 flex-col p-6">
                 {multiTier && (
                   <p className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ws-subtle">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
                       {PACKAGE_LABEL[pkg.key]}
                     </span>
-                    {pkg.tagline && <span className="text-[13px] font-medium normal-case tracking-normal text-ws-muted">— {pkg.tagline}</span>}
+                    {pkg.tagline && <span className="text-[13px] font-medium normal-case tracking-normal text-fg-muted">— {pkg.tagline}</span>}
                   </p>
                 )}
-                <p className="mt-3 font-display text-[40px] font-light leading-none tabular-nums tracking-[-0.02em] text-ws-primary">
+                <p className="mt-3 font-display text-[40px] font-light leading-none tabular-nums tracking-[-0.02em] text-fg">
                   {priceLabel(pkg.price)}
                 </p>
                 <PackageDiscount pkg={pkg} className="mt-2.5 flex text-[14px]" />
-                <h3 className="mt-3 font-display text-xl font-semibold text-ws-primary">{pkg.name}</h3>
+                <h3 className="mt-3 font-display text-20 font-semibold text-fg">{pkg.name}</h3>
                 <PackageDuration duration={pkg.duration} className="mt-3" />
 
                 {access.kind !== "enrolled" && (
@@ -146,13 +146,13 @@ export function PackageLadder({
                 )}
 
                 {pkg.features.length > 0 && (
-                  <ul className="mt-6 space-y-2.5 border-t border-ws-hairline pt-5">
+                  <ul className="mt-6 space-y-2.5 border-t border-line-subtle pt-5">
                     {pkg.features.map((feature, i) => (
                       <li
                         key={`${pkg.key}-${i}`}
-                        className="flex items-start gap-2.5 text-[14px] leading-relaxed text-ws-muted"
+                        className="flex items-start gap-2.5 text-[14px] leading-[1.625] text-fg-muted"
                       >
-                        <CheckIcon size={15} className="mt-0.5 shrink-0 text-ws-subtle" aria-hidden />
+                        <CheckIcon size={15} className="mt-0.5 shrink-0 text-fg-muted" aria-hidden />
                         {feature}
                       </li>
                     ))}
@@ -166,7 +166,7 @@ export function PackageLadder({
 
       {multiTier && (rows.length > 0 || hasDuration) && (
         <div className="mt-10">
-          <h3 className="font-display text-base font-semibold tracking-[-0.01em] text-ws-primary">
+          <h3 className="font-display text-16 font-semibold tracking-[-0.01em] text-fg">
             What changes between plans
           </h3>
           <div className="mt-4 overflow-x-auto">
@@ -175,8 +175,8 @@ export function PackageLadder({
                 How long each plan of this program runs and the services it includes
               </caption>
               <thead>
-                <tr className="border-b border-ws-hairline">
-                  <th scope="col" className="py-3 pr-4 text-[13px] font-medium text-ws-muted">
+                <tr className="border-b border-line-subtle">
+                  <th scope="col" className="py-3 pr-4 text-[13px] font-medium text-fg-muted">
                     Service
                   </th>
                   {packages.map((pkg) => (
@@ -184,8 +184,8 @@ export function PackageLadder({
                       key={pkg.key}
                       scope="col"
                       className={cn(
-                        "px-3 py-3 text-center text-[13px] font-semibold text-ws-primary",
-                        pkg.highlight && "bg-ws-brand/[0.06]"
+                        "px-3 py-3 text-center text-[13px] font-semibold text-fg",
+                        pkg.highlight && "bg-brand-solid/[0.06]"
                       )}
                     >
                       {PACKAGE_LABEL[pkg.key]}
@@ -195,30 +195,30 @@ export function PackageLadder({
               </thead>
               <tbody>
                 {hasDuration && (
-                  <tr className="border-b border-ws-hairline last:border-0">
-                    <th scope="row" className="py-3 pr-4 text-[14px] font-normal text-ws-muted">
+                  <tr className="border-b border-line-subtle last:border-0">
+                    <th scope="row" className="py-3 pr-4 text-[14px] font-normal text-fg-muted">
                       Duration
                     </th>
                     {packages.map((pkg) => (
                       <td
                         key={pkg.key}
                         className={cn(
-                          "px-3 py-3 text-center text-[14px] font-medium text-ws-primary",
-                          pkg.highlight && "bg-ws-brand/[0.06]"
+                          "px-3 py-3 text-center text-[14px] font-medium text-fg",
+                          pkg.highlight && "bg-brand-solid/[0.06]"
                         )}
                       >
                         {pkg.duration ?? (
-                          <MinusIcon size={16} className="mx-auto text-ws-subtle" role="img" aria-label="Not stated" />
+                          <MinusIcon size={16} className="mx-auto text-fg-muted" role="img" aria-label="Not stated" />
                         )}
                       </td>
                     ))}
                   </tr>
                 )}
                 {rows.map((row) => (
-                  <tr key={row.key} className="border-b border-ws-hairline last:border-0">
+                  <tr key={row.key} className="border-b border-line-subtle last:border-0">
                     <th
                       scope="row"
-                      className="py-3 pr-4 text-[14px] font-normal text-ws-muted"
+                      className="py-3 pr-4 text-[14px] font-normal text-fg-muted"
                     >
                       {row.label}
                     </th>
@@ -227,19 +227,19 @@ export function PackageLadder({
                       return (
                         <td
                           key={pkg.key}
-                          className={cn("px-3 py-3 text-center", pkg.highlight && "bg-ws-brand/[0.06]")}
+                          className={cn("px-3 py-3 text-center", pkg.highlight && "bg-brand-solid/[0.06]")}
                         >
                           {on ? (
                             <CheckIcon
                               size={16}
-                              className="mx-auto text-ws-primary"
+                              className="mx-auto text-fg"
                               role="img"
                               aria-label="Included"
                             />
                           ) : (
                             <MinusIcon
                               size={16}
-                              className="mx-auto text-ws-subtle"
+                              className="mx-auto text-fg-muted"
                               role="img"
                               aria-label="Not included"
                             />
@@ -278,15 +278,15 @@ function SinglePackage({
   return (
     <div
       className={cn(
-        "mt-8 grid overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface dark:border-transparent",
+        "mt-8 grid overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated dark:border-transparent",
         features && "md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]"
       )}
     >
-      <div className={cn("flex flex-col p-6 sm:p-8", features && "md:bg-ws-raised/40")}>
-        <h3 className="font-display text-xl font-semibold text-ws-primary">{pkg.name}</h3>
-        {pkg.tagline && <p className="mt-1.5 text-[14px] leading-relaxed text-ws-muted">{pkg.tagline}</p>}
+      <div className={cn("flex flex-col p-6 sm:p-8", features && "md:bg-surface-hover/40")}>
+        <h3 className="font-display text-20 font-semibold text-fg">{pkg.name}</h3>
+        {pkg.tagline && <p className="mt-1.5 text-[14px] leading-[1.625] text-fg-muted">{pkg.tagline}</p>}
         <PackageDuration duration={pkg.duration} className="mt-3" />
-        <p className="mt-5 font-display text-[44px] font-light leading-none tabular-nums tracking-[-0.025em] text-ws-primary">
+        <p className="mt-5 font-display text-[44px] font-light leading-none tabular-nums tracking-[-0.025em] text-fg">
           {priceLabel(pkg.price)}
         </p>
         <PackageDiscount pkg={pkg} className="mt-2.5 flex text-[14px]" />
@@ -298,12 +298,12 @@ function SinglePackage({
         )}
       </div>
       {features && (
-        <div className="border-t border-ws-hairline p-6 sm:p-8 md:border-l md:border-t-0">
-          <p className="text-[14px] font-semibold text-ws-primary">What&apos;s in it</p>
+        <div className="border-t border-line-subtle p-6 sm:p-8 md:border-l md:border-t-0">
+          <p className="text-[14px] font-semibold text-fg">What&apos;s in it</p>
           <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {pkg.features.map((feature, i) => (
-              <li key={`${pkg.key}-${i}`} className="flex items-start gap-2.5 text-[14px] leading-relaxed text-ws-muted">
-                <CheckIcon size={15} className="mt-[3px] shrink-0 text-ws-subtle" aria-hidden />
+              <li key={`${pkg.key}-${i}`} className="flex items-start gap-2.5 text-[14px] leading-[1.625] text-fg-muted">
+                <CheckIcon size={15} className="mt-[3px] shrink-0 text-fg-muted" aria-hidden />
                 {feature}
               </li>
             ))}
@@ -333,10 +333,10 @@ function PackageCta({
   primary: boolean
 }) {
   const base =
-    "flex h-12 w-full items-center justify-center rounded-full px-5 text-sm font-semibold transition-opacity duration-[var(--ws-motion-fast)]"
+    "flex h-12 w-full items-center justify-center rounded-full px-5 text-14 font-semibold transition-opacity duration-[var(--ws-duration-fast)]"
 
   if (access.kind === "coming_soon") {
-    return <p className={cn(base, "bg-ws-chip text-ws-muted")}>Available at launch</p>
+    return <p className={cn(base, "bg-surface-strong text-fg-muted")}>Available at launch</p>
   }
   return (
     <Link
@@ -344,8 +344,8 @@ function PackageCta({
       className={cn(
         base,
         primary
-          ? "bg-ws-brand text-ws-brand-on hover:opacity-90"
-          : "border border-ws-hairline text-ws-primary transition-colors hover:border-ws-brand/40 hover:bg-ws-raised"
+          ? "bg-brand-solid text-brand-on-solid hover:opacity-90"
+          : "border border-line-subtle text-fg transition-colors hover:border-brand-solid/40 hover:bg-surface-hover"
       )}
     >
       {ctaLabel(pkg)}

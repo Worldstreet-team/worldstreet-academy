@@ -28,25 +28,25 @@ export function LessonQuizCard({ courseId, lessonId }: { courseId: string; lesso
   return (
     <div
       className={`rounded-lg border p-4 flex items-center justify-between gap-3 flex-wrap ${
-        passed ? "border-ws-success/30 bg-ws-success/5" : "border-primary/25 bg-primary/[0.04]"
+        passed ? "border-success-border bg-success-bg-subtle" : "border-primary/25 bg-primary/[0.04]"
       }`}
     >
       <div className="flex items-center gap-3 min-w-0">
         <div
           className={`h-9 w-9 rounded-lg flex items-center justify-center shrink-0 ${
-            passed ? "bg-ws-success/10 text-ws-success" : "bg-primary/10 text-primary"
+            passed ? "bg-success-bg-subtle text-success-text" : "bg-primary/10 text-primary"
           }`}
         >
           <RenderIcon icon={passed ? CircleCheckBigIcon : ClockIcon}  size={18} />
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <p className="text-sm font-semibold truncate">
+            <p className="text-14 font-semibold truncate">
               {status.title || "Test your knowledge"}
             </p>
             <Badge variant="secondary" className="text-[9px]">knowledge check</Badge>
             {passed && (
-              <Badge className="text-[9px] bg-ws-success hover:bg-ws-success/90">
+              <Badge className="text-[9px] bg-success-solid hover:bg-success-solid/90">
                 passed{status.bestScorePercent != null ? ` · ${status.bestScorePercent}%` : ""}
               </Badge>
             )}

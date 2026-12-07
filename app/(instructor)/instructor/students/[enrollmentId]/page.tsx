@@ -18,7 +18,7 @@ const PART_LABEL = {
   attendance: "Attendance",
 } as const
 
-const CHIP = "rounded-full bg-ws-chip px-2.5 py-0.5 text-[12px] font-semibold"
+const CHIP = "rounded-full bg-surface-strong px-2.5 py-0.5 text-[12px] font-semibold"
 
 function sectionsOf(lessons: StudentPerformance["lessons"]) {
   const groups: { section: string | null; items: StudentPerformance["lessons"] }[] = []
@@ -72,11 +72,11 @@ export default async function StudentPerformancePage({ params }: { params: Promi
               <AvatarFallback>{initials}</AvatarFallback>
             </Avatar>
             <div className="min-w-0 flex-1 space-y-2">
-              <h1 className="font-display text-[28px] font-bold leading-[1.15] tracking-[-0.02em] break-words">
+              <h1 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] break-words">
                 {d.learner.name}
               </h1>
               <div className="flex flex-wrap gap-1.5">
-                <Link href={d.program.manageHref} className={`${CHIP} hover:bg-ws-raised`}>
+                <Link href={d.program.manageHref} className={`${CHIP} hover:bg-surface-hover`}>
                   {d.program.title}
                 </Link>
                 <span className={CHIP}>{d.plan.label}</span>
@@ -87,8 +87,8 @@ export default async function StudentPerformancePage({ params }: { params: Promi
                 Enrolled {d.enrolledAt ? shortDate(d.enrolledAt) : "—"} · Last active {d.lastActiveAt ? shortDate(d.lastActiveAt) : "Never"}
               </p>
               <div className="flex items-center gap-2">
-                <span className="h-1 w-40 max-w-full overflow-hidden rounded-full bg-ws-chip" aria-hidden>
-                  <span className="block h-full rounded-full bg-ws-muted" style={{ width: `${Math.min(100, Math.max(0, d.progress))}%` }} />
+                <span className="h-1 w-40 max-w-full overflow-hidden rounded-full bg-surface-strong" aria-hidden>
+                  <span className="block h-full rounded-full bg-fg-muted" style={{ width: `${Math.min(100, Math.max(0, d.progress))}%` }} />
                 </span>
                 <span className="text-[12px] tabular-nums text-muted-foreground">{`${d.progress}%`}</span>
               </div>
@@ -113,7 +113,7 @@ export default async function StudentPerformancePage({ params }: { params: Promi
                         <li key={l.id} className="flex items-center justify-between gap-3 px-4 py-2.5 text-[13px]">
                           <span className="min-w-0 truncate font-medium">{l.title}</span>
                           {l.completed ? (
-                            <span className="inline-flex shrink-0 items-center gap-1 text-ws-success">
+                            <span className="inline-flex shrink-0 items-center gap-1 text-success-text">
                               <CircleCheckBigIcon size={14} aria-hidden />
                               Completed
                             </span>
@@ -199,7 +199,7 @@ export default async function StudentPerformancePage({ params }: { params: Promi
             <CardShell>
               <CardHeader title="Mastery Score" />
               <div className="px-4 pb-4">
-                <p className="font-display text-[32px] font-bold tabular-nums">
+                <p className="font-display text-[32px] font-semibold tabular-nums">
                   {d.mastery.score === null ? "—" : `${d.mastery.score} / 100`}
                 </p>
                 <ul className="mt-2 divide-y divide-border">

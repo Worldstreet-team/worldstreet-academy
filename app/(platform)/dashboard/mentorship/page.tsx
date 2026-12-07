@@ -29,11 +29,11 @@ import { cn } from "@/lib/utils"
    on this page — its actions are secondary to the dashboard's Continue learning. */
 
 const SESSION_STATUS: Record<MentorshipSessionView["status"], { label: string; className: string }> = {
-  requested: { label: "Waiting for your mentor", className: "bg-ws-warning/10 text-ws-warning" },
-  upcoming: { label: "Confirmed", className: "bg-ws-success/10 text-ws-success" },
-  past: { label: "Past", className: "bg-ws-chip text-ws-muted" },
-  declined: { label: "Declined", className: "bg-ws-chip text-ws-muted" },
-  cancelled: { label: "Cancelled", className: "bg-ws-chip text-ws-muted" },
+  requested: { label: "Waiting for your mentor", className: "bg-warning-bg-subtle text-warning-text" },
+  upcoming: { label: "Confirmed", className: "bg-success-bg-subtle text-success-text" },
+  past: { label: "Past", className: "bg-surface-strong text-fg-muted" },
+  declined: { label: "Declined", className: "bg-surface-strong text-fg-muted" },
+  cancelled: { label: "Cancelled", className: "bg-surface-strong text-fg-muted" },
 }
 
 function RequestForm({ program, onSent }: { program: MentorshipProgram; onSent: () => void }) {
@@ -68,7 +68,7 @@ function RequestForm({ program, onSent }: { program: MentorshipProgram; onSent: 
         })
       }}
     >
-      <p className="text-[13px] text-ws-muted">
+      <p className="text-[13px] text-fg-muted">
         Propose up to three times that suit you. Your mentor confirms one.
       </p>
       <div className="grid gap-4 sm:grid-cols-3">
@@ -136,45 +136,45 @@ function ProgramCard({
   lapsed?: boolean
 }) {
   return (
-    <section className="space-y-5 rounded-card border border-ws-hairline bg-ws-surface p-5">
+    <section className="space-y-5 rounded-card border border-line-subtle bg-surface-elevated p-5">
       <div className="min-w-0">
-        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-ws-muted">Executive mentorship</p>
-        <h2 className="mt-1 font-display text-lg font-semibold text-ws-primary">{program.courseTitle}</h2>
-        <p className="text-[13px] text-ws-muted">Your mentor · {program.instructorName}</p>
+        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-fg-muted">Executive mentorship</p>
+        <h2 className="mt-1 font-display text-16 font-semibold text-fg">{program.courseTitle}</h2>
+        <p className="text-[13px] text-fg-muted">Your mentor · {program.instructorName}</p>
       </div>
 
-      <div className="rounded-md bg-ws-sunken p-4">
-        <h3 className="flex items-center gap-2 text-sm font-semibold text-ws-primary">
-          <CompassIcon size={14} className="text-ws-muted" aria-hidden />
+      <div className="rounded-md bg-surface-default p-4">
+        <h3 className="flex items-center gap-2 text-14 font-semibold text-fg">
+          <CompassIcon size={14} className="text-fg-muted" aria-hidden />
           Your roadmap
         </h3>
         {program.roadmap ? (
           <>
-            <p className="mt-2 whitespace-pre-wrap break-words text-[13px] leading-relaxed text-ws-primary">
+            <p className="mt-2 whitespace-pre-wrap break-words text-[13px] leading-[1.625] text-fg">
               {program.roadmap.text}
             </p>
-            <p className="mt-2 text-[11px] tabular-nums text-ws-subtle">
+            <p className="mt-2 text-[11px] tabular-nums text-fg-muted">
               Updated {formatDateTime(program.roadmap.updatedAt)}
             </p>
           </>
         ) : (
-          <p className="mt-2 text-[13px] text-ws-muted">
+          <p className="mt-2 text-[13px] text-fg-muted">
             Your mentor hasn&apos;t written your roadmap yet — it appears here once they do.
           </p>
         )}
       </div>
 
       <div>
-        <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-ws-primary">
-          <CalendarClockIcon size={14} className="text-ws-muted" aria-hidden />
+        <h3 className="mb-2 flex items-center gap-2 text-14 font-semibold text-fg">
+          <CalendarClockIcon size={14} className="text-fg-muted" aria-hidden />
           Private sessions
         </h3>
         {program.hasOpenRequest && lapsed ? (
-          <p className="text-[13px] text-ws-muted">
+          <p className="text-[13px] text-fg-muted">
             The times you proposed have passed. Cancel that request under Sessions to propose new ones.
           </p>
         ) : program.hasOpenRequest ? (
-          <p className="text-[13px] text-ws-muted">
+          <p className="text-[13px] text-fg-muted">
             Waiting for your program&apos;s faculty to confirm a time. You&apos;ll get a notification when they do.
           </p>
         ) : (
@@ -198,15 +198,15 @@ function SessionRow({
   const [error, setError] = React.useState<string | null>(null)
   const [pending, startTransition] = React.useTransition()
   // const chip = SESSION_STATUS[session.status]
-  const chip = lapsed ? { label: "Times passed", className: "bg-ws-chip text-ws-muted" } : SESSION_STATUS[session.status]
+  const chip = lapsed ? { label: "Times passed", className: "bg-surface-strong text-fg-muted" } : SESSION_STATUS[session.status]
   const cancellable = session.status === "requested" || session.status === "upcoming"
 
   return (
-    <li className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
+    <li className="rounded-lg border border-line-subtle bg-surface-elevated p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="truncate text-[13px] font-medium text-ws-primary">{session.courseTitle}</p>
-          <p className="text-[11px] tabular-nums text-ws-muted">
+          <p className="truncate text-[13px] font-medium text-fg">{session.courseTitle}</p>
+          <p className="text-[11px] tabular-nums text-fg-muted">
             {session.scheduledAt
               ? formatDateTime(session.scheduledAt)
               : `Proposed: ${session.proposedSlots.map((slot) => formatDateTime(slot)).join(" · ")}`}
@@ -217,7 +217,7 @@ function SessionRow({
         </span>
       </div>
       {session.responseNote && (
-        <p className="mt-2 break-words text-[12px] text-ws-muted">“{session.responseNote}”</p>
+        <p className="mt-2 break-words text-[12px] text-fg-muted">“{session.responseNote}”</p>
       )}
       {(session.joinHref || cancellable) && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -229,7 +229,7 @@ function SessionRow({
           {cancellable &&
             (confirming ? (
               <>
-                <span className="text-[12px] text-ws-muted">
+                <span className="text-[12px] text-fg-muted">
                   Cancel this {session.status === "requested" ? "request" : "session"}?
                 </span>
                 <Button
@@ -258,7 +258,7 @@ function SessionRow({
             ))}
         </div>
       )}
-      {error && <p className="mt-2 text-xs text-ws-danger">{error}</p>}
+      {error && <p className="mt-2 text-12 text-error-text">{error}</p>}
     </li>
   )
 }
@@ -285,7 +285,7 @@ export default function MentorshipPage() {
           <PageHeader title="Mentorship" subline="Private 1-on-1 sessions and your personal roadmap." />
 
           {isLoading ? (
-            <div className="h-48 animate-pulse rounded-lg bg-ws-surface" />
+            <div className="h-48 animate-pulse rounded-lg bg-surface-elevated" />
           ) : isError ? (
             <CardShell>
               <EmptyState
@@ -314,7 +314,7 @@ export default function MentorshipPage() {
               ))}
               {sessions.length > 0 && (
                 <section className="space-y-3">
-                  <h2 className="text-sm font-semibold text-ws-primary">Sessions</h2>
+                  <h2 className="text-14 font-semibold text-fg">Sessions</h2>
                   <ul className="space-y-2">
                     {sessions.map((session) => (
                       <SessionRow key={session.id} session={session} onChanged={refresh} lapsed={isLapsedRequest(session, now)} />

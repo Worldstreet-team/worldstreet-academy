@@ -265,26 +265,26 @@
 //   return (
 //     <div className="mt-5 space-y-5">
 //       {espee.lastRejection && (
-//         <div role="status" className="rounded-[14px] bg-warning-chip p-4">
-//           <p className="text-[14px] font-semibold text-warning">Your last proof wasn&apos;t confirmed</p>
+//         <div role="status" className="rounded-[14px] bg-warning-bg-subtle p-4">
+//           <p className="text-[14px] font-semibold text-warning-text">Your last proof wasn&apos;t confirmed</p>
 //           {espee.lastRejection.reason && (
-//             <p className="mt-1 whitespace-pre-wrap text-[13px] leading-relaxed text-ws-primary">
+//             <p className="mt-1 whitespace-pre-wrap text-[13px] leading-[1.625] text-fg">
 //               {espee.lastRejection.reason}
 //             </p>
 //           )}
-//           <p className="mt-1 text-[13px] leading-relaxed text-ws-muted">Check the details below and send a new proof.</p>
+//           <p className="mt-1 text-[13px] leading-[1.625] text-fg-muted">Check the details below and send a new proof.</p>
 //         </div>
 //       )}
 // 
-//       <div className="rounded-[14px] bg-ws-sunken p-4">
-//         <p className="text-[12.5px] font-medium text-ws-muted">{send.exact ? "Send exactly" : "Send"}</p>
-//         <p className="mt-0.5 font-display text-[28px] font-semibold leading-tight tracking-[-0.02em] tabular-nums text-ws-primary">
+//       <div className="rounded-[14px] bg-surface-default p-4">
+//         <p className="text-[12.5px] font-medium text-fg-muted">{send.exact ? "Send exactly" : "Send"}</p>
+//         <p className="mt-0.5 font-display text-[28px] font-semibold leading-[1.25] tracking-[-0.02em] tabular-nums text-fg">
 //           {send.amount}
 //         </p>
-//         <p className="mt-1 text-[12.5px] leading-relaxed text-ws-muted">{send.note}</p>
+//         <p className="mt-1 text-[12.5px] leading-[1.625] text-fg-muted">{send.note}</p>
 //         {/* The market feed asks for this credit wherever its rate shows. */}
 //         {naira?.source === "market" && (
-//           <p className="mt-1 text-[11.5px] text-ws-muted">
+//           <p className="mt-1 text-[11.5px] text-fg-muted">
 //             <a
 //               href={NAIRA_FEED_CREDIT.href}
 //               target="_blank"
@@ -299,9 +299,9 @@
 // 
 //       {usdt && (
 //         <div className="space-y-2">
-//           <p className="text-[13px] font-semibold text-ws-primary">Network</p>
+//           <p className="text-[13px] font-semibold text-fg">Network</p>
 //           <Segmented options={USDT_NETWORKS} value={method} onChange={onUsdtNetwork} size="sm" grow />
-//           <p className="text-[12.5px] leading-relaxed text-warning">
+//           <p className="text-[12.5px] leading-[1.625] text-warning-text">
 //             Send only on the {channel.details[0]?.value} network. USDT sent on another network can&apos;t be recovered.
 //           </p>
 //         </div>
@@ -324,7 +324,7 @@
 //         />
 //         <p
 //           id="espee-reference-hint"
-//           className={cn("text-[12.5px] leading-relaxed", form.errors.reference ? "text-ws-danger" : "text-ws-muted")}
+//           className={cn("text-[12.5px] leading-[1.625]", form.errors.reference ? "text-error-text" : "text-fg-muted")}
 //         >
 //           {form.errors.reference ?? channel.referenceHint}
 //         </p>
@@ -334,7 +334,7 @@
 // 
 //       <div className="space-y-1.5">
 //         <Label htmlFor="espee-note">
-//           Note <span className="font-normal text-ws-muted">· optional</span>
+//           Note <span className="font-normal text-fg-muted">· optional</span>
 //         </Label>
 //         <Textarea
 //           id="espee-note"
@@ -349,18 +349,18 @@
 // 
 //       {/* The document's own instruction: the receipt, full name and plan on WhatsApp. */}
 //       {espee.receiptUpload && (
-//         <p className="text-[12.5px] leading-relaxed text-ws-muted">
+//         <p className="text-[12.5px] leading-[1.625] text-fg-muted">
 //           You can also send your receipt, full name and plan on WhatsApp to{" "}
 //           <a
 //             href={PAYMENT_WHATSAPP.href}
 //             target="_blank"
 //             rel="noopener noreferrer"
-//             className="font-medium text-ws-primary underline-offset-4 hover:underline"
+//             className="font-medium text-fg underline-offset-4 hover:underline"
 //           >
 //             {PAYMENT_WHATSAPP.display}
 //           </a>
 //           , or call{" "}
-//           <a href={PAYMENT_CALLS.href} className="font-medium text-ws-primary underline-offset-4 hover:underline">
+//           <a href={PAYMENT_CALLS.href} className="font-medium text-fg underline-offset-4 hover:underline">
 //             {PAYMENT_CALLS.display}
 //           </a>
 //           . Uploading it here is what opens your program fastest.
@@ -368,7 +368,7 @@
 //       )}
 // 
 //       {form.errors.form && (
-//         <p role="alert" className="rounded-[14px] bg-debit-chip px-4 py-3 text-[13.5px] leading-relaxed text-debit">
+//         <p role="alert" className="rounded-[14px] bg-loss-bg-subtle px-4 py-3 text-[13.5px] leading-[1.625] text-loss-text">
 //           {form.errors.form}
 //         </p>
 //       )}
@@ -379,20 +379,20 @@
 // /** No private bucket to keep receipts in: the receipt goes on WhatsApp, as the programme document asks. */
 // function WhatsAppReceipt() {
 //   return (
-//     <div className="rounded-[14px] bg-ws-sunken p-4">
-//       <p className="text-[13px] font-semibold text-ws-primary">Send your receipt on WhatsApp</p>
-//       <p className="mt-1 text-[12.5px] leading-relaxed text-ws-muted">
+//     <div className="rounded-[14px] bg-surface-default p-4">
+//       <p className="text-[13px] font-semibold text-fg">Send your receipt on WhatsApp</p>
+//       <p className="mt-1 text-[12.5px] leading-[1.625] text-fg-muted">
 //         After paying, send the receipt with your full name and plan to{" "}
 //         <a
 //           href={PAYMENT_WHATSAPP.href}
 //           target="_blank"
 //           rel="noopener noreferrer"
-//           className="font-medium text-ws-primary underline-offset-4 hover:underline"
+//           className="font-medium text-fg underline-offset-4 hover:underline"
 //         >
 //           {PAYMENT_WHATSAPP.display}
 //         </a>{" "}
 //         (calls:{" "}
-//         <a href={PAYMENT_CALLS.href} className="font-medium text-ws-primary underline-offset-4 hover:underline">
+//         <a href={PAYMENT_CALLS.href} className="font-medium text-fg underline-offset-4 hover:underline">
 //           {PAYMENT_CALLS.display}
 //         </a>
 //         ), and submit its reference here. Your program opens once we match the two.
@@ -404,14 +404,14 @@
 // /** Where to send it: one row per detail, each with its own copy button. */
 // function TransferDetails({ title, details }: { title: string; details: TransferDetail[] }) {
 //   return (
-//     <div className="rounded-[14px] border border-ws-hairline p-4">
-//       <p className="text-[13px] font-semibold text-ws-primary">{title}</p>
-//       <dl className="mt-2 divide-y divide-ws-hairline">
+//     <div className="rounded-[14px] border border-line-subtle p-4">
+//       <p className="text-[13px] font-semibold text-fg">{title}</p>
+//       <dl className="mt-2 divide-y divide-line-subtle">
 //         {details.map((d) => (
 //           <div key={d.label} className="flex items-center gap-3 py-2">
 //             <div className="min-w-0 flex-1">
-//               <dt className="text-[12px] text-ws-muted">{d.label}</dt>
-//               <dd className="select-all break-all text-[14px] font-medium tabular-nums text-ws-primary">{d.value}</dd>
+//               <dt className="text-[12px] text-fg-muted">{d.label}</dt>
+//               <dd className="select-all break-all text-[14px] font-medium tabular-nums text-fg">{d.value}</dd>
 //             </div>
 //             <CopyButton value={d.value} label={d.label} />
 //           </div>
@@ -444,7 +444,7 @@
 //       type="button"
 //       onClick={copy}
 //       aria-label={`Copy ${label.toLowerCase()}`}
-//       className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+//       className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
 //     >
 //       {copied ? <CheckIcon size={13} aria-hidden /> : <CopyIcon size={13} aria-hidden />}
 //       <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
@@ -480,24 +480,24 @@
 //           type="button"
 //           onClick={pick}
 //           disabled={form.submitting}
-//           className="flex w-full flex-col items-center justify-center gap-1 rounded-[14px] border border-dashed border-ws-hairline px-4 py-5 text-center transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+//           className="flex w-full flex-col items-center justify-center gap-1 rounded-[14px] border border-dashed border-line-subtle px-4 py-5 text-center transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
 //         >
-//           <UploadIcon size={18} className="text-ws-muted" aria-hidden />
-//           <span className="text-[14px] font-semibold text-ws-primary">Upload your receipt</span>
-//           <span className="text-[12.5px] text-ws-muted">A screenshot or PDF · JPEG, PNG, WebP or PDF · up to 10 MB</span>
+//           <UploadIcon size={18} className="text-fg-muted" aria-hidden />
+//           <span className="text-[14px] font-semibold text-fg">Upload your receipt</span>
+//           <span className="text-[12.5px] text-fg-muted">A screenshot or PDF · JPEG, PNG, WebP or PDF · up to 10 MB</span>
 //         </button>
 //       ) : (
-//         <div className="rounded-[14px] bg-ws-sunken p-3.5">
+//         <div className="rounded-[14px] bg-surface-default p-3.5">
 //           <div className="flex items-center gap-3">
 //             <span
 //               aria-hidden
-//               className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-ws-raised text-ws-muted"
+//               className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-surface-hover text-fg-muted"
 //             >
 //               {receipt.name.toLowerCase().endsWith(".pdf") ? <FileTextIcon size={16} /> : <ImageIcon size={16} />}
 //             </span>
 //             <span className="flex min-w-0 flex-1 flex-col">
-//               <span className="truncate text-[13.5px] font-medium text-ws-primary">{receipt.name}</span>
-//               <span className="text-[12px] text-ws-muted" aria-live="polite">
+//               <span className="truncate text-[13.5px] font-medium text-fg">{receipt.name}</span>
+//               <span className="text-[12px] text-fg-muted" aria-live="polite">
 //                 {receipt.phase === "uploading"
 //                   ? `Uploading… ${receipt.progress}%`
 //                   : receipt.phase === "ready"
@@ -505,12 +505,12 @@
 //                     : "Not uploaded"}
 //               </span>
 //             </span>
-//             {receipt.phase === "ready" && <CheckIcon size={16} className="shrink-0 text-credit" aria-hidden />}
+//             {receipt.phase === "ready" && <CheckIcon size={16} className="shrink-0 text-gain-text" aria-hidden />}
 //             <button
 //               type="button"
 //               onClick={pick}
 //               disabled={form.submitting}
-//               className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[12.5px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 disabled:cursor-default"
+//               className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[12.5px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 disabled:cursor-default"
 //             >
 //               <RefreshCwIcon size={12} aria-hidden />
 //               {receipt.phase === "failed" ? "Choose again" : "Replace"}
@@ -523,36 +523,36 @@
 //               aria-valuemin={0}
 //               aria-valuemax={100}
 //               aria-valuenow={receipt.progress}
-//               className="mt-3 h-1.5 overflow-hidden rounded-full bg-ws-raised"
+//               className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-hover"
 //             >
 //               <div
-//                 className="h-full origin-left rounded-full bg-ws-primary/70 transition-transform duration-[var(--ws-motion-fast)]"
+//                 className="h-full origin-left rounded-full bg-fg/70 transition-transform duration-[var(--ws-duration-fast)]"
 //                 style={{ transform: `scaleX(${receipt.progress / 100})` }}
 //               />
 //             </div>
 //           )}
 //         </div>
 //       )}
-//       {error && <p className="text-[12.5px] leading-relaxed text-ws-danger">{error}</p>}
+//       {error && <p className="text-[12.5px] leading-[1.625] text-error-text">{error}</p>}
 //     </div>
 //   )
 // }
 // 
 // function UnderReview({ open }: { open: NonNullable<EspeeCheckoutState["open"]> }) {
 //   return (
-//     <div role="status" className="mt-5 rounded-[14px] bg-ws-sunken p-4">
-//       <p className="flex items-center gap-2 text-[14px] font-semibold text-ws-primary">
-//         <ClockIcon size={15} className="shrink-0 text-ws-muted" aria-hidden />
+//     <div role="status" className="mt-5 rounded-[14px] bg-surface-default p-4">
+//       <p className="flex items-center gap-2 text-[14px] font-semibold text-fg">
+//         <ClockIcon size={15} className="shrink-0 text-fg-muted" aria-hidden />
 //         Payment under review
 //       </p>
-//       <p className="mt-1.5 text-[13px] leading-relaxed text-ws-muted">
+//       <p className="mt-1.5 text-[13px] leading-[1.625] text-fg-muted">
 //         We received your {transferLabel(open.method)} proof of {open.amountLabel} on{" "}
 //         <time dateTime={open.submittedAt} suppressHydrationWarning>
 //           {new Date(open.submittedAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}
 //         </time>
 //         . Your program opens once an admin confirms it, and we&apos;ll email you.
 //       </p>
-//       <p className="mt-2 truncate text-[12.5px] text-ws-muted">Reference · {open.transferReference}</p>
+//       <p className="mt-2 truncate text-[12.5px] text-fg-muted">Reference · {open.transferReference}</p>
 //     </div>
 //   )
 // }
@@ -564,7 +564,7 @@
 //       <Link
 //         id={id}
 //         href="/dashboard/checkout/pending"
-//         className="flex h-[52px] w-full items-center justify-center rounded-full border border-ws-hairline text-[15px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+//         className="flex h-[52px] w-full items-center justify-center rounded-full border border-line-subtle text-[15px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
 //       >
 //         View payment status
 //       </Link>
@@ -578,8 +578,8 @@
 //       disabled={form.submitting}
 //       aria-live="polite"
 //       className={cn(
-//         "flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-ws-brand text-[15px] font-semibold text-ws-brand-on transition-colors duration-[var(--ws-motion-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ws-page",
-//         form.submitting ? "cursor-progress" : "hover:bg-ws-brand/90 active:translate-y-px"
+//         "flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-brand-solid text-[15px] font-semibold text-brand-on-solid transition-colors duration-[var(--ws-duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
+//         form.submitting ? "cursor-progress" : "hover:bg-brand-solid/90 active:translate-y-px"
 //       )}
 //     >
 //       {form.submitting ? (

@@ -52,7 +52,7 @@ function Stars({ rating, size = 14 }: { rating: number; size?: number }) {
           key={star}
           
           size={size}
-          className={star <= Math.round(rating) ? "text-ws-rating" : "text-ws-track"}
+          className={star <= Math.round(rating) ? "text-orange-500" : "text-surface-strong"}
           fill="currentColor" />
       ))}
     </div>
@@ -107,28 +107,28 @@ function ReviewRow({
         </Avatar>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="text-sm font-medium text-ws-primary">
+            <span className="text-14 font-medium text-fg">
               {review.userName}
             </span>
             {review.isVerifiedPurchase && (
-              <span className="rounded-full bg-ws-success/15 px-2 py-0.5 text-[10px] font-medium text-ws-success">
+              <span className="rounded-full bg-success-bg-subtle px-2 py-0.5 text-[10px] font-medium text-success-text">
                 Verified purchase
               </span>
             )}
           </div>
           <div className="mt-1 flex items-center gap-2">
             <Stars rating={review.rating} size={12} />
-            <span className="text-xs text-ws-subtle">
+            <span className="text-12 text-fg-muted">
               {timeAgo(review.createdAt)}
             </span>
           </div>
           {review.title && (
-            <p className="mt-2 text-sm font-medium text-ws-primary">
+            <p className="mt-2 text-14 font-medium text-fg">
               {review.title}
             </p>
           )}
           {review.content && (
-            <p className="mt-1.5 text-sm leading-relaxed text-ws-muted">
+            <p className="mt-1.5 text-14 leading-[1.625] text-fg-muted">
               {review.content}
             </p>
           )}
@@ -140,10 +140,10 @@ function ReviewRow({
                 onClick={handleHelpful}
                 disabled={markedHelpful}
                 className={cn(
-                  "inline-flex items-center gap-1.5 text-xs transition-colors",
+                  "inline-flex items-center gap-1.5 text-12 transition-colors",
                   markedHelpful
-                    ? "text-ws-gold"
-                    : "text-ws-muted hover:text-ws-primary"
+                    ? "text-brand-text"
+                    : "text-fg-muted hover:text-fg"
                 )}
               >
                 <ThumbsUpIcon
@@ -153,14 +153,14 @@ function ReviewRow({
                 Helpful{helpfulCount > 0 && ` · ${helpfulCount}`}
               </button>
               {reported ? (
-                <span className="text-xs text-ws-subtle">Reported</span>
+                <span className="text-12 text-fg-muted">Reported</span>
               ) : (
                 <Popover open={reportOpen} onOpenChange={setReportOpen}>
                   <PopoverTrigger
                     render={
                       <button
                         type="button"
-                        className="inline-flex items-center gap-1.5 text-xs text-ws-subtle transition-colors hover:text-ws-danger"
+                        className="inline-flex items-center gap-1.5 text-12 text-fg-muted transition-colors hover:text-error-text"
                       />
                     }
                   >
@@ -170,30 +170,30 @@ function ReviewRow({
                   <PopoverContent
                     side="bottom"
                     align="start"
-                    className="w-56 border-ws-hairline bg-ws-surface p-3"
+                    className="w-56 border-line-subtle bg-surface-elevated p-3"
                   >
-                    <p className="text-xs font-medium text-ws-primary">
+                    <p className="text-12 font-medium text-fg">
                       Report this review?
                     </p>
                     <div className="mt-2.5 flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleReport("spam")}
-                        className="rounded-sm border border-ws-hairline px-2.5 py-1 text-xs text-ws-muted transition-colors hover:bg-ws-raised hover:text-ws-primary"
+                        className="rounded-sm border border-line-subtle px-2.5 py-1 text-12 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
                       >
                         Spam
                       </button>
                       <button
                         type="button"
                         onClick={() => handleReport("inappropriate")}
-                        className="rounded-sm border border-ws-hairline px-2.5 py-1 text-xs text-ws-muted transition-colors hover:bg-ws-raised hover:text-ws-primary"
+                        className="rounded-sm border border-line-subtle px-2.5 py-1 text-12 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
                       >
                         Inappropriate
                       </button>
                       <button
                         type="button"
                         onClick={() => setReportOpen(false)}
-                        className="ml-auto text-xs text-ws-subtle transition-colors hover:text-ws-primary"
+                        className="ml-auto text-12 text-fg-muted transition-colors hover:text-fg"
                       >
                         Cancel
                       </button>
@@ -257,34 +257,34 @@ export function CourseReviews({
 
   return (
     <section className="space-y-4">
-      <h2 className="font-display text-lg font-semibold tracking-[-0.01em] text-ws-primary">
+      <h2 className="font-display text-16 font-semibold tracking-[-0.01em] text-fg">
         Student reviews
       </h2>
 
       {isLoading ? (
-        <div className="rounded-card border border-ws-hairline bg-ws-surface p-6">
-          <div className="h-4 w-40 animate-pulse rounded-sm bg-ws-track" />
-          <div className="mt-4 h-3 w-full animate-pulse rounded-sm bg-ws-track" />
-          <div className="mt-2 h-3 w-2/3 animate-pulse rounded-sm bg-ws-track" />
+        <div className="rounded-card border border-line-subtle bg-surface-elevated p-6">
+          <div className="h-4 w-40 animate-pulse rounded-sm bg-surface-strong" />
+          <div className="mt-4 h-3 w-full animate-pulse rounded-sm bg-surface-strong" />
+          <div className="mt-2 h-3 w-2/3 animate-pulse rounded-sm bg-surface-strong" />
         </div>
       ) : !summary || summary.count === 0 ? (
-        <div className="rounded-card border border-ws-hairline bg-ws-surface px-5 py-6 text-center">
-          <p className="text-sm text-ws-muted">
+        <div className="rounded-card border border-line-subtle bg-surface-elevated px-5 py-6 text-center">
+          <p className="text-14 text-fg-muted">
             No reviews yet — be the first after completing a lesson.
           </p>
         </div>
       ) : (
-        <div className="rounded-card border border-ws-hairline bg-ws-surface p-5 md:p-6">
+        <div className="rounded-card border border-line-subtle bg-surface-elevated p-5 md:p-6">
           {/* Summary: big average + distribution bars */}
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
             <div className="shrink-0 sm:pr-6 sm:text-center">
-              <p className="font-display text-4xl font-semibold tabular-nums tracking-[-0.02em] text-ws-primary">
+              <p className="font-display text-40 font-semibold tabular-nums tracking-[-0.02em] text-fg">
                 {summary.average.toFixed(1)}
               </p>
               <div className="mt-2 sm:flex sm:justify-center">
                 <Stars rating={summary.average} size={16} />
               </div>
-              <p className="mt-1.5 text-xs text-ws-muted">
+              <p className="mt-1.5 text-12 text-fg-muted">
                 {summary.count} {summary.count === 1 ? "review" : "reviews"}
               </p>
             </div>
@@ -293,21 +293,21 @@ export function CourseReviews({
                 const count = summary.distribution[star]
                 return (
                   <div key={star} className="flex items-center gap-2.5">
-                    <span className="w-3 shrink-0 text-right text-xs tabular-nums text-ws-muted">
+                    <span className="w-3 shrink-0 text-right text-12 tabular-nums text-fg-muted">
                       {star}
                     </span>
                     <StarIcon
                       
                       size={11}
-                      className="shrink-0 text-ws-rating"
+                      className="shrink-0 text-orange-500"
                       fill="currentColor" />
-                    <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-ws-track">
+                    <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-surface-strong">
                       <div
-                        className="h-full rounded-full bg-ws-rating"
+                        className="h-full rounded-full bg-orange-500"
                         style={{ width: `${(count / maxBucket) * 100}%` }}
                       />
                     </div>
-                    <span className="w-7 shrink-0 text-right text-xs tabular-nums text-ws-subtle">
+                    <span className="w-7 shrink-0 text-right text-12 tabular-nums text-fg-muted">
                       {count}
                     </span>
                   </div>
@@ -318,17 +318,17 @@ export function CourseReviews({
 
           {/* Sort control */}
           {total > 1 && (
-            <div className="mt-6 flex items-center gap-1 border-t border-ws-hairline pt-4">
+            <div className="mt-6 flex items-center gap-1 border-t border-line-subtle pt-4">
               {sortOptions.map((option) => (
                 <button
                   key={option.value}
                   type="button"
                   onClick={() => setSort(option.value)}
                   className={cn(
-                    "rounded-sm px-2.5 py-1 text-xs font-medium transition-colors",
+                    "rounded-sm px-2.5 py-1 text-12 font-medium transition-colors",
                     sort === option.value
-                      ? "bg-ws-raised text-ws-primary"
-                      : "text-ws-muted hover:text-ws-primary"
+                      ? "bg-surface-hover text-fg"
+                      : "text-fg-muted hover:text-fg"
                   )}
                 >
                   {option.label}
@@ -340,8 +340,8 @@ export function CourseReviews({
           {/* Review list */}
           <div
             className={cn(
-              "divide-y divide-ws-hairline",
-              total > 1 ? "mt-4" : "mt-6 border-t border-ws-hairline pt-5"
+              "divide-y divide-line-subtle",
+              total > 1 ? "mt-4" : "mt-6 border-t border-line-subtle pt-5"
             )}
           >
             {reviews.map((review) => (
@@ -355,7 +355,7 @@ export function CourseReviews({
               type="button"
               onClick={() => reviewsQuery.fetchNextPage()}
               disabled={reviewsQuery.isFetchingNextPage}
-              className="mt-5 w-full rounded-sm border border-ws-hairline py-2 text-xs font-medium text-ws-muted transition-colors hover:bg-ws-raised hover:text-ws-primary disabled:opacity-60"
+              className="mt-5 w-full rounded-sm border border-line-subtle py-2 text-12 font-medium text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg disabled:opacity-60"
             >
               {reviewsQuery.isFetchingNextPage
                 ? "Loading…"
@@ -365,10 +365,10 @@ export function CourseReviews({
 
           {/* Guest hint (marketing page) */}
           {readOnly && signInHref && (
-            <p className="mt-5 border-t border-ws-hairline pt-4 text-xs text-ws-subtle">
+            <p className="mt-5 border-t border-line-subtle pt-4 text-12 text-fg-muted">
               <Link
                 href={signInHref}
-                className="font-medium text-ws-gold hover:underline"
+                className="font-medium text-brand-text hover:underline"
               >
                 Sign in
               </Link>{" "}

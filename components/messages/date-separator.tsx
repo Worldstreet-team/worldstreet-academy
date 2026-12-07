@@ -48,7 +48,7 @@ export function DateSeparator({ date, className }: DateSeparatorProps) {
   return (
     <div className={cn("flex items-center justify-center my-4", className)}>
       <div className="bg-muted px-3 py-1 rounded-full">
-        <span className="text-xs font-medium text-muted-foreground">
+        <span className="text-12 font-medium text-muted-foreground">
           {formatDate(date)}
         </span>
       </div>

@@ -28,13 +28,13 @@ function Item({
       <span
         className={`h-5 w-5 rounded-full flex items-center justify-center shrink-0 border ${
           done
-            ? "bg-ws-success border-ws-success text-white"
+            ? "bg-success-solid border-success-default text-white"
             : "border-muted-foreground/30"
         }`}
       >
         {done && <CircleCheckBigIcon  size={12} />}
       </span>
-      <span className={`text-xs flex-1 ${done ? "text-muted-foreground line-through" : "font-medium"}`}>
+      <span className={`text-12 flex-1 ${done ? "text-muted-foreground line-through" : "font-medium"}`}>
         {label}
       </span>
       {!done &&
@@ -71,7 +71,7 @@ export function OnboardingChecklist() {
   return (
     <Card className="border-primary/25 bg-primary/[0.03]">
       <CardContent className="p-4">
-        <h2 className="text-sm font-semibold">Finish setting up your instructor account</h2>
+        <h2 className="text-14 font-semibold">Finish setting up your instructor account</h2>
         <p className="text-[11px] text-muted-foreground">
           Complete these once — they unlock payouts and boost student trust.
         </p>

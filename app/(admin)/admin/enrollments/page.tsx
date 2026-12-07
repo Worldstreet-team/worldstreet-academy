@@ -208,7 +208,7 @@ function AdminEnrollmentsInner() {
           />
 
           {courseId && (
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <div className="flex items-center gap-2 text-12 text-muted-foreground">
               Filtered to one course.
               <Button
                 variant="ghost"
@@ -230,7 +230,7 @@ function AdminEnrollmentsInner() {
                   setPage(1)
                 }}
                 placeholder="Search name or email…"
-                className="max-w-xs h-10 text-sm"
+                className="max-w-xs h-10 text-14"
               />
               <FilterChips
                 value={payment}
@@ -259,7 +259,7 @@ function AdminEnrollmentsInner() {
             />
           </div>
 
-          {actionError && <p className="text-xs text-ws-danger">{actionError}</p>}
+          {actionError && <p className="text-12 text-error-text">{actionError}</p>}
 
           {isLoading ? (
             <div className="space-y-2">
@@ -275,7 +275,7 @@ function AdminEnrollmentsInner() {
             />
           ) : (
             <>
-              <div className="overflow-x-auto rounded-lg border border-ws-hairline">
+              <div className="overflow-x-auto rounded-lg border border-line-subtle">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -294,13 +294,13 @@ function AdminEnrollmentsInner() {
                     {data.enrollments.map((e) => (
                       <TableRow key={e.id}>
                         <TableCell>
-                          <p className="text-sm font-medium">{e.customerName}</p>
-                          <p className="text-xs text-muted-foreground">{e.customerEmail}</p>
+                          <p className="text-14 font-medium">{e.customerName}</p>
+                          <p className="text-12 text-muted-foreground">{e.customerEmail}</p>
                         </TableCell>
                         <TableCell>
                           <Link
                             href={`/admin/enrollments?course=${e.courseId}`}
-                            className="text-sm hover:underline"
+                            className="text-14 hover:underline"
                           >
                             {e.courseTitle}
                           </Link>
@@ -311,11 +311,11 @@ function AdminEnrollmentsInner() {
                         <TableCell>
                           {e.packageKey ? (
                             <>
-                              <p className="text-sm">{e.packageName ?? PACKAGE_LABEL[e.packageKey]}</p>
+                              <p className="text-14">{e.packageName ?? PACKAGE_LABEL[e.packageKey]}</p>
                               <p className="text-[10px] text-muted-foreground">{PACKAGE_LABEL[e.packageKey]}</p>
                             </>
                           ) : (
-                            <p className="text-xs text-muted-foreground">—</p>
+                            <p className="text-12 text-muted-foreground">—</p>
                           )}
                         </TableCell>
                         <TableCell>
@@ -329,7 +329,7 @@ function AdminEnrollmentsInner() {
                             </p>
                           )}
                         </TableCell>
-                        <TableCell className="text-xs text-muted-foreground">
+                        <TableCell className="text-12 text-muted-foreground">
                           {formatDate(e.enrolledAt)}
                           {e.cohortName && <p className="text-[10px]">{e.cohortName}</p>}
                           {e.completedAt && (
@@ -339,14 +339,14 @@ function AdminEnrollmentsInner() {
                         <TableCell>
                           <div className="flex items-center gap-1.5">
                             <RadialProgress value={e.progress} size={22} strokeWidth={3} />
-                            <span className="text-xs text-muted-foreground">{e.progress}%</span>
+                            <span className="text-12 text-muted-foreground">{e.progress}%</span>
                           </div>
                         </TableCell>
                         <TableCell>
                           {e.mastery !== null ? (
-                            <span className="text-xs tabular-nums">{e.mastery}</span>
+                            <span className="text-12 tabular-nums">{e.mastery}</span>
                           ) : (
-                            <span className="text-xs tabular-nums text-muted-foreground">—</span>
+                            <span className="text-12 tabular-nums text-muted-foreground">—</span>
                           )}
                         </TableCell>
                         <TableCell>
@@ -430,7 +430,7 @@ function AdminEnrollmentsInner() {
             </DialogDescription>
           </DialogHeader>
           {/* 2026-11-12: a refusal (your own seat, say) showed only behind this dialog. */}
-          {actionError && <p className="text-xs text-ws-danger">{actionError}</p>}
+          {actionError && <p className="text-12 text-error-text">{actionError}</p>}
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setCancelTarget(null)}>
               Keep enrollment
@@ -479,7 +479,7 @@ function AdminEnrollmentsInner() {
               ))}
             </SelectContent>
           </Select>
-          {actionError && <p className="text-xs text-ws-danger">{actionError}</p>}
+          {actionError && <p className="text-12 text-error-text">{actionError}</p>}
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setPackageTarget(null)}>
               Keep plan

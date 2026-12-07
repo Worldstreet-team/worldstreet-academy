@@ -24,7 +24,7 @@ export function SchoolReviews({ data }: { data: SchoolReviewsData }) {
         lede="Ratings from every program in the school, combined, and the reviews learners wrote."
         aside={
           total > reviews.length ? (
-            <p className="text-[14px] tabular-nums text-ws-muted">{plural(total, "written review")} in all</p>
+            <p className="text-[14px] tabular-nums text-fg-muted">{plural(total, "written review")} in all</p>
           ) : undefined
         }
       />
@@ -32,7 +32,7 @@ export function SchoolReviews({ data }: { data: SchoolReviewsData }) {
         {summary && <RatingSummary summary={summary} />}
         <div className="min-w-0">
           {reviews.length === 0 ? (
-            <p className="rounded-[20px] border border-dashed border-ws-hairline px-6 py-8 text-[15px] text-ws-muted">
+            <p className="rounded-[20px] border border-dashed border-line-subtle px-6 py-8 text-[15px] text-fg-muted">
               No written reviews yet.
             </p>
           ) : (

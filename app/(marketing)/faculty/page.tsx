@@ -31,21 +31,21 @@ export default async function FacultyPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-6 pb-24 pt-10 md:pb-32 md:pt-16">
-      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ws-gold">Faculty</p>
+      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-brand-text">Faculty</p>
       <h1
-        className="mt-4 max-w-3xl font-display font-semibold leading-[1.05] tracking-[-0.02em] text-ws-primary"
+        className="mt-4 max-w-3xl font-display font-semibold leading-[1.05] tracking-[-0.02em] text-fg"
         style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
       >
         Learn from experienced instructors
       </h1>
-      <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ws-muted md:text-[17px]">{INTRO}</p>
+      <p className="mt-4 max-w-2xl text-[15px] leading-[1.625] text-fg-muted md:text-[17px]">{INTRO}</p>
 
-      <section className="mt-16 border-t border-ws-hairline pt-10" aria-labelledby="faculty-heading">
+      <section className="mt-16 border-t border-line-subtle pt-10" aria-labelledby="faculty-heading">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 id="faculty-heading" className="font-display text-2xl font-semibold tracking-[-0.015em] text-ws-primary">
+          <h2 id="faculty-heading" className="font-display text-24 font-semibold tracking-[-0.015em] text-fg">
             Meet our faculty
           </h2>
-          <span className="text-[13px] tabular-nums text-ws-subtle">
+          <span className="text-[13px] tabular-nums text-fg-muted">
             {faculty.length === 1 ? "1 instructor" : `${faculty.length} instructors`}
           </span>
         </div>
@@ -59,14 +59,14 @@ export default async function FacultyPage() {
             ))}
           </ul>
         ) : (
-          <div className="mt-8 rounded-lg border border-dashed border-ws-hairline p-10 text-center">
-            <p className="font-display text-lg font-semibold text-ws-primary">Faculty profiles are on the way</p>
-            <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ws-muted">
+          <div className="mt-8 rounded-lg border border-dashed border-line-subtle p-10 text-center">
+            <p className="font-display text-16 font-semibold text-fg">Faculty profiles are on the way</p>
+            <p className="mx-auto mt-2 max-w-md text-[14px] leading-[1.625] text-fg-muted">
               Instructors appear here once their first program is published. Explore the programs in the meantime.
             </p>
             <Link
               href="/programs"
-              className="mt-6 inline-flex h-11 items-center justify-center rounded-full border border-ws-hairline px-6 text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 hover:text-ws-gold"
+              className="mt-6 inline-flex h-11 items-center justify-center rounded-full border border-line-subtle px-6 text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:border-brand-solid/40 hover:text-brand-text"
             >
               Explore programs
             </Link>

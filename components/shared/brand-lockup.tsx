@@ -22,11 +22,11 @@ export function BrandLockup({ eyebrow = BRAND.eyebrow, alt = "", truncate = fals
   return (
     <span className={cn("flex min-w-0 items-center gap-2", className)}>
       <AcademyLogo variant="tile" size={26} label={alt || undefined} />
-      <span className={cn("grid min-w-0 text-left leading-tight", truncate && "flex-1")}>
+      <span className={cn("grid min-w-0 text-left leading-[1.25]", truncate && "flex-1")}>
         <span className={cn("font-display text-[15px] font-semibold tracking-tight", truncate && "truncate")}>
           {BRAND.wordmark}
         </span>
-        <span className={cn("font-sans text-[10px] font-semibold uppercase tracking-[2px] text-ws-gold", truncate && "truncate")}>
+        <span className={cn("font-sans text-[10px] font-semibold uppercase tracking-[2px] text-brand-text", truncate && "truncate")}>
           {eyebrow}
         </span>
       </span>

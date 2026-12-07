@@ -80,7 +80,7 @@ function SectionHeading({
   return (
     <div className="flex items-end justify-between gap-4" data-tour={tour}>
       <div className="flex min-w-0 flex-col gap-0.5">
-        <h2 id={id} className="font-display text-[20px] font-semibold leading-tight tracking-[-0.015em]">
+        <h2 id={id} className="font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.015em]">
           {title}
         </h2>
         <p className="text-[13px] text-muted-foreground">{subtitle}</p>

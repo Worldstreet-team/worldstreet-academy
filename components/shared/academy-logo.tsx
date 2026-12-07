@@ -23,7 +23,7 @@ export function AcademyLogo({ variant = "mark", size = 24, label, className }: A
   if (variant === "tile") {
     return (
       <svg viewBox="0 0 100 100" width={size} height={size} className={cn("shrink-0", className)} {...a11y}>
-        <rect width="100" height="100" rx="23" fill="var(--ac-green-500)" />
+        <rect width="100" height="100" rx="23" fill="var(--color-green-500)" />
         <g transform="translate(24.2 25.5) scale(.1178)" fill="#fff">
           <path d={LEFT} />
           <path d={RIGHT} />

@@ -234,7 +234,7 @@ export default async function SchoolPage({ params, searchParams }: PageProps) {
         {/* The nav's container runs to the end of "Other schools", so it stays
             stuck through every section and lets go before the closing band. */}
         <div>
-          <div className="sticky top-14 z-40 h-12 border-b border-ws-hairline bg-ws-page sm:top-16">
+          <div className="sticky top-14 z-40 h-12 border-b border-line-subtle bg-canvas sm:top-16">
             <div className="mx-auto h-full max-w-7xl px-6">
               <SectionNav links={links} />
             </div>

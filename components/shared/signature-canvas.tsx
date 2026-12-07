@@ -221,10 +221,10 @@ export function SignatureCanvas({
           <button
             onClick={() => setTool("pen")}
             className={cn(
-              "p-2 rounded-lg transition-all duration-[var(--ws-motion-base)]",
+              "p-2 rounded-lg transition-all duration-[var(--ws-duration-standard)]",
               tool === "pen"
-                ? "bg-ws-primary text-ws-page"
-                : "text-ws-muted hover:text-ws-primary hover:bg-ws-chip"
+                ? "bg-fg text-canvas"
+                : "text-fg-muted hover:text-fg hover:bg-surface-strong"
             )}
             title="Pen"
           >
@@ -233,10 +233,10 @@ export function SignatureCanvas({
           <button
             onClick={() => setTool("eraser")}
             className={cn(
-              "p-2 rounded-lg transition-all duration-[var(--ws-motion-base)]",
+              "p-2 rounded-lg transition-all duration-[var(--ws-duration-standard)]",
               tool === "eraser"
-                ? "bg-ws-primary text-ws-page"
-                : "text-ws-muted hover:text-ws-primary hover:bg-ws-chip"
+                ? "bg-fg text-canvas"
+                : "text-fg-muted hover:text-fg hover:bg-surface-strong"
             )}
             title="Eraser"
           >
@@ -244,7 +244,7 @@ export function SignatureCanvas({
           </button>
 
           {/* Divider */}
-          <div className="w-px h-5 bg-ws-track mx-1" />
+          <div className="w-px h-5 bg-surface-strong mx-1" />
 
           {/* Pen sizes */}
           {PEN_SIZES.map((s) => (
@@ -252,10 +252,10 @@ export function SignatureCanvas({
               key={s.value}
               onClick={() => setPenSize(s.value)}
               className={cn(
-                "w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-[var(--ws-motion-base)] text-[10px] font-semibold",
+                "w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-[var(--ws-duration-standard)] text-[10px] font-semibold",
                 penSize === s.value
-                  ? "bg-ws-primary text-ws-page"
-                  : "text-ws-muted hover:text-ws-primary hover:bg-ws-chip"
+                  ? "bg-fg text-canvas"
+                  : "text-fg-muted hover:text-fg hover:bg-surface-strong"
               )}
               title={`Size ${s.label}`}
             >
@@ -274,7 +274,7 @@ export function SignatureCanvas({
         <div className="flex items-center gap-1">
           <button
             onClick={clearCanvas}
-            className="p-2 rounded-lg text-ws-muted hover:text-ws-danger hover:bg-ws-danger/15 transition-all duration-[var(--ws-motion-base)]"
+            className="p-2 rounded-lg text-fg-muted hover:text-error-text hover:bg-error-bg-subtle transition-all duration-[var(--ws-duration-standard)]"
             title="Clear"
           >
             <Trash2Icon  size={16} />
@@ -286,8 +286,8 @@ export function SignatureCanvas({
       <div
         ref={containerRef}
         className={cn(
-          "relative rounded-lg border-2 border-dashed border-ws-hairline bg-ws-sunken overflow-hidden",
-          isDrawing && "border-ws-subtle",
+          "relative rounded-lg border-2 border-dashed border-line-subtle bg-surface-default overflow-hidden",
+          isDrawing && "border-fg-muted",
           compact ? "h-28" : "h-36"
         )}
       >
@@ -305,12 +305,12 @@ export function SignatureCanvas({
         />
 
         {/* Guide line */}
-        <div className="absolute bottom-6 left-8 right-8 h-px bg-ws-track pointer-events-none" />
+        <div className="absolute bottom-6 left-8 right-8 h-px bg-surface-strong pointer-events-none" />
 
         {/* Placeholder text */}
         {!hasContent && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <p className="text-ws-subtle text-sm font-light tracking-wide">
+            <p className="text-fg-muted text-14 font-light tracking-wide">
               Sign here
             </p>
           </div>
@@ -322,7 +322,7 @@ export function SignatureCanvas({
         <div className="flex items-center gap-2">
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-1.5 text-xs text-ws-muted hover:text-ws-primary transition-colors"
+            className="flex items-center gap-1.5 text-12 text-fg-muted hover:text-fg transition-colors"
           >
             <UploadIcon  size={14} />
             Upload instead
@@ -346,7 +346,7 @@ export function SignatureCanvas({
               variant="ghost"
               size="sm"
               onClick={onCancel}
-              className="gap-1 text-xs h-8"
+              className="gap-1 text-12 h-8"
             >
               <XIcon  size={14} />
               Cancel
@@ -356,7 +356,7 @@ export function SignatureCanvas({
             size="sm"
             onClick={handleSave}
             disabled={!hasContent || isSaving}
-            className="gap-1 text-xs h-8"
+            className="gap-1 text-12 h-8"
           >
             {isSaving ? (
               <svg

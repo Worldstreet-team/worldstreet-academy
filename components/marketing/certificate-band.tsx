@@ -25,24 +25,24 @@ export function CertificateBand() {
           <SectionTitle id="certificate-heading" className="mt-4 max-w-xl">
             Learn. Complete. Get recognized.
           </SectionTitle>
-          <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ws-muted md:text-[17px]">
+          <p className="mt-4 max-w-xl text-[16px] leading-[1.625] text-fg-muted md:text-[17px]">
             Students who successfully meet the requirements of eligible programs can receive a {BRAND.name}{" "}
             certificate. Every certificate carries an ID that anyone can verify online.
           </p>
           <ul className="mt-6 grid max-w-xl gap-x-6 gap-y-2.5 sm:grid-cols-2">
             {SHOWS.map((item) => (
-              <li key={item} className="flex items-start gap-2.5 text-[14px] text-ws-muted">
+              <li key={item} className="flex items-start gap-2.5 text-[14px] text-fg-muted">
                 <CheckIcon size={15} className="mt-0.5 shrink-0" aria-hidden />
                 {item}
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-xl text-[14px] text-ws-muted">
+          <p className="mt-6 max-w-xl text-[14px] text-fg-muted">
             {`Three credentials: ${CERT_TIERS.map((t) => CERT_TIER_LABEL[t]).join(" · ")}.`}
           </p>
           <Link
             href="/certification"
-            className="mt-1 inline-flex min-h-11 items-center gap-1 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary"
+            className="mt-1 inline-flex min-h-11 items-center gap-1 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg"
           >
             See what each one requires
             <ArrowRightIcon size={14} aria-hidden />
@@ -53,30 +53,30 @@ export function CertificateBand() {
           <div
             role="img"
             aria-label="A sample certificate"
-            className="relative mx-auto w-full max-w-lg -rotate-2 rounded-[20px] border border-ws-hairline bg-ws-surface p-8 text-center text-ws-primary sm:p-10"
+            className="relative mx-auto w-full max-w-lg -rotate-2 rounded-[20px] border border-line-subtle bg-surface-elevated p-8 text-center text-fg sm:p-10"
           >
-            <span className="absolute right-5 top-5 rounded-full bg-ws-chip px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-ws-muted">
+            <span className="absolute right-5 top-5 rounded-full bg-surface-strong px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-fg-muted">
               Sample
             </span>
-            <AcademyLogo size={36} className="mx-auto text-[var(--ac-green-500)]" />
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-ws-muted">{BRAND.name}</p>
+            <AcademyLogo size={36} className="mx-auto text-[var(--color-green-500)]" />
+            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-fg-muted">{BRAND.name}</p>
             <p className="mt-6 font-display text-[22px] font-semibold tracking-[-0.01em] sm:text-[26px]">
               Certificate of Completion
             </p>
-            <p className="mt-5 text-[13px] text-ws-muted">This certifies that</p>
+            <p className="mt-5 text-[13px] text-fg-muted">This certifies that</p>
             <p className="mt-1 font-display text-[26px] font-light sm:text-[30px]">Your Name</p>
-            <p className="mt-3 text-[13px] text-ws-muted">has successfully completed the program</p>
+            <p className="mt-3 text-[13px] text-fg-muted">has successfully completed the program</p>
             <p className="mt-1 font-display text-[17px] font-semibold">Your Program</p>
-            <div className="mt-8 flex items-end justify-between border-t border-ws-hairline pt-4 text-left text-[11px] text-ws-muted">
+            <div className="mt-8 flex items-end justify-between border-t border-line-subtle pt-4 text-left text-[11px] text-fg-muted">
               <span>
                 Certificate ID
-                <span className="block font-mono text-[12px] tabular-nums text-ws-primary">
+                <span className="block font-mono text-[12px] tabular-nums text-fg">
                   {BRAND.certificatePrefix}-XXXXXXXX
                 </span>
               </span>
               <span className="text-right">
                 Completed
-                <span className="block text-[12px] text-ws-primary">Your date</span>
+                <span className="block text-[12px] text-fg">Your date</span>
               </span>
             </div>
           </div>

@@ -68,20 +68,20 @@ export function StickySchoolBar({ cheapest }: { cheapest: Record<SchoolSlug, Fro
     <div
       inert={!show}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))] transition-[transform,opacity] duration-[var(--ws-motion-base)] motion-reduce:transition-none",
+        "fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))] transition-[transform,opacity] duration-[var(--ws-duration-standard)] motion-reduce:transition-none",
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       )}
     >
-      <div className="flex w-full max-w-md items-center gap-3 rounded-full bg-ws-raised p-2 pl-5 ring-1 ring-ws-hairline">
+      <div className="flex w-full max-w-md items-center gap-3 rounded-full bg-surface-hover p-2 pl-5 ring-1 ring-line-subtle">
         {/* Phones have ~170px beside the button: the label takes two lines
             there (the school's name over its price) instead of an ellipsis
             mid-question. sm+ keeps the one truncated line. */}
-        <p className="min-w-0 flex-1 text-[13.5px] leading-snug text-ws-primary max-sm:line-clamp-2 sm:truncate">
+        <p className="min-w-0 flex-1 text-[13.5px] leading-[1.375] text-fg max-sm:line-clamp-2 sm:truncate">
           {school ? (
             <>
               <span className="block truncate font-semibold sm:inline">{school.short}</span>
               {from !== null && (
-                <span className="block tabular-nums text-ws-muted sm:inline">
+                <span className="block tabular-nums text-fg-muted sm:inline">
                   <span className="hidden sm:inline"> · </span>
                   from ${from.price.toLocaleString("en-US")}{" "}
                   <PackageDiscount pkg={from} chipClassName="hidden" />
@@ -94,7 +94,7 @@ export function StickySchoolBar({ cheapest }: { cheapest: Record<SchoolSlug, Fro
         </p>
         <Link
           href={school ? `/schools/${school.slug}` : "/schools"}
-          className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-ws-brand px-5 text-[14px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90"
+          className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-brand-solid px-5 text-[14px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90"
         >
           {school ? "Explore school" : "Choose a school"}
         </Link>

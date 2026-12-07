@@ -30,7 +30,7 @@ export function MoneyCard({ money }: { money: TeachingMoney }) {
   return (
     <CardShell>
       <div className="flex flex-col px-4 py-3.5 sm:px-5">
-        <h2 className="text-[15px] font-semibold leading-tight">Earnings</h2>
+        <h2 className="text-[15px] font-semibold leading-[1.25]">Earnings</h2>
         <span className="text-[13px] text-muted-foreground">Your share, net of fees</span>
       </div>
       <div className="grid grid-cols-2 divide-x divide-border/60 border-t border-border/60">

@@ -31,33 +31,33 @@ export function PackageCompare({ lessons }: { lessons: LessonAccess | null }) {
   const joined = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0]
 
   return (
-    <div className="mt-6 overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface dark:border-transparent">
+    <div className="mt-6 overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated dark:border-transparent">
       <button
         type="button"
         aria-expanded={open}
         aria-controls="package-compare"
         onClick={() => setOpen((v) => !v)}
-        className="group flex w-full items-center justify-between gap-6 px-5 py-5 text-left transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ws-brand/40 sm:px-8"
+        className="group flex w-full items-center justify-between gap-6 px-5 py-5 text-left transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-solid/40 sm:px-8"
       >
         <span className="min-w-0">
-          <span className="block font-display text-[17px] font-semibold tracking-[-0.01em] text-ws-primary">
+          <span className="block font-display text-[17px] font-semibold tracking-[-0.01em] text-fg">
             Compare plans
           </span>
-          <span className="mt-0.5 block text-[14px] text-ws-muted">
+          <span className="mt-0.5 block text-[14px] text-fg-muted">
             Everything in {joined}, side by side.
           </span>
         </span>
         <span
           className={cn(
-            "flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-[var(--ws-motion-fast)]",
-            open ? "bg-ws-raised text-ws-primary" : "bg-ws-raised/60 text-ws-muted group-hover:text-ws-primary"
+            "flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-[var(--ws-duration-fast)]",
+            open ? "bg-surface-hover text-fg" : "bg-surface-hover/60 text-fg-muted group-hover:text-fg"
           )}
         >
           <PlusIcon
             size={16}
             aria-hidden
             className={cn(
-              "transition-transform duration-[var(--ws-motion-base)] ease-[var(--ws-ease)] motion-reduce:transition-none",
+              "transition-transform duration-[var(--ws-duration-standard)] ease-[var(--ease-standard)] motion-reduce:transition-none",
               open && "rotate-45"
             )}
           />
@@ -72,7 +72,7 @@ export function PackageCompare({ lessons }: { lessons: LessonAccess | null }) {
         transition={{ duration: ok ? 0.38 : 0, ease: EASE_LUX }}
         inert={!open}
       >
-        <div className="overflow-x-auto border-t border-ws-hairline">
+        <div className="overflow-x-auto border-t border-line-subtle">
           <table className="w-full min-w-[19rem] table-fixed border-collapse text-left">
             <caption className="sr-only">What each plan of this program includes</caption>
             <colgroup>
@@ -83,7 +83,7 @@ export function PackageCompare({ lessons }: { lessons: LessonAccess | null }) {
             </colgroup>
             <thead>
               <tr>
-                <th scope="col" className="px-5 py-4 align-bottom text-[13px] font-medium text-ws-muted sm:px-8">
+                <th scope="col" className="px-5 py-4 align-bottom text-[13px] font-medium text-fg-muted sm:px-8">
                   <span className="sr-only">Inclusion</span>
                 </th>
                 {packages.map((pkg) => {
@@ -93,26 +93,26 @@ export function PackageCompare({ lessons }: { lessons: LessonAccess | null }) {
                       key={pkg.key}
                       scope="col"
                       className={cn(
-                        "relative px-0.5 py-3 text-center align-bottom sm:px-2 transition-colors duration-[var(--ws-motion-base)]",
-                        active && "bg-ws-raised"
+                        "relative px-0.5 py-3 text-center align-bottom sm:px-2 transition-colors duration-[var(--ws-duration-standard)]",
+                        active && "bg-surface-hover"
                       )}
                     >
-                      {active && <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-ws-brand" />}
+                      {active && <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-brand-solid" />}
                       <button
                         type="button"
                         aria-pressed={active}
                         onClick={() => select(pkg.key)}
-                        className="mx-auto flex flex-col items-center rounded-[12px] px-1.5 py-1.5 sm:px-3 transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                        className="mx-auto flex flex-col items-center rounded-[12px] px-1.5 py-1.5 sm:px-3 transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                       >
                         <span
                           className={cn(
-                            "text-[10px] font-semibold uppercase leading-tight tracking-[0.04em] sm:text-[11px] sm:tracking-[0.12em]",
-                            active ? "text-ws-primary" : "text-ws-muted"
+                            "text-[10px] font-semibold uppercase leading-[1.25] tracking-[0.04em] sm:text-[11px] sm:tracking-[0.12em]",
+                            active ? "text-fg" : "text-fg-muted"
                           )}
                         >
                           {PACKAGE_LABEL[pkg.key]}
                         </span>
-                        <span className="mt-1 font-display text-[20px] font-light leading-none tabular-nums text-ws-primary">
+                        <span className="mt-1 font-display text-[20px] font-light leading-none tabular-nums text-fg">
                           {packagePriceLabel(pkg.price)}
                         </span>
                         <PackageDiscount
@@ -130,26 +130,26 @@ export function PackageCompare({ lessons }: { lessons: LessonAccess | null }) {
             <tbody>
               {groups.map((group) => (
                 <React.Fragment key={group.title}>
-                  <tr className="border-t border-ws-hairline">
+                  <tr className="border-t border-line-subtle">
                     <th
                       scope="colgroup"
                       colSpan={packages.length + 1}
-                      className="bg-ws-sunken/50 px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ws-muted sm:px-8"
+                      className="bg-surface-default/50 px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-fg-muted sm:px-8"
                     >
                       {group.title}
                     </th>
                   </tr>
                   {group.rows.map((row) => (
-                    <tr key={`${group.title}-${row.label}`} className="border-t border-ws-hairline">
-                      <th scope="row" className="px-5 py-3 text-[13.5px] font-normal leading-snug text-ws-primary/90 sm:px-8 sm:text-[14px]">
+                    <tr key={`${group.title}-${row.label}`} className="border-t border-line-subtle">
+                      <th scope="row" className="px-5 py-3 text-[13.5px] font-normal leading-[1.375] text-fg/90 sm:px-8 sm:text-[14px]">
                         {row.label}
                       </th>
                       {row.cells.map((cell, i) => (
                         <td
                           key={packages[i].key}
                           className={cn(
-                            "px-0.5 py-3 text-center transition-colors sm:px-2 duration-[var(--ws-motion-base)]",
-                            packages[i].key === selected.key && "bg-ws-raised"
+                            "px-0.5 py-3 text-center transition-colors sm:px-2 duration-[var(--ws-duration-standard)]",
+                            packages[i].key === selected.key && "bg-surface-hover"
                           )}
                         >
                           <Cell value={cell} />
@@ -169,14 +169,14 @@ export function PackageCompare({ lessons }: { lessons: LessonAccess | null }) {
 
 function Cell({ value }: { value: CompareCell }) {
   if (value === null) {
-    return <MinusIcon size={16} className="mx-auto text-ws-subtle/70" role="img" aria-label="Not stated" />
+    return <MinusIcon size={16} className="mx-auto text-fg-muted/70" role="img" aria-label="Not stated" />
   }
   if (typeof value === "string") {
-    return <span className="text-[13.5px] font-medium tabular-nums text-ws-primary">{value}</span>
+    return <span className="text-[13.5px] font-medium tabular-nums text-fg">{value}</span>
   }
   return value ? (
-    <CheckIcon size={17} className="mx-auto text-ws-primary" role="img" aria-label="Included" />
+    <CheckIcon size={17} className="mx-auto text-fg" role="img" aria-label="Included" />
   ) : (
-    <MinusIcon size={16} className="mx-auto text-ws-subtle/70" role="img" aria-label="Not included" />
+    <MinusIcon size={16} className="mx-auto text-fg-muted/70" role="img" aria-label="Not included" />
   )
 }

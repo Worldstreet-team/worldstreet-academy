@@ -120,7 +120,7 @@ export function LanguagePicker({ defaultLanguage, children }: LanguagePickerProp
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search languages..."
-            className="pl-8 pr-8 h-8 text-sm bg-muted/50 border-0 focus-visible:ring-1"
+            className="pl-8 pr-8 h-8 text-14 bg-muted/50 border-0 focus-visible:ring-1"
           />
           {search && (
             <button
@@ -155,7 +155,7 @@ export function LanguagePicker({ defaultLanguage, children }: LanguagePickerProp
                   />
                 ))}
               </div>
-              <div className="my-2 mx-2 border-t border-ws-hairline" />
+              <div className="my-2 mx-2 border-t border-line-subtle" />
               <div className="px-2 pb-1.5">
                 <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground/70">
                   All languages
@@ -177,8 +177,8 @@ export function LanguagePicker({ defaultLanguage, children }: LanguagePickerProp
               ))
             ) : (
               <div className="py-8 text-center">
-                <p className="text-sm text-muted-foreground">No languages found</p>
-                <p className="text-xs text-muted-foreground/60 mt-1">
+                <p className="text-14 text-muted-foreground">No languages found</p>
+                <p className="text-12 text-muted-foreground/60 mt-1">
                   Try a different search term
                 </p>
               </div>
@@ -192,9 +192,9 @@ export function LanguagePicker({ defaultLanguage, children }: LanguagePickerProp
         {isTranslating ? (
           <div className="h-3.5 w-3.5 shrink-0 rounded-full border-2 border-muted-foreground/30 border-t-foreground animate-spin" />
         ) : (
-          <span className="inline-flex h-4 shrink-0 items-center rounded-xs bg-ws-chip px-1 text-[9px] font-semibold uppercase tracking-wide text-ws-muted notranslate" translate="no">{currentLanguage.code}</span>
+          <span className="inline-flex h-4 shrink-0 items-center rounded-xs bg-surface-strong px-1 text-[9px] font-semibold uppercase tracking-wide text-fg-muted notranslate" translate="no">{currentLanguage.code}</span>
         )}
-        <span className="text-xs text-muted-foreground truncate notranslate" translate="no">
+        <span className="text-12 text-muted-foreground truncate notranslate" translate="no">
           {isTranslating ? "Applying…" : currentLanguage.name}
         </span>
       </div>
@@ -206,7 +206,7 @@ export function LanguagePicker({ defaultLanguage, children }: LanguagePickerProp
     : (
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-full text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip hover:text-ws-primary"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-strong hover:text-fg"
         >
           {/* ISO code chip, not a flag emoji — the DS bans emoji as icons. */}
           <span className="text-[10px] font-semibold uppercase tracking-wide notranslate" translate="no">{currentLanguage.code}</span>
@@ -222,7 +222,7 @@ export function LanguagePicker({ defaultLanguage, children }: LanguagePickerProp
         <SheetContent side="bottom" showCloseButton={false} className="px-0 pb-0 rounded-t-lg">
           <SheetHeader className="px-4 pb-0">
             <div className="flex items-center justify-between">
-              <SheetTitle className="text-sm font-semibold">Language</SheetTitle>
+              <SheetTitle className="text-14 font-semibold">Language</SheetTitle>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -251,7 +251,7 @@ export function LanguagePicker({ defaultLanguage, children }: LanguagePickerProp
         className="w-75 p-0 overflow-hidden"
       >
         <div className="px-3 pt-3 pb-1.5 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-foreground">Language</h3>
+          <h3 className="text-14 font-semibold text-foreground">Language</h3>
         </div>
         {pickerContent}
       </PopoverContent>
@@ -280,7 +280,7 @@ function LanguageItem({
           : "text-foreground/80 hover:bg-muted/60 hover:text-foreground"
       )}
     >
-      <span className="inline-flex h-5 w-9 shrink-0 items-center justify-center rounded-xs bg-ws-chip text-[9px] font-semibold uppercase tracking-wide text-ws-muted notranslate" translate="no">
+      <span className="inline-flex h-5 w-9 shrink-0 items-center justify-center rounded-xs bg-surface-strong text-[9px] font-semibold uppercase tracking-wide text-fg-muted notranslate" translate="no">
         {lang.code}
       </span>
       <div className="flex-1 min-w-0">

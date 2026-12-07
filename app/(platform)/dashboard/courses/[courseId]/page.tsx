@@ -147,12 +147,12 @@ export default async function CourseDetailPage({
     start ? (
       <Link
         href={start.href}
-        className="flex h-11 flex-1 items-center justify-center rounded-full bg-ws-brand px-5 text-sm font-semibold text-ws-brand-on transition-opacity hover:opacity-90"
+        className="flex h-11 flex-1 items-center justify-center rounded-full bg-brand-solid px-5 text-14 font-semibold text-brand-on-solid transition-opacity hover:opacity-90"
       >
         Continue learning
       </Link>
     ) : (
-      <span className="flex h-11 flex-1 items-center justify-center rounded-full bg-ws-chip px-5 text-sm font-medium text-ws-muted">
+      <span className="flex h-11 flex-1 items-center justify-center rounded-full bg-surface-strong px-5 text-14 font-medium text-fg-muted">
         Lessons coming soon
       </span>
     )
@@ -170,7 +170,7 @@ export default async function CourseDetailPage({
   ) : (
     <Link
       href={showLadder ? "#packages" : `/dashboard/checkout?courseId=${course.id}`}
-      className="flex h-11 flex-1 items-center justify-center rounded-full bg-ws-brand px-5 text-sm font-semibold text-ws-brand-on transition-opacity hover:opacity-90"
+      className="flex h-11 flex-1 items-center justify-center rounded-full bg-brand-solid px-5 text-14 font-semibold text-brand-on-solid transition-opacity hover:opacity-90"
     >
       {rail.buyLabel}
     </Link>
@@ -184,7 +184,7 @@ export default async function CourseDetailPage({
       />
       <div className="flex-1 pb-44 md:pb-24 lg:pb-12">
         {/* Hero thumbnail — edge-to-edge on mobile */}
-        <div className="relative aspect-video md:aspect-[21/9] w-full bg-ws-raised overflow-hidden">
+        <div className="relative aspect-video md:aspect-[21/9] w-full bg-surface-hover overflow-hidden">
           {course.thumbnailUrl ? (
             <Image
               src={course.thumbnailUrl}
@@ -196,7 +196,7 @@ export default async function CourseDetailPage({
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ws-brand/10 text-ws-gold">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-bg-subtle text-brand-text">
                 <GraduationCapIcon size={20} aria-hidden />
               </span>
             </div>
@@ -221,7 +221,7 @@ export default async function CourseDetailPage({
                   <StarIcon
                     
                     size={12}
-                    className="text-ws-rating"
+                    className="text-orange-500"
                     fill="currentColor" />
                   <span className="text-[11px] font-medium text-white">
                     {course.rating}
@@ -229,10 +229,10 @@ export default async function CourseDetailPage({
                 </div>
               )}
             </div>
-            <h1 className="font-display text-xl md:text-2xl lg:text-3xl font-semibold tracking-[-0.02em] text-white leading-tight">
+            <h1 className="font-display text-20 md:text-24 lg:text-32 font-semibold tracking-[-0.02em] text-white leading-[1.25]">
               {course.title}
             </h1>
-            <div className="flex items-center gap-3 text-sm text-white/80">
+            <div className="flex items-center gap-3 text-14 text-white/80">
               <Avatar size="sm" className="border border-white/30">
                 {course.instructorAvatarUrl && (
                   <AvatarImage
@@ -281,22 +281,22 @@ export default async function CourseDetailPage({
               {waiting && (
                 <section
                   aria-labelledby="waiting-heading"
-                  className="flex items-start gap-4 rounded-[20px] border border-ws-hairline bg-ws-surface p-5 md:p-6 dark:border-transparent"
+                  className="flex items-start gap-4 rounded-[20px] border border-line-subtle bg-surface-elevated p-5 md:p-6 dark:border-transparent"
                 >
-                  <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-[9px] bg-ws-brand/10 text-ws-gold">
+                  <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-[9px] bg-brand-bg-subtle text-brand-text">
                     <HourglassIcon size={18} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ws-muted">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">
                       You&apos;re enrolled{courseAccess?.packageName ? ` · ${courseAccess.packageName}` : ""}
                     </p>
                     <h2
                       id="waiting-heading"
-                      className="mt-1 font-display text-lg font-semibold tracking-[-0.01em] text-ws-primary"
+                      className="mt-1 font-display text-16 font-semibold tracking-[-0.01em] text-fg"
                     >
                       Your first lessons are being prepared
                     </h2>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ws-muted">
+                    <p className="mt-1.5 text-14 leading-[1.625] text-fg-muted">
                       Lessons open here as your instructor publishes them — you&apos;ll get a notification when
                       the first one is live. Until then, this page is your program&apos;s home.
                     </p>
@@ -307,19 +307,19 @@ export default async function CourseDetailPage({
               {communityUrl && (
                 <section
                   aria-labelledby="community-heading"
-                  className="flex flex-col gap-4 rounded-[20px] border border-ws-hairline bg-ws-surface p-5 sm:flex-row sm:items-center md:p-6 dark:border-transparent"
+                  className="flex flex-col gap-4 rounded-[20px] border border-line-subtle bg-surface-elevated p-5 sm:flex-row sm:items-center md:p-6 dark:border-transparent"
                 >
-                  <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-[9px] bg-ws-brand/10 text-ws-gold">
+                  <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-[9px] bg-brand-bg-subtle text-brand-text">
                     <UsersIcon size={18} />
                   </span>
                   <div className="min-w-0 flex-1">
                     <h2
                       id="community-heading"
-                      className="font-display text-lg font-semibold tracking-[-0.01em] text-ws-primary"
+                      className="font-display text-16 font-semibold tracking-[-0.01em] text-fg"
                     >
                       Join your class community
                     </h2>
-                    <p className="mt-1 text-sm leading-relaxed text-ws-muted">
+                    <p className="mt-1 text-14 leading-[1.625] text-fg-muted">
                       Meet the learners in your program, ask questions between classes and hear from your instructor
                       first.
                     </p>
@@ -328,7 +328,7 @@ export default async function CourseDetailPage({
                     href={communityUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-ws-hairline px-5 text-sm font-semibold text-ws-primary transition-colors hover:bg-ws-raised"
+                    className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-line-subtle px-5 text-14 font-semibold text-fg transition-colors hover:bg-surface-hover"
                   >
                     Join community
                     <ExternalLinkIcon size={14} aria-hidden />
@@ -353,10 +353,10 @@ export default async function CourseDetailPage({
 
               {/* Description */}
               <div className="space-y-2">
-                <h2 className="font-display text-lg font-semibold tracking-[-0.01em] text-ws-primary">
+                <h2 className="font-display text-16 font-semibold tracking-[-0.01em] text-fg">
                   About this program
                 </h2>
-                <p className="text-sm text-ws-muted leading-relaxed">
+                <p className="text-14 text-fg-muted leading-[1.625]">
                   {course.description}
                 </p>
               </div>
@@ -373,26 +373,26 @@ export default async function CourseDetailPage({
                 the sections below it need the full page width, not this
                 340px-narrower column (controller fix round 1). */}
             <aside className="hidden lg:sticky lg:top-20 lg:block">
-              <div className="rounded-[20px] border border-ws-hairline bg-ws-surface p-6">
+              <div className="rounded-[20px] border border-line-subtle bg-surface-elevated p-6">
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="font-display text-3xl font-semibold tabular-nums tracking-[-0.02em] text-ws-primary">
+                  <p className="font-display text-32 font-semibold tabular-nums tracking-[-0.02em] text-fg">
                     {rail.headline}
                   </p>
-                  <span className="rounded-full bg-ws-chip px-2.5 py-1 text-[11px] font-medium text-ws-muted">
+                  <span className="rounded-full bg-surface-strong px-2.5 py-1 text-[11px] font-medium text-fg-muted">
                     {rail.note}
                   </span>
                 </div>
 
-                <dl className="mt-5 space-y-2.5 border-t border-ws-hairline pt-5 text-sm">
+                <dl className="mt-5 space-y-2.5 border-t border-line-subtle pt-5 text-14">
                   {stats.map((stat) => (
                     <div key={stat.label} className="flex items-center justify-between">
-                      <dt className="text-ws-muted">{stat.label}</dt>
-                      <dd className="font-medium tabular-nums text-ws-primary">{stat.value}</dd>
+                      <dt className="text-fg-muted">{stat.label}</dt>
+                      <dd className="font-medium tabular-nums text-fg">{stat.value}</dd>
                     </div>
                   ))}
                   <div className="flex items-center justify-between">
-                    <dt className="text-ws-muted">Level</dt>
-                    <dd className="font-medium capitalize text-ws-primary">
+                    <dt className="text-fg-muted">Level</dt>
+                    <dd className="font-medium capitalize text-fg">
                       {course.level}
                     </dd>
                   </div>
@@ -402,7 +402,7 @@ export default async function CourseDetailPage({
                   {cta}
                   <BookmarkButton
                     courseId={course.id}
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ws-hairline text-ws-muted transition-colors hover:bg-ws-raised hover:text-ws-primary"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-subtle text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
                   />
                 </div>
               </div>
@@ -423,10 +423,10 @@ export default async function CourseDetailPage({
 
             {/* Curriculum with thumbnails and previews */}
             <div className="space-y-3">
-              <h2 className="font-display text-lg font-semibold tracking-[-0.01em] text-ws-primary">
+              <h2 className="font-display text-16 font-semibold tracking-[-0.01em] text-fg">
                 Curriculum{" "}
                 {course.lessons.length > 0 && (
-                  <span className="text-ws-muted font-sans font-normal text-sm">
+                  <span className="text-fg-muted font-sans font-normal text-14">
                     ({course.lessons.length} lessons)
                   </span>
                 )}
@@ -439,7 +439,7 @@ export default async function CourseDetailPage({
                   coursePrice={course.price}
                 />
               ) : (
-                <p className="text-sm text-ws-muted py-4 text-center">
+                <p className="text-14 text-fg-muted py-4 text-center">
                   Curriculum details coming soon.
                 </p>
               )}
@@ -490,13 +490,13 @@ export default async function CourseDetailPage({
 
         {/* Mobile/tablet action bar — sits above the bottom nav on mobile,
             flush to the viewport bottom once the nav disappears at md */}
-        <div className="fixed inset-x-0 bottom-[60px] z-40 rounded-t-[20px] border-t border-ws-hairline bg-ws-surface px-4 py-3 md:bottom-0 lg:hidden">
+        <div className="fixed inset-x-0 bottom-[60px] z-40 rounded-t-[20px] border-t border-line-subtle bg-surface-elevated px-4 py-3 md:bottom-0 lg:hidden">
           <div className="mx-auto flex max-w-3xl items-center justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-[11px] text-ws-subtle">
+              <p className="text-[11px] text-fg-muted">
                 {isEnrolled ? "Your plan" : rail.note}
               </p>
-              <p className="font-display text-xl font-semibold tabular-nums tracking-[-0.02em] text-ws-primary">
+              <p className="font-display text-20 font-semibold tabular-nums tracking-[-0.02em] text-fg">
                 {isEnrolled ? rail.note : rail.headline}
               </p>
             </div>

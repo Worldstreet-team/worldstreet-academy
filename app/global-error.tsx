@@ -16,8 +16,8 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           alignItems: "center",
           justifyContent: "center",
           padding: 16,
-          background: "#F7F9F8", // --cx-bg (light page)
-          color: "#0A0A0A", // --cx-text
+          background: "#F7F9F8", // --color-canvas (light page)
+          color: "#0A0A0A", // --color-fg
           fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
         }}
       >
@@ -36,7 +36,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
               padding: "0 20px",
               borderRadius: 9999,
               border: 0,
-              background: "#0D874F", // --primary (--ac-green-600)
+              background: "#0D874F", // --primary (--color-green-600)
               color: "#FFFFFF",
               fontSize: 14,
               fontWeight: 600,

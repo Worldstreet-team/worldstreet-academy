@@ -33,7 +33,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
   return (
     <div>
       <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-0.5">{label}</p>
-      <div className="text-sm break-words">{children}</div>
+      <div className="text-14 break-words">{children}</div>
     </div>
   )
 }
@@ -119,30 +119,30 @@ export default function AdminEspeePaymentDetailPage() {
               <Skeleton className="h-96 rounded-lg" />
             </div>
           ) : !payment ? (
-            <div className="rounded-lg border border-ws-hairline bg-ws-surface p-6 text-center">
-              <p className="text-sm font-medium">Payment not found</p>
-              <Link href="/admin/payments/espee" className="mt-2 inline-block text-xs text-ws-muted hover:text-ws-primary hover:underline">
+            <div className="rounded-lg border border-line-subtle bg-surface-elevated p-6 text-center">
+              <p className="text-14 font-medium">Payment not found</p>
+              <Link href="/admin/payments/espee" className="mt-2 inline-block text-12 text-fg-muted hover:text-fg hover:underline">
                 Back to transfer payments
               </Link>
             </div>
           ) : (
             <>
               {/* Learner header */}
-              <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
+              <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4">
                 <div className="flex items-start justify-between gap-3 flex-wrap">
                   <div className="flex items-center gap-3 min-w-0">
                     <Avatar className="h-12 w-12">
                       {payment.learnerAvatar && <AvatarImage src={payment.learnerAvatar} />}
-                      <AvatarFallback className="bg-ws-chip text-ws-primary">
+                      <AvatarFallback className="bg-surface-strong text-fg">
                         {payment.learnerName[0]?.toUpperCase() ?? "?"}
                       </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h1 className="text-base font-semibold truncate">{payment.learnerName}</h1>
+                        <h1 className="text-16 font-semibold truncate">{payment.learnerName}</h1>
                         <StatusBadge status={payment.status} />
                       </div>
-                      <p className="text-xs text-muted-foreground truncate">{payment.learnerEmail}</p>
+                      <p className="text-12 text-muted-foreground truncate">{payment.learnerEmail}</p>
                       <p className="text-[11px] text-muted-foreground mt-0.5">
                         {payment.learnerJoinedAt ? `Joined ${formatDate(payment.learnerJoinedAt)} · ` : ""}
                         Submitted {formatDateTime(payment.createdAt)}
@@ -188,21 +188,21 @@ export default function AdminEspeePaymentDetailPage() {
                   )}
                 </div>
                 {payment.stranded && (
-                  <p className="mt-3 rounded-lg border border-ws-hairline bg-ws-raised px-3 py-2.5 text-xs">
+                  <p className="mt-3 rounded-lg border border-line-subtle bg-surface-hover px-3 py-2.5 text-12">
                     This approval was interrupted before the program opened. Finish it to open the program and email the
                     learner.
                   </p>
                 )}
                 {isOpen && alreadyIn && (
-                  <p className="mt-3 rounded-lg border border-ws-hairline bg-ws-raised px-3 py-2.5 text-xs">
+                  <p className="mt-3 rounded-lg border border-line-subtle bg-surface-hover px-3 py-2.5 text-12">
                     This learner already has access to this program ({payment.enrollmentStatus}). Approving records the
                     payment but leaves the enrollment as it is.
                   </p>
                 )}
-                {notice && <p className="mt-3 text-xs text-ws-success">{notice}</p>}
-                {actionError && !dialog && <p className="mt-2 text-xs text-ws-danger">{actionError}</p>}
+                {notice && <p className="mt-3 text-12 text-success-text">{notice}</p>}
+                {actionError && !dialog && <p className="mt-2 text-12 text-error-text">{actionError}</p>}
                 {payment.status === "rejected" && payment.rejectionReason && (
-                  <p className="text-xs text-muted-foreground mt-3 border-l-2 border-ws-danger/40 pl-2 whitespace-pre-wrap">
+                  <p className="text-12 text-muted-foreground mt-3 border-l-2 border-error-border pl-2 whitespace-pre-wrap">
                     Rejection reason: {payment.rejectionReason}
                   </p>
                 )}
@@ -211,15 +211,15 @@ export default function AdminEspeePaymentDetailPage() {
               <div className="grid lg:grid-cols-5 gap-4">
                 {/* Receipt */}
                 <div className="lg:col-span-3">
-                  <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
+                  <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4">
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <h2 className="text-sm font-semibold">Receipt</h2>
+                      <h2 className="text-14 font-semibold">Receipt</h2>
                       {payment.receiptUrl && (
                         <a
                           href={payment.receiptUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs text-ws-muted hover:text-ws-primary hover:underline"
+                          className="inline-flex items-center gap-1 text-12 text-fg-muted hover:text-fg hover:underline"
                         >
                           {isPdf ? "Open PDF" : "Open full size"}
                           <ExternalLinkIcon size={12} aria-hidden />
@@ -227,16 +227,16 @@ export default function AdminEspeePaymentDetailPage() {
                       )}
                     </div>
                     {!payment.receiptUrl ? (
-                      <p className="rounded-lg bg-ws-raised px-3 py-6 text-center text-xs text-muted-foreground">
+                      <p className="rounded-lg bg-surface-hover px-3 py-6 text-center text-12 text-muted-foreground">
                         {payment.receiptOnWhatsApp
                           ? // Was: `…send it on WhatsApp to ${PAYMENT_WHATSAPP.display}…` — the number is commented out (transfers closed, CTO 2026-11-08).
                             "No receipt was uploaded: the learner was asked to send it on WhatsApp. Match it by the reference before approving."
                           : "The receipt can't be shown: the private resources bucket isn't configured."}
                       </p>
                     ) : isPdf ? (
-                      <div className="flex flex-col items-center gap-3 rounded-lg bg-ws-raised px-3 py-10 text-center">
-                        <FileTextIcon size={28} className="text-ws-muted" aria-hidden />
-                        <p className="text-xs text-muted-foreground">The receipt is a PDF.</p>
+                      <div className="flex flex-col items-center gap-3 rounded-lg bg-surface-hover px-3 py-10 text-center">
+                        <FileTextIcon size={28} className="text-fg-muted" aria-hidden />
+                        <p className="text-12 text-muted-foreground">The receipt is a PDF.</p>
                         <Button
                           size="sm"
                           variant="outline"
@@ -251,7 +251,7 @@ export default function AdminEspeePaymentDetailPage() {
                       <img
                         src={payment.receiptUrl}
                         alt={`Receipt uploaded by ${payment.learnerName}`}
-                        className="max-h-[70vh] w-full rounded-lg bg-ws-raised object-contain"
+                        className="max-h-[70vh] w-full rounded-lg bg-surface-hover object-contain"
                       />
                     )}
                   </div>
@@ -259,8 +259,8 @@ export default function AdminEspeePaymentDetailPage() {
 
                 {/* Details + timeline */}
                 <div className="lg:col-span-2 space-y-4">
-                  <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4 space-y-3">
-                    <h2 className="text-sm font-semibold">Payment</h2>
+                  <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4 space-y-3">
+                    <h2 className="text-14 font-semibold">Payment</h2>
                     <DetailRow label="Program">
                       {payment.courseTitle}
                       {plan}
@@ -325,14 +325,14 @@ export default function AdminEspeePaymentDetailPage() {
                     )}
                   </div>
 
-                  <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
-                    <h2 className="text-sm font-semibold mb-2">Timeline</h2>
+                  <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4">
+                    <h2 className="text-14 font-semibold mb-2">Timeline</h2>
                     <div className="space-y-2">
                       {payment.history.map((h, i) => (
                         <div key={i} className="flex items-start gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-ws-brand mt-1.5 shrink-0" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-brand-solid mt-1.5 shrink-0" />
                           <div className="min-w-0">
-                            <p className="text-xs font-medium capitalize">
+                            <p className="text-12 font-medium capitalize">
                               {h.status}
                               {h.by ? ` — ${h.by}` : ""}
                             </p>
@@ -365,7 +365,7 @@ export default function AdminEspeePaymentDetailPage() {
               and paid from the Academy&apos;s own funds.
             </DialogDescription>
           </DialogHeader>
-          {actionError && <p className="text-xs text-ws-danger">{actionError}</p>}
+          {actionError && <p className="text-12 text-error-text">{actionError}</p>}
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setDialog(null)}>
               Cancel
@@ -391,12 +391,12 @@ export default function AdminEspeePaymentDetailPage() {
             onChange={(e) => setReason(e.target.value)}
             maxLength={500}
             placeholder="e.g. We couldn't find a transfer with this reference. Check the amount and send the receipt again."
-            className="text-xs min-h-24"
+            className="text-12 min-h-24"
           />
           <p className="text-[11px] text-muted-foreground tabular-nums">
             {reasonLength < 5 ? "At least 5 characters" : `${reasonLength} / 500`}
           </p>
-          {actionError && <p className="text-xs text-ws-danger">{actionError}</p>}
+          {actionError && <p className="text-12 text-error-text">{actionError}</p>}
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setDialog(null)}>
               Cancel

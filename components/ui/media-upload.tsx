@@ -338,7 +338,7 @@ export function MediaUpload({
     return (
       <div className={cn("space-y-2", className)}>
         {label && (
-          <Label className="text-xs font-medium text-muted-foreground">
+          <Label className="text-12 font-medium text-muted-foreground">
             {label}
           </Label>
         )}
@@ -408,7 +408,7 @@ export function MediaUpload({
           <div className="rounded-lg border bg-muted/30 p-3 space-y-2">
             <div className="flex items-center gap-2">
               <LoaderCircleIcon  size={14} className="text-primary animate-spin" />
-              <span className="text-xs font-medium">{uploadStatus || "Uploading..."}</span>
+              <span className="text-12 font-medium">{uploadStatus || "Uploading..."}</span>
             </div>
             {uploadProgress > 0 && (
               <>
@@ -461,7 +461,7 @@ export function MediaUpload({
   return (
     <div className={cn("space-y-2", className)}>
       {label && (
-        <Label className="text-xs font-medium text-muted-foreground">
+        <Label className="text-12 font-medium text-muted-foreground">
           {label}
         </Label>
       )}
@@ -495,7 +495,7 @@ export function MediaUpload({
           {/* Upload Progress */}
           {uploading ? (
             <div className="w-full max-w-55 space-y-2">
-              <p className="text-xs font-medium text-foreground">
+              <p className="text-12 font-medium text-foreground">
                 {uploadStatus || "Uploading..."}
               </p>
               
@@ -526,7 +526,7 @@ export function MediaUpload({
               <p
                 className={cn(
                   "font-medium text-muted-foreground",
-                  compact ? "text-[11px]" : "text-xs"
+                  compact ? "text-[11px]" : "text-12"
                 )}
               >
                 {emptyLabel}

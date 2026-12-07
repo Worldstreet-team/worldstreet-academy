@@ -22,7 +22,7 @@ export function TopBar() {
   const vivid = useVivid()
 
   return (
-    <div className="flex items-center justify-between px-6 py-4 border-b border-ws-hairline relative z-10">
+    <div className="flex items-center justify-between px-6 py-4 border-b border-line-subtle relative z-10">
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2">
           {/* Mic live-state dot — opacity-only loop while listening
@@ -34,11 +34,11 @@ export function TopBar() {
             transition={{ repeat: vivid.isListening ? Infinity : 0, duration: 1.2, ease: "easeInOut" }}
             className="w-2 h-2 rounded-full bg-foreground"
           />
-          <span className="text-sm font-medium text-foreground/80">
+          <span className="text-14 font-medium text-foreground/80">
             WorldStreet AI
           </span>
         </div>
-        <span className="text-xs text-muted-foreground">
+        <span className="text-12 text-muted-foreground">
           {stateLabels[vivid.state] || vivid.state}
         </span>
       </div>

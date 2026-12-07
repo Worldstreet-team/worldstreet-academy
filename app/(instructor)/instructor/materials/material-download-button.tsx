@@ -48,7 +48,7 @@ export function MaterialDownloadButton({ resourceId, title, isLink }: { resource
         disabled={busy}
         onClick={download}
         aria-label={`${isLink ? "Open" : "Download"} ${title}`}
-        className="gap-1.5 text-xs"
+        className="gap-1.5 text-12"
       >
         {busy ? (
           <LoaderCircleIcon size={13} className="animate-spin" aria-hidden />
@@ -60,7 +60,7 @@ export function MaterialDownloadButton({ resourceId, title, isLink }: { resource
         {isLink ? "Open" : "Download"}
       </Button>
       {error && (
-        <span role="alert" className="max-w-[16rem] text-right text-[12px] text-ws-danger">
+        <span role="alert" className="max-w-[16rem] text-right text-[12px] text-error-text">
           {error}
         </span>
       )}

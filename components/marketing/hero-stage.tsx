@@ -288,7 +288,7 @@ function Curtain({
             [{ transform: `translateX(${dir * CURTAIN_TRAVEL}%)` }, { transform: "translateX(0)" }],
             { duration: WIPE_MS, easing: EASE_CURTAIN }
           )
-        : c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" })
+        : c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-standard" })
       if (ok) {
         f.animate([{ transform: `translateX(${-dir * FRAME_TRAVEL}%)` }, { transform: "translateX(0)" }], {
           duration: WIPE_MS,
@@ -308,7 +308,7 @@ function Curtain({
         easing: EASE_CURTAIN,
         fill: "forwards",
       })
-      s.animate([{ opacity: 0 }, { opacity: 0.55 }], { duration: WIPE_MS, easing: "ease-in", fill: "forwards" })
+      s.animate([{ opacity: 0 }, { opacity: 0.55 }], { duration: WIPE_MS, easing: "ease-exit", fill: "forwards" })
       return
     }
 
@@ -350,7 +350,7 @@ function Curtain({
     >
       <div ref={frame} className="absolute inset-y-0" style={{ left: FEATHER, width: FRAME_WIDTH }}>
         {/* Ground — overhangs the frame, so a covered slide's drift never bares an edge. */}
-        <div className="absolute inset-y-0 -inset-x-[10%] bg-ws-page" />
+        <div className="absolute inset-y-0 -inset-x-[10%] bg-canvas" />
         {/* The band clips; the push scales inside it — so the push-in never
             carries the picture past the band's foot, below the veil. */}
         <div className={cn(BAND, "overflow-hidden")}>
@@ -362,7 +362,7 @@ function Curtain({
             )}
           </div>
         </div>
-        <div ref={shade} className="absolute inset-y-0 -inset-x-[10%] bg-ws-page opacity-0" />
+        <div ref={shade} className="absolute inset-y-0 -inset-x-[10%] bg-canvas opacity-0" />
       </div>
     </div>
   )
@@ -436,8 +436,8 @@ function Portrait({ i, slide, onLoaded }: { i: number; slide: HeroSlide; onLoade
     <div className="absolute inset-0">
       {/* The studio they stand in: the covers' warm key light, drawn with the
           house ambient glow — hero pages only (01-foundations → Atmosphere). */}
-      <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_82%_38%,var(--ws-glow-brand),transparent_70%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(34%_42%_at_80%_34%,var(--ws-glow-brand),transparent_72%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_82%_38%,var(--color-brand-bg-subtle),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(34%_42%_at_80%_34%,var(--color-brand-bg-subtle),transparent_72%)]" />
       <Image
         src={slide.src}
         alt=""

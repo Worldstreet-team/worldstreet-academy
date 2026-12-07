@@ -14,7 +14,7 @@ export type SchoolCta = { href: string; label: string }
  * hides while either of the others is in view — `data-school-cta`).
  */
 export const GOLD_CTA =
-  "inline-flex h-12 items-center justify-center rounded-full bg-ws-brand px-7 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ws-page active:translate-y-px"
+  "inline-flex h-12 items-center justify-center rounded-full bg-brand-solid px-7 text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:translate-y-px"
 
 /** In-page jumps stay plain anchors (the browser scrolls, the hash updates); routes go through Link. */
 export function CtaLink({

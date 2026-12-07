@@ -146,7 +146,7 @@ export function CertificateClient({ data, verifyUrl }: { data: CertificateData; 
   }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center bg-ws-page pb-24 md:pb-12">
+    <div className="flex min-h-dvh flex-col items-center bg-canvas pb-24 md:pb-12">
       {/* Top bar */}
       <div className="flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
         <Button variant="ghost" size="sm" render={<Link href="/dashboard/certificates" />} className="gap-1.5">
@@ -167,27 +167,27 @@ export function CertificateClient({ data, verifyUrl }: { data: CertificateData; 
           </div>
         )}
       </div>
-      {error && <p className="-mt-1 mb-3 w-full max-w-5xl px-4 text-right text-xs text-ws-danger">{error}</p>}
+      {error && <p className="-mt-1 mb-3 w-full max-w-5xl px-4 text-right text-12 text-error-text">{error}</p>}
 
       {/* The certificate */}
       <div className="w-full max-w-5xl px-4">
         {data.locked ? (
-          <div className="flex aspect-[1754/1240] w-full flex-col items-center justify-center gap-3 rounded-[20px] border border-ws-hairline bg-ws-surface p-8 text-center">
-            <span className="flex size-12 items-center justify-center rounded-[9px] bg-ws-chip">
+          <div className="flex aspect-[1754/1240] w-full flex-col items-center justify-center gap-3 rounded-[20px] border border-line-subtle bg-surface-elevated p-8 text-center">
+            <span className="flex size-12 items-center justify-center rounded-[9px] bg-surface-strong">
               <LockIcon size={22} />
             </span>
-            <p className="text-lg font-semibold text-ws-primary sm:text-xl">Waiting for your instructor&rsquo;s signature</p>
-            <p className="max-w-md text-sm text-ws-muted">
+            <p className="text-16 font-semibold text-fg sm:text-20">Waiting for your instructor&rsquo;s signature</p>
+            <p className="max-w-md text-14 text-fg-muted">
               {data.instructorName || "Your instructor"} signs this certificate before you can view and download it. You
               completed {data.programName}; nothing else is needed from you.
             </p>
           </div>
         ) : (
-          <div className="relative aspect-[1754/1240] w-full overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-sunken shadow-sm">
+          <div className="relative aspect-[1754/1240] w-full overflow-hidden rounded-[20px] border border-line-subtle bg-surface-default shadow-raised">
             {!loaded && !failed && <Skeleton className="absolute inset-0 rounded-none" />}
             {failed ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-                <p className="text-sm text-ws-muted">We couldn&rsquo;t load your certificate.</p>
+                <p className="text-14 text-fg-muted">We couldn&rsquo;t load your certificate.</p>
                 <Button
                   size="sm"
                   variant="outline"
@@ -217,20 +217,20 @@ export function CertificateClient({ data, verifyUrl }: { data: CertificateData; 
       </div>
 
       {/* ID and verification */}
-      <div className="mt-4 flex w-full max-w-5xl flex-col items-center gap-1 px-4 text-center text-[12px] text-ws-muted">
+      <div className="mt-4 flex w-full max-w-5xl flex-col items-center gap-1 px-4 text-center text-[12px] text-fg-muted">
         <p className="tabular-nums">{`Certificate ID ${certificateId}`}</p>
         {verifyUrl && (
           <p className="flex flex-wrap items-center justify-center gap-x-2">
             <span>
               Anyone can check it at{" "}
-              <a href={verifyUrl} className="break-all underline underline-offset-2 hover:text-ws-primary">
+              <a href={verifyUrl} className="break-all underline underline-offset-2 hover:text-fg">
                 {verifyLabel}
               </a>
             </span>
             <button
               type="button"
               onClick={copyVerifyLink}
-              className="inline-flex items-center gap-1 font-medium text-ws-primary underline-offset-2 hover:underline"
+              className="inline-flex items-center gap-1 font-medium text-fg underline-offset-2 hover:underline"
             >
               {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
               {copied ? "Copied" : "Copy link"}
@@ -242,28 +242,28 @@ export function CertificateClient({ data, verifyUrl }: { data: CertificateData; 
       {/* The holder's own signature: optional */}
       {!data.locked && (
         <div className="mt-6 w-full max-w-5xl px-4">
-          <div className="rounded-[20px] border border-ws-hairline bg-ws-surface p-5 sm:p-6">
+          <div className="rounded-[20px] border border-line-subtle bg-surface-elevated p-5 sm:p-6">
             <div className="flex flex-col items-center gap-4 text-center">
               <div>
-                <p className="text-sm font-semibold text-ws-primary">Your signature (optional)</p>
-                <p className="mt-0.5 text-xs text-ws-muted">It prints above &ldquo;Holder&rdquo; on your certificate.</p>
+                <p className="text-14 font-semibold text-fg">Your signature (optional)</p>
+                <p className="mt-0.5 text-12 text-fg-muted">It prints above &ldquo;Holder&rdquo; on your certificate.</p>
               </div>
 
               {studentSig && !showCanvas ? (
                 <div className="flex flex-col items-center gap-3">
-                  <div className="flex h-20 w-48 items-center justify-center overflow-hidden rounded-[9px] border border-ws-hairline bg-ws-sunken">
+                  <div className="flex h-20 w-48 items-center justify-center overflow-hidden rounded-[9px] border border-line-subtle bg-surface-default">
                     {/* eslint-disable-next-line @next/next/no-img-element -- the learner's uploaded signature */}
                     <img src={studentSig} alt="Your signature" className="h-full w-auto object-contain p-2" />
                   </div>
-                  <div className="flex items-center gap-3 text-xs">
-                    <span className="flex items-center gap-1 font-medium text-ws-success">
+                  <div className="flex items-center gap-3 text-12">
+                    <span className="flex items-center gap-1 font-medium text-success-text">
                       <CheckIcon size={12} />
                       On your certificate
                     </span>
                     <button
                       type="button"
                       onClick={() => setShowCanvas(true)}
-                      className="text-ws-muted underline underline-offset-2 transition-colors hover:text-ws-primary"
+                      className="text-fg-muted underline underline-offset-2 transition-colors hover:text-fg"
                     >
                       Change signature
                     </button>

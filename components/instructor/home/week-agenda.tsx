@@ -32,15 +32,15 @@ function EntryRow({ entry, now, isToday }: { entry: HomeEntry; now: number; isTo
       <Link
         href={startable ? entry.joinHref : CALENDAR_HREF}
         className={cn(
-          "flex min-w-0 flex-col gap-1 rounded-[9px] bg-ws-chip/60 px-3 py-2 transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+          "flex min-w-0 flex-col gap-1 rounded-[9px] bg-surface-strong/60 px-3 py-2 transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
           ended && "opacity-60"
         )}
       >
         <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[12px]">
           <span className="font-semibold tabular-nums">{timeLabel(entry.start)}</span>
           {live ? (
-            <span className="inline-flex items-center gap-1 font-semibold text-ws-danger">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ws-danger" />
+            <span className="inline-flex items-center gap-1 font-semibold text-error-text">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-error-solid" />
               Live
             </span>
           ) : ended ? (
@@ -56,7 +56,7 @@ function EntryRow({ entry, now, isToday }: { entry: HomeEntry; now: number; isTo
             />
           ) : null}
         </span>
-        <span className="line-clamp-2 text-[13px] font-medium leading-snug">{title}</span>
+        <span className="line-clamp-2 text-[13px] font-medium leading-[1.375]">{title}</span>
         <span className="truncate text-[11.5px] text-muted-foreground">{meta}</span>
       </Link>
     </li>
@@ -77,7 +77,7 @@ export function WeekAgenda({ entries, now }: { entries: HomeEntry[]; now: number
     <CardShell className="@container">
       <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
         <div className="flex min-w-0 flex-col">
-          <h2 className="text-[15px] font-semibold leading-tight">Upcoming classes</h2>
+          <h2 className="text-[15px] font-semibold leading-[1.25]">Upcoming classes</h2>
           <span className="text-[13px] text-muted-foreground tabular-nums">
             {total === 0 ? "Nothing scheduled in the next 7 days" : `${total} in the next 7 days`}
           </span>

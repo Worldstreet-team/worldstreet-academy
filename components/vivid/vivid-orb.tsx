@@ -20,7 +20,7 @@ import { useRef, useEffect } from "react"
 import { useVivid } from "@/lib/vivid/provider"
 
 
-/** Dark ink for content sitting on gold (--ws-brand-on-primary). */
+/** Dark ink for content sitting on gold (--color-brand-on-solid). */
 const INK_ON_GOLD = "#1B1A16"
 
 type RGB = { r: number; g: number; b: number }
@@ -30,7 +30,7 @@ const WHITE: RGB = { r: 255, g: 255, b: 255 }
 
 function readBrandColor(): RGB {
   const raw = getComputedStyle(document.documentElement)
-    .getPropertyValue("--ws-brand-primary")
+    .getPropertyValue("--color-brand-solid")
     .trim()
     .replace("#", "")
   if (/^[0-9a-fA-F]{6}$/.test(raw)) {

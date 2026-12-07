@@ -47,7 +47,7 @@ function Tile({ platform: p, i, filled = false }: { platform: WorldStreetPlatfor
         className="group/tile flex flex-col items-center gap-1.5 rounded-[16px] px-0.5 pb-1.5 pt-1 outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
       >
         <span data-switch-chip className="flex">
-          <span className="flex size-14 items-center justify-center rounded-full bg-card shadow-[0_1px_2px_rgb(0_0_0/0.05),0_6px_14px_-8px_rgb(0_0_0/0.18)] ring-1 ring-black/[0.06] transition-[translate,scale,background-color,box-shadow] duration-[var(--ws-motion-slow)] ease-(--cx-spring-bouncy) group-hover/tile:-translate-y-1 group-hover/tile:bg-[color-mix(in_oklab,var(--p,var(--ac-green-600))_9%,white)] group-hover/tile:ring-[color-mix(in_oklab,var(--p,var(--ac-green-600))_32%,transparent)] group-focus-visible/tile:bg-[color-mix(in_oklab,var(--p,var(--ac-green-600))_9%,white)] group-active/tile:scale-95 motion-reduce:transition-colors motion-reduce:group-hover/tile:translate-y-0">
+          <span className="flex size-14 items-center justify-center rounded-full bg-card shadow-[0_1px_2px_rgb(0_0_0/0.05),0_6px_14px_-8px_rgb(0_0_0/0.18)] ring-1 ring-black/[0.06] transition-[translate,scale,background-color,box-shadow] duration-[var(--ws-duration-slow)] ease-(--ease-standard) group-hover/tile:-translate-y-1 group-hover/tile:bg-[color-mix(in_oklab,var(--p,var(--color-green-600))_9%,white)] group-hover/tile:ring-[color-mix(in_oklab,var(--p,var(--color-green-600))_32%,transparent)] group-focus-visible/tile:bg-[color-mix(in_oklab,var(--p,var(--color-green-600))_9%,white)] group-active/tile:scale-95 motion-reduce:transition-colors motion-reduce:group-hover/tile:translate-y-0">
             {logoOf(p) ? (
               // eslint-disable-next-line @next/next/no-img-element -- a data URI
               <img src={logoOf(p)} alt="" className="size-7 object-contain" />
@@ -82,7 +82,7 @@ function FilledTile({ platform: p, i }: { platform: WorldStreetPlatform; i: numb
         <span data-switch-chip className="flex">
           <span
             style={{ backgroundColor: logoOf(p) ? "#FFFFFF" : (p.color ?? "#1C1917") }}
-            className="flex size-[60px] items-center justify-center rounded-full shadow-[0_8px_18px_-8px_rgb(0_0_0/0.35)] ring-[3px] ring-white transition-[translate,scale] duration-[var(--ws-motion-slow)] ease-(--cx-spring-bouncy) group-active/tile:scale-90 motion-reduce:transition-none"
+            className="flex size-[60px] items-center justify-center rounded-full shadow-[0_8px_18px_-8px_rgb(0_0_0/0.35)] ring-[3px] ring-white transition-[translate,scale] duration-[var(--ws-duration-slow)] ease-(--ease-standard) group-active/tile:scale-90 motion-reduce:transition-none"
           >
             {logoOf(p) ? (
               // eslint-disable-next-line @next/next/no-img-element -- a data URI
@@ -116,7 +116,7 @@ function AskVivid({ i }: { i: number }) {
   return (
     <div data-switch-row style={stagger(i)} className="mt-3 border-t border-border/70 px-1 pt-3">
       <div className="flex items-center gap-2.5">
-        <span className="flex size-9 items-center justify-center rounded-full bg-(image:--ac-cta-gradient) shadow-cta">
+        <span className="flex size-9 items-center justify-center rounded-full bg-(image:--ac-cta-gradient)">
           <Icon icon="sparkle" tone="white" className="size-[18px]" />
         </span>
         <span className="text-[15px] font-semibold text-foreground">Ask Vivid</span>
@@ -131,14 +131,14 @@ function VividLinks({ className }: { className?: string }) {
       <div className={cn("flex items-center gap-2", className)}>
         <a
           href={VIVID_CHAT_URL}
-          className="flex h-10 shrink-0 items-center gap-1.5 rounded-[12px] bg-surface-sunken px-3 text-[13px] font-semibold text-foreground outline-none transition-colors hover:bg-foreground/[0.07] focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+          className="flex h-10 shrink-0 items-center gap-1.5 rounded-[12px] bg-surface-default px-3 text-[13px] font-semibold text-foreground outline-none transition-colors hover:bg-foreground/[0.07] focus-visible:ring-2 focus-visible:ring-sidebar-ring"
         >
           <Icon icon="plus" tone="current" className="size-4" />
           New chat
         </a>
         <a
           href={`${VIVID_CHAT_URL}?q=${encodeURIComponent(VIVID_QUESTION)}`}
-          className="flex h-10 min-w-0 flex-1 items-center rounded-[12px] px-3 text-[13px] text-muted-foreground outline-none ring-1 ring-border transition-[color,box-shadow] hover:text-foreground hover:ring-(--ac-green-300) focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+          className="flex h-10 min-w-0 flex-1 items-center rounded-[12px] px-3 text-[13px] text-muted-foreground outline-none ring-1 ring-border transition-[color,box-shadow] hover:text-foreground hover:ring-(--color-green-300) focus-visible:ring-2 focus-visible:ring-sidebar-ring"
         >
           <span className="truncate">{VIVID_QUESTION}</span>
         </a>
@@ -183,7 +183,7 @@ function SwitchPanel({ homeHref }: { homeHref: string }) {
         <span data-switch-chip className="flex">
           <AcademyLogo variant="tile" size={44} />
         </span>
-        <span className="grid flex-1 leading-tight">
+        <span className="grid flex-1 leading-[1.25]">
           <span className="text-[12px] text-muted-foreground">You&apos;re on</span>
           <span className="text-[17px] font-semibold text-foreground" translate="no">Academy</span>
         </span>
@@ -203,13 +203,13 @@ function SwitchPanel({ homeHref }: { homeHref: string }) {
           aria-expanded={all}
           data-switch-row
           style={stagger(end)}
-          className="mt-2 flex min-h-11 w-full items-center justify-between rounded-[14px] bg-surface-sunken px-3.5 text-[13px] font-medium text-foreground/80 outline-none transition-colors hover:bg-foreground/[0.07] hover:text-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+          className="mt-2 flex min-h-11 w-full items-center justify-between rounded-[14px] bg-surface-default px-3.5 text-[13px] font-medium text-foreground/80 outline-none transition-colors hover:bg-foreground/[0.07] hover:text-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
         >
           {all ? "Show fewer" : "All platforms"}
           <Glyph
             icon={ArrowDown01Icon}
             tone="current"
-            className={cn("size-4 transition-[rotate] duration-[var(--ws-motion-base)]", all && "rotate-180")}
+            className={cn("size-4 transition-[rotate] duration-[var(--ws-duration-standard)]", all && "rotate-180")}
           />
         </button>
       )}
@@ -240,26 +240,26 @@ function DockPanel() {
   const end = base + Math.min(others.length, first)
   const initials = `${user.firstName?.[0] || ""}${user.lastName?.[0] || ""}`.toUpperCase() || "U"
   const PILL =
-    "flex h-11 items-center gap-2 rounded-full bg-surface-sunken px-4 text-[13px] font-semibold text-foreground outline-none transition-colors hover:bg-foreground/[0.07] focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+    "flex h-11 items-center gap-2 rounded-full bg-surface-default px-4 text-[13px] font-semibold text-foreground outline-none transition-colors hover:bg-foreground/[0.07] focus-visible:ring-2 focus-visible:ring-sidebar-ring"
 
   return (
     <>
       <div data-switch-row style={stagger(0)} className="flex items-center gap-3">
-        <span data-switch-chip className="flex size-10 shrink-0 items-center justify-center rounded-full bg-(image:--ac-cta-gradient) shadow-cta">
+        <span data-switch-chip className="flex size-10 shrink-0 items-center justify-center rounded-full bg-(image:--ac-cta-gradient)">
           <Icon icon="sparkle" tone="white" className="size-5" />
         </span>
         <span className="flex-1 text-[17px] font-semibold text-foreground">Ask Vivid</span>
         <Link
           href="/dashboard/settings"
           aria-label="Settings"
-          className="flex size-10 items-center justify-center rounded-full bg-surface-sunken text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+          className="flex size-10 items-center justify-center rounded-full bg-surface-default text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
         >
           <Glyph icon={Settings01Icon} tone="current" className="size-[18px]" />
         </Link>
         <Link href="/dashboard/profile" aria-label="Profile" className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring">
           <Avatar className="size-10 ring-1 ring-border">
             {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
-            <AvatarFallback className="bg-(--ac-green-50) text-[12px] font-semibold text-(--ac-green-800)">{initials}</AvatarFallback>
+            <AvatarFallback className="bg-(--color-green-50) text-[12px] font-semibold text-(--color-green-800)">{initials}</AvatarFallback>
           </Avatar>
         </Link>
       </div>
@@ -315,9 +315,9 @@ export function PlatformSwitcher({ trigger }: { trigger: React.ReactElement }) {
       <PopoverTrigger render={trigger} />
       <PopoverPortal>
         {/* Dims the page, not the taskbar (z-50) the dock grows out of. */}
-        <PopoverPrimitive.Backdrop className="fixed inset-0 z-40 bg-black/15 transition-opacity duration-[var(--ws-motion-base)] data-ending-style:opacity-0 data-starting-style:opacity-0" />
+        <PopoverPrimitive.Backdrop className="fixed inset-0 z-40 bg-black/15 transition-opacity duration-[var(--ws-duration-standard)] data-ending-style:opacity-0 data-starting-style:opacity-0" />
         <PopoverPositioner side="top" align="center" sideOffset={12} collisionPadding={12}>
-          <PopoverPrimitive.Popup className="ac-switch-pop flex max-h-(--available-height) w-[min(24rem,calc(100vw-24px))] origin-(--transform-origin) flex-col rounded-[32px] bg-popover bg-[linear-gradient(180deg,var(--ac-green-50),transparent_110px)] px-4 pb-4 pt-2.5 text-popover-foreground shadow-[0_28px_60px_-18px_rgb(8_68_42/0.3),0_10px_24px_-12px_rgb(0_0_0/0.18)] outline-none ring-1 ring-black/[0.07]">
+          <PopoverPrimitive.Popup className="ac-switch-pop flex max-h-(--available-height) w-[min(24rem,calc(100vw-24px))] origin-(--transform-origin) flex-col rounded-[32px] bg-popover bg-[linear-gradient(180deg,var(--color-green-50),transparent_110px)] px-4 pb-4 pt-2.5 text-popover-foreground shadow-[0_28px_60px_-18px_rgb(8_68_42/0.3),0_10px_24px_-12px_rgb(0_0_0/0.18)] outline-none ring-1 ring-black/[0.07]">
             <div aria-hidden className="mx-auto mb-3 h-1 w-10 shrink-0 rounded-full bg-muted-foreground/20" />
             <PopoverPrimitive.Title className="sr-only">{TITLE}</PopoverPrimitive.Title>
             <div className="-mx-1 min-h-0 overflow-y-auto px-1">
@@ -359,7 +359,7 @@ export function PlatformSwitcherBar({
             aria-label="Academy, switch platforms"
             title="Switch platforms"
             className={cn(
-              "group/bar inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl pl-1.5 pr-1.5 outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-foreground/[0.06] focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-foreground/[0.06]",
+              "group/bar inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl pl-1.5 pr-1.5 outline-none transition-colors duration-[var(--ws-duration-fast)] hover:bg-foreground/[0.06] focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-foreground/[0.06]",
               className,
             )}
           >
@@ -368,7 +368,7 @@ export function PlatformSwitcherBar({
               icon={chevron === "updown" ? ChevronsUpDownIcon : ArrowDown01Icon}
               tone="current"
               className={cn(
-                "size-4 text-muted-foreground transition-[rotate,color] duration-[var(--ws-motion-base)] group-hover/bar:text-foreground",
+                "size-4 text-muted-foreground transition-[rotate,color] duration-[var(--ws-duration-standard)] group-hover/bar:text-foreground",
                 chevron === "down" && "group-data-[popup-open]/bar:rotate-180",
               )}
             />
@@ -396,7 +396,7 @@ function SwitcherPopup({
         {/* Keyboard opens focus the first row; a click or tap leaves no focus ring on it. */}
         <PopoverPrimitive.Popup
           initialFocus={(type) => type === "keyboard"}
-          className="ac-switch-pop flex max-h-(--available-height) w-[min(22rem,calc(100vw-16px))] origin-(--transform-origin) flex-col rounded-[24px] bg-popover bg-[linear-gradient(180deg,var(--ac-green-50),transparent_110px)] p-3.5 text-popover-foreground shadow-[0_28px_60px_-18px_rgb(8_68_42/0.28),0_10px_24px_-12px_rgb(0_0_0/0.16)] outline-none ring-1 ring-black/[0.07]">
+          className="ac-switch-pop flex max-h-(--available-height) w-[min(22rem,calc(100vw-16px))] origin-(--transform-origin) flex-col rounded-[24px] bg-popover bg-[linear-gradient(180deg,var(--color-green-50),transparent_110px)] p-3.5 text-popover-foreground shadow-[0_28px_60px_-18px_rgb(8_68_42/0.28),0_10px_24px_-12px_rgb(0_0_0/0.16)] outline-none ring-1 ring-black/[0.07]">
           <PopoverPrimitive.Title className="sr-only">{TITLE}</PopoverPrimitive.Title>
           <div className="-mx-1 min-h-0 overflow-y-auto px-1">
             <SwitchPanel homeHref={homeHref} />

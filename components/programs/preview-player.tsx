@@ -68,10 +68,10 @@ export function PreviewProvider({
           {active && (
             <>
               <div className="px-5 pb-4 pr-14 pt-5">
-                <DialogDescription className="truncate text-[12px] font-semibold uppercase tracking-[0.08em] text-ws-muted">
+                <DialogDescription className="truncate text-[12px] font-semibold uppercase tracking-[0.08em] text-fg-muted">
                   {active.program ?? "Program preview"}
                 </DialogDescription>
-                <DialogTitle className="mt-1.5 truncate font-display text-[17px] font-semibold leading-snug text-ws-primary">
+                <DialogTitle className="mt-1.5 truncate font-display text-[17px] font-semibold leading-[1.375] text-fg">
                   {active.title}
                 </DialogTitle>
               </div>
@@ -86,7 +86,7 @@ export function PreviewProvider({
               />
               {previews.length > 1 && (
                 <div className="px-3 pb-3 pt-4">
-                  <p className="px-2 text-[13px] font-semibold text-ws-primary">
+                  <p className="px-2 text-[13px] font-semibold text-fg">
                     Free lessons from {programTitle}
                   </p>
                   <ul className="mt-2 max-h-52 overflow-y-auto">
@@ -99,14 +99,14 @@ export function PreviewProvider({
                             aria-current={current ? "true" : undefined}
                             onClick={() => setActiveId(p.id)}
                             className={cn(
-                              "flex w-full items-center gap-3 rounded-[12px] px-2 py-2.5 text-left transition-colors duration-[var(--ws-motion-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40",
-                              current ? "bg-ws-raised" : "hover:bg-ws-surface"
+                              "flex w-full items-center gap-3 rounded-[12px] px-2 py-2.5 text-left transition-colors duration-[var(--ws-duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40",
+                              current ? "bg-surface-hover" : "hover:bg-surface-elevated"
                             )}
                           >
                             <span
                               className={cn(
                                 "flex size-8 shrink-0 items-center justify-center rounded-[9px]",
-                                current ? "bg-ws-primary text-ws-page" : "bg-ws-chip text-ws-muted"
+                                current ? "bg-fg text-canvas" : "bg-surface-strong text-fg-muted"
                               )}
                             >
                               <PlayIcon size={13} fill="currentColor" aria-hidden />
@@ -114,16 +114,16 @@ export function PreviewProvider({
                             <span
                               className={cn(
                                 "min-w-0 flex-1 truncate text-[14px]",
-                                current ? "font-semibold text-ws-primary" : "text-ws-muted"
+                                current ? "font-semibold text-fg" : "text-fg-muted"
                               )}
                             >
                               {p.title}
                               {p.program && (
-                                <span className="block truncate text-[12.5px] font-normal text-ws-muted">{p.program}</span>
+                                <span className="block truncate text-[12.5px] font-normal text-fg-muted">{p.program}</span>
                               )}
                             </span>
                             {p.durationSec !== null && (
-                              <span className="shrink-0 text-[12.5px] tabular-nums text-ws-muted">
+                              <span className="shrink-0 text-[12.5px] tabular-nums text-fg-muted">
                                 {formatClock(p.durationSec)}
                               </span>
                             )}

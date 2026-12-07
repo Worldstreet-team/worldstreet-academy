@@ -55,7 +55,7 @@ export function BalanceChip() {
   const masked = `$${"•".repeat(Math.max(formatted.length - 1, 4))}`
 
   return (
-    <div data-tour="wallet-chip" className="hidden h-10 shrink-0 items-center rounded-full bg-surface-sunken pr-1 ring-1 ring-border/70 transition-colors duration-[var(--ws-motion-fast)] focus-within:ring-2 focus-within:ring-primary/40 hover:bg-accent lg:inline-flex">
+    <div data-tour="wallet-chip" className="hidden h-10 shrink-0 items-center rounded-full bg-surface-default pr-1 ring-1 ring-border/70 transition-colors duration-[var(--ws-duration-fast)] focus-within:ring-2 focus-within:ring-primary/40 hover:bg-accent lg:inline-flex">
       {gated ? (
         <a
           href={data.fundingUrl}
@@ -90,7 +90,7 @@ export function BalanceChip() {
         onClick={toggle}
         aria-label={hidden ? "Show balance" : "Hide balance"}
         aria-pressed={hidden}
-        className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors duration-[var(--ws-duration-fast)] hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40"
       >
         <Glyph icon={hidden ? ViewOffIcon : ViewIcon} className="size-3.5" />
       </button>

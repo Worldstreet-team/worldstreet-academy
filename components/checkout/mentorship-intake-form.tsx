@@ -20,7 +20,7 @@ export function MentorshipIntakeForm({ courseId }: { courseId: string }) {
 
   return (
     <form
-      className="space-y-4 rounded-[20px] border border-ws-hairline bg-ws-surface p-5 dark:border-transparent sm:p-6"
+      className="space-y-4 rounded-[20px] border border-line-subtle bg-surface-elevated p-5 dark:border-transparent sm:p-6"
       onSubmit={(e) => {
         e.preventDefault()
         setError(null)
@@ -32,8 +32,8 @@ export function MentorshipIntakeForm({ courseId }: { courseId: string }) {
       }}
     >
       <div>
-        <h2 className="text-sm font-semibold text-ws-primary">Tell your mentor about you</h2>
-        <p className="mt-1 text-xs text-ws-muted">Your instructor uses this to plan your onboarding session.</p>
+        <h2 className="text-14 font-semibold text-fg">Tell your mentor about you</h2>
+        <p className="mt-1 text-12 text-fg-muted">Your instructor uses this to plan your onboarding session.</p>
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="intake-goals">What do you want to achieve?</Label>
@@ -58,7 +58,7 @@ export function MentorshipIntakeForm({ courseId }: { courseId: string }) {
           required
         />
       </div>
-      {error && <p className="text-xs text-ws-danger">{error}</p>}
+      {error && <p className="text-12 text-error-text">{error}</p>}
       <Button type="submit" variant="outline" className="w-full" disabled={pending}>
         {pending ? "Sending…" : "Send to my mentor"}
       </Button>

@@ -14,7 +14,7 @@ import type { CourseFormat } from "@/lib/course-format"
 import { cn } from "@/lib/utils"
 
 const FIELD =
-  "h-11 w-full appearance-none rounded-full border border-ws-hairline bg-ws-surface pl-4 pr-9 text-[14px] font-medium text-ws-primary outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:border-ws-muted/50 focus-visible:ring-2 focus-visible:ring-ws-brand/30 md:h-10 dark:border-transparent"
+  "h-11 w-full appearance-none rounded-full border border-line-subtle bg-surface-elevated pl-4 pr-9 text-[14px] font-medium text-fg outline-none transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:border-fg-muted/50 focus-visible:ring-2 focus-visible:ring-brand-solid/30 md:h-10 dark:border-transparent"
 
 function FilterSelect({
   name,
@@ -45,7 +45,7 @@ function FilterSelect({
       <ChevronDownIcon
         size={15}
         aria-hidden
-        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ws-muted"
+        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-fg-muted"
       />
     </div>
   )
@@ -92,7 +92,7 @@ export function MarketplaceFilters({
         <SearchIcon
           size={17}
           aria-hidden
-          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ws-muted"
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-fg-muted"
         />
         <label htmlFor="marketplace-q" className="sr-only">
           Search the marketplace
@@ -105,11 +105,11 @@ export function MarketplaceFilters({
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search courses, topics or Marketplace Creators"
           maxLength={80}
-          className="h-12 w-full rounded-full border border-ws-hairline bg-ws-surface pl-11 pr-28 text-base text-ws-primary outline-none transition-colors duration-[var(--ws-motion-fast)] placeholder:text-ws-muted focus-visible:border-ws-muted/50 focus-visible:ring-2 focus-visible:ring-ws-brand/30 md:text-[15px] dark:border-transparent"
+          className="h-12 w-full rounded-full border border-line-subtle bg-surface-elevated pl-11 pr-28 text-16 text-fg outline-none transition-colors duration-[var(--ws-duration-fast)] placeholder:text-fg-muted focus-visible:border-fg-muted/50 focus-visible:ring-2 focus-visible:ring-brand-solid/30 md:text-[15px] dark:border-transparent"
         />
         <button
           type="submit"
-          className="absolute right-1.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-full bg-ws-chip px-4 text-[13px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+          className="absolute right-1.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-full bg-surface-strong px-4 text-[13px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover"
         >
           Search
         </button>

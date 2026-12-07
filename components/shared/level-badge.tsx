@@ -9,12 +9,12 @@ import type { CSSProperties } from "react"
 export function levelChipStyle(level: string): CSSProperties {
   const l = level.toLowerCase()
   if (l.startsWith("beg"))
-    return { backgroundColor: "color-mix(in srgb, var(--ws-status-success) 13%, transparent)", color: "var(--ws-status-success)" }
+    return { backgroundColor: "color-mix(in srgb, var(--color-success-default) 13%, transparent)", color: "var(--color-success-default)" }
   if (l.startsWith("int"))
-    return { backgroundColor: "color-mix(in srgb, var(--ws-brand-primary) 13%, transparent)", color: "var(--ws-brand-gold-text)" }
+    return { backgroundColor: "color-mix(in srgb, var(--color-brand-solid) 13%, transparent)", color: "var(--color-brand-text)" }
   if (l.startsWith("adv"))
-    return { backgroundColor: "color-mix(in srgb, var(--ws-status-danger) 13%, transparent)", color: "var(--ws-status-danger)" }
-  return { backgroundColor: "var(--ws-bg-chip)", color: "var(--ws-text-muted)" }
+    return { backgroundColor: "color-mix(in srgb, var(--color-error-default) 13%, transparent)", color: "var(--color-error-default)" }
+  return { backgroundColor: "var(--color-surface-strong)", color: "var(--color-fg-muted)" }
 }
 
 /**
@@ -24,8 +24,8 @@ export function levelChipStyle(level: string): CSSProperties {
  */
 export function levelTextStyle(level: string): CSSProperties {
   const l = level.toLowerCase()
-  if (l.startsWith("beg")) return { color: "var(--ws-status-success)" }
-  if (l.startsWith("int")) return { color: "var(--ws-brand-active)" }
-  if (l.startsWith("adv")) return { color: "var(--ws-status-danger)" }
+  if (l.startsWith("beg")) return { color: "var(--color-success-default)" }
+  if (l.startsWith("int")) return { color: "var(--color-brand-solid-hover)" }
+  if (l.startsWith("adv")) return { color: "var(--color-error-default)" }
   return {}
 }

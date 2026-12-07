@@ -24,8 +24,8 @@ export function CourseOutcomes({
   return (
     <div className="space-y-6">
       {hasLearn && (
-        <section className="rounded-card border border-ws-hairline bg-ws-surface p-5 md:p-6">
-          <h2 className="font-display text-lg font-semibold tracking-[-0.01em] text-ws-primary">
+        <section className="rounded-card border border-line-subtle bg-surface-elevated p-5 md:p-6">
+          <h2 className="font-display text-16 font-semibold tracking-[-0.01em] text-fg">
             What you&apos;ll learn
           </h2>
           <ul className="mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
@@ -34,8 +34,8 @@ export function CourseOutcomes({
                 <CheckIcon
                   
                   size={15}
-                  className="mt-0.5 shrink-0 text-ws-gold" />
-                <span className="text-sm leading-relaxed text-ws-muted">
+                  className="mt-0.5 shrink-0 text-brand-text" />
+                <span className="text-14 leading-[1.625] text-fg-muted">
                   {item}
                 </span>
               </li>
@@ -48,7 +48,7 @@ export function CourseOutcomes({
         <div className="grid gap-6 md:grid-cols-2">
           {hasRequirements && (
             <section>
-              <h2 className="font-display text-base font-semibold tracking-[-0.01em] text-ws-primary">
+              <h2 className="font-display text-16 font-semibold tracking-[-0.01em] text-fg">
                 Requirements
               </h2>
               <ul className="mt-2.5 space-y-1.5">
@@ -56,9 +56,9 @@ export function CourseOutcomes({
                   <li key={item} className="flex items-start gap-2.5">
                     <span
                       aria-hidden
-                      className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-ws-subtle"
+                      className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-fg-muted"
                     />
-                    <span className="text-sm leading-relaxed text-ws-muted">
+                    <span className="text-14 leading-[1.625] text-fg-muted">
                       {item}
                     </span>
                   </li>
@@ -68,7 +68,7 @@ export function CourseOutcomes({
           )}
           {hasAudience && (
             <section>
-              <h2 className="font-display text-base font-semibold tracking-[-0.01em] text-ws-primary">
+              <h2 className="font-display text-16 font-semibold tracking-[-0.01em] text-fg">
                 Who this course is for
               </h2>
               <ul className="mt-2.5 space-y-1.5">
@@ -76,9 +76,9 @@ export function CourseOutcomes({
                   <li key={item} className="flex items-start gap-2.5">
                     <span
                       aria-hidden
-                      className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-ws-subtle"
+                      className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-fg-muted"
                     />
-                    <span className="text-sm leading-relaxed text-ws-muted">
+                    <span className="text-14 leading-[1.625] text-fg-muted">
                       {item}
                     </span>
                   </li>

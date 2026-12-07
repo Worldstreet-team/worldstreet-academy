@@ -23,16 +23,16 @@ export function UpcomingDrops({ drops }: { drops: BrowseCourse[] }) {
     <section className="relative isolate py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <RevealGroup>
-          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ws-gold">
+          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-brand-text">
             Upcoming drops
           </p>
           <h2
-            className="mt-4 max-w-3xl font-display font-semibold leading-[1.05] tracking-[-0.02em] text-ws-primary"
+            className="mt-4 max-w-3xl font-display font-semibold leading-[1.05] tracking-[-0.02em] text-fg"
             style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
           >
             On the calendar.
           </h2>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ws-muted">
+          <p className="mt-4 max-w-xl text-[15px] leading-[1.625] text-fg-muted">
             Scheduled releases. Where pre-enrollment is on, reserve a seat now, pay
             when the program goes live, and get an email the moment it does.
           </p>
@@ -46,39 +46,39 @@ export function UpcomingDrops({ drops }: { drops: BrowseCourse[] }) {
               <Reveal key={course.id} delay={i * 0.07} y={18} duration={0.6}>
                 <div
                   className={cn(
-                    "group relative border-t border-ws-hairline",
+                    "group relative border-t border-line-subtle",
                     isLast && "border-b"
                   )}
                 >
                   {/* Gold hairline sweeps the row's top border on hover. */}
                   <span
                     aria-hidden
-                    className="absolute inset-x-0 top-[-1px] h-px origin-left scale-x-0 bg-ws-brand transition-transform duration-300 ease-[var(--land-ease-inertia)] group-hover:scale-x-100"
+                    className="absolute inset-x-0 top-[-1px] h-px origin-left scale-x-0 bg-brand-solid transition-transform duration-300 ease-[var(--land-ease-inertia)] group-hover:scale-x-100"
                   />
                   <Link
                     href={`/programs/${course.slug}`}
-                    className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                    className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                   >
                     <div className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-3 py-5 sm:grid-cols-[auto_1fr_auto] md:gap-x-8 md:py-6">
                       {/* UTC-pinned date block */}
-                      <span className="flex h-14 w-14 flex-col items-center justify-center rounded-lg border border-ws-hairline bg-ws-surface">
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ws-gold">
+                      <span className="flex h-14 w-14 flex-col items-center justify-center rounded-lg border border-line-subtle bg-surface-elevated">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-text">
                           {month}
                         </span>
-                        <span className="font-display text-xl font-semibold leading-none tabular-nums text-ws-primary">
+                        <span className="font-display text-20 font-semibold leading-none tabular-nums text-fg">
                           {day}
                         </span>
                       </span>
                       <span className="min-w-0">
-                        <span className="block truncate font-display text-lg font-semibold tracking-[-0.01em] text-ws-primary transition-colors duration-[var(--ws-motion-fast)] group-hover:text-ws-gold md:text-xl">
+                        <span className="block truncate font-display text-16 font-semibold tracking-[-0.01em] text-fg transition-colors duration-[var(--ws-duration-fast)] group-hover:text-brand-text md:text-20">
                           {course.title}
                         </span>
-                        <span className="mt-1 block text-[13px] capitalize text-ws-muted">
+                        <span className="mt-1 block text-[13px] capitalize text-fg-muted">
                           {course.category ? `${course.category} · ` : ""}
                           {course.level}
                         </span>
                         {/* Priced like every other program (team, 2026-11-04). */}
-                        <span className="mt-1 inline-flex flex-wrap items-baseline gap-x-1.5 text-[13px] font-semibold tabular-nums text-ws-primary">
+                        <span className="mt-1 inline-flex flex-wrap items-baseline gap-x-1.5 text-[13px] font-semibold tabular-nums text-fg">
                           {programPriceLabel(course)}
                           <PackageDiscount
                             pkg={{ price: course.price ?? 0, listPrice: course.listPrice }}
@@ -87,7 +87,7 @@ export function UpcomingDrops({ drops }: { drops: BrowseCourse[] }) {
                           />
                         </span>
                       </span>
-                      <span className="col-span-2 text-[13px] font-semibold text-ws-gold transition-opacity duration-[var(--ws-motion-fast)] group-hover:opacity-80 sm:col-span-1">
+                      <span className="col-span-2 text-[13px] font-semibold text-brand-text transition-opacity duration-[var(--ws-duration-fast)] group-hover:opacity-80 sm:col-span-1">
                         {course.preEnrollEnabled
                           ? "Reserve a seat →"
                           : "View program →"}

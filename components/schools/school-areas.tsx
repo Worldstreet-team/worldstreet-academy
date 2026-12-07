@@ -20,7 +20,7 @@ export function SchoolAreas({ areas }: { areas: StudyAreaLink[] }) {
         lede="Areas with an open program link to it. The rest are coming soon."
         aside={
           open > 0 ? (
-            <p className="text-[14px] tabular-nums text-ws-muted">{`${open} of ${areas.length} open`}</p>
+            <p className="text-[14px] tabular-nums text-fg-muted">{`${open} of ${areas.length} open`}</p>
           ) : undefined
         }
       />
@@ -31,21 +31,21 @@ export function SchoolAreas({ areas }: { areas: StudyAreaLink[] }) {
             <Link
               key={area.name}
               href={area.program.href}
-              className="ws-icon-mono group flex items-start justify-between gap-4 rounded-[20px] border border-ws-hairline p-5 transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+              className="ws-icon-mono group flex items-start justify-between gap-4 rounded-[20px] border border-line-subtle p-5 transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
             >
               <span className="min-w-0">
-                <span className="block font-semibold text-ws-primary">{area.name}</span>
-                <span className="mt-1 block text-[13px] text-ws-muted">{area.program.title}</span>
+                <span className="block font-semibold text-fg">{area.name}</span>
+                <span className="mt-1 block text-[13px] text-fg-muted">{area.program.title}</span>
               </span>
               <ArrowRightIcon aria-hidden className="mt-1 size-5 shrink-0" />
             </Link>
           ) : (
             <div
               key={area.name}
-              className="flex items-start justify-between gap-4 rounded-[20px] border border-dashed border-ws-hairline p-5"
+              className="flex items-start justify-between gap-4 rounded-[20px] border border-dashed border-line-subtle p-5"
             >
-              <span className="min-w-0 text-ws-muted">{area.name}</span>
-              <span className="shrink-0 rounded-full bg-ws-raised px-2.5 py-1 text-[12px] font-semibold text-ws-muted">
+              <span className="min-w-0 text-fg-muted">{area.name}</span>
+              <span className="shrink-0 rounded-full bg-surface-hover px-2.5 py-1 text-[12px] font-semibold text-fg-muted">
                 Coming soon
               </span>
             </div>

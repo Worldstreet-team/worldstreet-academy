@@ -198,8 +198,8 @@ function NextClassStat() {
       <StatCell
         icon={Calendar03Icon}
         value={
-          <span className="inline-flex items-center gap-2 text-ws-danger">
-            <span aria-hidden className="size-2 rounded-full bg-ws-danger" />
+          <span className="inline-flex items-center gap-2 text-error-text">
+            <span aria-hidden className="size-2 rounded-full bg-error-solid" />
             Live now
           </span>
         }

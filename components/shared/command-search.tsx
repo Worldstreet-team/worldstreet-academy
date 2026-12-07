@@ -270,7 +270,7 @@ function CommandList({
         <div className="h-10 w-10 rounded-lg bg-muted/50 flex items-center justify-center mb-3">
           <SearchIcon  size={18} className="text-muted-foreground/50" />
         </div>
-        <p className="text-sm text-muted-foreground">No results found</p>
+        <p className="text-14 text-muted-foreground">No results found</p>
         {query && <p className="text-[11px] text-muted-foreground/60 mt-1">Try a different search term</p>}
       </div>
     )
@@ -280,7 +280,7 @@ function CommandList({
     <>
       {Array.from(sections.entries()).map(([section, sectionItems]) => (
         <div key={section} className="px-1.5 py-1">
-          <p className="px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-widest text-muted-foreground/60">
+          <p className="px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground/60">
             {sectionLabels[section] ?? section}
           </p>
           {sectionItems.map((item) => {
@@ -294,7 +294,7 @@ function CommandList({
                 data-active={isActive}
                 onClick={() => onSelect(item)}
                 onMouseEnter={() => setActiveIndex(idx)}
-                className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-all duration-[var(--ws-motion-fast)] ${
+                className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-14 transition-all duration-[var(--ws-duration-fast)] ${
                   isActive
                     ? "bg-accent/80 text-accent-foreground"
                     : "text-foreground/80 hover:bg-accent/40"
@@ -323,7 +323,7 @@ function CommandList({
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium truncate text-[13px] leading-tight">{item.label}</p>
+                  <p className="font-medium truncate text-[13px] leading-[1.25]">{item.label}</p>
                   {item.description && (
                     <p className="text-[11px] text-muted-foreground/70 truncate mt-0.5">
                       {item.description}
@@ -331,7 +331,7 @@ function CommandList({
                   )}
                 </div>
                 {isActive && (
-                  <kbd className="text-[9px] hidden sm:inline-flex items-center rounded border border-ws-hairline bg-muted/50 px-1 py-0.5 tabular-nums text-muted-foreground/60">↵</kbd>
+                  <kbd className="text-[9px] hidden sm:inline-flex items-center rounded-xs border border-line-subtle bg-muted/50 px-1 py-0.5 tabular-nums text-muted-foreground/60">↵</kbd>
                 )}
               </button>
             )
@@ -357,7 +357,7 @@ function SearchInput({
   showEsc?: boolean
 }) {
   return (
-    <div className="flex items-center gap-3 border-b border-ws-hairline px-4 py-2.5">
+    <div className="flex items-center gap-3 border-b border-line-subtle px-4 py-2.5">
       <SearchIcon  size={16} className="text-muted-foreground/60 shrink-0" />
       <input
         ref={inputRef}
@@ -368,7 +368,7 @@ function SearchInput({
         className="flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground/50"
       />
       {showEsc && (
-        <kbd className="hidden sm:inline-flex items-center rounded border border-ws-hairline bg-muted/50 px-1.5 py-0.5 text-[9px] tabular-nums text-muted-foreground/60">
+        <kbd className="hidden sm:inline-flex items-center rounded-xs border border-line-subtle bg-muted/50 px-1.5 py-0.5 text-[9px] tabular-nums text-muted-foreground/60">
           ESC
         </kbd>
       )}
@@ -528,7 +528,7 @@ export function CommandSearch() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent
         showCloseButton={false}
-        className="sm:max-w-md p-0 gap-0 overflow-hidden rounded-lg border-ws-hairline shadow-xl"
+        className="sm:max-w-md p-0 gap-0 overflow-hidden rounded-lg border-line-subtle shadow-overlay"
       >
         <DialogTitle className="sr-only">Search</DialogTitle>
 
@@ -552,17 +552,17 @@ export function CommandSearch() {
         </div>
 
         {/* Footer hint */}
-        <div className="border-t border-ws-hairline px-4 py-1.5 flex items-center gap-3 text-[9px] text-muted-foreground/50">
+        <div className="border-t border-line-subtle px-4 py-1.5 flex items-center gap-3 text-[9px] text-muted-foreground/50">
           <span className="inline-flex items-center gap-1">
-            <kbd className="rounded border border-ws-hairline bg-muted/40 px-1 py-0.5 tabular-nums">↑↓</kbd>
+            <kbd className="rounded-xs border border-line-subtle bg-muted/40 px-1 py-0.5 tabular-nums">↑↓</kbd>
             navigate
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="rounded border border-ws-hairline bg-muted/40 px-1 py-0.5 tabular-nums">↵</kbd>
+            <kbd className="rounded-xs border border-line-subtle bg-muted/40 px-1 py-0.5 tabular-nums">↵</kbd>
             select
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="rounded border border-ws-hairline bg-muted/40 px-1 py-0.5 tabular-nums">esc</kbd>
+            <kbd className="rounded-xs border border-line-subtle bg-muted/40 px-1 py-0.5 tabular-nums">esc</kbd>
             close
           </span>
         </div>

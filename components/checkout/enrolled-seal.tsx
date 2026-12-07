@@ -44,7 +44,7 @@ export function EnrolledSeal() {
       {ok && (
         <>
           <motion.span
-            className="absolute inset-[46px] rounded-full border-2 border-credit"
+            className="absolute inset-[46px] rounded-full border-2 border-gain-border"
             initial={{ scale: 1, opacity: 0 }}
             animate={{ scale: [1, 1.9], opacity: [0.55, 0] }}
             transition={{ delay: 0.96, duration: 0.9, ease: EASE_INERTIA }}
@@ -53,7 +53,7 @@ export function EnrolledSeal() {
             return (
               <motion.span
                 key={i}
-                className={s.gold ? "absolute left-1/2 top-1/2 rounded-full bg-ws-brand" : "absolute left-1/2 top-1/2 rounded-full bg-credit"}
+                className={s.gold ? "absolute left-1/2 top-1/2 rounded-full bg-brand-solid" : "absolute left-1/2 top-1/2 rounded-full bg-gain-solid"}
                 style={{ width: 3, height: s.long ? 12 : 8, marginLeft: -1.5, marginTop: s.long ? -6 : -4, rotate: s.deg }}
                 initial={{ x: s.from.x, y: s.from.y, opacity: 0, scale: 0.4 }}
                 animate={{
@@ -74,7 +74,7 @@ export function EnrolledSeal() {
         height="88"
         viewBox="0 0 72 72"
         fill="none"
-        className="absolute left-1/2 top-1/2 -ml-[44px] -mt-[44px] text-credit"
+        className="absolute left-1/2 top-1/2 -ml-[44px] -mt-[44px] text-gain-text"
         // In, hold while the ring and tick draw (globals.css), then one small
         // pop as the tick lands (~0.96s) — the beat the sparks leave on.
         initial={ok ? { scale: 0.86, opacity: 0 } : false}

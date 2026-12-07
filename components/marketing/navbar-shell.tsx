@@ -11,7 +11,7 @@ import * as React from "react"
  */
 export function NavbarShell({ children }: { children: React.ReactNode }) {
   return (
-    <header className="sticky top-0 z-50 border-b border-ws-hairline bg-ws-page">
+    <header className="sticky top-0 z-50 border-b border-line-subtle bg-canvas">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-6 sm:h-16 md:gap-3 lg:gap-4">
         {children}
       </div>

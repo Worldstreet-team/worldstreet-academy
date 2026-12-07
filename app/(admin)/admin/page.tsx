@@ -33,7 +33,7 @@ export default function AdminOverviewPage() {
           {/* 2026-11-12: six tiles (revenue split by channel) sit in three columns. */}
           {/* 2026-11-12: a failed load (the action returns null) kept the skeleton up forever. */}
           {isSuccess && !data ? (
-            <p className="rounded-lg border border-ws-hairline bg-ws-surface p-4 text-sm text-ws-danger">
+            <p className="rounded-lg border border-line-subtle bg-surface-elevated p-4 text-14 text-error-text">
               Couldn&apos;t load the overview. Reload the page to try again.
             </p>
           ) : isLoading || !data ? (
@@ -103,21 +103,21 @@ export default function AdminOverviewPage() {
               </div>
 
               {/* 14-day revenue */}
-              <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
+              <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4">
                 {/* 2026-11-12: the total split by channel; each bar stacks WorldStreet (gold) under outside (grey). */}
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
-                  <h2 className="text-sm font-semibold text-ws-primary">Revenue — last 14 days</h2>
-                  {/* <span className="text-xs tabular-nums text-ws-muted">
+                  <h2 className="text-14 font-semibold text-fg">Revenue — last 14 days</h2>
+                  {/* <span className="text-12 tabular-nums text-fg-muted">
                     {money(data.revenueByDay.reduce((s, d) => s + d.minor, 0))} total
                   </span> */}
-                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums text-ws-muted">
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-12 tabular-nums text-fg-muted">
                     <span>{money(data.revenueByDay.reduce((s, d) => s + d.minor, 0))} total</span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-ws-brand" aria-hidden />
+                      <span className="h-2 w-2 rounded-full bg-brand-solid" aria-hidden />
                       {money(data.revenueByDay.reduce((s, d) => s + d.worldStreetMinor, 0))} through WorldStreet
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-ws-subtle" aria-hidden />
+                      <span className="h-2 w-2 rounded-full bg-fg-muted" aria-hidden />
                       {money(data.revenueByDay.reduce((s, d) => s + d.outsideMinor, 0))} recorded outside
                     </span>
                   </span>
@@ -131,17 +131,17 @@ export default function AdminOverviewPage() {
                         // against; without them every bar was 0px tall and the chart looked empty. Was:
                         // <div key={d.date} className="flex-1 flex flex-col items-center gap-1 group/bar">
                         <div key={d.date} className="flex-1 h-full flex flex-col items-center justify-end gap-1 group/bar">
-                          <span className="text-[8px] tabular-nums text-ws-muted opacity-0 group-hover/bar:opacity-100 transition-opacity">
+                          <span className="text-[8px] tabular-nums text-fg-muted opacity-0 group-hover/bar:opacity-100 transition-opacity">
                             {d.minor > 0 ? money(d.minor) : ""}
                           </span>
                           {/* <div
                             className={`w-full rounded-t-md transition-colors ${
-                              d.minor > 0 ? "bg-ws-brand" : "bg-ws-track"
+                              d.minor > 0 ? "bg-brand-solid" : "bg-surface-strong"
                             }`}
                             style={{ height: `${Math.max(3, (d.minor / max) * 100)}%` }}
                           /> */}
                           <div
-                            className={`flex w-full flex-col overflow-hidden rounded-t-md ${d.minor > 0 ? "" : "bg-ws-track"}`}
+                            className={`flex w-full flex-col overflow-hidden rounded-t-md ${d.minor > 0 ? "" : "bg-surface-strong"}`}
                             style={{ height: `${Math.max(3, (d.minor / max) * 100)}%` }}
                             title={
                               d.minor > 0
@@ -150,13 +150,13 @@ export default function AdminOverviewPage() {
                             }
                           >
                             {d.outsideMinor > 0 && (
-                              <div className="w-full bg-ws-subtle" style={{ flexGrow: d.outsideMinor, flexBasis: 0 }} />
+                              <div className="w-full bg-fg-muted" style={{ flexGrow: d.outsideMinor, flexBasis: 0 }} />
                             )}
                             {d.worldStreetMinor > 0 && (
-                              <div className="w-full bg-ws-brand" style={{ flexGrow: d.worldStreetMinor, flexBasis: 0 }} />
+                              <div className="w-full bg-brand-solid" style={{ flexGrow: d.worldStreetMinor, flexBasis: 0 }} />
                             )}
                           </div>
-                          <span className="text-[8px] tabular-nums text-ws-subtle">
+                          <span className="text-[8px] tabular-nums text-fg-muted">
                             {new Date(d.date + "T00:00:00").toLocaleDateString("en-US", { day: "numeric" })}
                           </span>
                         </div>
@@ -171,18 +171,18 @@ export default function AdminOverviewPage() {
               <div className="grid lg:grid-cols-2 gap-4"> */}
               <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2 gap-4">
                 {/* Recent applications */}
-                <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
+                <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4">
                   <div className="flex items-center justify-between mb-3">
-                    <h2 className="text-sm font-semibold text-ws-primary">Recent applications</h2>
+                    <h2 className="text-14 font-semibold text-fg">Recent applications</h2>
                     <Link
                       href="/admin/applications"
-                      className="text-xs font-medium text-ws-muted transition-colors hover:text-ws-primary"
+                      className="text-12 font-medium text-fg-muted transition-colors hover:text-fg"
                     >
                       View all
                     </Link>
                   </div>
                   {data.recentApplications.length === 0 ? (
-                    <p className="text-xs text-ws-muted py-6 text-center">
+                    <p className="text-12 text-fg-muted py-6 text-center">
                       No applications yet.
                     </p>
                   ) : (
@@ -191,17 +191,17 @@ export default function AdminOverviewPage() {
                         <Link
                           key={a.id}
                           href={`/admin/applications/${a.id}`}
-                          className="flex items-center gap-3 rounded-sm px-2 py-2 transition-colors hover:bg-ws-raised"
+                          className="flex items-center gap-3 rounded-sm px-2 py-2 transition-colors hover:bg-surface-hover"
                         >
                           <Avatar className="h-7 w-7">
                             {a.applicantAvatar && <AvatarImage src={a.applicantAvatar} />}
-                            <AvatarFallback className="text-[10px] bg-ws-chip text-ws-primary">
+                            <AvatarFallback className="text-[10px] bg-surface-strong text-fg">
                               {a.applicantName[0]?.toUpperCase() ?? "?"}
                             </AvatarFallback>
                           </Avatar>
                           <div className="min-w-0 flex-1">
-                            <p className="text-xs font-medium truncate text-ws-primary">{a.applicantName}</p>
-                            <p className="text-[11px] text-ws-muted truncate">
+                            <p className="text-12 font-medium truncate text-fg">{a.applicantName}</p>
+                            <p className="text-[11px] text-fg-muted truncate">
                               {a.headline}
                             </p>
                           </div>
@@ -213,18 +213,18 @@ export default function AdminOverviewPage() {
                 </div>
 
                 {/* Recent payment events */}
-                <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
+                <div className="rounded-lg border border-line-subtle bg-surface-elevated p-4">
                   <div className="flex items-center justify-between mb-3">
-                    <h2 className="text-sm font-semibold text-ws-primary">Recent payment events</h2>
+                    <h2 className="text-14 font-semibold text-fg">Recent payment events</h2>
                     <Link
                       href="/admin/payments"
-                      className="text-xs font-medium text-ws-muted transition-colors hover:text-ws-primary"
+                      className="text-12 font-medium text-fg-muted transition-colors hover:text-fg"
                     >
                       View all
                     </Link>
                   </div>
                   {data.recentPaymentEvents.length === 0 ? (
-                    <p className="text-xs text-ws-muted py-6 text-center">
+                    <p className="text-12 text-fg-muted py-6 text-center">
                       No payment events yet.
                     </p>
                   ) : (
@@ -235,14 +235,14 @@ export default function AdminOverviewPage() {
                           className="flex items-center justify-between gap-3 rounded-sm px-2 py-2"
                         >
                           <div className="min-w-0">
-                            <p className="text-xs font-medium truncate capitalize text-ws-primary">
+                            <p className="text-12 font-medium truncate capitalize text-fg">
                               {e.type.replace(/_/g, " ")}
                             </p>
-                            <p className="text-[10px] text-ws-muted tabular-nums truncate">
+                            <p className="text-[10px] text-fg-muted tabular-nums truncate">
                               {e.reference}
                             </p>
                           </div>
-                          <span className="text-[10px] text-ws-subtle shrink-0">
+                          <span className="text-[10px] text-fg-muted shrink-0">
                             {formatDateTime(e.createdAt)}
                           </span>
                         </div>

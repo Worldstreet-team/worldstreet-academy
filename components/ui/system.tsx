@@ -143,7 +143,7 @@ export function DeltaChip({
     <span
       className={cn(
         "inline-flex items-center rounded-full px-2 py-1 text-[13px] font-semibold tabular-nums",
-        up ? "bg-credit-chip text-credit" : "bg-debit-chip text-debit",
+        up ? "bg-gain-bg-subtle text-gain-text" : "bg-loss-bg-subtle text-loss-text",
         className,
       )}
     >
@@ -161,7 +161,7 @@ export function DeltaChip({
 
 export function ChangeText({ value, className }: { value: number; className?: string }) {
   return (
-    <span className={cn("font-medium tabular-nums", value >= 0 ? "text-credit" : "text-debit", className)}>
+    <span className={cn("font-medium tabular-nums", value >= 0 ? "text-gain-text" : "text-loss-text", className)}>
       {value >= 0 ? "+" : ""}
       {value.toFixed(2)}%
     </span>
@@ -259,7 +259,7 @@ export function Segmented<T extends string>({
     <div
       ref={trackRef}
       className={cn(
-        "relative inline-flex shrink-0 items-center rounded-full bg-surface-sunken",
+        "relative inline-flex shrink-0 items-center rounded-full bg-surface-default",
         md ? "gap-1 p-1" : "gap-0.5 p-0.5",
         // flex-1 (basis 0) rather than a bare w-full: inside a flex row, 100%
         // would claim the whole line and squeeze out anything beside it.
@@ -272,7 +272,7 @@ export function Segmented<T extends string>({
           aria-hidden
           onAnimationEnd={() => setStretching(false)}
           className={cn(
-            "absolute rounded-full bg-card shadow-sm ring-1 ring-foreground/[0.08] dark:bg-accent",
+            "absolute rounded-full bg-card shadow-raised ring-1 ring-foreground/[0.08] dark:bg-accent",
             md ? "inset-y-1" : "inset-y-0.5",
             settled &&
               "transition-[left,width] duration-[340ms] [transition-timing-function:cubic-bezier(0.3,1.4,0.4,1)] motion-reduce:transition-none",
@@ -296,7 +296,7 @@ export function Segmented<T extends string>({
             onClick={() => { if (!off) onChange(opt.key) }}
             className={cn(
               "relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-              md ? "px-3.5 py-2 text-[13px]" : "px-2.5 py-1 text-xs",
+              md ? "px-3.5 py-2 text-[13px]" : "px-2.5 py-1 text-12",
               grow && "flex-1 justify-center",
               off
                 // Legible enough to read as a real destination, plainly not
@@ -309,7 +309,7 @@ export function Segmented<T extends string>({
                   ),
               // Before the first client measure (SSR, fonts still loading) the
               // active button paints its own fill so selection never vanishes.
-              !thumb && active && !off && "bg-card shadow-sm ring-1 ring-foreground/[0.08] dark:bg-accent",
+              !thumb && active && !off && "bg-card shadow-raised ring-1 ring-foreground/[0.08] dark:bg-accent",
             )}
           >
             {Icon && <Icon className={cn(md ? "h-4 w-4" : "h-3.5 w-3.5", active && !off && "text-primary")} />}
@@ -346,8 +346,8 @@ export function PageHeader({
         {back !== undefined && <BackAction to={back} />}
         <div className="flex min-w-0 flex-col gap-0.5">
           {/* Large-title scale — the iOS register: big, bold, tight. */}
-          <h1 className="font-display text-[28px] font-bold leading-[1.15] tracking-[-0.02em]">{title}</h1>
-          {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
+          <h1 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.02em]">{title}</h1>
+          {subtitle && <p className="text-14 text-muted-foreground">{subtitle}</p>}
         </div>
       </div>
       {actions && <div className="flex items-center gap-1">{actions}</div>}
@@ -359,7 +359,7 @@ export function PageHeader({
  *  rather than a link, and lines up with the title's cap height. */
 export function BackAction({ to, className }: { to: string | (() => void); className?: string }) {
   const cls = cn(
-    "mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-sunken text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:h-8 sm:w-8",
+    "mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-default text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:h-8 sm:w-8",
     className,
   )
   const icon = <Glyph icon={ArrowLeft01Icon} className="h-[18px] w-[18px]" />
@@ -462,7 +462,7 @@ export function CardHeader({
     <div data-slot="card-header" className={cn("flex items-center justify-between gap-3 px-4 py-3.5", className)}>
       <div className="flex min-w-0 flex-col">
         <span className="flex items-center gap-2.5">
-          <h3 className="text-[15px] font-semibold leading-tight">{title}</h3>
+          <h3 className="text-[15px] font-semibold leading-[1.25]">{title}</h3>
           {badge}
         </span>
         {subtitle && <span className="text-[13px] text-muted-foreground">{subtitle}</span>}
@@ -556,7 +556,7 @@ export function EmptyState({
       <div className="flex flex-col gap-1">
         <span className="text-[15px] font-semibold">{title}</span>
         {description && (
-          <span className="mx-auto max-w-xs text-[13px] leading-relaxed text-muted-foreground">
+          <span className="mx-auto max-w-xs text-[13px] leading-[1.625] text-muted-foreground">
             {description}
           </span>
         )}
@@ -611,10 +611,10 @@ export function ListRow({
           className={cn(
             // 10px — the hub's radius-xl, which is `rounded-md` on this repo's ladder.
             "flex h-10 w-10 shrink-0 items-center justify-center rounded-md",
-            iconTone === "danger" ? "bg-debit-chip" : "bg-primary/[0.12]",
+            iconTone === "danger" ? "bg-loss-bg-subtle" : "bg-primary/[0.12]",
           )}
         >
-          <Icon className={cn("h-[18px] w-[18px]", iconTone === "danger" ? "text-debit" : "text-primary")} />
+          <Icon className={cn("h-[18px] w-[18px]", iconTone === "danger" ? "text-loss-text" : "text-primary")} />
         </span>
       )}
       <span className="flex min-w-0 flex-1 flex-col">

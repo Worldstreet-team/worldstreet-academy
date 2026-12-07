@@ -151,24 +151,24 @@ export function CourseRating({
                   onMouseEnter={() => setDraftHover(star)}
                   onMouseLeave={() => setDraftHover(0)}
                   onClick={() => setDraftRating(star)}
-                  className="rounded-sm p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                  className="rounded-sm p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                 >
                   <StarIcon
                     size={28}
-                    className={cn("transition-colors", star <= shownDraft ? "text-ws-rating" : "text-muted-foreground/25")}
+                    className={cn("transition-colors", star <= shownDraft ? "text-orange-500" : "text-muted-foreground/25")}
                     fill={star <= shownDraft ? "currentColor" : "none"}
                   />
                 </button>
               ))}
             </div>
-            <p className="h-4 text-xs font-medium text-ws-muted" aria-live="polite">
+            <p className="h-4 text-12 font-medium text-fg-muted" aria-live="polite">
               {shownDraft > 0 ? ratingLabels[shownDraft] : "Tap a star"}
             </p>
           </div>
 
           <div className="space-y-1.5">
             <Label htmlFor={`review-title-${courseId}`}>
-              Headline <span className="font-normal text-ws-muted">(optional)</span>
+              Headline <span className="font-normal text-fg-muted">(optional)</span>
             </Label>
             <Input
               id={`review-title-${courseId}`}
@@ -184,7 +184,7 @@ export function CourseRating({
 
           <div className="space-y-1.5">
             <Label htmlFor={`review-content-${courseId}`}>
-              Your review <span className="font-normal text-ws-muted">(optional)</span>
+              Your review <span className="font-normal text-fg-muted">(optional)</span>
             </Label>
             <Textarea
               id={`review-content-${courseId}`}
@@ -197,7 +197,7 @@ export function CourseRating({
               placeholder="What did you learn? Who would you recommend it to?"
               className="min-h-28"
             />
-            <div className="flex items-start justify-between gap-3 text-[11px] text-ws-muted">
+            <div className="flex items-start justify-between gap-3 text-[11px] text-fg-muted">
               <span>Shown on the program page with your first name and last initial.</span>
               <span className="shrink-0 tabular-nums">
                 {content.length}/{CONTENT_MAX}
@@ -206,7 +206,7 @@ export function CourseRating({
           </div>
 
           {error && (
-            <p role="alert" className="text-xs text-ws-danger">
+            <p role="alert" className="text-12 text-error-text">
               {error}
             </p>
           )}
@@ -234,11 +234,11 @@ export function CourseRating({
           aria-label={`Rate ${star} out of 5 — ${ratingLabels[star]}`}
           onMouseEnter={() => setHovered(star)}
           onClick={() => openDialog(star)}
-          className="rounded-sm p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+          className="rounded-sm p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
         >
           <StarIcon
             size={size}
-            className={cn("transition-colors", star <= shown ? "text-ws-rating" : "text-muted-foreground/30")}
+            className={cn("transition-colors", star <= shown ? "text-orange-500" : "text-muted-foreground/30")}
             fill={star <= shown ? "currentColor" : "none"}
           />
         </button>
@@ -250,7 +250,7 @@ export function CourseRating({
     <button
       type="button"
       onClick={() => openDialog()}
-      className="rounded-sm text-xs font-medium text-ws-primary underline decoration-ws-hairline underline-offset-4 hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+      className="rounded-sm text-12 font-medium text-fg underline decoration-line-subtle underline-offset-4 hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
     >
       {written ? "Edit review" : "Write a review"}
     </button>
@@ -262,13 +262,13 @@ export function CourseRating({
         {dialog}
         <div className="flex items-center justify-between gap-3">
           {saved ? (
-            <p className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
+            <p className="flex min-w-0 items-center gap-2 text-12 text-muted-foreground">
               <span className="tabular-nums">You rated {saved.rating}/5</span>
               <span aria-hidden>·</span>
               {reviewLink}
             </p>
           ) : (
-            <p className="text-xs text-muted-foreground">Rate this program</p>
+            <p className="text-12 text-muted-foreground">Rate this program</p>
           )}
           {stars(16)}
         </div>
@@ -279,19 +279,19 @@ export function CourseRating({
   return (
     <>
       {dialog}
-      <div className="space-y-3 rounded-[20px] border border-ws-hairline bg-ws-surface p-5 text-center dark:border-transparent">
+      <div className="space-y-3 rounded-[20px] border border-line-subtle bg-surface-elevated p-5 text-center dark:border-transparent">
         <div className="space-y-1">
-          <p className="text-sm font-semibold text-ws-primary">
+          <p className="text-14 font-semibold text-fg">
             {written ? "Thanks for your review" : saved ? "Add a few words to your rating" : "How was this program?"}
           </p>
-          <p className="text-xs text-ws-muted">
+          <p className="text-12 text-fg-muted">
             {written
               ? "It helps the next learner decide. You can edit it any time."
               : "A written review helps the next learner decide."}
           </p>
         </div>
         <div className="flex justify-center">{stars(24)}</div>
-        <p className="h-4 text-xs font-medium text-ws-muted">
+        <p className="h-4 text-12 font-medium text-fg-muted">
           {hovered > 0 ? ratingLabels[hovered] : saved ? `You rated ${saved.rating}/5 — ${ratingLabels[saved.rating]}` : ""}
         </p>
         {saved && (
@@ -300,7 +300,7 @@ export function CourseRating({
           </Button>
         )}
         {currentRating != null && (ratingCount ?? 0) > 0 && (
-          <p className="text-[11px] tabular-nums text-ws-muted">
+          <p className="text-[11px] tabular-nums text-fg-muted">
             Program average: {currentRating.toFixed(1)} / 5 · {ratingCount} {ratingCount === 1 ? "rating" : "ratings"}
           </p>
         )}

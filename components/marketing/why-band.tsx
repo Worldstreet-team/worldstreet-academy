@@ -176,7 +176,7 @@ export function WhyBand() {
             <SectionTitle id="why-heading" className="mt-4 max-w-md">
               Why learn with {BRAND.name}?
             </SectionTitle>
-            <p className="mt-5 max-w-md text-[16px] leading-relaxed text-ws-muted md:text-[17px]">
+            <p className="mt-5 max-w-md text-[16px] leading-[1.625] text-fg-muted md:text-[17px]">
               Because the world is changing. The skills that create opportunities
               today are not necessarily the skills that created opportunities
               yesterday. {BRAND.name} is built around the skills shaping tomorrow.
@@ -326,12 +326,12 @@ function DeckCounter({ arrivals, className }: { arrivals: MotionValue<number>[];
   return (
     <div aria-hidden className={cn("items-center gap-4 text-[13px] font-semibold tabular-nums", className)}>
       <span className="flex items-center gap-1.5">
-        <span className="text-ws-primary">{String(n).padStart(2, "0")}</span>
-        <span className="text-ws-subtle">/ {TOTAL}</span>
+        <span className="text-fg">{String(n).padStart(2, "0")}</span>
+        <span className="text-fg-muted">/ {TOTAL}</span>
       </span>
-      <span className="relative h-px w-40 overflow-hidden bg-ws-hairline">
+      <span className="relative h-px w-40 overflow-hidden bg-line-subtle">
         <motion.span
-          className="absolute inset-0 origin-left bg-ws-primary"
+          className="absolute inset-0 origin-left bg-fg"
           style={{ scaleX: fill }}
         />
       </span>
@@ -393,7 +393,7 @@ function DeckCard({
             translucent card would let the pile show through it. */}
         <motion.span
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-[20px] bg-ws-page"
+          className="pointer-events-none absolute inset-0 rounded-[20px] bg-canvas"
           style={{ opacity: dim }}
         />
       </motion.div>
@@ -443,7 +443,7 @@ function PillarCard({
   return (
     <div
       className={cn(
-        "relative flex flex-col overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:border-transparent sm:p-8 lg:p-9",
+        "relative flex flex-col overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated p-6 dark:border-transparent sm:p-8 lg:p-9",
         className
       )}
     >
@@ -453,27 +453,27 @@ function PillarCard({
         aria-hidden
         size={220}
         strokeWidth={0.75}
-        className="pointer-events-none absolute -bottom-12 -right-8 hidden text-ws-primary opacity-[0.03] dark:opacity-[0.05] sm:block"
+        className="pointer-events-none absolute -bottom-12 -right-8 hidden text-fg opacity-[0.03] dark:opacity-[0.05] sm:block"
       />
       <div className="relative flex items-start justify-between gap-6">
         <span
           className={cn(
             // Sizes before the leading: tailwind-merge drops a leading that a font size follows.
             tall ? "text-[4.5rem] sm:text-[5rem] lg:text-[4rem]" : "text-[3rem] sm:text-[4rem]",
-            "font-display font-light leading-[0.9] tracking-[-0.04em] tabular-nums text-ws-subtle"
+            "font-display font-light leading-[0.9] tracking-[-0.04em] tabular-nums text-fg-muted"
           )}
         >
           {String(index + 1).padStart(2, "0")}
         </span>
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ws-brand/[0.12] text-ws-gold sm:size-12">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-solid/[0.12] text-brand-text sm:size-12">
           <Icon size={20} strokeWidth={1.75} aria-hidden />
         </span>
       </div>
       <div className="relative mt-auto pt-8 sm:pt-10">
-        <h3 className="font-display text-[22px] font-semibold leading-snug tracking-[-0.015em] text-ws-primary sm:text-[26px]">
+        <h3 className="font-display text-[22px] font-semibold leading-[1.375] tracking-[-0.015em] text-fg sm:text-[26px]">
           {pillar.title}
         </h3>
-        <p className="mt-2.5 max-w-xl text-[15px] leading-relaxed text-ws-muted sm:text-[16px]">
+        <p className="mt-2.5 max-w-xl text-[15px] leading-[1.625] text-fg-muted sm:text-[16px]">
           {pillar.line}
         </p>
       </div>

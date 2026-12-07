@@ -36,10 +36,10 @@ export const metadata: Metadata = {
 
 const SECTION = "py-14 sm:py-20 md:py-24"
 const WRAP = "mx-auto max-w-7xl px-6"
-const BODY = "max-w-3xl text-[16px] leading-relaxed text-ws-muted md:text-[17px]"
-const CARD = "rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:border-transparent"
+const BODY = "max-w-3xl text-[16px] leading-[1.625] text-fg-muted md:text-[17px]"
+const CARD = "rounded-[20px] border border-line-subtle bg-surface-elevated p-6 dark:border-transparent"
 const GOLD_CTA =
-  "inline-flex h-12 items-center justify-center rounded-full bg-ws-brand px-9 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90"
+  "inline-flex h-12 items-center justify-center rounded-full bg-brand-solid px-9 text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90"
 
 /** /academy: the institution, in the institutional blueprint's order (§1–§23). Static; no data fetch. */
 export default function AcademyPage() {
@@ -51,11 +51,11 @@ export default function AcademyPage() {
             <SectionLabel>{BRAND.name}</SectionLabel>
             <h1
               id="academy-heading"
-              className="mt-4 max-w-4xl font-display text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ws-primary"
+              className="mt-4 max-w-4xl font-display text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-fg"
             >
               {BRAND.tagline}
             </h1>
-            <p className="mt-4 font-display text-[clamp(1.125rem,2vw,1.375rem)] font-semibold tracking-[-0.01em] text-ws-brand">
+            <p className="mt-4 font-display text-[clamp(1.125rem,2vw,1.375rem)] font-semibold tracking-[-0.01em] text-brand-text">
               {BRAND.promise}
             </p>
             <p className={`mt-6 ${BODY}`}>{DEFINITION}</p>
@@ -72,7 +72,7 @@ export default function AcademyPage() {
             </SectionTitle>
           </RevealGroup>
           <Reveal className="mt-8 max-w-4xl">
-            <blockquote className="border-l-2 border-ws-hairline pl-5 font-display text-[clamp(1.375rem,2.6vw,2.125rem)] font-light leading-[1.25] tracking-[-0.02em] text-ws-primary">
+            <blockquote className="border-l-2 border-line-subtle pl-5 font-display text-[clamp(1.375rem,2.6vw,2.125rem)] font-light leading-[1.25] tracking-[-0.02em] text-fg">
               {PURPOSE}
             </blockquote>
           </Reveal>
@@ -84,7 +84,7 @@ export default function AcademyPage() {
             <ul className="mt-4 grid gap-x-8 gap-y-2 text-[15px] sm:grid-cols-2">
               {COMBINES.map((item) => (
                 <li key={item} className="flex gap-2.5">
-                  <span aria-hidden className="mt-[0.65em] size-1 shrink-0 rounded-full bg-ws-subtle" />
+                  <span aria-hidden className="mt-[0.65em] size-1 shrink-0 rounded-full bg-fg-muted" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -106,7 +106,7 @@ export default function AcademyPage() {
           </Reveal>
           <Reveal className={`mt-8 space-y-4 ${BODY}`}>
             <p>{WEALTH_LIQUEFACTION_DEFINITION}</p>
-            <p className="font-semibold text-ws-primary">{VALUE_LINE}</p>
+            <p className="font-semibold text-fg">{VALUE_LINE}</p>
           </Reveal>
         </div>
       </section>
@@ -135,8 +135,8 @@ export default function AcademyPage() {
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {GAPS.map((gap, i) => (
               <Reveal as="li" key={gap.title} delay={i * 0.06} y={16} className={CARD}>
-                <p className="font-display text-[18px] font-semibold tracking-[-0.01em] text-ws-primary">{gap.title}</p>
-                <p className="mt-2 text-[14px] leading-relaxed text-ws-muted">{gap.body}</p>
+                <p className="font-display text-[18px] font-semibold tracking-[-0.01em] text-fg">{gap.title}</p>
+                <p className="mt-2 text-[14px] leading-[1.625] text-fg-muted">{gap.body}</p>
               </Reveal>
             ))}
           </ul>
@@ -154,17 +154,17 @@ export default function AcademyPage() {
           <ol className="mt-10 grid gap-5 md:grid-cols-6 lg:grid-cols-5">
             {JOURNEY.map((stage, i) => (
               <Reveal as="li" key={stage.name} delay={i * 0.05} y={16} className={cn(CARD, "md:col-span-2 lg:col-span-1", i === 3 && "md:col-start-2 lg:col-start-auto")}>
-                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-ws-muted">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-fg-muted">
                   Stage {i + 1} — {stage.name}
                 </p>
-                <p className="mt-3 text-[14px] leading-relaxed text-ws-muted">{stage.body}</p>
+                <p className="mt-3 text-[14px] leading-[1.625] text-fg-muted">{stage.body}</p>
               </Reveal>
             ))}
           </ol>
           <div className="mt-10 space-y-6">
             {JOURNEY_EXAMPLES.map((steps, i) => (
               <Reveal key={i}>
-                <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-ws-muted">Example {i + 1}</p>
+                <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-fg-muted">Example {i + 1}</p>
                 <Chain steps={steps} label={`Example ${i + 1}`} />
               </Reveal>
             ))}
@@ -208,16 +208,16 @@ export default function AcademyPage() {
       <section className="py-16 sm:py-24 md:py-32" aria-labelledby="close-heading">
         <div className={`${WRAP} text-center`}>
           <RevealGroup>
-            <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-ws-muted md:text-[16px]">
+            <p className="mx-auto max-w-2xl text-[15px] leading-[1.625] text-fg-muted md:text-[16px]">
               {BIGGER_VISION.contrast}
             </p>
             <h2
               id="close-heading"
-              className="mx-auto mt-5 max-w-4xl font-display text-[clamp(1.75rem,3.6vw,3rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-ws-primary"
+              className="mx-auto mt-5 max-w-4xl font-display text-[clamp(1.75rem,3.6vw,3rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-fg"
             >
               {BIGGER_VISION.question}
             </h2>
-            <p className="mt-6 text-[16px] font-semibold text-ws-primary">{ACADEMY_LINE}</p>
+            <p className="mt-6 text-[16px] font-semibold text-fg">{ACADEMY_LINE}</p>
           </RevealGroup>
           <Reveal className="mx-auto mt-9 flex max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
             <Link href="/schools" className={GOLD_CTA}>
@@ -228,8 +228,8 @@ export default function AcademyPage() {
       </section>
 
       {/* §23's closing banner: the brand's sign-off, the page's last word. */}
-      <div className="border-t border-ws-hairline py-10 md:py-12">
-        <Reveal as="p" className={`${WRAP} text-balance text-center text-[12px] font-semibold uppercase tracking-[0.14em] text-ws-muted md:text-[13px]`}>
+      <div className="border-t border-line-subtle py-10 md:py-12">
+        <Reveal as="p" className={`${WRAP} text-balance text-center text-[12px] font-semibold uppercase tracking-[0.14em] text-fg-muted md:text-[13px]`}>
           {CLOSING_BANNER}
         </Reveal>
       </div>

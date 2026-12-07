@@ -16,9 +16,9 @@ import { getConversations, type ConversationWithDetails } from "@/lib/actions/me
 /* ── Status badge helper ── */
 function MeetingStatusBadge({ status }: { status: string }) {
   const variants: Record<string, { label: string; className: string }> = {
-    active: { label: "Live", className: "bg-ws-success/15 text-ws-success dark:text-ws-success border-ws-success/20" },
-    waiting: { label: "Waiting", className: "bg-ws-warning/15 text-ws-warning dark:text-ws-warning border-ws-warning/20" },
-    scheduled: { label: "Scheduled", className: "bg-ws-forex/15 text-ws-forex dark:text-ws-forex border-ws-forex/20" },
+    active: { label: "Live", className: "bg-success-bg-subtle text-success-text dark:text-success-text border-success-border" },
+    waiting: { label: "Waiting", className: "bg-warning-bg-subtle text-warning-text dark:text-warning-text border-warning-border" },
+    scheduled: { label: "Scheduled", className: "bg-blue-500/15 text-blue-500 dark:text-blue-500 border-blue-500/20" },
   }
   const v = variants[status] ?? { label: status, className: "" }
   return (
@@ -110,8 +110,8 @@ export function RecentActivity({
     return (
       <section className="space-y-4">
         <div>
-          <h2 className="text-lg font-semibold">Recent Activity</h2>
-          <p className="text-xs text-muted-foreground mt-0.5">Your latest meetings & messages</p>
+          <h2 className="text-16 font-semibold">Recent Activity</h2>
+          <p className="text-12 text-muted-foreground mt-0.5">Your latest meetings & messages</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[1, 2, 3].map((i) => (
@@ -127,8 +127,8 @@ export function RecentActivity({
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-lg font-semibold">Recent Activity</h2>
-        <p className="text-xs text-muted-foreground mt-0.5">Your latest meetings & messages</p>
+        <h2 className="text-16 font-semibold">Recent Activity</h2>
+        <p className="text-12 text-muted-foreground mt-0.5">Your latest meetings & messages</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -136,10 +136,10 @@ export function RecentActivity({
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-ws-success/10 flex items-center justify-center">
-                <VideoIcon  size={14} className="text-ws-success" />
+              <div className="w-7 h-7 rounded-lg bg-success-bg-subtle flex items-center justify-center">
+                <VideoIcon  size={14} className="text-success-text" />
               </div>
-              <h3 className="text-sm font-semibold">Active Meetings</h3>
+              <h3 className="text-14 font-semibold">Active Meetings</h3>
             </div>
             {activeMeetings.length > 0 && (
               <Badge variant="secondary" className="text-[10px]">
@@ -151,14 +151,14 @@ export function RecentActivity({
           {activeMeetings.length === 0 ? (
             <Card className="border-dashed">
               <CardContent className="p-4 text-center">
-                <p className="text-xs text-muted-foreground">No active meetings</p>
+                <p className="text-12 text-muted-foreground">No active meetings</p>
               </CardContent>
             </Card>
           ) : (
             <div className="space-y-2">
               {activeMeetings.slice(0, 3).map((meeting) => (
                 <Link key={meeting.id} href={`${meetingsHref}?join=${meeting.id}`}>
-                  <Card className="group hover:border-ws-success/30 transition-all">
+                  <Card className="group hover:border-success-border transition-all">
                     <CardContent className="p-3 flex items-center gap-3">
                       {meeting.courseThumbnailUrl ? (
                         <div className="w-10 h-10 rounded-lg bg-muted relative overflow-hidden shrink-0">
@@ -171,12 +171,12 @@ export function RecentActivity({
                           />
                         </div>
                       ) : (
-                        <div className="w-10 h-10 rounded-lg bg-ws-success/10 flex items-center justify-center shrink-0">
-                          <VideoIcon  size={16} className="text-ws-success" />
+                        <div className="w-10 h-10 rounded-lg bg-success-bg-subtle flex items-center justify-center shrink-0">
+                          <VideoIcon  size={16} className="text-success-text" />
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium truncate group-hover:text-ws-success transition-colors">
+                        <p className="text-14 font-medium truncate group-hover:text-success-text transition-colors">
                           {meeting.title}
                         </p>
                         <div className="flex items-center gap-2 mt-0.5">
@@ -199,10 +199,10 @@ export function RecentActivity({
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-ws-forex/10 flex items-center justify-center">
-                <CalendarDaysIcon  size={14} className="text-ws-forex" />
+              <div className="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                <CalendarDaysIcon  size={14} className="text-blue-500" />
               </div>
-              <h3 className="text-sm font-semibold">Invitations</h3>
+              <h3 className="text-14 font-semibold">Invitations</h3>
             </div>
             {invites.length > 0 && (
               <Badge variant="secondary" className="text-[10px]">
@@ -214,14 +214,14 @@ export function RecentActivity({
           {invites.length === 0 ? (
             <Card className="border-dashed">
               <CardContent className="p-4 text-center">
-                <p className="text-xs text-muted-foreground">No pending invitations</p>
+                <p className="text-12 text-muted-foreground">No pending invitations</p>
               </CardContent>
             </Card>
           ) : (
             <div className="space-y-2">
               {invites.slice(0, 3).map((invite) => (
                 <Link key={invite.id} href={`${meetingsHref}?join=${invite.meetingId}`}>
-                  <Card className="group hover:border-ws-forex/30 transition-all">
+                  <Card className="group hover:border-blue-500/30 transition-all">
                     <CardContent className="p-3 flex items-center gap-3">
                       {invite.courseThumbnailUrl ? (
                         <div className="w-10 h-10 rounded-lg bg-muted relative overflow-hidden shrink-0">
@@ -234,12 +234,12 @@ export function RecentActivity({
                           />
                         </div>
                       ) : (
-                        <div className="w-10 h-10 rounded-lg bg-ws-forex/10 flex items-center justify-center shrink-0">
-                          <CalendarDaysIcon  size={16} className="text-ws-forex" />
+                        <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center shrink-0">
+                          <CalendarDaysIcon  size={16} className="text-blue-500" />
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium truncate group-hover:text-ws-forex transition-colors">
+                        <p className="text-14 font-medium truncate group-hover:text-blue-500 transition-colors">
                           {invite.title}
                         </p>
                         <div className="flex items-center gap-2 mt-0.5">
@@ -263,10 +263,10 @@ export function RecentActivity({
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-ws-crypto/10 flex items-center justify-center">
-                <MessageSquareIcon  size={14} className="text-ws-crypto" />
+              <div className="w-7 h-7 rounded-lg bg-violet-500/10 flex items-center justify-center">
+                <MessageSquareIcon  size={14} className="text-violet-500" />
               </div>
-              <h3 className="text-sm font-semibold">Messages</h3>
+              <h3 className="text-14 font-semibold">Messages</h3>
             </div>
             {recentConversations.filter((c) => c.unreadCount > 0).length > 0 && (
               <Badge variant="secondary" className="text-[10px]">
@@ -278,14 +278,14 @@ export function RecentActivity({
           {recentConversations.length === 0 ? (
             <Card className="border-dashed">
               <CardContent className="p-4 text-center">
-                <p className="text-xs text-muted-foreground">No recent messages</p>
+                <p className="text-12 text-muted-foreground">No recent messages</p>
               </CardContent>
             </Card>
           ) : (
             <div className="space-y-2">
               {recentConversations.map((convo) => (
                 <Link key={convo.id} href={`${messagesHref}?chat=${convo.id}`}>
-                  <Card className="group hover:border-ws-crypto/30 transition-all">
+                  <Card className="group hover:border-violet-500/30 transition-all">
                     <CardContent className="p-3 flex items-center gap-3">
                       <Avatar size="sm" className="shrink-0">
                         <AvatarFallback>
@@ -297,11 +297,11 @@ export function RecentActivity({
                       </Avatar>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm font-medium truncate group-hover:text-ws-crypto transition-colors">
+                          <p className="text-14 font-medium truncate group-hover:text-violet-500 transition-colors">
                             {convo.participant.name}
                           </p>
                           {convo.unreadCount > 0 && (
-                            <span className="shrink-0 w-4.5 h-4.5 rounded-full bg-ws-crypto text-white text-[9px] flex items-center justify-center font-medium">
+                            <span className="shrink-0 w-4.5 h-4.5 rounded-full bg-violet-500 text-white text-[9px] flex items-center justify-center font-medium">
                               {convo.unreadCount > 9 ? "9+" : convo.unreadCount}
                             </span>
                           )}
@@ -339,7 +339,7 @@ export function RecentActivity({
         <Button
           variant="outline"
           size="sm"
-          className="text-xs"
+          className="text-12"
           render={<Link href={meetingsHref} />}
         >
           All Meetings
@@ -348,7 +348,7 @@ export function RecentActivity({
         <Button
           variant="outline"
           size="sm"
-          className="text-xs"
+          className="text-12"
           render={<Link href={messagesHref} />}
         >
           All Messages

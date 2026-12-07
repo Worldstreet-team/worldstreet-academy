@@ -137,12 +137,12 @@ function NavRow({ item, active }: { item: NavItem; active: boolean }) {
         /* `!` overrides are deliberate: SidebarMenuButton's base cva sets
            `h-8` and `[&_svg]:size-4`; the system wants 40px hit targets and
            20px rail icons. */
-        className="!h-10 gap-3 rounded-full px-3 text-[15px] font-medium transition-colors duration-[var(--ws-motion-fast)] data-[active=true]:bg-ws-chip data-[active=true]:font-semibold [&_svg]:!size-5"
+        className="!h-10 gap-3 rounded-full px-3 text-[15px] font-medium transition-colors duration-[var(--ws-duration-fast)] data-[active=true]:bg-surface-strong data-[active=true]:font-semibold [&_svg]:!size-5"
       >
         <Icon
           size={20}
           strokeWidth={2}
-          className={active ? "text-ws-gold" : "text-ws-muted"}
+          className={active ? "text-brand-text" : "text-fg-muted"}
         />
         <span className="truncate">{item.title}</span>
       </SidebarMenuButton>
@@ -177,7 +177,7 @@ export function AdminSidebar() {
             <SidebarMenuButton
               size="lg"
               render={<Link href="/admin" />}
-              className="rounded-md transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip"
+              className="rounded-md transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-strong"
             >
               {/* Unified lockup: the green Academy mark 26px + "WorldStreet"
                   Manrope SemiBold 15 + green app eyebrow (2026-12-01). */}
@@ -206,18 +206,18 @@ export function AdminSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton
               render={<Link href="/dashboard" />}
-              className="!h-10 gap-3 rounded-full px-3 text-[15px] font-medium transition-colors duration-[var(--ws-motion-fast)] [&_svg]:!size-5"
+              className="!h-10 gap-3 rounded-full px-3 text-[15px] font-medium transition-colors duration-[var(--ws-duration-fast)] [&_svg]:!size-5"
             >
-              <LayoutDashboard size={20} strokeWidth={2} className="text-ws-muted" />
+              <LayoutDashboard size={20} strokeWidth={2} className="text-fg-muted" />
               <span className="truncate">Student Dashboard</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton
               render={<Link href="/instructor" />}
-              className="!h-10 gap-3 rounded-full px-3 text-[15px] font-medium transition-colors duration-[var(--ws-motion-fast)] [&_svg]:!size-5"
+              className="!h-10 gap-3 rounded-full px-3 text-[15px] font-medium transition-colors duration-[var(--ws-duration-fast)] [&_svg]:!size-5"
             >
-              <GraduationCap size={20} strokeWidth={2} className="text-ws-muted" />
+              <GraduationCap size={20} strokeWidth={2} className="text-fg-muted" />
               <span className="truncate">Instructor Portal</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -226,15 +226,15 @@ export function AdminSidebar() {
               <div className="flex items-center gap-2 min-w-0">
                 <Avatar className="h-7 w-7 shrink-0">
                   {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt={user.firstName} />}
-                  <AvatarFallback className="bg-ws-chip text-xs text-ws-primary">
+                  <AvatarFallback className="bg-surface-strong text-12 text-fg">
                     {userInitials}
                   </AvatarFallback>
                 </Avatar>
-                <div className="grid flex-1 text-left leading-tight min-w-0">
-                  <span className="truncate text-xs font-medium text-ws-primary">
+                <div className="grid flex-1 text-left leading-[1.25] min-w-0">
+                  <span className="truncate text-12 font-medium text-fg">
                     {user.firstName} {user.lastName}
                   </span>
-                  <span className="truncate text-[10px] text-ws-subtle">
+                  <span className="truncate text-[10px] text-fg-muted">
                     {user.email}
                   </span>
                 </div>
@@ -247,9 +247,9 @@ export function AdminSidebar() {
               {(openLogout) => (
                 <SidebarMenuButton
                   render={<button type="button" onClick={openLogout} />}
-                  className="!h-10 gap-3 rounded-full px-3 text-[15px] font-medium transition-colors duration-[var(--ws-motion-fast)] [&_svg]:!size-5"
+                  className="!h-10 gap-3 rounded-full px-3 text-[15px] font-medium transition-colors duration-[var(--ws-duration-fast)] [&_svg]:!size-5"
                 >
-                  <LogOut size={20} strokeWidth={2} className="text-ws-muted" />
+                  <LogOut size={20} strokeWidth={2} className="text-fg-muted" />
                   <span className="truncate">Log out</span>
                 </SidebarMenuButton>
               )}

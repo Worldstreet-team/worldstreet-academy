@@ -85,10 +85,10 @@ export default function AdminExamsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search exams, courses or instructors…"
-            className="max-w-xs h-10 text-sm"
+            className="max-w-xs h-10 text-14"
           />
           {exams && exams.length >= 100 && (
-            <p className="text-xs text-ws-subtle">
+            <p className="text-12 text-fg-muted">
               Showing the 100 most recently updated exams.
             </p>
           )}
@@ -117,28 +117,28 @@ export default function AdminExamsPage() {
             {filtered.map((e) => (
               <div
                 key={e.id}
-                className="flex items-center gap-3 rounded-lg border border-ws-hairline bg-ws-surface px-3 py-2.5"
+                className="flex items-center gap-3 rounded-lg border border-line-subtle bg-surface-elevated px-3 py-2.5"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-sm font-medium truncate text-ws-primary">{e.title}</p>
+                    <p className="text-14 font-medium truncate text-fg">{e.title}</p>
                     <StatusBadge status={e.status} />
                     {e.scope === "lesson" && (
                       <Badge variant="outline" className="text-[9px]">knowledge check</Badge>
                     )}
                     {e.required && <Badge variant="secondary" className="text-[9px]">required</Badge>}
                   </div>
-                  <p className="text-xs text-ws-muted truncate">
+                  <p className="text-12 text-fg-muted truncate">
                     {e.courseTitle} · {e.instructorName} · {e.questionCount} questions
                   </p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="text-xs font-semibold tabular-nums text-ws-primary">
+                  <p className="text-12 font-semibold tabular-nums text-fg">
                     {e.attemptCount > 0
                       ? `${Math.round((e.passCount / e.attemptCount) * 100)}% pass rate`
                       : "no attempts"}
                   </p>
-                  <p className="text-[10px] tabular-nums text-ws-muted">
+                  <p className="text-[10px] tabular-nums text-fg-muted">
                     {e.passCount}/{e.attemptCount} passed
                   </p>
                 </div>
@@ -182,16 +182,16 @@ export default function AdminExamsPage() {
             placeholder="student@email.com"
           />
           {confirming && (
-            <p className="text-xs text-ws-muted">
+            <p className="text-12 text-fg-muted">
               Clear all failed and expired attempts on this exam for{" "}
-              <span className="font-medium text-ws-primary">
+              <span className="font-medium text-fg">
                 {resetEmail.trim().toLowerCase()}
               </span>
               ? This can&apos;t be undone.
             </p>
           )}
-          {resetMsg && <p className="text-xs text-ws-success">{resetMsg}</p>}
-          {resetError && <p className="text-xs text-ws-danger">{resetError}</p>}
+          {resetMsg && <p className="text-12 text-success-text">{resetMsg}</p>}
+          {resetError && <p className="text-12 text-error-text">{resetError}</p>}
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={closeReset}>
               Close

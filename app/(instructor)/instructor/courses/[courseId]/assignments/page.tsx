@@ -50,7 +50,7 @@ function AssignmentForm({
 
   return (
     <form
-      className="space-y-4 rounded-lg bg-ws-surface p-5"
+      className="space-y-4 rounded-lg bg-surface-elevated p-5"
       onSubmit={(e) => {
         e.preventDefault()
         setError(null)
@@ -69,7 +69,7 @@ function AssignmentForm({
         })
       }}
     >
-      <h2 className="text-sm font-semibold text-ws-primary">{initial ? "Edit assignment" : "New assignment"}</h2>
+      <h2 className="text-14 font-semibold text-fg">{initial ? "Edit assignment" : "New assignment"}</h2>
       <div className="space-y-1.5">
         <Label htmlFor={`title-${idBase}`}>Title</Label>
         <Input id={`title-${idBase}`} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} required />
@@ -97,26 +97,26 @@ function AssignmentForm({
             className="w-full min-w-0"
           />
         </div>
-        <label className="flex cursor-pointer items-center gap-2 self-end pb-2 text-[13px] text-ws-primary">
+        <label className="flex cursor-pointer items-center gap-2 self-end pb-2 text-[13px] text-fg">
           <input
             type="checkbox"
             checked={published}
             onChange={(e) => setPublished(e.target.checked)}
-            className="h-4 w-4 accent-ws-brand"
+            className="h-4 w-4 accent-brand-solid"
           />
           Published — students whose plan includes assignments see it
         </label>
       </div>
-      <label className="flex cursor-pointer items-center gap-2 text-[13px] text-ws-primary">
+      <label className="flex cursor-pointer items-center gap-2 text-[13px] text-fg">
         <input
           type="checkbox"
           checked={isProject}
           onChange={(e) => setIsProject(e.target.checked)}
-          className="h-4 w-4 accent-ws-brand"
+          className="h-4 w-4 accent-brand-solid"
         />
         Project — its grade counts toward the Projects part of the Mastery Score
       </label>
-      {error && <p className="text-xs text-ws-danger">{error}</p>}
+      {error && <p className="text-12 text-error-text">{error}</p>}
       <div className="flex flex-wrap gap-2">
         <Button type="submit" variant="outline" disabled={pending}>
           {pending ? "Saving…" : "Save assignment"}
@@ -137,27 +137,27 @@ function SubmissionCard({ submission, onGraded }: { submission: InstructorSubmis
   const graded = submission.status === "graded"
 
   return (
-    <li className="space-y-3 rounded-md bg-ws-sunken p-4">
+    <li className="space-y-3 rounded-md bg-surface-default p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="truncate text-[13px] font-medium text-ws-primary">{submission.studentName}</p>
+          <p className="truncate text-[13px] font-medium text-fg">{submission.studentName}</p>
           {/* 2026-11-12: how late, when it came in after the due date (computed on the server, no clock here). */}
-          {/* <p className="text-[11px] tabular-nums text-ws-muted">Submitted {formatDateTime(submission.submittedAt)}</p> */}
-          <p className="text-[11px] tabular-nums text-ws-muted">
+          {/* <p className="text-[11px] tabular-nums text-fg-muted">Submitted {formatDateTime(submission.submittedAt)}</p> */}
+          <p className="text-[11px] tabular-nums text-fg-muted">
             Submitted {formatDateTime(submission.submittedAt)}
             {submission.lateBy && ` · ${submission.lateBy}`}
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
           {submission.lateBy && (
-            <span className="shrink-0 rounded-full bg-ws-warning/10 px-2 py-0.5 text-[10px] font-semibold text-ws-warning">
+            <span className="shrink-0 rounded-full bg-warning-bg-subtle px-2 py-0.5 text-[10px] font-semibold text-warning-text">
               Submitted late
             </span>
           )}
           <span
             className={cn(
               "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums",
-              graded ? "bg-ws-success/10 text-ws-success" : "bg-ws-warning/10 text-ws-warning"
+              graded ? "bg-success-bg-subtle text-success-text" : "bg-warning-bg-subtle text-warning-text"
             )}
           >
             {graded ? `Graded · ${submission.grade}/100` : "Needs grading"}
@@ -165,7 +165,7 @@ function SubmissionCard({ submission, onGraded }: { submission: InstructorSubmis
         </div>
       </div>
       {submission.text && (
-        <p className="whitespace-pre-wrap break-words text-[13px] text-ws-primary">{submission.text}</p>
+        <p className="whitespace-pre-wrap break-words text-[13px] text-fg">{submission.text}</p>
       )}
       <SubmissionFiles submissionId={submission.id} files={submission.files} />
       <form
@@ -195,7 +195,7 @@ function SubmissionCard({ submission, onGraded }: { submission: InstructorSubmis
         }}
       >
         <div className="flex items-center gap-2">
-          <Label htmlFor={`grade-${submission.id}`} className="text-[12px] text-ws-muted">
+          <Label htmlFor={`grade-${submission.id}`} className="text-[12px] text-fg-muted">
             Grade
           </Label>
           <Input
@@ -209,7 +209,7 @@ function SubmissionCard({ submission, onGraded }: { submission: InstructorSubmis
             onChange={(e) => setGrade(e.target.value)}
             className="h-9 w-20 tabular-nums"
           />
-          <span className="text-[12px] text-ws-muted">/ 100</span>
+          <span className="text-[12px] text-fg-muted">/ 100</span>
         </div>
         <Textarea
           value={feedback}
@@ -219,7 +219,7 @@ function SubmissionCard({ submission, onGraded }: { submission: InstructorSubmis
           placeholder="Feedback for the student"
           aria-label={`Feedback for ${submission.studentName}`}
         />
-        {error && <p className="text-xs text-ws-danger">{error}</p>}
+        {error && <p className="text-12 text-error-text">{error}</p>}
         <Button type="submit" size="sm" variant="outline" disabled={pending}>
           {pending ? "Saving…" : graded ? "Update grade" : "Save grade"}
         </Button>
@@ -259,26 +259,26 @@ function AssignmentCard({
   }
 
   return (
-    <li className="space-y-3 rounded-lg bg-ws-surface p-5">
+    <li className="space-y-3 rounded-lg bg-surface-elevated p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="break-words font-display text-base font-semibold text-ws-primary">{assignment.title}</h2>
+            <h2 className="break-words font-display text-16 font-semibold text-fg">{assignment.title}</h2>
             <span
               className={cn(
                 "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold",
-                assignment.status === "published" ? "bg-ws-success/10 text-ws-success" : "bg-ws-chip text-ws-muted"
+                assignment.status === "published" ? "bg-success-bg-subtle text-success-text" : "bg-surface-strong text-fg-muted"
               )}
             >
               {assignment.status === "published" ? "Published" : "Draft"}
             </span>
             {assignment.kind === "project" && (
-              <span className="shrink-0 rounded-full bg-ws-chip px-2 py-0.5 text-[10px] font-semibold text-ws-primary">
+              <span className="shrink-0 rounded-full bg-surface-strong px-2 py-0.5 text-[10px] font-semibold text-fg">
                 Project
               </span>
             )}
           </div>
-          <p className="mt-1 text-[12px] tabular-nums text-ws-muted">
+          <p className="mt-1 text-[12px] tabular-nums text-fg-muted">
             {assignment.dueAt ? `Due ${formatDateTime(assignment.dueAt)} · ` : ""}
             {assignment.submissions.length} submitted · {graded} graded
             {late > 0 && ` · ${late} late`}
@@ -288,7 +288,7 @@ function AssignmentCard({
           Edit
         </Button>
       </div>
-      <p className="line-clamp-3 whitespace-pre-wrap break-words text-[13px] text-ws-muted">{assignment.instructions}</p>
+      <p className="line-clamp-3 whitespace-pre-wrap break-words text-[13px] text-fg-muted">{assignment.instructions}</p>
       {assignment.submissions.length > 0 && (
         <>
           <Button size="sm" variant="outline" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
@@ -328,7 +328,7 @@ export default function InstructorAssignmentsPage() {
         <div className="mx-auto w-full max-w-4xl space-y-6">
           <Link
             href={data && !data.owned ? "/instructor/courses" : `/instructor/courses/${courseId}`}
-            className="inline-flex h-10 items-center gap-1.5 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary"
+            className="inline-flex h-10 items-center gap-1.5 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg"
           >
             <ArrowLeft size={14} strokeWidth={2} aria-hidden />
             {data && !data.owned ? "Back to courses" : "Back to course"}
@@ -347,10 +347,10 @@ export default function InstructorAssignmentsPage() {
           />
 
           {isLoading ? (
-            <div className="h-40 animate-pulse rounded-lg bg-ws-surface" />
+            <div className="h-40 animate-pulse rounded-lg bg-surface-elevated" />
           ) : !data ? (
-            <div className="rounded-lg bg-ws-surface px-6 py-8">
-              <p className="text-[15px] font-semibold text-ws-primary">Course not found</p>
+            <div className="rounded-lg bg-surface-elevated px-6 py-8">
+              <p className="text-[15px] font-semibold text-fg">Course not found</p>
             </div>
           ) : (
             <>
@@ -366,9 +366,9 @@ export default function InstructorAssignmentsPage() {
                 />
               )}
               {data.assignments.length === 0 && !creating ? (
-                <div className="rounded-lg bg-ws-surface px-6 py-8">
-                  <p className="text-[15px] font-semibold text-ws-primary">No assignments yet</p>
-                  <p className="mt-1 text-[13px] text-ws-muted">
+                <div className="rounded-lg bg-surface-elevated px-6 py-8">
+                  <p className="text-[15px] font-semibold text-fg">No assignments yet</p>
+                  <p className="mt-1 text-[13px] text-fg-muted">
                     Published assignments appear on the dashboard of students whose plan includes assignments.
                   </p>
                 </div>

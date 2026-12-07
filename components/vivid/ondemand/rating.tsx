@@ -25,9 +25,9 @@ export function RatingUI() {
             <StarIcon
               
               size={32}
-              className={`transition-colors duration-[var(--ws-motion-fast)] ${
+              className={`transition-colors duration-[var(--ws-duration-fast)] ${
                 star <= (hoveredStar || rating)
-                  ? "text-ws-rating fill-ws-rating"
+                  ? "text-orange-500 fill-orange-500"
                   : "text-muted-foreground/20"
               }`} />
           </motion.button>
@@ -35,13 +35,13 @@ export function RatingUI() {
       </div>
       {rating > 0 && (
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-          <p className="text-center text-xs text-muted-foreground mb-3">
+          <p className="text-center text-12 text-muted-foreground mb-3">
             {rating === 5 ? "Excellent!" : rating === 4 ? "Great!" : rating === 3 ? "Good" : rating === 2 ? "Fair" : "Poor"}
           </p>
           <motion.button
             whileTap={{ scale: 0.98 }}
             onClick={() => vivid.resolveUI({ rating })}
-            className="w-full py-2.5 rounded-lg text-sm font-medium bg-foreground text-background
+            className="w-full py-2.5 rounded-lg text-14 font-medium bg-foreground text-background
                        hover:bg-foreground/90 transition-colors"
           >
             Submit {rating} star{rating !== 1 ? "s" : ""}

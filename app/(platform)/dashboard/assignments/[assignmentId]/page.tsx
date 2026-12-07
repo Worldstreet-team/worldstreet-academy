@@ -36,7 +36,7 @@ type UploadedFile = { key: string; filename: string; mimeType: string; sizeBytes
  */
 function LateNote() {
   return (
-    <span className="inline-flex rounded-full bg-ws-chip px-2 py-0.5 text-[10px] font-semibold text-ws-muted">
+    <span className="inline-flex rounded-full bg-surface-strong px-2 py-0.5 text-[10px] font-semibold text-fg-muted">
       Submitted after the due date
     </span>
   )
@@ -136,30 +136,30 @@ function SubmissionForm({ assignment, onSubmitted }: { assignment: StudentAssign
         {(kept.length > 0 || added.length > 0) && (
           <ul className="space-y-1.5">
             {kept.map((file) => (
-              <li key={file.key} className="flex items-center gap-2 rounded-sm bg-ws-sunken px-3 py-2 text-[13px]">
-                <PaperclipIcon size={13} className="shrink-0 text-ws-muted" aria-hidden />
-                <span className="min-w-0 flex-1 truncate text-ws-primary">{file.filename}</span>
-                <span className="shrink-0 tabular-nums text-[11px] text-ws-muted">{formatSize(file.sizeBytes)}</span>
+              <li key={file.key} className="flex items-center gap-2 rounded-sm bg-surface-default px-3 py-2 text-[13px]">
+                <PaperclipIcon size={13} className="shrink-0 text-fg-muted" aria-hidden />
+                <span className="min-w-0 flex-1 truncate text-fg">{file.filename}</span>
+                <span className="shrink-0 tabular-nums text-[11px] text-fg-muted">{formatSize(file.sizeBytes)}</span>
                 <button
                   type="button"
                   aria-label={`Remove ${file.filename}`}
                   onClick={() => setKept((prev) => prev.filter((f) => f.key !== file.key))}
-                  className="shrink-0 text-ws-muted transition-colors hover:text-ws-primary"
+                  className="shrink-0 text-fg-muted transition-colors hover:text-fg"
                 >
                   <XIcon size={14} aria-hidden />
                 </button>
               </li>
             ))}
             {added.map((file, i) => (
-              <li key={`${file.name}-${i}`} className="flex items-center gap-2 rounded-sm bg-ws-sunken px-3 py-2 text-[13px]">
-                <PaperclipIcon size={13} className="shrink-0 text-ws-muted" aria-hidden />
-                <span className="min-w-0 flex-1 truncate text-ws-primary">{file.name}</span>
-                <span className="shrink-0 tabular-nums text-[11px] text-ws-muted">{formatSize(file.size)}</span>
+              <li key={`${file.name}-${i}`} className="flex items-center gap-2 rounded-sm bg-surface-default px-3 py-2 text-[13px]">
+                <PaperclipIcon size={13} className="shrink-0 text-fg-muted" aria-hidden />
+                <span className="min-w-0 flex-1 truncate text-fg">{file.name}</span>
+                <span className="shrink-0 tabular-nums text-[11px] text-fg-muted">{formatSize(file.size)}</span>
                 <button
                   type="button"
                   aria-label={`Remove ${file.name}`}
                   onClick={() => setAdded((prev) => prev.filter((_, j) => j !== i))}
-                  className="shrink-0 text-ws-muted transition-colors hover:text-ws-primary"
+                  className="shrink-0 text-fg-muted transition-colors hover:text-fg"
                 >
                   <XIcon size={14} aria-hidden />
                 </button>
@@ -187,14 +187,14 @@ function SubmissionForm({ assignment, onSubmitted }: { assignment: StudentAssign
             <PaperclipIcon size={14} aria-hidden />
             Attach files
           </Button>
-          <p className="text-[11px] text-ws-muted">
+          <p className="text-[11px] text-fg-muted">
             Up to 3 files, 25 MB each. Only you, your instructor and admins can open them.
           </p>
         </div>
       </div>
 
-      {progress && <p className="text-[12px] text-ws-muted">{progress}</p>}
-      {error && <p className="text-xs text-ws-danger">{error}</p>}
+      {progress && <p className="text-[12px] text-fg-muted">{progress}</p>}
+      {error && <p className="text-12 text-error-text">{error}</p>}
       <Button type="submit" disabled={pending}>
         {pending ? "Submitting…" : existing ? "Resubmit" : "Submit assignment"}
       </Button>
@@ -222,66 +222,66 @@ export default function AssignmentPage() {
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 *:max-w-3xl">
           <Link
             href="/dashboard/assignments"
-            className="inline-flex h-10 items-center gap-1.5 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary"
+            className="inline-flex h-10 items-center gap-1.5 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg"
           >
             <ArrowLeft size={14} strokeWidth={2} aria-hidden />
             All assignments
           </Link>
 
           {isLoading ? (
-            <div className="h-48 animate-pulse rounded-lg bg-ws-surface" />
+            <div className="h-48 animate-pulse rounded-lg bg-surface-elevated" />
           ) : !assignment ? (
-            <div className="rounded-card border border-ws-hairline bg-ws-surface px-6 py-8">
-              <p className="text-[15px] font-semibold text-ws-primary">
+            <div className="rounded-card border border-line-subtle bg-surface-elevated px-6 py-8">
+              <p className="text-[15px] font-semibold text-fg">
                 {data && !data.success ? data.error : "Assignment not found"}
               </p>
             </div>
           ) : (
             <>
               <header className="min-w-0 space-y-1">
-                <p className="truncate text-[11px] font-medium uppercase tracking-[0.08em] text-ws-muted">
+                <p className="truncate text-[11px] font-medium uppercase tracking-[0.08em] text-fg-muted">
                   {assignment.courseTitle}
                 </p>
                 {assignment.kind === "project" && (
-                  <span className="inline-flex rounded-full bg-ws-chip px-2 py-0.5 text-[10px] font-semibold text-ws-primary">Project</span>
+                  <span className="inline-flex rounded-full bg-surface-strong px-2 py-0.5 text-[10px] font-semibold text-fg">Project</span>
                 )}
-                <h1 className="break-words font-display text-[28px] font-semibold tracking-[-0.02em] text-ws-primary">
+                <h1 className="break-words font-display text-[28px] font-semibold tracking-[-0.02em] text-fg">
                   {assignment.title}
                 </h1>
                 {assignment.dueAt && (
-                  <p className="text-[13px] tabular-nums text-ws-muted">Due {formatDateTime(assignment.dueAt)}</p>
+                  <p className="text-[13px] tabular-nums text-fg-muted">Due {formatDateTime(assignment.dueAt)}</p>
                 )}
               </header>
 
-              <section className="rounded-card border border-ws-hairline bg-ws-surface p-5">
-                <h2 className="text-sm font-semibold text-ws-primary">Instructions</h2>
-                <p className="mt-2 whitespace-pre-wrap break-words text-[14px] leading-relaxed text-ws-primary">
+              <section className="rounded-card border border-line-subtle bg-surface-elevated p-5">
+                <h2 className="text-14 font-semibold text-fg">Instructions</h2>
+                <p className="mt-2 whitespace-pre-wrap break-words text-[14px] leading-[1.625] text-fg">
                   {assignment.instructions}
                 </p>
               </section>
 
               {assignment.submission?.status === "graded" ? (
-                <section className="space-y-4 rounded-card border border-ws-hairline bg-ws-surface p-5">
+                <section className="space-y-4 rounded-card border border-line-subtle bg-surface-elevated p-5">
                   <div className="flex items-baseline justify-between gap-3">
-                    <h2 className="text-sm font-semibold text-ws-primary">Your grade</h2>
-                    <p className="font-display text-3xl font-light tabular-nums text-ws-primary">
+                    <h2 className="text-14 font-semibold text-fg">Your grade</h2>
+                    <p className="font-display text-32 font-light tabular-nums text-fg">
                       {assignment.submission.grade}
-                      <span className="ml-1 font-sans text-[13px] font-normal text-ws-muted">/ 100</span>
+                      <span className="ml-1 font-sans text-[13px] font-normal text-fg-muted">/ 100</span>
                     </p>
                   </div>
                   {assignment.submission.feedback && (
-                    <p className="whitespace-pre-wrap break-words text-[13px] leading-relaxed text-ws-primary">
+                    <p className="whitespace-pre-wrap break-words text-[13px] leading-[1.625] text-fg">
                       {assignment.submission.feedback}
                     </p>
                   )}
-                  <div className="space-y-2 rounded-md bg-ws-sunken p-4">
-                    <p className="text-[11px] tabular-nums text-ws-muted">
+                  <div className="space-y-2 rounded-md bg-surface-default p-4">
+                    <p className="text-[11px] tabular-nums text-fg-muted">
                       Submitted {formatDateTime(assignment.submission.submittedAt)}
                     </p>
                     {/* 2026-11-12: neutral, without how late (the tutor sees that). */}
                     {assignment.submission.late && <LateNote />}
                     {assignment.submission.text && (
-                      <p className="whitespace-pre-wrap break-words text-[13px] text-ws-primary">
+                      <p className="whitespace-pre-wrap break-words text-[13px] text-fg">
                         {assignment.submission.text}
                       </p>
                     )}
@@ -289,13 +289,13 @@ export default function AssignmentPage() {
                   </div>
                 </section>
               ) : (
-                <section className="space-y-4 rounded-card border border-ws-hairline bg-ws-surface p-5">
+                <section className="space-y-4 rounded-card border border-line-subtle bg-surface-elevated p-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="text-sm font-semibold text-ws-primary">
+                    <h2 className="text-14 font-semibold text-fg">
                       {assignment.submission ? "Your submission" : "Submit your work"}
                     </h2>
                     {assignment.submission && (
-                      <p className="text-[11px] tabular-nums text-ws-muted">
+                      <p className="text-[11px] tabular-nums text-fg-muted">
                         Submitted {formatDateTime(assignment.submission.submittedAt)} · you can resubmit until it&apos;s graded
                       </p>
                     )}

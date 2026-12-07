@@ -149,13 +149,13 @@ export function MessageContextMenu({
         <div className="fixed inset-0 z-80" onClick={() => setIsOpen(false)}>
           <div
             ref={menuRef}
-            className="fixed z-80 min-w-[150px] py-1.5 rounded-lg bg-popover shadow-lg border border-ws-hairline animate-in fade-in zoom-in-95 duration-[var(--ws-motion-fast)]"
+            className="fixed z-80 min-w-[150px] py-1.5 rounded-lg bg-popover shadow-overlay border border-line-subtle animate-in fade-in zoom-in-95 duration-[var(--ws-duration-fast)]"
             style={{ left: position.x, top: position.y }}
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={handleCopy}
-              className="flex items-center gap-2.5 w-full px-3 py-2 text-sm hover:bg-muted/80 transition-colors"
+              className="flex items-center gap-2.5 w-full px-3 py-2 text-14 hover:bg-muted/80 transition-colors"
             >
               <CopyIcon  size={15} className="text-muted-foreground" />
               <span>Copy</span>
@@ -163,7 +163,7 @@ export function MessageContextMenu({
             {isOwn && (
               <button
                 onClick={handleDeleteClick}
-                className="flex items-center gap-2.5 w-full px-3 py-2 text-sm text-ws-danger hover:bg-ws-danger/10 transition-colors"
+                className="flex items-center gap-2.5 w-full px-3 py-2 text-14 text-error-text hover:bg-error-bg-subtle transition-colors"
               >
                 <Trash2Icon  size={15} />
                 <span>Delete</span>

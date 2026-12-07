@@ -34,15 +34,15 @@ import { assignedFacultyFor } from "@/lib/teaching"
  * headings, quotes and code read as body text. The editor's marks, styled here.
  */
 const LESSON_TEXT = [
-  "[&>*:first-child]:mt-0 [&_p]:my-3 [&_p]:leading-relaxed [&_strong]:font-semibold",
-  "[&_h1]:mb-3 [&_h1]:mt-6 [&_h1]:text-2xl [&_h1]:font-semibold",
-  "[&_h2]:mb-2 [&_h2]:mt-5 [&_h2]:text-xl [&_h2]:font-semibold",
-  "[&_h3]:mb-2 [&_h3]:mt-4 [&_h3]:text-lg [&_h3]:font-semibold",
+  "[&>*:first-child]:mt-0 [&_p]:my-3 [&_p]:leading-[1.625] [&_strong]:font-semibold",
+  "[&_h1]:mb-3 [&_h1]:mt-6 [&_h1]:text-24 [&_h1]:font-semibold",
+  "[&_h2]:mb-2 [&_h2]:mt-5 [&_h2]:text-20 [&_h2]:font-semibold",
+  "[&_h3]:mb-2 [&_h3]:mt-4 [&_h3]:text-16 [&_h3]:font-semibold",
   "[&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1",
-  "[&_blockquote]:my-4 [&_blockquote]:border-l-2 [&_blockquote]:border-ws-brand [&_blockquote]:pl-4 [&_blockquote]:text-muted-foreground",
+  "[&_blockquote]:my-4 [&_blockquote]:border-l-2 [&_blockquote]:border-brand-solid [&_blockquote]:pl-4 [&_blockquote]:text-muted-foreground",
   "[&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[0.9em]",
   "[&_pre]:my-4 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-muted [&_pre]:p-4 [&_pre_code]:bg-transparent [&_pre_code]:p-0",
-  "[&_hr]:my-6 [&_hr]:border-border [&_a]:text-ws-gold [&_a]:underline [&_a]:underline-offset-4",
+  "[&_hr]:my-6 [&_hr]:border-border [&_a]:text-brand-text [&_a]:underline [&_a]:underline-offset-4",
 ].join(" ")
 
 export default async function LessonPage({
@@ -136,7 +136,7 @@ export default async function LessonPage({
   return (
     <div className="flex min-h-svh flex-col lg:h-svh">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 bg-ws-surface flex h-12 md:h-14 items-center justify-between border-b border-ws-hairline px-3 md:px-4 shrink-0">
+      <header className="sticky top-0 z-30 bg-surface-elevated flex h-12 md:h-14 items-center justify-between border-b border-line-subtle px-3 md:px-4 shrink-0">
         <div className="flex items-center gap-2 md:gap-3 min-w-0">
           {/* The course page forwards a learner straight back here, so Back
               leaves for their programs; staff return to their preview. */}
@@ -144,13 +144,13 @@ export default async function LessonPage({
             variant="ghost"
             size="sm"
             render={<Link href={access ? "/dashboard/my-courses" : coursePage} />}
-            className="shrink-0 gap-1.5 text-xs md:text-sm text-ws-muted hover:text-ws-primary"
+            className="shrink-0 gap-1.5 text-12 md:text-14 text-fg-muted hover:text-fg"
           >
             <ArrowLeft className="h-4 w-4" />
             Back
           </Button>
           <Separator orientation="vertical" className="h-4!" />
-          <span className="text-xs md:text-sm font-medium truncate text-ws-primary">
+          <span className="text-12 md:text-14 font-medium truncate text-fg">
             {course.title}
           </span>
         </div>
@@ -161,7 +161,7 @@ export default async function LessonPage({
             variant="ghost"
             size="sm"
             render={<Link href={`${coursePage}?view=overview`} aria-label="Program overview" />}
-            className="gap-1.5 text-xs md:text-sm text-ws-muted hover:text-ws-primary"
+            className="gap-1.5 text-12 md:text-14 text-fg-muted hover:text-fg"
           >
             <InfoIcon className="h-4 w-4" aria-hidden />
             <span className="hidden sm:inline">Overview</span>
@@ -178,20 +178,20 @@ export default async function LessonPage({
                   aria-label="Your class community (opens in a new tab)"
                 />
               }
-              className="gap-1.5 text-xs md:text-sm text-ws-muted hover:text-ws-primary"
+              className="gap-1.5 text-12 md:text-14 text-fg-muted hover:text-fg"
             >
               <UsersIcon className="h-4 w-4" aria-hidden />
               <span className="hidden sm:inline">Community</span>
             </Button>
           )}
-          <span className="text-[10px] md:text-xs text-ws-muted tabular-nums">
+          <span className="text-[10px] md:text-12 text-fg-muted tabular-nums">
             {currentIndex + 1}/{lessons.length} · {courseProgressPercent}%
           </span>
         </div>
         {/* Course progress — thin brand fill along the header's bottom edge */}
-        <div className="absolute inset-x-0 bottom-0 h-1 bg-ws-track">
+        <div className="absolute inset-x-0 bottom-0 h-1 bg-surface-strong">
           <div
-            className="h-full bg-ws-brand transition-[width] duration-[var(--ws-motion-fast)]"
+            className="h-full bg-brand-solid transition-[width] duration-[var(--ws-duration-fast)]"
             style={{ width: `${courseProgressPercent}%` }}
           />
         </div>
@@ -203,7 +203,7 @@ export default async function LessonPage({
           {/* Video / Content Area */}
           <div className="shrink-0">
             {currentLesson.locked ? (
-              <div className="w-full border-b border-ws-hairline bg-ws-sunken">
+              <div className="w-full border-b border-line-subtle bg-surface-default">
                 <div className="mx-auto max-w-xl px-6 py-12 md:py-16">
                   <PackageLockNotice
                     title="This lesson isn't in your plan"
@@ -236,10 +236,10 @@ export default async function LessonPage({
                 </div>
               </div>
             ) : currentLesson.type === "live" ? (
-              <div className="aspect-video w-full bg-ws-sunken dark:bg-black flex items-center justify-center">
+              <div className="aspect-video w-full bg-surface-default dark:bg-black flex items-center justify-center">
                 <div className="text-center space-y-2">
-                  <div className="h-3 w-3 rounded-full bg-ws-danger animate-pulse mx-auto" />
-                  <p className="text-muted-foreground dark:text-white/60 text-sm">
+                  <div className="h-3 w-3 rounded-full bg-error-solid animate-pulse mx-auto" />
+                  <p className="text-muted-foreground dark:text-white/60 text-14">
                     Live Session — Not Started
                   </p>
                 </div>
@@ -247,8 +247,8 @@ export default async function LessonPage({
             ) : (
               // 2026-11-12: a video or text lesson whose media isn't uploaded yet
               // showed the pulsing "Live Session — Not Started" face.
-              <div className="aspect-video w-full bg-ws-sunken dark:bg-black flex items-center justify-center px-6">
-                <p className="text-center text-muted-foreground dark:text-white/60 text-sm">
+              <div className="aspect-video w-full bg-surface-default dark:bg-black flex items-center justify-center px-6">
+                <p className="text-center text-muted-foreground dark:text-white/60 text-14">
                   {currentLesson.type === "video"
                     ? "This lesson's video isn't ready yet. Check back soon."
                     : "This lesson's content isn't ready yet. Check back soon."}
@@ -260,13 +260,13 @@ export default async function LessonPage({
           {/* Lesson Info */}
           <div className="p-4 md:p-6 space-y-4 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-6">
             <div className="flex items-center gap-2">
-              <Badge variant="secondary" className="text-xs capitalize">
+              <Badge variant="secondary" className="text-12 capitalize">
                 {currentLesson.type}
               </Badge>
               {/* 2026-11-12: a video under 30 s rounds to 0 minutes, and `0 && …` printed a stray "0". */}
               {/* {currentLesson.duration && ( */}
               {currentLesson.duration ? (
-                <span className="text-xs text-muted-foreground">
+                <span className="text-12 text-muted-foreground">
                   {currentLesson.duration} min
                 </span>
               ) : null}
@@ -280,15 +280,15 @@ export default async function LessonPage({
                 </div>
               )}
             </div>
-            <h1 className="font-display text-[22px] font-semibold leading-tight tracking-[-0.015em] md:text-[24px]">
+            <h1 className="font-display text-[22px] font-semibold leading-[1.25] tracking-[-0.015em] md:text-[24px]">
               {currentLesson.title}
             </h1>
             {/* 2026-11-12: the placeholder "Lesson content goes here." reached learners. */}
-            {/* <p className="text-muted-foreground text-sm">
+            {/* <p className="text-muted-foreground text-14">
               {currentLesson.description || "Lesson content goes here."}
             </p> */}
             {currentLesson.description && (
-              <p className="text-muted-foreground text-sm">{currentLesson.description}</p>
+              <p className="text-muted-foreground text-14">{currentLesson.description}</p>
             )}
 
             {/* Navigation */}
@@ -337,7 +337,7 @@ export default async function LessonPage({
             <div className="lg:hidden">
               <Separator />
               <div className="mt-4">
-                <h3 className="font-semibold text-sm mb-3">Program content</h3>
+                <h3 className="font-semibold text-14 mb-3">Program content</h3>
                 <MobileLessonList
                   lessons={lessons}
                   courseId={courseId}
@@ -382,10 +382,10 @@ export default async function LessonPage({
                 </Avatar>
                 {/* min-w-40: on a phone the button wraps under the name instead of squeezing it to one word a line */}
                 <div className="flex-1 min-w-40">
-                  <p className="font-semibold text-sm">
+                  <p className="font-semibold text-14">
                     {teacher.name}
                   </p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-12 text-muted-foreground">
                     Course Instructor
                   </p>
                 </div>
@@ -393,7 +393,7 @@ export default async function LessonPage({
                   // Outline: "Mark as complete" is the lesson's one green action (Owen, 2026-12-01).
                   <MessageInstructorButton instructorId={teacher.id} variant="outline" />
                 ) : (
-                  <p className="max-w-40 text-right text-[11px] leading-snug text-ws-muted">
+                  <p className="max-w-40 text-right text-[11px] leading-[1.375] text-fg-muted">
                     Instructor Q&amp;A isn&apos;t in your plan
                   </p>
                 )}

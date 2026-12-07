@@ -30,7 +30,7 @@ export function HandbookAcknowledge({
   if (acknowledgedAt) {
     return (
       <p className="flex items-center gap-2 text-[14px] text-muted-foreground">
-        <CircleCheckBigIcon size={16} className="text-ws-success" />
+        <CircleCheckBigIcon size={16} className="text-success-text" />
         You acknowledged the {name} on {DATE.format(new Date(acknowledgedAt))}.
       </p>
     )
@@ -55,7 +55,7 @@ export function HandbookAcknowledge({
         {pending ? "Saving…" : `I have read the ${name}`}
       </Button>
       {error && (
-        <p role="alert" className="text-[13px] text-ws-danger">
+        <p role="alert" className="text-[13px] text-error-text">
           {error}
         </p>
       )}

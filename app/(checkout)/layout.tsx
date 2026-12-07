@@ -39,15 +39,15 @@ export default async function CheckoutLayout({ children }: { children: React.Rea
   return (
     <QueryProvider>
       <UserProvider user={user}>
-        <div className="flex min-h-svh flex-col bg-ws-page">
+        <div className="flex min-h-svh flex-col bg-canvas">
           {/* The lockup is not a link: mid-payment is the wrong moment to
               offer a way out of the flow. The page's own Back control is. */}
           {/* Same measure as the pages' content column, so the lockup sits
               over the order and "Secure checkout" over the payment card. */}
-          <header className="border-b border-ws-hairline">
+          <header className="border-b border-line-subtle">
             <div className="mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
               <BrandLockup alt="" />
-              <p className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-ws-muted">
+              <p className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-fg-muted">
                 <ShieldCheckIcon size={14} aria-hidden />
                 Secure checkout
               </p>

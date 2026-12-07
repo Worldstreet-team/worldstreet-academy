@@ -33,14 +33,14 @@ export default async function NewEconomyPage() {
   return (
     <div className="mx-auto max-w-7xl px-6 pb-24 pt-10 md:pb-32 md:pt-16">
       <header className="max-w-3xl">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-ws-muted">New Economy</p>
+        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-fg-muted">New Economy</p>
         <h1
-          className="mt-3 font-display font-semibold leading-[1.05] tracking-[-0.02em] text-ws-primary"
+          className="mt-3 font-display font-semibold leading-[1.05] tracking-[-0.02em] text-fg"
           style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
         >
           Courses on the new economy
         </h1>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ws-muted md:text-[17px]">
+        <p className="mt-4 max-w-2xl text-[15px] leading-[1.625] text-fg-muted md:text-[17px]">
           How to use WorldStreet&rsquo;s products. Digital money, online markets and the tools to work them now sit in
           one ecosystem — each short course walks you through one product, step by step, at your own pace.
         </p>
@@ -48,7 +48,7 @@ export default async function NewEconomyPage() {
           {PRODUCTS.map((product) => (
             <li
               key={product}
-              className="rounded-full bg-ws-chip px-3 py-1 text-[12.5px] font-medium text-ws-primary"
+              className="rounded-full bg-surface-strong px-3 py-1 text-[12.5px] font-medium text-fg"
             >
               {product}
             </li>
@@ -65,17 +65,17 @@ export default async function NewEconomyPage() {
           ))}
         </ul>
       ) : (
-        <div className="mt-12 rounded-[20px] border border-dashed border-ws-hairline p-10 text-center md:p-14">
-          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-ws-surface text-ws-muted">
+        <div className="mt-12 rounded-[20px] border border-dashed border-line-subtle p-10 text-center md:p-14">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-surface-elevated text-fg-muted">
             <SparklesIcon size={20} aria-hidden />
           </span>
-          <p className="mt-4 font-display text-xl font-semibold text-ws-primary">The first courses are on the way</p>
-          <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ws-muted">
+          <p className="mt-4 font-display text-20 font-semibold text-fg">The first courses are on the way</p>
+          <p className="mx-auto mt-2 max-w-md text-[14px] leading-[1.625] text-fg-muted">
             One course per WorldStreet product is being recorded. In the meantime, explore the schools.
           </p>
           <Link
             href="/schools"
-            className="mt-6 inline-flex h-11 items-center justify-center rounded-full border border-ws-hairline px-6 text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-surface"
+            className="mt-6 inline-flex h-11 items-center justify-center rounded-full border border-line-subtle px-6 text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-elevated"
           >
             Explore the schools
           </Link>

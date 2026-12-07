@@ -96,7 +96,7 @@ export function FacultyProfileFields({
       <div className="space-y-1.5">
         <div className="flex items-baseline justify-between gap-3">
           <Label htmlFor={id("bio")}>Short biography</Label>
-          <span className="text-[11px] tabular-nums text-ws-subtle">
+          <span className="text-[11px] tabular-nums text-fg-muted">
             {value.bio.length.toLocaleString("en-US")} / {FACULTY_LIMITS.bio.toLocaleString("en-US")}
           </span>
         </div>
@@ -114,7 +114,7 @@ export function FacultyProfileFields({
       <div className="space-y-1.5">
         <div className="flex items-baseline justify-between gap-3">
           <Label htmlFor={id("experience")}>Professional experience</Label>
-          <span className="text-[11px] tabular-nums text-ws-subtle">
+          <span className="text-[11px] tabular-nums text-fg-muted">
             {value.experience.length.toLocaleString("en-US")} / {FACULTY_LIMITS.experience.toLocaleString("en-US")}
           </span>
         </div>
@@ -156,7 +156,7 @@ export function FacultyProfileFields({
             {value.expertise.map((tag) => (
               <li
                 key={tag}
-                className="inline-flex max-w-full items-center gap-1 rounded-full bg-ws-chip py-0.5 pl-2.5 pr-1 text-[12px] text-ws-primary"
+                className="inline-flex max-w-full items-center gap-1 rounded-full bg-surface-strong py-0.5 pl-2.5 pr-1 text-[12px] text-fg"
               >
                 <span className="truncate">{tag}</span>
                 <button
@@ -164,7 +164,7 @@ export function FacultyProfileFields({
                   onClick={() => patch({ expertise: value.expertise.filter((t) => t !== tag) })}
                   aria-label={`Remove ${tag}`}
                   disabled={disabled}
-                  className="flex size-5 shrink-0 items-center justify-center rounded-full text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary"
+                  className="flex size-5 shrink-0 items-center justify-center rounded-full text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg"
                 >
                   <XIcon size={12} aria-hidden />
                 </button>
@@ -172,7 +172,7 @@ export function FacultyProfileFields({
             ))}
           </ul>
         )}
-        <p className="text-[11px] text-ws-subtle">Up to {FACULTY_LIMITS.expertiseItems}.</p>
+        <p className="text-[11px] text-fg-muted">Up to {FACULTY_LIMITS.expertiseItems}.</p>
       </div>
 
       <div className="space-y-1.5">
@@ -198,11 +198,11 @@ export function FacultyProfileFields({
           </Button>
         </div>
         {value.credentials.length > 0 && (
-          <ul className="rounded-md border border-ws-hairline">
+          <ul className="rounded-md border border-line-subtle">
             {value.credentials.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2 border-t border-ws-hairline px-3 py-2 text-[13px] text-ws-primary first:border-t-0"
+                className="flex items-start gap-2 border-t border-line-subtle px-3 py-2 text-[13px] text-fg first:border-t-0"
               >
                 <span className="min-w-0 flex-1 break-words">{item}</span>
                 <button
@@ -210,7 +210,7 @@ export function FacultyProfileFields({
                   onClick={() => patch({ credentials: value.credentials.filter((c) => c !== item) })}
                   aria-label={`Remove ${item}`}
                   disabled={disabled}
-                  className="flex size-5 shrink-0 items-center justify-center rounded-full text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary"
+                  className="flex size-5 shrink-0 items-center justify-center rounded-full text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg"
                 >
                   <XIcon size={12} aria-hidden />
                 </button>
@@ -218,7 +218,7 @@ export function FacultyProfileFields({
             ))}
           </ul>
         )}
-        <p className="text-[11px] text-ws-subtle">Up to {FACULTY_LIMITS.credentialItems}.</p>
+        <p className="text-[11px] text-fg-muted">Up to {FACULTY_LIMITS.credentialItems}.</p>
       </div>
 
       <div className="space-y-1.5">
@@ -243,7 +243,7 @@ export function FacultyProfileFields({
       </div>
 
       <fieldset className="space-y-3">
-        <legend className="mb-3 text-sm font-medium text-ws-primary">Links</legend>
+        <legend className="mb-3 text-14 font-medium text-fg">Links</legend>
         {LINK_FIELDS.map((field) => (
           <div key={field.key} className="space-y-1.5">
             <Label htmlFor={id(field.key)}>{field.label}</Label>

@@ -39,18 +39,18 @@ export function SchoolCohorts({ cohort, rows }: { cohort: CohortView | null; row
           lede={`${cohort.name} starts ${cohortDateLabel(cohort.startsAt)}.`}
           aside={<CohortCountdown startsAt={cohort.startsAt} variant="compact" prefix="Starts in " />}
         />
-        <div className="mt-10 rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:border-transparent sm:p-8">
+        <div className="mt-10 rounded-[20px] border border-line-subtle bg-surface-elevated p-6 dark:border-transparent sm:p-8">
           <Eyebrow>Plans with live classes</Eyebrow>
-          <ul className="mt-4 divide-y divide-ws-hairline">
+          <ul className="mt-4 divide-y divide-line-subtle">
             {rows.map((row) => (
               <li
                 key={row.slug}
                 className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3 first:pt-0 last:pb-0"
               >
-                <Link href={`/programs/${row.slug}#packages`} className="text-[15px] font-semibold text-ws-primary hover:underline">
+                <Link href={`/programs/${row.slug}#packages`} className="text-[15px] font-semibold text-fg hover:underline">
                   {row.title}
                 </Link>
-                <span className="text-[14px] text-ws-muted">{row.plans.join(" · ")}</span>
+                <span className="text-[14px] text-fg-muted">{row.plans.join(" · ")}</span>
               </li>
             ))}
           </ul>

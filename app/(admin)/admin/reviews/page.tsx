@@ -28,7 +28,7 @@ function Stars({ rating }: { rating: number }) {
           key={i}
           
           size={11}
-          className={i < rating ? "text-ws-rating" : "text-ws-subtle"} />
+          className={i < rating ? "text-orange-500" : "text-fg-muted"} />
       ))}
     </span>
   )
@@ -144,11 +144,11 @@ export default function AdminReviewsPage() {
               {data.reviews.map((r) => (
                 <div
                   key={r.id}
-                  className="rounded-lg border border-ws-hairline bg-ws-surface px-3 py-3 space-y-1.5"
+                  className="rounded-lg border border-line-subtle bg-surface-elevated px-3 py-3 space-y-1.5"
                 >
                   <div className="flex items-center gap-2 flex-wrap">
                     <Stars rating={r.rating} />
-                    {r.title && <p className="text-sm font-medium truncate">{r.title}</p>}
+                    {r.title && <p className="text-14 font-medium truncate">{r.title}</p>}
                     <div className="ml-auto flex items-center gap-1.5">
                       {r.reportCount > 0 && (
                         <Badge variant="destructive" className="text-[9px]">
@@ -167,7 +167,7 @@ export default function AdminReviewsPage() {
                     </div>
                   </div>
                   {r.content && (
-                    <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
+                    <p className="text-12 text-muted-foreground leading-[1.625] line-clamp-3">
                       {r.content}
                     </p>
                   )}
@@ -214,7 +214,7 @@ export default function AdminReviewsPage() {
                     </div>
                   </div>
                   {rowError?.id === r.id && (
-                    <p className="text-xs text-ws-danger">{rowError.message}</p>
+                    <p className="text-12 text-error-text">{rowError.message}</p>
                   )}
                 </div>
               ))}

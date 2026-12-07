@@ -62,11 +62,11 @@ export function AssessmentList({ kind }: { kind: AssessmentKind }) {
             <li key={`${a.scope}-${a.id}`}>
               <Link href={a.href} className={cn(TILE_ROW, "py-4")}>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[14px] font-medium text-ws-primary">{a.title}</span>
-                  <span className="block truncate text-[12px] text-ws-muted">
+                  <span className="block truncate text-[14px] font-medium text-fg">{a.title}</span>
+                  <span className="block truncate text-[12px] text-fg-muted">
                     {assessmentKindLabel(a)} · {a.courseTitle}
                   </span>
-                  {meta && <span className="block truncate text-[12px] tabular-nums text-ws-muted">{meta}</span>}
+                  {meta && <span className="block truncate text-[12px] tabular-nums text-fg-muted">{meta}</span>}
                 </span>
                 <span
                   className={cn(
@@ -77,9 +77,9 @@ export function AssessmentList({ kind }: { kind: AssessmentKind }) {
                   {ASSESSMENT_STATUS[a.status].label}
                 </span>
                 {action && (
-                  <span className="shrink-0 text-[12.5px] font-medium text-ws-primary max-sm:hidden">{action}</span>
+                  <span className="shrink-0 text-[12.5px] font-medium text-fg max-sm:hidden">{action}</span>
                 )}
-                <ChevronRightIcon size={14} className="shrink-0 text-ws-subtle" aria-hidden />
+                <ChevronRightIcon size={14} className="shrink-0 text-fg-muted" aria-hidden />
               </Link>
             </li>
           )

@@ -101,8 +101,8 @@ export function MinimizedBar() {
         <motion.div
           layoutId="vivid-surface"
           className="flex items-center gap-3 px-4 py-2.5
-                     bg-ws-raised border border-ws-hairline
-                     shadow-[var(--ws-shadow-nav)]
+                     bg-surface-hover border border-line-subtle
+                     shadow-[var(--ws-shadow-raised)]
                      max-w-md cursor-grab active:cursor-grabbing select-none"
           style={{ borderRadius: 13 }}
           onClick={() => {
@@ -121,7 +121,7 @@ export function MinimizedBar() {
               duration: 1.2,
               ease: "easeInOut",
             }}
-            className="absolute inset-0 rounded-full bg-ws-brand/15"
+            className="absolute inset-0 rounded-full bg-brand-bg-subtle"
           />
           <MicIcon  size={14} className="text-foreground/70 relative z-10" />
         </div>
@@ -133,7 +133,7 @@ export function MinimizedBar() {
         />
 
         {/* Status text */}
-        <p className="flex-1 max-w-44 text-xs text-foreground/60 font-medium truncate">
+        <p className="flex-1 max-w-44 text-12 text-foreground/60 font-medium truncate">
           {label}
         </p>
 

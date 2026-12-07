@@ -77,7 +77,7 @@ export function LessonPreviewAccordion({
   }
 
   return (
-    <div className="rounded-card border border-ws-hairline bg-ws-surface divide-y divide-ws-hairline overflow-hidden">
+    <div className="rounded-card border border-line-subtle bg-surface-elevated divide-y divide-line-subtle overflow-hidden">
       {lessons.map((lesson, index) => {
         const canPreview = lesson.isFree
         const isOpen = openLessonId === lesson.id
@@ -92,7 +92,7 @@ export function LessonPreviewAccordion({
               <div className="w-full min-h-14 px-3 py-2 flex items-center gap-3">
                 {/* Thumbnail or Number */}
                 {lesson.thumbnailUrl ? (
-                  <div className="relative w-16 h-10 shrink-0 rounded-sm bg-ws-raised overflow-hidden">
+                  <div className="relative w-16 h-10 shrink-0 rounded-sm bg-surface-hover overflow-hidden">
                     <Image
                       src={lesson.thumbnailUrl}
                       alt={lesson.title}
@@ -112,20 +112,20 @@ export function LessonPreviewAccordion({
                     )}
                   </div>
                 ) : (
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ws-raised text-sm font-medium tabular-nums text-ws-muted">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-hover text-14 font-medium tabular-nums text-fg-muted">
                     {index + 1}
                   </span>
                 )}
 
                 {/* Lesson Info */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-ws-primary truncate">{lesson.title}</p>
+                  <p className="text-14 font-medium text-fg truncate">{lesson.title}</p>
                   <div className="flex items-center gap-2 mt-0.5">
                     <RenderIcon icon={getLessonTypeIcon(lesson.type)}
                       
                       size={12}
-                      className="text-ws-muted shrink-0" />
-                    <span className="text-[11px] text-ws-muted">
+                      className="text-fg-muted shrink-0" />
+                    <span className="text-[11px] text-fg-muted">
                       {getLessonDurationLabel(lesson)}
                     </span>
                   </div>
@@ -134,7 +134,7 @@ export function LessonPreviewAccordion({
                 <LockIcon
                   
                   size={14}
-                  className="text-ws-subtle shrink-0" />
+                  className="text-fg-muted shrink-0" />
               </div>
             </div>
           )
@@ -147,11 +147,11 @@ export function LessonPreviewAccordion({
             open={isOpen}
             onOpenChange={(open) => setOpenLessonId(open ? lesson.id : null)}
           >
-            <div className="hover:bg-ws-raised transition-colors">
+            <div className="hover:bg-surface-hover transition-colors">
               <CollapsibleTrigger className="w-full min-h-14 px-3 py-2 flex items-center gap-3 text-left">
                 {/* Thumbnail or Number */}
                 {lesson.thumbnailUrl ? (
-                  <div className="relative w-16 h-10 shrink-0 rounded-sm bg-ws-raised overflow-hidden">
+                  <div className="relative w-16 h-10 shrink-0 rounded-sm bg-surface-hover overflow-hidden">
                     <Image
                       src={lesson.thumbnailUrl}
                       alt={lesson.title}
@@ -171,20 +171,20 @@ export function LessonPreviewAccordion({
                     )}
                   </div>
                 ) : (
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ws-raised text-sm font-medium tabular-nums text-ws-muted">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-hover text-14 font-medium tabular-nums text-fg-muted">
                     {index + 1}
                   </span>
                 )}
 
                 {/* Lesson Info */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-ws-primary truncate">{lesson.title}</p>
+                  <p className="text-14 font-medium text-fg truncate">{lesson.title}</p>
                   <div className="flex items-center gap-2 mt-0.5">
                     <RenderIcon icon={getLessonTypeIcon(lesson.type)}
                       
                       size={12}
-                      className="text-ws-muted shrink-0" />
-                    <span className="text-[11px] text-ws-muted">
+                      className="text-fg-muted shrink-0" />
+                    <span className="text-[11px] text-fg-muted">
                       {getLessonDurationLabel(lesson)}
                     </span>
                   </div>
@@ -192,14 +192,14 @@ export function LessonPreviewAccordion({
 
                 {/* Right side: Preview marker + Arrow */}
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="flex items-center gap-1.5 text-xs font-medium text-ws-gold">
+                  <span className="flex items-center gap-1.5 text-12 font-medium text-brand-text">
                     <PlayIcon  size={13} fill="currentColor" />
                     Preview
                   </span>
                   <ChevronDownIcon
                     
                     size={16}
-                    className={`text-ws-muted transition-transform duration-[var(--ws-motion-base)] ${
+                    className={`text-fg-muted transition-transform duration-[var(--ws-duration-standard)] ${
                       isOpen ? "rotate-180" : ""
                     }`} />
                 </div>
@@ -210,7 +210,7 @@ export function LessonPreviewAccordion({
                 <div className="px-3 pb-3 space-y-3">
                   {/* Description */}
                   {lesson.description && (
-                    <p className="text-xs text-ws-muted">
+                    <p className="text-12 text-fg-muted">
                       {lesson.description}
                     </p>
                   )}
@@ -230,13 +230,13 @@ export function LessonPreviewAccordion({
                   {lesson.type === "text" && lesson.content && (
                     <SafeHtml
                       html={lesson.content}
-                      className="prose prose-sm dark:prose-invert max-w-none text-sm text-ws-muted [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
+                      className="prose prose-sm dark:prose-invert max-w-none text-14 text-fg-muted [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
                     />
                   )}
 
                   {/* No content available */}
                   {!hasContent && (
-                    <p className="text-xs text-ws-muted italic">
+                    <p className="text-12 text-fg-muted italic">
                       Preview content not available
                     </p>
                   )}

@@ -18,14 +18,14 @@ export function InstitutionBand() {
           <SectionTitle id="institution-heading" className="mt-4 max-w-3xl">
             The Academy exists to close three major gaps.
           </SectionTitle>
-          <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-ws-muted md:text-[17px]">{MISSION}</p>
+          <p className="mt-6 max-w-2xl text-[16px] leading-[1.625] text-fg-muted md:text-[17px]">{MISSION}</p>
         </RevealGroup>
 
         <ul className="mt-10 grid gap-6 sm:grid-cols-3 md:mt-14">
           {GAPS.map((point, i) => (
-            <Reveal as="li" key={point.title} delay={i * 0.06} y={16} className="border-t border-ws-hairline pt-5">
-              <p className="font-display text-[17px] font-semibold tracking-[-0.01em] text-ws-primary">{point.title}</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-ws-muted">{point.body}</p>
+            <Reveal as="li" key={point.title} delay={i * 0.06} y={16} className="border-t border-line-subtle pt-5">
+              <p className="font-display text-[17px] font-semibold tracking-[-0.01em] text-fg">{point.title}</p>
+              <p className="mt-2 text-[14px] leading-[1.625] text-fg-muted">{point.body}</p>
             </Reveal>
           ))}
         </ul>

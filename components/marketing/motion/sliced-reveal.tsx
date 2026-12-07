@@ -10,8 +10,8 @@ const BARS = 5
 
 /**
  * Sliced-columns reveal (the camera.js `slicedCols` character, rebuilt on
- * live DOM): 5 vertical `bg-ws-page` bars cover the content, then each
- * translates fully off (550ms `--ws-ease-rise`, 70ms per-bar stagger) while
+ * live DOM): 5 vertical `bg-canvas` bars cover the content, then each
+ * translates fully off (550ms `--ease-standard`, 70ms per-bar stagger) while
  * the content underneath rises 8px. Bars are page-toned, so before the peel
  * the card simply reads as a solid block of page.
  *
@@ -69,7 +69,7 @@ export function SlicedReveal({
         {Array.from({ length: BARS }, (_, i) => (
           <motion.span
             key={i}
-            className="h-full flex-1 origin-top bg-ws-page will-change-transform"
+            className="h-full flex-1 origin-top bg-canvas will-change-transform"
             // 1px overlap kills sub-pixel seams between adjacent bars.
             style={{ marginLeft: i ? -1 : 0, paddingLeft: i ? 1 : 0 }}
             initial={{ scaleY: 1 }}

@@ -66,7 +66,7 @@ export function CoverMosaic({
       {/* Ambient gold glow — the design system's one sanctioned hero wash, static. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -inset-x-16 -inset-y-10 -z-10 bg-[radial-gradient(closest-side,var(--ws-glow-brand),transparent)] opacity-90"
+        className="pointer-events-none absolute -inset-x-16 -inset-y-10 -z-10 bg-[radial-gradient(closest-side,var(--color-brand-bg-subtle),transparent)] opacity-90"
       />
       <ul className="grid grid-cols-4 gap-2 sm:gap-3 lg:pb-16">
         {schools.map((school, i) => (
@@ -110,7 +110,7 @@ function Tile({
   const delay = 0.15 + index * 0.07
 
   return (
-    <li className={cn("transition-opacity duration-[var(--ws-motion-base)]", STAGGER[col], dim && "opacity-25")}>
+    <li className={cn("transition-opacity duration-[var(--ws-duration-standard)]", STAGGER[col], dim && "opacity-25")}>
       <motion.div style={drift ? { y } : undefined} className={cn(drift && "will-change-transform")}>
         <a
           href={`#${school.slug}`}
@@ -122,7 +122,7 @@ function Tile({
           data-theme={LIGHT_ONLY ? undefined : "dark"}
           data-brand="worldstreet"
           aria-label={`${school.name} · ${count === 0 ? "programs coming soon" : plural(count, "program")}`}
-          className="group relative block aspect-[4/5] overflow-hidden rounded-[12px] bg-ws-sunken text-ws-primary outline-none sm:rounded-[16px]"
+          className="group relative block aspect-[4/5] overflow-hidden rounded-[12px] bg-surface-default text-fg outline-none sm:rounded-[16px]"
         >
           <motion.span
             className="absolute inset-0 block"
@@ -145,12 +145,12 @@ function Tile({
                   sizes="(min-width: 1280px) 170px, (min-width: 1024px) 14vw, 25vw"
                   className={cn(
                     FOCUS,
-                    "object-cover transition-transform duration-600 ease-[var(--ws-ease-rise)] motion-safe:group-hover:scale-[1.05]"
+                    "object-cover transition-transform duration-600 ease-[var(--ease-standard)] motion-safe:group-hover:scale-[1.05]"
                   )}
                 />
               </motion.span>
             ) : (
-              <span className="flex h-full items-center justify-center text-ws-muted">
+              <span className="flex h-full items-center justify-center text-fg-muted">
                 <SchoolIcon name={icon} size={28} />
               </span>
             )}
@@ -158,7 +158,7 @@ function Tile({
             {!LIGHT_ONLY && (
               <span
                 aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-ws-page/85 via-ws-page/10 to-transparent transition-opacity duration-600 ease-[var(--ws-ease-rise)] group-hover:opacity-70"
+                className="absolute inset-0 bg-gradient-to-t from-canvas/85 via-canvas/10 to-transparent transition-opacity duration-600 ease-[var(--ease-standard)] group-hover:opacity-70"
               />
             )}
             <span
@@ -166,8 +166,8 @@ function Tile({
               className={cn(
                 "absolute font-display tabular-nums tracking-[-0.01em]",
                 LIGHT_ONLY
-                  ? "left-1.5 top-1.5 rounded-full bg-ws-surface px-1.5 py-px text-[11px] font-semibold text-ws-primary sm:left-2.5 sm:top-2.5 sm:px-2 sm:text-[12px]"
-                  : "left-2 top-1.5 text-[13px] font-light text-ws-primary/90 sm:left-3.5 sm:top-3 sm:text-[15px]"
+                  ? "left-1.5 top-1.5 rounded-full bg-surface-elevated px-1.5 py-px text-[11px] font-semibold text-fg sm:left-2.5 sm:top-2.5 sm:px-2 sm:text-[12px]"
+                  : "left-2 top-1.5 text-[13px] font-light text-fg/90 sm:left-3.5 sm:top-3 sm:text-[15px]"
               )}
             >
               {school.number}
@@ -175,8 +175,8 @@ function Tile({
             <span
               aria-hidden
               className={cn(
-                "absolute hidden text-[12.5px] font-semibold leading-[1.25] text-ws-primary sm:line-clamp-3 lg:hidden xl:line-clamp-3",
-                LIGHT_ONLY ? "inset-x-2 bottom-2 rounded-[9px] bg-ws-surface px-2.5 py-2" : "inset-x-3.5 bottom-3"
+                "absolute hidden text-[12.5px] font-semibold leading-[1.25] text-fg sm:line-clamp-3 lg:hidden xl:line-clamp-3",
+                LIGHT_ONLY ? "inset-x-2 bottom-2 rounded-[9px] bg-surface-elevated px-2.5 py-2" : "inset-x-3.5 bottom-3"
               )}
             >
               {school.short}
@@ -185,7 +185,7 @@ function Tile({
           {/* Focus ring — its own top layer, above the clipped art. */}
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 ring-2 ring-inset ring-ws-brand group-focus-visible:opacity-100"
+            className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 ring-2 ring-inset ring-brand-solid group-focus-visible:opacity-100"
           />
         </a>
       </motion.div>

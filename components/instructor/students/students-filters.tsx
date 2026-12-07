@@ -7,7 +7,7 @@ import { ChevronDownIcon } from "@/components/icons"
 import { PLAN_FILTERS, studentsHref, type FacultyStudentFilters, type PlanFilter, type StudentsBase } from "@/lib/faculty-students"
 
 const FIELD =
-  "h-11 w-full appearance-none rounded-full border border-ws-hairline bg-ws-surface pl-4 pr-9 text-[14px] font-medium text-ws-primary outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:border-ws-muted/50 focus-visible:ring-2 focus-visible:ring-ws-brand/30 md:h-10 dark:border-transparent"
+  "h-11 w-full appearance-none rounded-full border border-line-subtle bg-surface-elevated pl-4 pr-9 text-[14px] font-medium text-fg outline-none transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:border-fg-muted/50 focus-visible:ring-2 focus-visible:ring-brand-solid/30 md:h-10 dark:border-transparent"
 
 function FilterSelect({
   name,
@@ -38,7 +38,7 @@ function FilterSelect({
       <ChevronDownIcon
         size={15}
         aria-hidden
-        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ws-muted"
+        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-fg-muted"
       />
     </div>
   )
@@ -93,14 +93,14 @@ export function StudentsFilters({
         )}
       </div>
       <noscript>
-        <button type="submit" className="h-10 rounded-full bg-ws-chip px-4 text-[13px] font-semibold">
+        <button type="submit" className="h-10 rounded-full bg-surface-strong px-4 text-[13px] font-semibold">
           Apply
         </button>
       </noscript>
       {anySet && (
         <Link
           href={base}
-          className="text-[13px] font-medium text-ws-muted transition-colors hover:text-ws-primary"
+          className="text-[13px] font-medium text-fg-muted transition-colors hover:text-fg"
         >
           Clear filters
         </Link>

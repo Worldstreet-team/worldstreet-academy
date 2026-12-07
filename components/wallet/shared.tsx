@@ -34,10 +34,10 @@ export const NAIRA_FONT = {
    Failed reads as debit, in review as warning; pending stays neutral — it is
    waiting, not wrong. */
 const TX_BADGE: Record<WalletTxStatus, { label: string; className: string }> = {
-  completed: { label: "Completed", className: "bg-credit-chip text-credit" },
+  completed: { label: "Completed", className: "bg-gain-bg-subtle text-gain-text" },
   pending: { label: "Pending", className: "bg-accent text-muted-foreground" },
-  failed: { label: "Failed", className: "bg-debit-chip text-debit" },
-  review: { label: "In review", className: "bg-warning-chip text-warning" },
+  failed: { label: "Failed", className: "bg-loss-bg-subtle text-loss-text" },
+  review: { label: "In review", className: "bg-warning-bg-subtle text-warning-text" },
 }
 
 export function TxStatusBadge({ status }: { status: WalletTxStatus }) {

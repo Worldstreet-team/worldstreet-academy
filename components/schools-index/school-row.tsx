@@ -73,12 +73,12 @@ export function SchoolRow({
         data-theme={LIGHT_ONLY ? undefined : "dark"}
         data-brand="worldstreet"
         className={cn(
-          "group relative block aspect-[16/10] text-ws-primary lg:col-span-7",
+          "group relative block aspect-[16/10] text-fg lg:col-span-7",
           flip && "lg:order-2"
         )}
       >
         <motion.span
-          className="absolute inset-0 block overflow-hidden rounded-[20px] bg-ws-sunken"
+          className="absolute inset-0 block overflow-hidden rounded-[20px] bg-surface-default"
           // `initial` never changes after mount: flipping it to `false` once the
           // reduced-motion preference lands would block motion's first animate
           // and leave the cover clipped. Reduced motion opens it instantly instead.
@@ -102,12 +102,12 @@ export function SchoolRow({
                   alt=""
                   fill
                   sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw"
-                  className="object-cover transition-transform duration-600 ease-[var(--ws-ease-rise)] motion-safe:group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-600 ease-[var(--ease-standard)] motion-safe:group-hover:scale-[1.03]"
                 />
               </motion.span>
             </motion.span>
           ) : (
-            <span className="flex h-full items-center justify-center text-ws-muted">
+            <span className="flex h-full items-center justify-center text-fg-muted">
               <SchoolIcon name={icon} size={56} />
             </span>
           )}
@@ -115,15 +115,15 @@ export function SchoolRow({
           {!LIGHT_ONLY && (
             <span
               aria-hidden
-              className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--ws-bg-page)_55%,transparent)_0%,transparent_45%)]"
+              className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--color-canvas)_55%,transparent)_0%,transparent_45%)]"
             />
           )}
           <span
             aria-hidden
             className={cn(
-              "absolute left-5 top-4 font-display text-[clamp(3rem,7vw,5.75rem)] font-extralight leading-none tracking-[-0.05em] tabular-nums md:left-8 md:top-6",
+              "absolute left-5 top-4 font-display text-[clamp(3rem,7vw,5.75rem)] font-light leading-none tracking-[-0.05em] tabular-nums md:left-8 md:top-6",
               // Light: white over the render's own dark corner.
-              LIGHT_ONLY && school.cover ? "text-white/90" : "text-ws-primary/90"
+              LIGHT_ONLY && school.cover ? "text-white/90" : "text-fg/90"
             )}
           >
             {school.number}
@@ -134,25 +134,25 @@ export function SchoolRow({
       <div className={cn("min-w-0 max-w-2xl lg:col-span-5 lg:max-w-none", flip && "lg:order-1")}>
         <h2 id={`${school.slug}-title`} className="font-display">
           {school.lead && (
-            <span className="block text-[16px] font-light leading-none text-ws-muted md:text-[17px]">
+            <span className="block text-[16px] font-light leading-none text-fg-muted md:text-[17px]">
               {school.lead}
             </span>
           )}{" "}
-          <span className="mt-2.5 block text-balance text-[clamp(1.75rem,2.7vw,2.5rem)] font-semibold leading-[1.06] tracking-[-0.022em] text-ws-primary">
+          <span className="mt-2.5 block text-balance text-[clamp(1.75rem,2.7vw,2.5rem)] font-semibold leading-[1.06] tracking-[-0.022em] text-fg">
             <Highlight text={school.title} tokens={tokens} />
           </span>
         </h2>
         {school.tagline && (
-          <p className="mt-5 text-pretty font-display text-[17px] font-medium leading-snug text-ws-primary md:text-[18px]">
+          <p className="mt-5 text-pretty font-display text-[17px] font-medium leading-[1.375] text-fg md:text-[18px]">
             {school.tagline}
           </p>
         )}
-        <p className={cn("text-pretty text-[15px] leading-relaxed text-ws-muted md:text-[16px]", school.tagline ? "mt-2.5" : "mt-4")}>
+        <p className={cn("text-pretty text-[15px] leading-[1.625] text-fg-muted md:text-[16px]", school.tagline ? "mt-2.5" : "mt-4")}>
           {school.blurb}
         </p>
 
         <div className="mt-8">
-          <p className="text-[13px] tabular-nums text-ws-muted">
+          <p className="text-[13px] tabular-nums text-fg-muted">
             {total === 0 ? (
               "Programs coming soon"
             ) : (
@@ -160,7 +160,7 @@ export function SchoolRow({
                 {plural(total, "program")}
                 {school.from !== null && (
                   <>
-                    {" · "}from <span className="font-semibold text-ws-primary">{usd(school.from.price)}</span>{" "}
+                    {" · "}from <span className="font-semibold text-fg">{usd(school.from.price)}</span>{" "}
                     <PackageDiscount pkg={school.from} chipClassName="hidden" />
                   </>
                 )}
@@ -169,16 +169,16 @@ export function SchoolRow({
           </p>
 
           {total === 0 ? (
-            <div className="mt-3 rounded-[20px] border border-ws-hairline bg-ws-surface px-5 py-5 dark:border-transparent">
-              <p className="font-display text-[15.5px] font-semibold text-ws-primary">
+            <div className="mt-3 rounded-[20px] border border-line-subtle bg-surface-elevated px-5 py-5 dark:border-transparent">
+              <p className="font-display text-[15.5px] font-semibold text-fg">
                 No program is open in this school yet
               </p>
-              <p className="mt-1 text-[13.5px] leading-relaxed text-ws-muted">
+              <p className="mt-1 text-[13.5px] leading-[1.625] text-fg-muted">
                 Explore the school to see what it covers.
               </p>
             </div>
           ) : (
-            <ul className="mt-3 divide-y divide-ws-hairline overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface dark:border-transparent">
+            <ul className="mt-3 divide-y divide-line-subtle overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated dark:border-transparent">
               {programs.map((program) => (
                 <li key={program.id}>
                   <ProgramLink program={program} tokens={tokens} />
@@ -188,7 +188,7 @@ export function SchoolRow({
                 <li>
                   <Link
                     href={`/schools/${school.slug}`}
-                    className="flex items-center justify-between gap-3 px-4 py-3 text-[13px] text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary focus-visible:bg-ws-raised focus-visible:outline-none"
+                    className="flex items-center justify-between gap-3 px-4 py-3 text-[13px] text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg focus-visible:bg-surface-hover focus-visible:outline-none"
                   >
                     {plural(more, "more program")} in this school
                     <ArrowRightIcon size={14} aria-hidden className="shrink-0" />
@@ -201,15 +201,15 @@ export function SchoolRow({
 
         <Link
           href={`/schools/${school.slug}`}
-          className="group mt-7 inline-flex items-center gap-3 rounded-full text-[14.5px] font-semibold text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-4 focus-visible:ring-offset-ws-page"
+          className="group mt-7 inline-flex items-center gap-3 rounded-full text-[14.5px] font-semibold text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
         >
           Explore school
           <span className="sr-only">: {school.name}</span>
-          <span className="flex size-10 items-center justify-center rounded-full bg-ws-primary/[0.08] ring-1 ring-ws-primary/10 transition-colors duration-[var(--ws-motion-base)] group-hover:bg-ws-primary/[0.16]">
+          <span className="flex size-10 items-center justify-center rounded-full bg-fg/[0.08] ring-1 ring-fg/10 transition-colors duration-[var(--ws-duration-standard)] group-hover:bg-fg/[0.16]">
             <ArrowRightIcon
               size={16}
               aria-hidden
-              className="transition-transform duration-200 ease-[var(--ws-ease)] group-hover:translate-x-0.5"
+              className="transition-transform duration-200 ease-[var(--ease-standard)] group-hover:translate-x-0.5"
             />
           </span>
         </Link>
@@ -223,9 +223,9 @@ export function ProgramLink({ program, tokens }: { program: IndexProgram; tokens
   return (
     <Link
       href={`/programs/${program.slug}`}
-      className="group/p flex items-center gap-3 px-4 py-3.5 transition-colors sm:gap-4 duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ws-brand/40"
+      className="group/p flex items-center gap-3 px-4 py-3.5 transition-colors sm:gap-4 duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-solid/40"
     >
-      <span className="relative aspect-[16/10] w-16 shrink-0 overflow-hidden rounded-[9px] bg-ws-sunken sm:w-[4.5rem]">
+      <span className="relative aspect-[16/10] w-16 shrink-0 overflow-hidden rounded-[9px] bg-surface-default sm:w-[4.5rem]">
         {program.art && (
           <Image
             src={program.art}
@@ -237,19 +237,19 @@ export function ProgramLink({ program, tokens }: { program: IndexProgram; tokens
         )}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-display text-[15.5px] font-semibold leading-snug text-ws-primary">
+        <span className="block font-display text-[15.5px] font-semibold leading-[1.375] text-fg">
           <Highlight text={program.title} tokens={tokens} />
         </span>
-        <span className="mt-0.5 block text-[13px] text-ws-muted">
+        <span className="mt-0.5 block text-[13px] text-fg-muted">
           {[LEVEL_LABEL[program.level], program.packages >= 2 ? plural(program.packages, "plan") : null, program.opens]
             .filter(Boolean)
             .join(" · ")}
         </span>
       </span>
       {program.price !== null && (
-        <span className="shrink-0 text-right tabular-nums leading-tight">
-          {program.packages >= 2 && <span className="block text-[11.5px] text-ws-muted">from</span>}
-          <span className="block text-[15px] font-semibold text-ws-primary">{usd(program.price)}</span>
+        <span className="shrink-0 text-right tabular-nums leading-[1.25]">
+          {program.packages >= 2 && <span className="block text-[11.5px] text-fg-muted">from</span>}
+          <span className="block text-[15px] font-semibold text-fg">{usd(program.price)}</span>
           <PackageDiscount
             pkg={{ price: program.price, listPrice: program.listPrice }}
             chipClassName="hidden"
@@ -260,7 +260,7 @@ export function ProgramLink({ program, tokens }: { program: IndexProgram; tokens
       <ArrowRightIcon
         size={16}
         aria-hidden
-        className="-ml-1 shrink-0 text-ws-muted transition-[transform,color] duration-200 ease-[var(--ws-ease)] group-hover/p:translate-x-0.5 group-hover/p:text-ws-primary"
+        className="-ml-1 shrink-0 text-fg-muted transition-[transform,color] duration-200 ease-[var(--ease-standard)] group-hover/p:translate-x-0.5 group-hover/p:text-fg"
       />
     </Link>
   )

@@ -99,15 +99,15 @@ export function SectionNav({ links }: { links: SectionLink[] }) {
                 aria-current={current ? "location" : undefined}
                 onClick={(event) => jump(event, link.id)}
                 className={cn(
-                  "relative flex items-center px-2 text-[14px] font-medium transition-colors duration-[var(--ws-motion-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ws-brand/40 sm:px-3",
-                  current ? "text-ws-primary" : "text-ws-muted hover:text-ws-primary"
+                  "relative flex items-center px-2 text-[14px] font-medium transition-colors duration-[var(--ws-duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-solid/40 sm:px-3",
+                  current ? "text-fg" : "text-fg-muted hover:text-fg"
                 )}
               >
                 {link.label}
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-ws-brand transition-opacity duration-[var(--ws-motion-base)] sm:inset-x-3",
+                    "absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-brand-solid transition-opacity duration-[var(--ws-duration-standard)] sm:inset-x-3",
                     current ? "opacity-100" : "opacity-0"
                   )}
                 />

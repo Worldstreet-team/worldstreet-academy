@@ -68,7 +68,7 @@ export function MobileLessonList({
             key={lesson.id}
             href={`/dashboard/courses/${courseId}/learn/${lesson.id}`}
             className={cn(
-              "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors",
+              "flex items-center gap-3 px-3 py-2.5 rounded-lg text-14 transition-colors",
               isCurrent
                 ? "bg-primary/10"
                 : isUpNext
@@ -77,7 +77,7 @@ export function MobileLessonList({
             )}
           >
             {/* Thumbnail with number overlay */}
-            <div className="relative w-12 h-8 rounded overflow-hidden shrink-0 bg-muted">
+            <div className="relative w-12 h-8 rounded-xs overflow-hidden shrink-0 bg-muted">
               {lesson.thumbnailUrl ? (
                 <Image
                   src={lesson.thumbnailUrl}
@@ -99,7 +99,7 @@ export function MobileLessonList({
                 className={cn(
                   "absolute bottom-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-semibold",
                   !lesson.locked && isCompleted && !isCurrent
-                    ? "bg-ws-success text-white"
+                    ? "bg-success-solid text-white"
                     : !lesson.locked && isCurrent
                       ? "bg-primary text-primary-foreground"
                       : "bg-black/70 text-white"
@@ -115,7 +115,7 @@ export function MobileLessonList({
               </div>
             </div>
             <div className="min-w-0 flex-1">
-              <p className={cn("truncate font-medium text-sm", lesson.locked && "text-muted-foreground")}>{lesson.title}</p>
+              <p className={cn("truncate font-medium text-14", lesson.locked && "text-muted-foreground")}>{lesson.title}</p>
               <p className="text-[11px] text-muted-foreground capitalize">
                 {lesson.type}
                 {/* 2026-11-12: `duration` is whole minutes (LearnLesson) — a 45-minute lesson read "0:45". */}
@@ -131,7 +131,7 @@ export function MobileLessonList({
               {watchPercent > 0 && !isCompleted && (
                 <div className="mt-1 h-1 w-full rounded-full bg-muted overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-primary transition-all duration-[var(--ws-motion-base)]"
+                    className="h-full rounded-full bg-primary transition-all duration-[var(--ws-duration-standard)]"
                     style={{ width: `${watchPercent}%` }}
                   />
                 </div>

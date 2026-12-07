@@ -53,7 +53,7 @@ export function Disclosure({
     responsive ? whenResponsive : open ? whenOpen : whenClosed
 
   return (
-    <div className="border-t border-ws-hairline first:border-t-0">
+    <div className="border-t border-line-subtle first:border-t-0">
       <h3>
         <button
           id={buttonId}
@@ -61,31 +61,31 @@ export function Disclosure({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setChosen((v) => !(v ?? window.matchMedia(DESKTOP).matches))}
-          className="group flex w-full items-center gap-3.5 px-5 py-4 text-left transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ws-brand/40 sm:px-6"
+          className="group flex w-full items-center gap-3.5 px-5 py-4 text-left transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-solid/40 sm:px-6"
         >
           <span
             aria-hidden
             className={cn(
-              "flex size-9 shrink-0 items-center justify-center rounded-[10px] transition-colors duration-[var(--ws-motion-base)]",
+              "flex size-9 shrink-0 items-center justify-center rounded-[10px] transition-colors duration-[var(--ws-duration-standard)]",
               pick(
-                "bg-ws-brand/[0.12] text-ws-gold",
-                "bg-ws-raised text-ws-muted group-hover:text-ws-primary",
-                "bg-ws-raised text-ws-muted group-hover:text-ws-primary lg:bg-ws-brand/[0.12] lg:text-ws-gold"
+                "bg-brand-solid/[0.12] text-brand-text",
+                "bg-surface-hover text-fg-muted group-hover:text-fg",
+                "bg-surface-hover text-fg-muted group-hover:text-fg lg:bg-brand-solid/[0.12] lg:text-brand-text"
               )
             )}
           >
             <Icon size={17} />
           </span>
           <span className="flex min-w-0 flex-1 flex-col">
-            <span className="text-[15px] font-semibold leading-snug text-ws-primary">{title}</span>
-            {summary && <span className="mt-0.5 truncate text-[13px] text-ws-muted">{summary}</span>}
+            <span className="text-[15px] font-semibold leading-[1.375] text-fg">{title}</span>
+            {summary && <span className="mt-0.5 truncate text-[13px] text-fg-muted">{summary}</span>}
           </span>
           <ChevronDownIcon
             size={18}
             aria-hidden
             className={cn(
-              "shrink-0 text-ws-muted transition-transform duration-[var(--ws-motion-slow)] ease-[var(--ws-ease)] motion-reduce:transition-none",
-              pick("rotate-180 text-ws-primary", "", "lg:rotate-180 lg:text-ws-primary")
+              "shrink-0 text-fg-muted transition-transform duration-[var(--ws-duration-slow)] ease-[var(--ease-standard)] motion-reduce:transition-none",
+              pick("rotate-180 text-fg", "", "lg:rotate-180 lg:text-fg")
             )}
           />
         </button>
@@ -96,14 +96,14 @@ export function Disclosure({
         aria-labelledby={buttonId}
         inert={!open}
         className={cn(
-          "grid transition-[grid-template-rows,opacity] duration-[380ms] ease-[var(--ws-ease-rise)] motion-reduce:transition-none",
+          "grid transition-[grid-template-rows,opacity] duration-[380ms] ease-[var(--ease-standard)] motion-reduce:transition-none",
           pick("grid-rows-[1fr] opacity-100", "grid-rows-[0fr] opacity-0", "grid-rows-[0fr] opacity-0 lg:grid-rows-[1fr] lg:opacity-100")
         )}
       >
         <div className="min-h-0 overflow-hidden">
           <div
             className={cn(
-              "transition-transform duration-[420ms] ease-[var(--ws-ease-rise)] motion-reduce:transition-none",
+              "transition-transform duration-[420ms] ease-[var(--ease-standard)] motion-reduce:transition-none",
               pick("translate-y-0", "-translate-y-2", "-translate-y-2 lg:translate-y-0"),
               // From sm the body hangs off the title's left edge (24px pad +
               // 36px chip + 14px gap); a phone keeps the full width.

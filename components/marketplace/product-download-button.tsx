@@ -50,7 +50,7 @@ export function ProductDownloadButton({
         {busy ? "Preparing…" : label}
       </Button>
       {error && (
-        <p role="alert" className="text-[13px] text-ws-danger">
+        <p role="alert" className="text-[13px] text-error-text">
           {error}
         </p>
       )}

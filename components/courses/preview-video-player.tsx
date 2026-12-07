@@ -221,7 +221,7 @@ export function PreviewVideoPlayer({
       {/* Enroll CTA Overlay */}
       {showEnrollCTA && (
         <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-4 z-20">
-          <p className="text-white text-sm font-medium text-center px-4">
+          <p className="text-white text-14 font-medium text-center px-4">
             Enjoyed the preview? Enroll now to continue learning!
           </p>
           <div className="flex items-center gap-3">
@@ -253,7 +253,7 @@ export function PreviewVideoPlayer({
           onClick={togglePlay}
           className="absolute inset-0 flex items-center justify-center bg-black/30 transition-opacity"
         >
-          <div className="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+          <div className="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-overlay">
             <PlayIcon  size={24} className="text-black ml-1" />
           </div>
         </button>
@@ -261,7 +261,7 @@ export function PreviewVideoPlayer({
 
       {/* Controls */}
       <div
-        className={`absolute bottom-0 left-0 right-0 px-3 pb-2 pt-8 bg-linear-to-t from-black/80 to-transparent transition-opacity duration-[var(--ws-motion-base)] ${
+        className={`absolute bottom-0 left-0 right-0 px-3 pb-2 pt-8 bg-linear-to-t from-black/80 to-transparent transition-opacity duration-[var(--ws-duration-standard)] ${
           showControls && !showEnrollCTA ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >

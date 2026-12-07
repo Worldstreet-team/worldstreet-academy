@@ -250,7 +250,7 @@ function StageArt({
           href={play.href}
           tabIndex={-1}
           aria-hidden
-          className="ws-icon-mono absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white ring-1 ring-white/20 transition-colors duration-[var(--ws-motion-base)] hover:bg-black/75 @2xl:size-[72px]"
+          className="ws-icon-mono absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white ring-1 ring-white/20 transition-colors duration-[var(--ws-duration-standard)] hover:bg-black/75 @2xl:size-[72px]"
         >
           <Glyph icon={PlayIcon} className="size-7 translate-x-px" />
         </Link>
@@ -310,13 +310,13 @@ function LessonTrack({ marks, current, label }: { marks: boolean[]; current: num
         <span
           key={i}
           className={cn(
-            "relative h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-foreground/[0.08] dark:bg-surface-sunken",
+            "relative h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-foreground/[0.08] dark:bg-surface-default",
             i === current && !isDone && "ring-1 ring-primary"
           )}
         >
           {isDone && (
             <span
-              className="absolute inset-0 origin-left rounded-full bg-primary transition-transform duration-[var(--ws-motion-slow)] ease-[var(--ws-ease)] motion-reduce:transition-none"
+              className="absolute inset-0 origin-left rounded-full bg-primary transition-transform duration-[var(--ws-duration-slow)] ease-[var(--ease-standard)] motion-reduce:transition-none"
               style={{ transform: arrived ? "none" : "scaleX(0)", transitionDelay: `${Math.min(i * 40, 480)}ms` }}
             />
           )}
@@ -461,7 +461,7 @@ function NextLesson({ lesson, step }: { lesson: ResumeLesson; step: "start" | "r
       <Eyebrow className="block truncate">{lesson.sectionTitle ? `${lead} · ${lesson.sectionTitle}` : lead}</Eyebrow>
       <p
         title={lesson.title}
-        className="line-clamp-2 font-display text-[18px] font-semibold leading-snug tracking-[-0.01em]"
+        className="line-clamp-2 font-display text-[18px] font-semibold leading-[1.375] tracking-[-0.01em]"
       >
         {lesson.title}
       </p>
@@ -504,7 +504,7 @@ function LessonProgress({ enrollment: e, step }: { enrollment: StudentEnrollment
             </span>
           </span>
         </div>
-        <div className="flex flex-col items-end pb-1.5 text-right leading-tight">
+        <div className="flex flex-col items-end pb-1.5 text-right leading-[1.25]">
           <span className="text-[15px] font-semibold tabular-nums">
             {e.completedOpenLessons} of {e.openLessons}
           </span>
@@ -664,7 +664,7 @@ function StartHero({ returning }: { returning: boolean }) {
             <h2 className="font-display text-[24px] font-semibold leading-[1.2] tracking-[-0.015em] @xl:text-[28px]">
               {portal === "/admin" ? "Open the admin panel" : "Open your instructor portal"}
             </h2>
-            <p className="max-w-md text-[14px] leading-relaxed text-muted-foreground">
+            <p className="max-w-md text-[14px] leading-[1.625] text-muted-foreground">
               {portal === "/admin"
                 ? "Applications, programs, learners and payments are run from the admin panel. You can still join a program here as a learner."
                 : "Your programs, classes and learners are in the instructor portal. You can still join a program here as a learner."}
@@ -693,7 +693,7 @@ function StartHero({ returning }: { returning: boolean }) {
           <h2 className="font-display text-[24px] font-semibold leading-[1.2] tracking-[-0.015em] @xl:text-[28px]">
             {returning ? "Find your next program" : "Choose your first program"}
           </h2>
-          <p className="max-w-md text-[14px] leading-relaxed text-muted-foreground">
+          <p className="max-w-md text-[14px] leading-[1.625] text-muted-foreground">
             {returning
               ? "None of your programs open lessons right now. Pick a new one to keep going."
               : `Expert-led programs across ${SCHOOLS.length} schools. Start one and your lessons, classes and certificates gather here.`}
@@ -730,7 +730,7 @@ function FinishEnrollingHero({ intent }: { intent: MyEnrollmentIntent }) {
     <CardShell className="@container overflow-hidden">
       <div className="flex flex-col @xl:flex-row">
         {cover && (
-          <div className="relative aspect-[16/9] w-full shrink-0 bg-ws-sunken @xl:aspect-auto @xl:w-[42%]">
+          <div className="relative aspect-[16/9] w-full shrink-0 bg-surface-default @xl:aspect-auto @xl:w-[42%]">
             <Image src={cover} alt="" fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" />
           </div>
         )}
@@ -739,7 +739,7 @@ function FinishEnrollingHero({ intent }: { intent: MyEnrollmentIntent }) {
           <h2 className="font-display text-[24px] font-semibold leading-[1.2] tracking-[-0.015em] @xl:text-[28px]">
             {intent.courseTitle ?? school.name}
           </h2>
-          <p className="max-w-md text-[14px] leading-relaxed text-muted-foreground">
+          <p className="max-w-md text-[14px] leading-[1.625] text-muted-foreground">
             {intent.courseTitle
               ? [school.short, intent.packageName, price].filter(Boolean).join(" · ")
               : "Your school is saved. Its programs appear here as they open."}

@@ -141,14 +141,14 @@ export function InstructorInviteDialog({
     open ? (
       <div className="fixed inset-0 z-50 flex items-center justify-center">
         <div className="absolute inset-0 bg-black/40" onClick={() => handleOpenChange(false)} />
-        <div className="relative w-full max-w-sm mx-4 bg-card border border-ws-hairline rounded-lg shadow-[var(--ws-shadow-sheet)] overflow-hidden animate-in fade-in-0 zoom-in-95 duration-[var(--ws-motion-base)] max-h-[85dvh] flex flex-col">
+        <div className="relative w-full max-w-sm mx-4 bg-card border border-line-subtle rounded-lg shadow-[var(--ws-shadow-modal)] overflow-hidden animate-in fade-in-0 zoom-in-95 duration-[var(--ws-duration-standard)] max-h-[85dvh] flex flex-col">
           {/* Header */}
           <div className="flex items-center justify-between px-5 pt-5 pb-1 shrink-0">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-muted/60 flex items-center justify-center">
                 <UsersIcon  size={17} className="text-foreground" />
               </div>
-              <h2 className="text-sm font-semibold text-foreground">Invite People</h2>
+              <h2 className="text-14 font-semibold text-foreground">Invite People</h2>
             </div>
             <button
               onClick={() => handleOpenChange(false)}
@@ -167,7 +167,7 @@ export function InstructorInviteDialog({
                 <Input
                   value={meetingLink}
                   readOnly
-                  className="h-9 md:h-9 pr-9 text-xs bg-muted/20 border-ws-hairline text-foreground/60 select-all cursor-text"
+                  className="h-9 md:h-9 pr-9 text-12 bg-muted/20 border-line-subtle text-foreground/60 select-all cursor-text"
                 />
                 <button
                   onClick={copyLink}
@@ -176,7 +176,7 @@ export function InstructorInviteDialog({
                   <RenderIcon icon={copiedLink ? CircleCheckIcon : CopyIcon}
                     
                     size={13}
-                    className={copiedLink ? "text-ws-success" : "text-muted-foreground/60"} />
+                    className={copiedLink ? "text-success-text" : "text-muted-foreground/60"} />
                 </button>
               </div>
             </div>
@@ -193,7 +193,7 @@ export function InstructorInviteDialog({
                   placeholder="Search by email..."
                   value={searchQuery}
                   onChange={(e) => handleSearchInput(e.target.value)}
-                  className="h-9 md:h-9 pl-8 text-xs bg-muted/20 border-ws-hairline"
+                  className="h-9 md:h-9 pl-8 text-12 bg-muted/20 border-line-subtle"
                   autoComplete="off"
                 />
                 {isSearching && (
@@ -216,7 +216,7 @@ export function InstructorInviteDialog({
                     return (
                       <div
                         key={user.id}
-                        className={`flex items-center gap-2.5 px-3 py-2 ${i > 0 ? "border-t border-ws-hairline" : ""}`}
+                        className={`flex items-center gap-2.5 px-3 py-2 ${i > 0 ? "border-t border-line-subtle" : ""}`}
                       >
                         <Avatar className="w-7 h-7 shrink-0">
                           {user.avatar && <AvatarImage src={user.avatar} alt={user.name} />}
@@ -230,11 +230,11 @@ export function InstructorInviteDialog({
                         </div>
 
                         {isInCall ? (
-                          <span className="text-[10px] font-medium text-ws-success shrink-0">In call</span>
+                          <span className="text-[10px] font-medium text-success-text shrink-0">In call</span>
                         ) : isInviting ? (
                           <LoaderCircleIcon  size={12} className="text-muted-foreground animate-spin shrink-0" />
                         ) : isInvited ? (
-                          <CircleCheckIcon  size={12} className="text-ws-success shrink-0" />
+                          <CircleCheckIcon  size={12} className="text-success-text shrink-0" />
                         ) : (
                           <button
                             onClick={() => handleInvite(user.email, user.name)}
@@ -268,9 +268,9 @@ export function InstructorInviteDialog({
                       </div>
                       <span className="text-[11px] font-medium truncate flex-1">{inv.name}</span>
                       {inv.status === "inviting" && <LoaderCircleIcon  size={10} className="text-muted-foreground animate-spin shrink-0" />}
-                      {inv.status === "invited" && <CircleCheckIcon  size={10} className="text-ws-success shrink-0" />}
-                      {inv.status === "already_in_call" && <span className="text-[9px] text-ws-success shrink-0">In call</span>}
-                      {inv.status === "error" && <span className="text-[9px] text-ws-danger shrink-0">Failed</span>}
+                      {inv.status === "invited" && <CircleCheckIcon  size={10} className="text-success-text shrink-0" />}
+                      {inv.status === "already_in_call" && <span className="text-[9px] text-success-text shrink-0">In call</span>}
+                      {inv.status === "error" && <span className="text-[9px] text-error-text shrink-0">Failed</span>}
                     </div>
                   ))}
                 </div>
@@ -338,7 +338,7 @@ export function CourseMeetingCards({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-foreground">Your Courses</h2>
+        <h2 className="text-14 font-semibold text-foreground">Your Courses</h2>
         <div className="flex items-center gap-1.5">
           <span className="text-[11px] text-muted-foreground/60 mr-1">
             Start a session for your students
@@ -346,14 +346,14 @@ export function CourseMeetingCards({
           <button
             onClick={() => api?.scrollPrev()}
             disabled={!canScrollPrev}
-            className="h-7 w-7 rounded-lg flex items-center justify-center border border-ws-hairline hover:bg-muted/60 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+            className="h-7 w-7 rounded-lg flex items-center justify-center border border-line-subtle hover:bg-muted/60 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           >
             <ChevronLeftIcon  size={14} className="text-foreground/70" />
           </button>
           <button
             onClick={() => api?.scrollNext()}
             disabled={!canScrollNext}
-            className="h-7 w-7 rounded-lg flex items-center justify-center border border-ws-hairline hover:bg-muted/60 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+            className="h-7 w-7 rounded-lg flex items-center justify-center border border-line-subtle hover:bg-muted/60 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           >
             <ChevronRightIcon  size={14} className="text-foreground/70" />
           </button>
@@ -368,7 +368,7 @@ export function CourseMeetingCards({
         <CarouselContent className="-ml-3">
           {courses.map((course) => (
             <CarouselItem key={course.id} className="pl-3 basis-[260px] sm:basis-[280px] md:basis-[300px]">
-              <div className="group relative rounded-lg border border-ws-hairline bg-card overflow-hidden hover:border-ws-hairline transition-all">
+              <div className="group relative rounded-lg border border-line-subtle bg-card overflow-hidden hover:border-line-subtle transition-all">
                 <div className="relative h-56 bg-muted/30">
                   {course.thumbnailUrl ? (
                     <Image
@@ -483,7 +483,7 @@ export function CreateCourseMeetingModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/50" onClick={() => onOpenChange(false)} />
-      <div className="relative w-full max-w-md mx-4 bg-card border border-ws-hairline rounded-lg shadow-[var(--ws-shadow-sheet)] overflow-hidden animate-in fade-in-0 zoom-in-95 duration-[var(--ws-motion-base)]">
+      <div className="relative w-full max-w-md mx-4 bg-card border border-line-subtle rounded-lg shadow-[var(--ws-shadow-modal)] overflow-hidden animate-in fade-in-0 zoom-in-95 duration-[var(--ws-duration-standard)]">
         {/* Thumbnail header */}
         {course.thumbnailUrl ? (
           <div className="relative h-36 bg-muted/30">
@@ -499,7 +499,7 @@ export function CreateCourseMeetingModal({
             {/* Floating course title over thumbnail */}
             <div className="absolute bottom-3 left-4 right-4">
               <p className="text-white/70 text-[10px] font-medium uppercase tracking-wider">New Session</p>
-              <h3 className="text-white text-sm font-semibold truncate mt-0.5">{course.title}</h3>
+              <h3 className="text-white text-14 font-semibold truncate mt-0.5">{course.title}</h3>
             </div>
           </div>
         ) : (
@@ -510,7 +510,7 @@ export function CreateCourseMeetingModal({
               </div>
               <div>
                 <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">New Session</p>
-                <h2 className="text-sm font-semibold text-foreground">{course.title}</h2>
+                <h2 className="text-14 font-semibold text-foreground">{course.title}</h2>
               </div>
             </div>
             <button
@@ -527,7 +527,7 @@ export function CreateCourseMeetingModal({
           {/* Enrolled count badge */}
           <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-muted/30">
             <UsersIcon  size={14} className="text-muted-foreground" />
-            <span className="text-xs text-muted-foreground">
+            <span className="text-12 text-muted-foreground">
               <span className="font-semibold text-foreground">{course.enrolledCount}</span>{" "}
               student{course.enrolledCount !== 1 ? "s" : ""} will be notified via email
             </span>
@@ -542,13 +542,13 @@ export function CreateCourseMeetingModal({
               onChange={(e) => setTitle(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleCreate()}
               placeholder="e.g. Week 3 — Market Analysis"
-              className="h-11 text-sm bg-muted/20 border-ws-hairline rounded-lg focus-visible:ring-1 focus-visible:ring-foreground/20"
+              className="h-11 text-14 bg-muted/20 border-line-subtle rounded-lg focus-visible:ring-1 focus-visible:ring-foreground/20"
             />
           </div>
 
           {/* Schedule for later (spec §12 Upcoming classes) */}
           <div className="space-y-2">
-            <label className="flex cursor-pointer items-center gap-2 text-[13px] text-ws-primary">
+            <label className="flex cursor-pointer items-center gap-2 text-[13px] text-fg">
               <input
                 type="checkbox"
                 checked={scheduleLater}
@@ -556,9 +556,9 @@ export function CreateCourseMeetingModal({
                   setScheduleLater(e.target.checked)
                   setScheduleError(null)
                 }}
-                className="h-4 w-4 accent-ws-brand"
+                className="h-4 w-4 accent-brand-solid"
               />
-              <CalendarClockIcon size={14} className="text-ws-muted" aria-hidden />
+              <CalendarClockIcon size={14} className="text-fg-muted" aria-hidden />
               Schedule for later
             </label>
             {scheduleLater && (
@@ -572,12 +572,12 @@ export function CreateCourseMeetingModal({
                     setScheduledLocal(e.target.value)
                     setScheduleError(null)
                   }}
-                  className="h-11 text-sm bg-muted/20 border-ws-hairline rounded-lg"
+                  className="h-11 text-14 bg-muted/20 border-line-subtle rounded-lg"
                 />
-                <p className="text-[11px] text-ws-muted">
+                <p className="text-[11px] text-fg-muted">
                   Students whose plan includes live classes see it on their dashboard and get a reminder before it starts.
                 </p>
-                {scheduleError && <p className="text-xs text-ws-danger">{scheduleError}</p>}
+                {scheduleError && <p className="text-12 text-error-text">{scheduleError}</p>}
               </div>
             )}
           </div>
@@ -586,14 +586,14 @@ export function CreateCourseMeetingModal({
           <div className="flex gap-2 pt-1">
             <button
               onClick={() => onOpenChange(false)}
-              className="flex-1 h-11 rounded-lg text-sm font-medium text-muted-foreground border border-ws-hairline hover:bg-muted/40 transition-colors"
+              className="flex-1 h-11 rounded-lg text-14 font-medium text-muted-foreground border border-line-subtle hover:bg-muted/40 transition-colors"
             >
               Cancel
             </button>
             <Button
               onClick={handleCreate}
               disabled={!title.trim() || isCreating || (scheduleLater && !scheduledLocal)}
-              className="flex-1 gap-2 h-11 bg-foreground hover:bg-foreground/90 text-background text-sm font-medium rounded-lg"
+              className="flex-1 gap-2 h-11 bg-foreground hover:bg-foreground/90 text-background text-14 font-medium rounded-lg"
             >
               {isCreating ? (
                 <>

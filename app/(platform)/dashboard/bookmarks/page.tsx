@@ -70,24 +70,24 @@ export default function BookmarksPage() {
                 <SearchIcon
                   
                   size={16}
-                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ws-subtle" />
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-fg-muted" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search bookmarks…"
                   aria-label="Search bookmarks"
-                  className="h-11 md:h-10 w-full rounded-full border border-border bg-card pl-11 pr-4 text-base md:text-sm text-ws-primary outline-none transition-colors duration-[var(--ws-motion-fast)] placeholder:text-ws-subtle focus:border-ws-brand focus:ring-[1.5px] focus:ring-ws-brand"
+                  className="h-11 md:h-10 w-full rounded-full border border-border bg-card pl-11 pr-4 text-16 md:text-14 text-fg outline-none transition-colors duration-[var(--ws-duration-fast)] placeholder:text-fg-muted focus:border-brand-solid focus:ring-[1.5px] focus:ring-brand-solid"
                 />
               </div>
 
               {filteredCourses.length === 0 ? (
-                <CardShell className="items-center justify-center px-6 py-12 text-center text-[14px] text-ws-muted">
+                <CardShell className="items-center justify-center px-6 py-12 text-center text-[14px] text-fg-muted">
                   <p>No courses match &quot;{search}&quot;</p>
                   <button
                     type="button"
                     onClick={() => setSearch("")}
-                    className="mt-1 min-h-11 text-[14px] font-medium text-ws-gold hover:opacity-80"
+                    className="mt-1 min-h-11 text-[14px] font-medium text-brand-text hover:opacity-80"
                   >
                     Clear search
                   </button>

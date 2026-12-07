@@ -32,7 +32,7 @@ export function RadialProgress({
           
           size={size * 0.55}
           strokeWidth={2.5}
-          className="text-ws-success" />
+          className="text-success-text" />
       </div>
     )
   }
@@ -64,10 +64,10 @@ export function RadialProgress({
           strokeDasharray={circumference}
           strokeDashoffset={offset}
           strokeLinecap="round"
-          className="transition-all duration-[var(--ws-motion-slow)] ease-out text-primary"
+          className="transition-all duration-[var(--ws-duration-slow)] ease-standard text-primary"
         />
       </svg>
-      <span className="absolute text-xs font-semibold tabular-nums text-foreground">
+      <span className="absolute text-12 font-semibold tabular-nums text-foreground">
         {Math.round(value)}%
       </span>
     </div>

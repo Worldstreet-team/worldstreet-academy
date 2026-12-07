@@ -38,12 +38,12 @@ export default async function CalendarPage() {
       <section className="mx-auto max-w-7xl px-6 pt-14 md:pt-24">
         <SectionLabel>Academic Calendar</SectionLabel>
         <h1
-          className="mt-4 max-w-[22ch] font-display font-semibold leading-[1.04] tracking-[-0.025em] text-ws-primary"
+          className="mt-4 max-w-[22ch] font-display font-semibold leading-[1.04] tracking-[-0.025em] text-fg"
           style={{ fontSize: "clamp(2.25rem, 5vw, 4rem)" }}
         >
           Academic Calendar
         </h1>
-        <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-ws-muted md:text-[18px]">
+        <p className="mt-5 max-w-2xl text-[16px] leading-[1.625] text-fg-muted md:text-[18px]">
           Cohorts are the academic sessions of the Academy.
         </p>
       </section>
@@ -52,7 +52,7 @@ export default async function CalendarPage() {
         {calendar.next ? (
           <CohortBanner variant="band" cohort={calendar.next} />
         ) : (
-          <div className="rounded-[20px] border border-ws-hairline bg-ws-surface p-6 text-[15px] text-ws-muted dark:border-transparent sm:p-8">
+          <div className="rounded-[20px] border border-line-subtle bg-surface-elevated p-6 text-[15px] text-fg-muted dark:border-transparent sm:p-8">
             The next cohort&rsquo;s start date will be published here.
           </div>
         )}
@@ -60,21 +60,21 @@ export default async function CalendarPage() {
 
       {newestFirst.length > 0 && (
         <section className="mx-auto mt-14 max-w-7xl px-6">
-          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ws-primary">All cohorts</h2>
-          <div className="mt-6 rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:border-transparent sm:p-8">
-            <ol className="divide-y divide-ws-hairline">
+          <h2 className="font-display text-24 font-semibold tracking-[-0.02em] text-fg">All cohorts</h2>
+          <div className="mt-6 rounded-[20px] border border-line-subtle bg-surface-elevated p-6 dark:border-transparent sm:p-8">
+            <ol className="divide-y divide-line-subtle">
               {newestFirst.map((c) => (
                 <li
                   key={c.number}
                   className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 first:pt-0 last:pb-0"
                 >
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-[16px] font-semibold text-ws-primary">{c.name}</span>
-                    <span className="rounded-full bg-ws-chip px-3 py-1 text-[12px] font-semibold text-ws-primary">
+                    <span className="text-[16px] font-semibold text-fg">{c.name}</span>
+                    <span className="rounded-full bg-surface-strong px-3 py-1 text-[12px] font-semibold text-fg">
                       {COHORT_STATUS_LABEL[statusOf(c, calendar.all)]}
                     </span>
                   </div>
-                  <p className="text-[14px] text-ws-muted">
+                  <p className="text-[14px] text-fg-muted">
                     {`Starts ${cohortDateFull(c.startsAt)}`}
                     {c.endsAt ? ` · Ends ${cohortDateFull(c.endsAt)}` : ""}
                   </p>

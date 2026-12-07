@@ -718,20 +718,20 @@ function ReconnectionBanner({
   }
 
   return (
-    <div className="fixed bottom-24 right-4 z-90 animate-in slide-in-from-bottom-4 fade-in duration-[var(--ws-motion-base)]">
-      <div className="flex items-center gap-3 px-4 py-3 rounded-lg shadow-2xl border border-ws-hairline bg-background">
+    <div className="fixed bottom-24 right-4 z-90 animate-in slide-in-from-bottom-4 fade-in duration-[var(--ws-duration-standard)]">
+      <div className="flex items-center gap-3 px-4 py-3 rounded-lg shadow-modal border border-line-subtle bg-background">
         <div className="relative">
           <Avatar className="w-10 h-10">
             <AvatarImage
               src={callInfo.participantAvatar}
               alt={callInfo.participantName}
             />
-            <AvatarFallback className="text-xs">
+            <AvatarFallback className="text-12">
               {getInitials(callInfo.participantName)}
             </AvatarFallback>
           </Avatar>
           {remoteRejoined && (
-            <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-ws-success border-2 border-background flex items-center justify-center">
+            <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-success-solid border-2 border-background flex items-center justify-center">
               <WifiIcon
                 
                 size={8}
@@ -740,10 +740,10 @@ function ReconnectionBanner({
           )}
         </div>
         <div className="flex flex-col">
-          <span className="text-sm font-medium text-foreground">
+          <span className="text-14 font-medium text-foreground">
             {callInfo.participantName}
           </span>
-          <span className="text-xs text-muted-foreground">
+          <span className="text-12 text-muted-foreground">
             {remoteRejoined
               ? "Participant is back"
               : `Active ${callInfo.callType} call`}
@@ -760,7 +760,7 @@ function ReconnectionBanner({
           <button
             onClick={handleRejoin}
             disabled={isRejoining}
-            className="h-9 px-3 rounded-full flex items-center justify-center gap-1.5 bg-ws-success text-white hover:bg-ws-success/90 transition-colors disabled:opacity-50 text-xs font-medium"
+            className="h-9 px-3 rounded-full flex items-center justify-center gap-1.5 bg-success-solid text-white hover:bg-success-solid/90 transition-colors disabled:opacity-50 text-12 font-medium"
           >
             {isRejoining ? (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

@@ -49,7 +49,7 @@ export function ReferralShare({ code, link }: { code: string; link: string }) {
           type="button"
           onClick={() => copy("code", code)}
           aria-label="Copy your Partner Code"
-          className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-[var(--ws-motion-fast)] hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-[var(--ws-duration-fast)] hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           <Glyph icon={copied === "code" ? Tick02Icon : Copy01Icon} className="size-[18px]" />
         </button>
@@ -58,7 +58,7 @@ export function ReferralShare({ code, link }: { code: string; link: string }) {
       <Eyebrow className="mt-4">Your partner link</Eyebrow>
       <div className="mt-1.5 flex flex-col gap-2 sm:flex-row sm:items-center">
         <span
-          className="flex h-11 min-w-0 flex-1 items-center rounded-full bg-surface-sunken px-4 text-[13.5px] text-muted-foreground"
+          className="flex h-11 min-w-0 flex-1 items-center rounded-full bg-surface-default px-4 text-[13.5px] text-muted-foreground"
           title={link}
         >
           <span className="truncate">{link}</span>
@@ -67,7 +67,7 @@ export function ReferralShare({ code, link }: { code: string; link: string }) {
           type="button"
           onClick={() => copy("link", link)}
           // Mono: the icon's gold inner strokes would vanish on the gold fill.
-          className="ws-icon-mono inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[14px] font-semibold text-primary-foreground transition-colors duration-[var(--ws-motion-fast)] hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="ws-icon-mono inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[14px] font-semibold text-primary-foreground transition-colors duration-[var(--ws-duration-fast)] hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <Glyph icon={copied === "link" ? Tick02Icon : Copy01Icon} className="size-4" />
           {copied === "link" ? "Copied" : "Copy link"}
@@ -76,7 +76,7 @@ export function ReferralShare({ code, link }: { code: string; link: string }) {
 
       <p
         role="status"
-        className={cn("mt-3 text-[12.5px] leading-relaxed", failed ? "text-debit" : "text-muted-foreground")}
+        className={cn("mt-3 text-[12.5px] leading-[1.625]", failed ? "text-loss-text" : "text-muted-foreground")}
       >
         {failed
           ? "Couldn't copy — select the link and copy it yourself."

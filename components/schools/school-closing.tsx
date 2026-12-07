@@ -30,7 +30,7 @@ export function SchoolClosing({
       <div
         className={cn(
           "overflow-hidden rounded-[20px]",
-          LIGHT_ONLY ? "grid border border-ws-hairline bg-ws-surface md:grid-cols-2 md:items-center" : "relative isolate bg-black"
+          LIGHT_ONLY ? "grid border border-line-subtle bg-surface-elevated md:grid-cols-2 md:items-center" : "relative isolate bg-black"
         )}
       >
         {/* As in the hero: from md the render takes the band's right side and
@@ -71,7 +71,7 @@ export function SchoolClosing({
           <span
             className={cn(
               "flex size-10 items-center justify-center rounded-full ring-1",
-              LIGHT_ONLY ? "bg-ws-chip text-ws-primary ring-ws-hairline" : "bg-white/10 text-white ring-white/15"
+              LIGHT_ONLY ? "bg-surface-strong text-fg ring-line-subtle" : "bg-white/10 text-white ring-white/15"
             )}
           >
             <SchoolIcon name={school.icon} size={18} aria-hidden />
@@ -80,13 +80,13 @@ export function SchoolClosing({
             id="closing-heading"
             className={cn(
               "mt-6 text-balance font-display font-semibold leading-[1.06] tracking-[-0.025em]",
-              LIGHT_ONLY ? "text-ws-primary" : "text-white"
+              LIGHT_ONLY ? "text-fg" : "text-white"
             )}
             style={{ fontSize: "clamp(1.875rem, 3.4vw, 2.75rem)" }}
           >
             {title}
           </h2>
-          <p className={cn("mt-4 max-w-[30rem] text-pretty text-[16px] leading-relaxed", LIGHT_ONLY ? "text-ws-muted" : "text-white/70")}>
+          <p className={cn("mt-4 max-w-[30rem] text-pretty text-[16px] leading-[1.625]", LIGHT_ONLY ? "text-fg-muted" : "text-white/70")}>
             {body}
           </p>
           <CtaLink cta={cta} data-school-cta="closing" className={cn("mt-8", GOLD_CTA, !LIGHT_ONLY && "focus-visible:ring-offset-black")}>

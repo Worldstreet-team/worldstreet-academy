@@ -40,8 +40,8 @@ export function MessageList({ data }: { data: unknown }) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.04 }}
-          className="flex items-center gap-3 p-3 rounded-lg bg-card/50 border border-ws-hairline
-                     hover:border-foreground/10 hover:bg-card/70 transition-all duration-[var(--ws-motion-base)]"
+          className="flex items-center gap-3 p-3 rounded-lg bg-card/50 border border-line-subtle
+                     hover:border-foreground/10 hover:bg-card/70 transition-all duration-[var(--ws-duration-standard)]"
         >
           <div className="relative w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center overflow-hidden shrink-0 ring-1 ring-border/20">
             {c.userAvatar ? (
@@ -51,15 +51,15 @@ export function MessageList({ data }: { data: unknown }) {
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium truncate">{c.userName}</p>
-            <p className="text-xs text-muted-foreground truncate">
+            <p className="text-14 font-medium truncate">{c.userName}</p>
+            <p className="text-12 text-muted-foreground truncate">
               {c.isFromMe ? "You: " : ""}{formatCallEvent(c.lastMessage)}
             </p>
           </div>
         </motion.div>
       ))}
       {items.length === 0 && (
-        <p className="text-sm text-muted-foreground">No conversations.</p>
+        <p className="text-14 text-muted-foreground">No conversations.</p>
       )}
     </div>
   )

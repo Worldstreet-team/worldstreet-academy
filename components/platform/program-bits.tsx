@@ -34,7 +34,7 @@ export function ProgramCover({
   className?: string
 }) {
   return (
-    <div className={cn("relative overflow-hidden bg-[var(--ac-green-50)] dark:bg-surface-sunken", className)}>
+    <div className={cn("relative overflow-hidden bg-[var(--color-green-50)] dark:bg-surface-default", className)}>
       {src ? (
         <Image src={src} alt="" fill sizes={sizes} className="object-cover" />
       ) : (
@@ -43,7 +43,7 @@ export function ProgramCover({
           className="absolute inset-0 flex items-center justify-center"
           style={{ backgroundImage: "radial-gradient(circle at 50% 50%, var(--color-ws-glow), transparent 72%)" }}
         >
-          <AcademyLogo size={MARK_WIDTH[mark]} className="text-[var(--ac-green-500)]" />
+          <AcademyLogo size={MARK_WIDTH[mark]} className="text-[var(--color-green-500)]" />
         </div>
       )}
     </div>
@@ -74,7 +74,7 @@ export function ProgressTrack({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={pct}
-      className={cn("h-1 w-full overflow-hidden rounded-full bg-foreground/[0.08] dark:bg-surface-sunken", className)}
+      className={cn("h-1 w-full overflow-hidden rounded-full bg-foreground/[0.08] dark:bg-surface-default", className)}
     >
       {pct > 0 && <div className="h-full rounded-full bg-primary" style={{ width: `${Math.max(pct, 3)}%` }} />}
     </div>
@@ -97,9 +97,9 @@ export function PackageChip({ name, className }: { name: string; className?: str
 
 const TONE = {
   neutral: "bg-foreground/[0.06] text-muted-foreground",
-  success: "bg-credit-chip text-credit",
-  warning: "bg-warning-chip text-warning",
-  danger: "bg-debit-chip text-debit",
+  success: "bg-gain-bg-subtle text-gain-text",
+  warning: "bg-warning-bg-subtle text-warning-text",
+  danger: "bg-loss-bg-subtle text-loss-text",
 } as const
 
 /** A state chip — a wash with full-strength text (design-system 01, "chips are washes"). */

@@ -103,7 +103,7 @@ function LearnerRow({
           {reasons && reasons.length > 0 && (
             <span className="flex flex-wrap gap-1.5">
               {reasons.map((r) => (
-                <span key={r} className={`${CHIP} bg-ws-warning/10 text-ws-warning`}>
+                <span key={r} className={`${CHIP} bg-warning-bg-subtle text-warning-text`}>
                   {ATTENTION_LABEL[r]}
                 </span>
               ))}
@@ -129,7 +129,7 @@ export function PerformanceLists({ view }: { view: PerformanceOverview }) {
           title="Needs attention"
           subtitle={NEEDS_ATTENTION_RULE}
           badge={
-            <span className={`${CHIP} tabular-nums ${view.attentionTotal ? "bg-ws-warning/10 text-ws-warning" : "bg-ws-chip text-muted-foreground"}`}>
+            <span className={`${CHIP} tabular-nums ${view.attentionTotal ? "bg-warning-bg-subtle text-warning-text" : "bg-surface-strong text-muted-foreground"}`}>
               {view.attentionTotal}
             </span>
           }

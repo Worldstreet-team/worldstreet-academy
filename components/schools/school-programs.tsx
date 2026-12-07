@@ -54,7 +54,7 @@ export function SchoolPrograms({
         }
         aside={
           count > 1 ? (
-            <p className="text-[14px] tabular-nums text-ws-muted">{plural(count, "program")}</p>
+            <p className="text-[14px] tabular-nums text-fg-muted">{plural(count, "program")}</p>
           ) : undefined
         }
       />
@@ -102,16 +102,16 @@ function ProgramCard({ item, variant }: { item: SchoolProgram; variant: "feature
     <Link
       href={`/programs/${program.slug}`}
       className={cn(
-        "group flex w-full flex-col overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface transition-colors duration-[var(--ws-motion-base)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 dark:border-transparent",
+        "group flex w-full flex-col overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated transition-colors duration-[var(--ws-duration-standard)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 dark:border-transparent",
         feature && "lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
       )}
     >
       {/* The feature card's art keeps 16:11 on lg and stretches with a taller text column. */}
-      <div className={cn("relative aspect-[16/9] overflow-hidden bg-ws-sunken", feature && "lg:aspect-[16/11]")}>
+      <div className={cn("relative aspect-[16/9] overflow-hidden bg-surface-default", feature && "lg:aspect-[16/11]")}>
         {program.thumbnailUrl ? (
           <Image src={program.thumbnailUrl} alt="" fill sizes={SIZES[variant]} className="object-cover" />
         ) : (
-          <span className="absolute inset-0 flex items-center justify-center text-ws-muted">
+          <span className="absolute inset-0 flex items-center justify-center text-fg-muted">
             <SchoolIcon name="graduation-cap" size={40} aria-hidden />
           </span>
         )}
@@ -132,13 +132,13 @@ function ProgramCard({ item, variant }: { item: SchoolProgram; variant: "feature
             {program.level}
           </span>
           {program.tierCount > 1 && (
-            <span className="text-[13px] tabular-nums text-ws-muted">{plural(program.tierCount, "plan")}</span>
+            <span className="text-[13px] tabular-nums text-fg-muted">{plural(program.tierCount, "plan")}</span>
           )}
         </div>
 
         <h3
           className={cn(
-            "mt-4 text-balance font-display font-semibold leading-[1.15] tracking-[-0.02em] text-ws-primary",
+            "mt-4 text-balance font-display font-semibold leading-[1.15] tracking-[-0.02em] text-fg",
             feature ? "text-[26px] sm:text-[32px]" : variant === "large" ? "text-[24px] sm:text-[26px]" : "text-[21px]"
           )}
         >
@@ -147,7 +147,7 @@ function ProgramCard({ item, variant }: { item: SchoolProgram; variant: "feature
         {description && (
           <p
             className={cn(
-              "mt-3 text-pretty leading-relaxed text-ws-muted",
+              "mt-3 text-pretty leading-[1.625] text-fg-muted",
               feature ? "text-[16px] sm:text-[17px]" : "line-clamp-3 text-[15px]"
             )}
           >
@@ -159,15 +159,15 @@ function ProgramCard({ item, variant }: { item: SchoolProgram; variant: "feature
             its card says what it includes — the program page's own list. */}
         {feature && item.includes.length > 0 && (
           <div className="mt-6">
-            <p className="text-[13px] font-semibold text-ws-primary">This program includes</p>
+            <p className="text-[13px] font-semibold text-fg">This program includes</p>
             <ul className="mt-3 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
               {item.includes.map(({ icon: Icon, label, tier }) => (
-                <li key={label} className="flex items-center gap-3 text-[14.5px] leading-snug text-ws-primary/90">
-                  <Icon size={16} className="shrink-0 text-ws-muted" aria-hidden />
+                <li key={label} className="flex items-center gap-3 text-[14.5px] leading-[1.375] text-fg/90">
+                  <Icon size={16} className="shrink-0 text-fg-muted" aria-hidden />
                   <span className="min-w-0">
                     {label}
                     {tier && (
-                      <span className="ml-2 whitespace-nowrap rounded-full border border-ws-hairline px-2 py-0.5 text-[11.5px] font-medium text-ws-muted">
+                      <span className="ml-2 whitespace-nowrap rounded-full border border-line-subtle px-2 py-0.5 text-[11.5px] font-medium text-fg-muted">
                         <span className="sr-only">with the </span>
                         {PACKAGE_LABEL[tier]}
                         <span className="sr-only"> plan</span>
@@ -182,17 +182,17 @@ function ProgramCard({ item, variant }: { item: SchoolProgram; variant: "feature
 
         {peek.length > 0 && (
           <div className="mt-6">
-            <p className="text-[13px] font-semibold text-ws-primary">You&apos;ll learn</p>
+            <p className="text-[13px] font-semibold text-fg">You&apos;ll learn</p>
             <ul className={cn("mt-3 grid gap-x-8 gap-y-2.5", feature && "sm:grid-cols-2")}>
               {peek.map((line) => (
-                <li key={line} className="flex items-start gap-3 text-[14.5px] leading-snug text-ws-primary/90">
-                  <span aria-hidden className="mt-[0.45em] size-1.5 shrink-0 rounded-full ring-[1.5px] ring-ws-muted" />
+                <li key={line} className="flex items-start gap-3 text-[14.5px] leading-[1.375] text-fg/90">
+                  <span aria-hidden className="mt-[0.45em] size-1.5 shrink-0 rounded-full ring-[1.5px] ring-fg-muted" />
                   {line}
                 </li>
               ))}
             </ul>
             {more > 0 && (
-              <p className="mt-3 text-[13px] tabular-nums text-ws-muted">
+              <p className="mt-3 text-[13px] tabular-nums text-fg-muted">
                 and {plural(more, "more topic")}
               </p>
             )}
@@ -204,31 +204,31 @@ function ProgramCard({ item, variant }: { item: SchoolProgram; variant: "feature
             <p className="flex min-w-0 items-center gap-2 text-[13.5px]">
               <Avatar className="size-6 shrink-0">
                 {program.instructorAvatarUrl && <AvatarImage src={program.instructorAvatarUrl} alt="" />}
-                <AvatarFallback className="bg-ws-raised text-[10px] font-semibold text-ws-primary">
+                <AvatarFallback className="bg-surface-hover text-[10px] font-semibold text-fg">
                   {initialsOf(program.instructorName)}
                 </AvatarFallback>
               </Avatar>
-              <span className="truncate text-ws-primary">{program.instructorName}</span>
+              <span className="truncate text-fg">{program.instructorName}</span>
             </p>
           ) : (
             <p className="flex min-w-0 items-center gap-2 text-[13.5px]">
               <AcademyMark size={24} />
-              <span className="truncate text-ws-primary">{ACADEMY_FACULTY}</span>
+              <span className="truncate text-fg">{ACADEMY_FACULTY}</span>
             </p>
           )}
           {/* One run of text, so a wrap never strands a separator at the start of a line. */}
           {(rated || size.length > 0) && (
-            <p className="mt-2.5 text-[13.5px] leading-relaxed tabular-nums text-ws-muted">
+            <p className="mt-2.5 text-[13.5px] leading-[1.625] tabular-nums text-fg-muted">
               {rated && program.rating !== null && (
                 <>
                   <StarIcon
                     size={13}
                     fill="currentColor"
                     strokeWidth={0}
-                    className="-mt-0.5 mr-1 inline text-ws-rating"
+                    className="-mt-0.5 mr-1 inline text-orange-500"
                     aria-hidden
                   />
-                  <span className="font-semibold text-ws-primary">{program.rating.toFixed(1)}</span>
+                  <span className="font-semibold text-fg">{program.rating.toFixed(1)}</span>
                   <span className="sr-only"> out of 5</span> ({plural(program.ratingCount, "rating")})
                   {size.length > 0 && " · "}
                 </>
@@ -237,11 +237,11 @@ function ProgramCard({ item, variant }: { item: SchoolProgram; variant: "feature
             </p>
           )}
 
-          <div className="mt-5 flex items-end justify-between gap-4 border-t border-ws-hairline pt-5">
+          <div className="mt-5 flex items-end justify-between gap-4 border-t border-line-subtle pt-5">
             <div>
               <p className="flex items-baseline gap-1.5">
-                {program.tierCount > 1 && <span className="text-[13px] font-medium text-ws-muted">From</span>}
-                <span className="font-display text-[26px] font-light leading-none tabular-nums tracking-[-0.02em] text-ws-primary">
+                {program.tierCount > 1 && <span className="text-[13px] font-medium text-fg-muted">From</span>}
+                <span className="font-display text-[26px] font-light leading-none tabular-nums tracking-[-0.02em] text-fg">
                   {`$${(program.price ?? 0).toLocaleString("en-US")}`}
                 </span>
               </p>
@@ -250,12 +250,12 @@ function ProgramCard({ item, variant }: { item: SchoolProgram; variant: "feature
                 className="mt-2 flex text-[13px]"
               />
             </div>
-            <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ws-primary">
+            <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-fg">
               View program
               <ArrowRightIcon
                 size={15}
                 aria-hidden
-                className="transition-transform duration-[var(--ws-motion-base)] ease-[var(--ws-ease)] group-hover:translate-x-0.5 motion-reduce:transition-none"
+                className="transition-transform duration-[var(--ws-duration-standard)] ease-[var(--ease-standard)] group-hover:translate-x-0.5 motion-reduce:transition-none"
               />
             </span>
           </div>
@@ -267,28 +267,28 @@ function ProgramCard({ item, variant }: { item: SchoolProgram; variant: "feature
 
 function EmptyPrograms({ school }: { school: School }) {
   return (
-    <div className="mt-10 grid items-center gap-8 rounded-[20px] border border-ws-hairline bg-ws-surface p-8 dark:border-transparent md:grid-cols-[auto_minmax(0,1fr)] md:gap-10 md:p-12">
-      <span className="flex size-16 items-center justify-center rounded-full bg-ws-raised text-ws-primary">
+    <div className="mt-10 grid items-center gap-8 rounded-[20px] border border-line-subtle bg-surface-elevated p-8 dark:border-transparent md:grid-cols-[auto_minmax(0,1fr)] md:gap-10 md:p-12">
+      <span className="flex size-16 items-center justify-center rounded-full bg-surface-hover text-fg">
         <SchoolIcon name={school.icon} size={26} aria-hidden />
       </span>
       <div className="max-w-xl">
-        <h3 className="font-display text-[22px] font-semibold tracking-[-0.015em] text-ws-primary">
+        <h3 className="font-display text-[22px] font-semibold tracking-[-0.015em] text-fg">
           The first programs are on their way
         </h3>
-        <p className="mt-3 text-pretty text-[15px] leading-relaxed text-ws-muted">
+        <p className="mt-3 text-pretty text-[15px] leading-[1.625] text-fg-muted">
           The {school.short} programs are being prepared and aren&apos;t open yet. Until they are, explore what
           the other schools teach.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href="#other-schools"
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-ws-hairline px-5 text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-line-subtle px-5 text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
           >
             See the other schools
           </a>
           <Link
             href="/programs"
-            className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+            className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
           >
             Browse all programs
             <ArrowRightIcon size={15} aria-hidden />

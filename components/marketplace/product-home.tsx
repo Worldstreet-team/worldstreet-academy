@@ -31,34 +31,34 @@ export function ProductHome({
     <>
       <Topbar title={product.title} breadcrumbOverrides={{ [product.id]: product.title }} />
       <div className="mx-auto w-full max-w-3xl space-y-6 px-4 pb-24 pt-6 md:px-6 md:pb-8">
-        <article className="overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface dark:border-transparent">
+        <article className="overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated dark:border-transparent">
           <ProgramCover src={product.thumbnailUrl} sizes="(min-width: 768px) 768px, 100vw" mark="lg" className="aspect-[2/1] w-full" />
           <div className="space-y-4 p-5 sm:p-6">
             <Eyebrow>{staff ? `${format} · preview` : `Your ${lower}`}</Eyebrow>
             <div>
-              <h1 className="text-balance font-display text-[26px] font-semibold leading-tight tracking-[-0.02em] text-ws-primary sm:text-[30px]">
+              <h1 className="text-balance font-display text-[26px] font-semibold leading-[1.25] tracking-[-0.02em] text-fg sm:text-[30px]">
                 {product.title}
               </h1>
               {product.shortDescription && (
-                <p className="mt-2 text-pretty text-[15px] leading-relaxed text-ws-muted">{product.shortDescription}</p>
+                <p className="mt-2 text-pretty text-[15px] leading-[1.625] text-fg-muted">{product.shortDescription}</p>
               )}
             </div>
-            <p className="flex items-center gap-2 text-[14px] text-ws-primary">
-              <FileIcon size={16} className="shrink-0 text-ws-subtle" aria-hidden />
+            <p className="flex items-center gap-2 text-[14px] text-fg">
+              <FileIcon size={16} className="shrink-0 text-fg-muted" aria-hidden />
               <span className="tabular-nums">
                 {product.file.typeLabel} · {fileSizeLabel(product.file.sizeBytes)}
               </span>
             </p>
-            {product.sellerName && <p className="text-[14px] text-ws-muted">By {product.sellerName}</p>}
+            {product.sellerName && <p className="text-[14px] text-fg-muted">By {product.sellerName}</p>}
             <ProductDownloadButton courseId={product.id} label={`Download ${lower}`} />
-            <p className="text-[12.5px] leading-relaxed text-ws-muted">
+            <p className="text-[12.5px] leading-[1.625] text-fg-muted">
               Each download link works for 5 minutes. Come back here whenever you need the file again.
             </p>
           </div>
         </article>
 
         {!staff && (
-          <div className="rounded-[20px] border border-ws-hairline bg-ws-surface p-5 dark:border-transparent">
+          <div className="rounded-[20px] border border-line-subtle bg-surface-elevated p-5 dark:border-transparent">
             <CourseRating
               courseId={product.id}
               courseTitle={product.title}
@@ -72,7 +72,7 @@ export function ProductHome({
 
         <Link
           href="/dashboard/my-courses"
-          className="inline-block text-[14px] font-medium text-ws-muted underline-offset-4 transition-colors hover:text-ws-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+          className="inline-block text-[14px] font-medium text-fg-muted underline-offset-4 transition-colors hover:text-fg hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
         >
           My programs
         </Link>

@@ -70,8 +70,8 @@ function LiveHero({ hero }: { hero: HeroClass }) {
   return (
     <HeroFrame art={hero.art}>
       {/* Static on purpose: no pulsing loops on this surface. */}
-      <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-ws-danger">
-        <span aria-hidden className="h-2 w-2 rounded-full bg-ws-danger" />
+      <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-error-text">
+        <span aria-hidden className="h-2 w-2 rounded-full bg-error-solid" />
         You&apos;re live
       </p>
       <ClassHeading title={hero.title} courseTitle={hero.courseTitle} />
@@ -180,7 +180,7 @@ function EmptyHero({
         </p>
       </div>
       {showCohort && nextCohort && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[9px] bg-ws-chip px-3 py-2 text-[13.5px]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[9px] bg-surface-strong px-3 py-2 text-[13.5px]">
           <span className="font-medium">{nextCohort.name} begins {cohortStartLabel(nextCohort.startsAt)}</span>
           <Countdown target={nextCohort.startsAt} variant="compact" prefix="in " className="text-muted-foreground" />
         </div>

@@ -211,14 +211,14 @@ export function SchoolsGrid({
                 <SectionTitle id="schools-heading" className="mt-4 max-w-2xl">
                   Explore the Schools of {BRAND.name}
                 </SectionTitle>
-                <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ws-muted md:text-[17px]">
+                <p className="mt-4 max-w-xl text-[16px] leading-[1.625] text-fg-muted md:text-[17px]">
                   Your future can take many directions. Choose the school that matches
                   your interests, goals and ambitions.
                 </p>
               </RevealGroup>
               <Reveal
                 delay={0.3}
-                className="hidden items-center gap-2 text-[13px] font-semibold text-ws-muted lg:motion-safe:flex"
+                className="hidden items-center gap-2 text-[13px] font-semibold text-fg-muted lg:motion-safe:flex"
               >
                 Scroll to explore
                 <ArrowRightIcon size={14} aria-hidden />
@@ -285,7 +285,7 @@ function RunMeter({ slide, active }: { slide: MotionValue<number>; active: Motio
   return (
     <div className="mt-6 flex items-center gap-4 text-[13px] font-semibold tabular-nums">
       <span className="flex items-center gap-1.5">
-        <span className="relative block h-5 overflow-hidden leading-5 text-ws-primary">
+        <span className="relative block h-5 overflow-hidden leading-5 text-fg">
           <motion.span className="block" style={{ y }}>
             {SCHOOLS.map((s, i) => (
               <span key={s.slug} className="block h-5">
@@ -294,10 +294,10 @@ function RunMeter({ slide, active }: { slide: MotionValue<number>; active: Motio
             ))}
           </motion.span>
         </span>
-        <span className="text-ws-subtle">/ {String(TOTAL).padStart(2, "0")}</span>
+        <span className="text-fg-muted">/ {String(TOTAL).padStart(2, "0")}</span>
       </span>
-      <span className="relative h-px w-40 overflow-hidden bg-ws-hairline">
-        <motion.span className="absolute inset-0 origin-left bg-ws-primary" style={{ scaleX: slide }} />
+      <span className="relative h-px w-40 overflow-hidden bg-line-subtle">
+        <motion.span className="absolute inset-0 origin-left bg-fg" style={{ scaleX: slide }} />
       </span>
     </div>
   )

@@ -37,7 +37,7 @@ export function OtherSchools({
         aside={
           <Link
             href="/schools"
-            className="inline-flex items-center gap-1.5 rounded-sm text-[14px] font-semibold text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+            className="inline-flex items-center gap-1.5 rounded-sm text-[14px] font-semibold text-fg underline decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
           >
             All schools
             <ArrowRightIcon size={15} aria-hidden />
@@ -56,23 +56,23 @@ export function OtherSchools({
           <Link
             href="/programs"
             data-school="browse-all"
-            className="ws-school group flex h-full flex-col overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-sunken transition-colors duration-[var(--ws-motion-base)] hover:bg-ws-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+            className="ws-school group flex h-full flex-col overflow-hidden rounded-[20px] border border-line-subtle bg-surface-default transition-colors duration-[var(--ws-duration-standard)] hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
           >
-            <div className="flex aspect-[16/10] items-center justify-center border-b border-ws-hairline text-ws-muted">
+            <div className="flex aspect-[16/10] items-center justify-center border-b border-line-subtle text-fg-muted">
               <span className="ws-school-glyph">
                 <CompassIcon size={44} aria-hidden />
               </span>
             </div>
             <div className="flex flex-1 flex-col px-6 pb-6 pt-9">
-              <h3 className="font-display text-[18px] font-semibold leading-snug tracking-[-0.01em] text-ws-primary">
+              <h3 className="font-display text-[18px] font-semibold leading-[1.375] tracking-[-0.01em] text-fg">
                 Every program in one list
               </h3>
-              <p className="mb-6 mt-2 text-[14px] leading-relaxed text-ws-muted">
+              <p className="mb-6 mt-2 text-[14px] leading-[1.625] text-fg-muted">
                 Across all {SCHOOLS.length} schools, with each one&apos;s level and price.
               </p>
-              <span className="mt-auto flex items-center justify-between gap-3 border-t border-ws-hairline pt-4 text-[13px]">
-                <span className="tabular-nums text-ws-muted">{plural(total, "program")}</span>
-                <span className="inline-flex items-center gap-1.5 font-semibold text-ws-muted transition-colors duration-[var(--ws-motion-fast)] group-hover:text-ws-primary">
+              <span className="mt-auto flex items-center justify-between gap-3 border-t border-line-subtle pt-4 text-[13px]">
+                <span className="tabular-nums text-fg-muted">{plural(total, "program")}</span>
+                <span className="inline-flex items-center gap-1.5 font-semibold text-fg-muted transition-colors duration-[var(--ws-duration-fast)] group-hover:text-fg">
                   Browse all
                   <ArrowRightIcon
                     size={14}

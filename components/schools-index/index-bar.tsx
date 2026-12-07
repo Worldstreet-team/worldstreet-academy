@@ -39,7 +39,7 @@ export function IndexBar({
     <div
       inert={!show}
       className={cn(
-        "fixed inset-x-0 top-[65px] z-40 hidden border-b border-ws-hairline bg-ws-page transition-[transform,opacity] duration-[var(--ws-motion-base)] ease-[var(--ws-ease)] motion-reduce:transition-none md:block",
+        "fixed inset-x-0 top-[65px] z-40 hidden border-b border-line-subtle bg-canvas transition-[transform,opacity] duration-[var(--ws-duration-standard)] ease-[var(--ease-standard)] motion-reduce:transition-none md:block",
         show ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
       )}
     >
@@ -68,10 +68,10 @@ export function IndexBar({
                     aria-current={on ? "location" : undefined}
                     title={school.name}
                     className={cn(
-                      "flex h-9 min-w-9 items-center justify-center gap-2 rounded-full px-2.5 text-[13px] tabular-nums transition-colors duration-[var(--ws-motion-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40",
+                      "flex h-9 min-w-9 items-center justify-center gap-2 rounded-full px-2.5 text-[13px] tabular-nums transition-colors duration-[var(--ws-duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40",
                       on
-                        ? "bg-ws-surface font-semibold text-ws-primary ring-1 ring-ws-hairline dark:bg-ws-raised dark:ring-0"
-                        : "text-ws-muted hover:bg-ws-chip hover:text-ws-primary",
+                        ? "bg-surface-elevated font-semibold text-fg ring-1 ring-line-subtle dark:bg-surface-hover dark:ring-0"
+                        : "text-fg-muted hover:bg-surface-strong hover:text-fg",
                       dim && !on && "opacity-40"
                     )}
                   >

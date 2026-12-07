@@ -35,13 +35,13 @@ import { cn } from "@/lib/utils"
 const DEFAULT_SUB = (
   <>
     {HERO.positioning}
-    <span className="mt-2 block font-medium text-ws-primary max-sm:hidden">{HERO.beats}</span>
+    <span className="mt-2 block font-medium text-fg max-sm:hidden">{HERO.beats}</span>
   </>
 )
 
 const LEAD = "School of "
 
-/** Out: accelerate away — an ease-in that leaves at once (no EASE_EXIT crawl). */
+/** Out: accelerate away — an ease-exit that leaves at once (no EASE_EXIT crawl). */
 const EASE_AWAY = [0.4, 0, 0.7, 0.2] as const
 
 type Cue = { ok: boolean; delay: number; out: number }
@@ -91,11 +91,11 @@ type Line = { text: string; className?: string }
 
 function headLines(school: School | null): Line[] {
   if (!school) {
-    return [{ text: HERO.titleLines[0] }, { text: HERO.titleLines[1], className: "text-ws-gold" }]
+    return [{ text: HERO.titleLines[0] }, { text: HERO.titleLines[1], className: "text-brand-text" }]
   }
   const lead = school.name.startsWith(LEAD)
   return [
-    ...(lead ? [{ text: LEAD.trim(), className: "font-light text-ws-muted" }] : []),
+    ...(lead ? [{ text: LEAD.trim(), className: "font-light text-fg-muted" }] : []),
     { text: lead ? school.name.slice(LEAD.length) : school.name },
   ]
 }
@@ -106,7 +106,7 @@ function eyebrow(school: School | null): string {
   return `School ${pad(school.order)} of ${pad(SCHOOLS.length)}`
 }
 
-const EYEBROW = "text-[11px] font-medium uppercase tracking-[0.14em] text-ws-gold"
+const EYEBROW = "text-[11px] font-medium uppercase tracking-[0.14em] text-brand-text"
 /**
  * Phones scale the claim with the screen so its two lines hold two lines
  * ("the New Economy" is the wider one: 9.6vw keeps it inside the gutters from
@@ -115,12 +115,12 @@ const EYEBROW = "text-[11px] font-medium uppercase tracking-[0.14em] text-ws-gol
  * sm sizes at the breakpoint.
  */
 const H1_DEFAULT =
-  "mt-5 max-w-4xl font-display text-[clamp(2.75rem,6.5vw,5.5rem)] max-sm:text-[length:min(9.6vw,2.75rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ws-primary"
+  "mt-5 max-w-4xl font-display text-[clamp(2.75rem,6.5vw,5.5rem)] max-sm:text-[length:min(9.6vw,2.75rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-fg"
 // lg narrows the name to the copy column; the picture stands right of it.
 const H1_SCHOOL =
-  "mt-5 max-w-3xl lg:max-w-xl xl:max-w-3xl font-display text-[clamp(2.25rem,4.4vw,4rem)] max-sm:text-[length:min(8vw,2.25rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-ws-primary"
-const SUB = "max-w-xl text-[15px] leading-relaxed text-ws-muted md:text-lg xl:max-w-2xl"
-const FACTS = "mt-3 text-[14px] leading-6 tabular-nums text-ws-primary/80"
+  "mt-5 max-w-3xl lg:max-w-xl xl:max-w-3xl font-display text-[clamp(2.25rem,4.4vw,4rem)] max-sm:text-[length:min(8vw,2.25rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-fg"
+const SUB = "max-w-xl text-[15px] leading-[1.625] text-fg-muted md:text-16 xl:max-w-2xl"
+const FACTS = "mt-3 text-[14px] leading-6 tabular-nums text-fg/80"
 
 /**
  * One word in its own mask. The mask's box is padded past the line box and

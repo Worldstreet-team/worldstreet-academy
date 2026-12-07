@@ -41,7 +41,7 @@ export function SchoolsMenu({ counts, className }: { counts: SchoolCounts; class
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         className={cn(
-          "group inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium text-ws-primary outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip focus-visible:ring-2 focus-visible:ring-ws-primary/25 data-[popup-open]:bg-ws-chip",
+          "group inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-14 font-medium text-fg outline-none transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-strong focus-visible:ring-2 focus-visible:ring-fg/25 data-[popup-open]:bg-surface-strong",
           className
         )}
       >
@@ -51,7 +51,7 @@ export function SchoolsMenu({ counts, className }: { counts: SchoolCounts; class
         <ChevronDownIcon
           aria-hidden
           size={16}
-          className="text-ws-muted transition-transform duration-[var(--ws-motion-base)] ease-[var(--ws-ease)] group-data-[popup-open]:rotate-180 motion-reduce:transition-none"
+          className="text-fg-muted transition-transform duration-[var(--ws-duration-standard)] ease-[var(--ease-standard)] group-data-[popup-open]:rotate-180 motion-reduce:transition-none"
         />
       </PopoverTrigger>
       {/* sideOffset 20: the trigger's foot sits 12px above the bar's hairline,
@@ -61,9 +61,9 @@ export function SchoolsMenu({ counts, className }: { counts: SchoolCounts; class
         align="start"
         sideOffset={20}
         aria-label="Explore schools"
-        className="w-[min(44rem,calc(100vw-3rem))] rounded-[20px] border-ws-hairline bg-ws-surface p-2 text-ws-primary shadow-xl shadow-black/20 duration-[var(--ws-motion-base)] motion-reduce:animate-none dark:shadow-black/50"
+        className="w-[min(44rem,calc(100vw-3rem))] rounded-[20px] border-line-subtle bg-surface-elevated p-2 text-fg shadow-overlay shadow-black/20 duration-[var(--ws-duration-standard)] motion-reduce:animate-none dark:shadow-black/50"
       >
-        <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-ws-subtle">
+        <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">
           Schools
         </p>
         <ul className="grid grid-flow-col grid-cols-2 grid-rows-4 gap-x-1 gap-y-0.5">
@@ -73,7 +73,7 @@ export function SchoolsMenu({ counts, className }: { counts: SchoolCounts; class
             </li>
           ))}
         </ul>
-        <div className="mt-2 flex items-center gap-1 border-t border-ws-hairline px-1 pt-2">
+        <div className="mt-2 flex items-center gap-1 border-t border-line-subtle px-1 pt-2">
           <FooterLink href="/schools" onNavigate={close}>
             All schools
           </FooterLink>
@@ -82,8 +82,8 @@ export function SchoolsMenu({ counts, className }: { counts: SchoolCounts; class
           </FooterLink>
         </div>
         {COMING_SOON.length > 0 && (
-          <div className="mt-2 border-t border-ws-hairline px-1 pt-2">
-            <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ws-subtle">
+          <div className="mt-2 border-t border-line-subtle px-1 pt-2">
+            <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">
               Coming soon
             </p>
             <ul className="flex flex-wrap items-center gap-1">
@@ -92,7 +92,7 @@ export function SchoolsMenu({ counts, className }: { counts: SchoolCounts; class
                   <Link
                     href={world.href}
                     onClick={close}
-                    className="inline-flex h-9 items-center rounded-full px-3 text-[13px] font-semibold text-ws-muted outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary focus-visible:bg-ws-raised focus-visible:text-ws-primary"
+                    className="inline-flex h-9 items-center rounded-full px-3 text-[13px] font-semibold text-fg-muted outline-none transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg focus-visible:bg-surface-hover focus-visible:text-fg"
                   >
                     {world.short}
                   </Link>
@@ -127,28 +127,28 @@ export function SchoolRow({
       href={`/schools/${school.slug}`}
       onClick={onNavigate}
       className={cn(
-        "flex items-center gap-3 rounded-[12px] outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:bg-ws-raised focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ws-primary/25",
+        "flex items-center gap-3 rounded-[12px] outline-none transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:bg-surface-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fg/25",
         compact ? "min-h-12 px-3 py-1.5" : "p-2.5"
       )}
     >
       <span
         className={cn(
-          "relative shrink-0 overflow-hidden rounded-[9px] bg-ws-sunken",
+          "relative shrink-0 overflow-hidden rounded-[9px] bg-surface-default",
           compact ? "h-7 w-11" : "h-[34px] w-[52px]"
         )}
       >
         {cover ? (
           <Image src={cover} alt="" fill sizes="52px" className="object-cover" />
         ) : (
-          <span className="flex size-full items-center justify-center text-ws-muted">
+          <span className="flex size-full items-center justify-center text-fg-muted">
             <SchoolIcon name={school.icon} size={16} aria-hidden />
           </span>
         )}
       </span>
       <span className="min-w-0">
-        <span className="block text-[14px] font-medium leading-snug text-ws-primary">{school.short}</span>
+        <span className="block text-[14px] font-medium leading-[1.375] text-fg">{school.short}</span>
         {count !== null && (
-          <span className="mt-0.5 block text-[12px] leading-4 tabular-nums text-ws-subtle">
+          <span className="mt-0.5 block text-[12px] leading-4 tabular-nums text-fg-muted">
             {programCountLabel(count)}
           </span>
         )}
@@ -170,13 +170,13 @@ function FooterLink({
     <Link
       href={href}
       onClick={onNavigate}
-      className="group/foot inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-ws-muted outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary focus-visible:bg-ws-raised focus-visible:text-ws-primary"
+      className="group/foot inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-fg-muted outline-none transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg focus-visible:bg-surface-hover focus-visible:text-fg"
     >
       {children}
       <ArrowRightIcon
         aria-hidden
         size={14}
-        className="transition-transform duration-[var(--ws-motion-fast)] group-hover/foot:translate-x-0.5 motion-reduce:transition-none"
+        className="transition-transform duration-[var(--ws-duration-fast)] group-hover/foot:translate-x-0.5 motion-reduce:transition-none"
       />
     </Link>
   )

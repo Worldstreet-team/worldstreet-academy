@@ -161,16 +161,16 @@ function DepositPageInner() {
 
           {/* Pending checkout banner */}
           {pending && (
-            <section className="rounded-card border border-ws-hairline bg-ws-surface p-5">
+            <section className="rounded-card border border-line-subtle bg-surface-elevated p-5">
               <div className="flex items-center gap-2.5">
                 <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-ws-brand" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-solid" />
                 </span>
-                <p className="text-[14px] font-semibold text-ws-primary">
+                <p className="text-[14px] font-semibold text-fg">
                   Finish your payment in the tab we opened
                 </p>
               </div>
-              <p className="mt-1.5 text-[13px] text-ws-muted">
+              <p className="mt-1.5 text-[13px] text-fg-muted">
                 Once you&apos;ve paid, come back here and confirm — your balance updates instantly.
               </p>
               {/* A phone often blocks a tab opened after a wait, so the page is linked too (2026-11-12). */}
@@ -179,18 +179,18 @@ function DepositPageInner() {
                   href={pending.checkoutUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1.5 inline-block text-[13px] font-medium text-ws-primary underline underline-offset-4"
+                  className="mt-1.5 inline-block text-[13px] font-medium text-fg underline underline-offset-4"
                 >
                   No new tab? Open the payment page
                 </a>
               )}
-              {syncMessage && <p className="mt-1.5 text-[13px] text-ws-gold">{syncMessage}</p>}
+              {syncMessage && <p className="mt-1.5 text-[13px] text-brand-text">{syncMessage}</p>}
               <div className="mt-4 flex items-center gap-2">
                 <button
                   type="button"
                   disabled={sync.isPending}
                   onClick={() => sync.mutate(pending)}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-ws-brand px-4 text-[13px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 disabled:pointer-events-none disabled:opacity-50"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-brand-solid px-4 text-[13px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 disabled:pointer-events-none disabled:opacity-50"
                 >
                   <RefreshCw size={13} strokeWidth={2} className={sync.isPending ? "animate-spin" : undefined} aria-hidden />
                   {sync.isPending ? "Checking…" : "I've paid — confirm"}
@@ -198,7 +198,7 @@ function DepositPageInner() {
                 <button
                   type="button"
                   onClick={() => { setPending(null); setSyncMessage(null) }}
-                  className="h-10 rounded-sm px-4 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary"
+                  className="h-10 rounded-sm px-4 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg"
                 >
                   Cancel
                 </button>
@@ -208,16 +208,16 @@ function DepositPageInner() {
 
           <Tabs defaultValue="usd" className="gap-5">
             {!fromCheckout && (
-            <TabsList className="rounded-full bg-ws-track p-[3px] group-data-horizontal/tabs:h-10">
+            <TabsList className="rounded-full bg-surface-strong p-[3px] group-data-horizontal/tabs:h-10">
               <TabsTrigger
                 value="usd"
-                className="h-[34px] rounded-full px-4 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] data-active:bg-ws-raised data-active:font-semibold data-active:text-ws-primary group-data-[variant=default]/tabs-list:data-active:shadow-none"
+                className="h-[34px] rounded-full px-4 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] data-active:bg-surface-hover data-active:font-semibold data-active:text-fg group-data-[variant=default]/tabs-list:data-active:shadow-none"
               >
                 USD deposit
               </TabsTrigger>
               <TabsTrigger
                 value="ngn"
-                className="h-[34px] rounded-full px-4 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] data-active:bg-ws-raised data-active:font-semibold data-active:text-ws-primary group-data-[variant=default]/tabs-list:data-active:shadow-none"
+                className="h-[34px] rounded-full px-4 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] data-active:bg-surface-hover data-active:font-semibold data-active:text-fg group-data-[variant=default]/tabs-list:data-active:shadow-none"
               >
                 NGN deposit
               </TabsTrigger>
@@ -226,16 +226,16 @@ function DepositPageInner() {
 
             {/* ── USD ── */}
             <TabsContent value="usd">
-              <div className="space-y-6 rounded-card border border-ws-hairline bg-ws-surface p-6">
+              <div className="space-y-6 rounded-card border border-line-subtle bg-surface-elevated p-6">
                 <div className="space-y-4">
                   <label
                     htmlFor="usd-amount"
-                    className="block text-center text-[11px] font-medium uppercase tracking-[0.08em] text-ws-muted"
+                    className="block text-center text-[11px] font-medium uppercase tracking-[0.08em] text-fg-muted"
                   >
                     Amount (USD)
                   </label>
                   <div className="flex items-baseline justify-center gap-1">
-                    <span className="font-display text-2xl font-medium text-ws-muted">$</span>
+                    <span className="font-display text-24 font-medium text-fg-muted">$</span>
                     <input
                       id="usd-amount"
                       inputMode="decimal"
@@ -243,7 +243,7 @@ function DepositPageInner() {
                       onChange={(e) => setUsdAmount(e.target.value.replace(/[^0-9.]/g, ""))}
                       placeholder="0.00"
                       size={Math.max(usdAmount.length, 4)}
-                      className="min-w-0 bg-transparent text-center font-display text-4xl font-semibold tabular-nums text-ws-primary outline-none [field-sizing:content] placeholder:text-ws-subtle"
+                      className="min-w-0 bg-transparent text-center font-display text-40 font-semibold tabular-nums text-fg outline-none [field-sizing:content] placeholder:text-fg-muted"
                     />
                   </div>
                   <div className="flex items-center justify-center gap-2">
@@ -252,7 +252,7 @@ function DepositPageInner() {
                         key={v}
                         type="button"
                         onClick={() => setUsdAmount(String(v))}
-                        className="h-9 rounded-full bg-ws-chip px-4 text-[13px] font-medium tabular-nums text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary"
+                        className="h-9 rounded-full bg-surface-strong px-4 text-[13px] font-medium tabular-nums text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg"
                       >
                         ${v}
                       </button>
@@ -260,16 +260,16 @@ function DepositPageInner() {
                   </div>
                 </div>
 
-                <div className="space-y-2.5 border-t border-ws-hairline pt-5">
-                  <p className="text-[13px] font-medium text-ws-primary">Pay with</p>
+                <div className="space-y-2.5 border-t border-line-subtle pt-5">
+                  <p className="text-[13px] font-medium text-fg">Pay with</p>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setFundWith("USD")}
-                      className={`h-9 rounded-full border px-4 text-[13px] font-medium transition-colors duration-[var(--ws-motion-fast)] ${
+                      className={`h-9 rounded-full border px-4 text-[13px] font-medium transition-colors duration-[var(--ws-duration-fast)] ${
                         fundWith === "USD"
-                          ? "border-ws-brand bg-ws-brand/5 text-ws-primary"
-                          : "border-ws-hairline text-ws-muted hover:bg-ws-raised hover:text-ws-primary"
+                          ? "border-brand-solid bg-brand-bg-subtle text-fg"
+                          : "border-line-subtle text-fg-muted hover:bg-surface-hover hover:text-fg"
                       }`}
                     >
                       Card (USD)
@@ -277,34 +277,34 @@ function DepositPageInner() {
                     <button
                       type="button"
                       onClick={() => setFundWith("NGN")}
-                      className={`h-9 rounded-full border px-4 text-[13px] font-medium transition-colors duration-[var(--ws-motion-fast)] ${
+                      className={`h-9 rounded-full border px-4 text-[13px] font-medium transition-colors duration-[var(--ws-duration-fast)] ${
                         fundWith === "NGN"
-                          ? "border-ws-brand bg-ws-brand/5 text-ws-primary"
-                          : "border-ws-hairline text-ws-muted hover:bg-ws-raised hover:text-ws-primary"
+                          ? "border-brand-solid bg-brand-bg-subtle text-fg"
+                          : "border-line-subtle text-fg-muted hover:bg-surface-hover hover:text-fg"
                       }`}
                     >
                       Naira (auto-converted)
                     </button>
                   </div>
                   {fundWith === "NGN" && (
-                    <p className="text-xs text-ws-muted">
+                    <p className="text-12 text-fg-muted">
                       You&apos;ll pay the NGN equivalent at the live rate; your balance is credited in USD.
                     </p>
                   )}
                 </div>
 
-                {error && <p className="text-[13px] text-ws-danger">{error}</p>}
+                {error && <p className="text-[13px] text-error-text">{error}</p>}
 
                 <div className="space-y-2.5">
                   <button
                     type="button"
                     disabled={!usdAmount || startUsd.isPending}
                     onClick={() => startUsd.mutate()}
-                    className="h-[52px] w-full rounded-sm bg-ws-brand text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 disabled:pointer-events-none disabled:opacity-50"
+                    className="h-[52px] w-full rounded-sm bg-brand-solid text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 disabled:pointer-events-none disabled:opacity-50"
                   >
                     {startUsd.isPending ? "Opening secure checkout…" : "Continue to payment"}
                   </button>
-                  <p className="text-center text-xs text-ws-subtle">
+                  <p className="text-center text-12 text-fg-muted">
                     Secure payment via Flutterwave — opens in a new tab.
                   </p>
                 </div>
@@ -315,17 +315,17 @@ function DepositPageInner() {
             {!fromCheckout && (
             <TabsContent value="ngn">
               <div className="space-y-4">
-                <p className="rounded-card border border-ws-hairline bg-ws-surface px-4 py-3 text-[13px] text-ws-muted">
+                <p className="rounded-card border border-line-subtle bg-surface-elevated px-4 py-3 text-[13px] text-fg-muted">
                   Naira deposits go to your NGN balance, which can&apos;t pay for programs. To pay for a program
                   with naira, use USD deposit and choose Naira (auto-converted).
                 </p>
                 {/* Bank transfer into the dedicated funding account */}
-                <div className="space-y-4 rounded-card border border-ws-hairline bg-ws-surface p-6">
+                <div className="space-y-4 rounded-card border border-line-subtle bg-surface-elevated p-6">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ws-raised">
-                      <Landmark size={17} strokeWidth={2} className="text-ws-gold" aria-hidden />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-hover">
+                      <Landmark size={17} strokeWidth={2} className="text-brand-text" aria-hidden />
                     </div>
-                    <h3 className="text-[15px] font-semibold text-ws-primary">
+                    <h3 className="text-[15px] font-semibold text-fg">
                       Bank transfer (recommended)
                     </h3>
                   </div>
@@ -333,31 +333,31 @@ function DepositPageInner() {
                     <Skeleton className="h-20 rounded-md" />
                   ) : sub ? (
                     <div>
-                      <div className="divide-y divide-ws-hairline">
+                      <div className="divide-y divide-line-subtle">
                         <div className="flex items-center justify-between py-3">
-                          <span className="text-[13px] text-ws-muted">Bank</span>
-                          <span className="text-[13px] font-medium text-ws-primary">{sub.bankName}</span>
+                          <span className="text-[13px] text-fg-muted">Bank</span>
+                          <span className="text-[13px] font-medium text-fg">{sub.bankName}</span>
                         </div>
                         <div className="flex items-center justify-between py-3">
-                          <span className="text-[13px] text-ws-muted">Account number</span>
-                          <span className="inline-flex items-center gap-1 text-[14px] font-semibold tabular-nums text-ws-primary">
+                          <span className="text-[13px] text-fg-muted">Account number</span>
+                          <span className="inline-flex items-center gap-1 text-[14px] font-semibold tabular-nums text-fg">
                             {sub.accountNumber}
                             <CopyButton value={sub.accountNumber} label="account number" />
                           </span>
                         </div>
                         <div className="flex items-center justify-between py-3">
-                          <span className="text-[13px] text-ws-muted">Account name</span>
-                          <span className="text-[13px] font-medium text-ws-primary">{sub.accountName}</span>
+                          <span className="text-[13px] text-fg-muted">Account name</span>
+                          <span className="text-[13px] font-medium text-fg">{sub.accountName}</span>
                         </div>
                       </div>
-                      <p className="border-t border-ws-hairline pt-3 text-xs text-ws-subtle">
+                      <p className="border-t border-line-subtle pt-3 text-12 text-fg-muted">
                         Transfers to this account credit your NGN balance automatically —
                         usually within a minute.
                       </p>
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      <p className="text-[13px] text-ws-muted">
+                      <p className="text-[13px] text-fg-muted">
                         Get a dedicated account number — transfer into it any time and your
                         balance updates automatically. No BVN required.
                       </p>
@@ -365,7 +365,7 @@ function DepositPageInner() {
                         type="button"
                         disabled={provision.isPending}
                         onClick={() => provision.mutate()}
-                        className="h-10 rounded-sm border border-ws-hairline px-4 text-[13px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised disabled:pointer-events-none disabled:opacity-50"
+                        className="h-10 rounded-sm border border-line-subtle px-4 text-[13px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover disabled:pointer-events-none disabled:opacity-50"
                       >
                         {provision.isPending ? "Creating account…" : "Create my funding account"}
                       </button>
@@ -374,17 +374,17 @@ function DepositPageInner() {
                 </div>
 
                 {/* Hosted checkout */}
-                <div className="space-y-5 rounded-card border border-ws-hairline bg-ws-surface p-6">
-                  <h3 className="text-[15px] font-semibold text-ws-primary">Card / other methods</h3>
+                <div className="space-y-5 rounded-card border border-line-subtle bg-surface-elevated p-6">
+                  <h3 className="text-[15px] font-semibold text-fg">Card / other methods</h3>
                   <div className="space-y-4">
                     <label
                       htmlFor="ngn-amount"
-                      className="block text-center text-[11px] font-medium uppercase tracking-[0.08em] text-ws-muted"
+                      className="block text-center text-[11px] font-medium uppercase tracking-[0.08em] text-fg-muted"
                     >
                       Amount (NGN)
                     </label>
                     <div className="flex items-baseline justify-center gap-1">
-                      <span className="font-display text-2xl font-medium text-ws-muted" style={NAIRA_FONT.display}>₦</span>
+                      <span className="font-display text-24 font-medium text-fg-muted" style={NAIRA_FONT.display}>₦</span>
                       <input
                         id="ngn-amount"
                         inputMode="numeric"
@@ -392,7 +392,7 @@ function DepositPageInner() {
                         onChange={(e) => setNgnAmount(e.target.value.replace(/[^0-9]/g, ""))}
                         placeholder="0"
                         size={Math.max(ngnAmount.length, 4)}
-                        className="min-w-0 bg-transparent text-center font-display text-4xl font-semibold tabular-nums text-ws-primary outline-none [field-sizing:content] placeholder:text-ws-subtle"
+                        className="min-w-0 bg-transparent text-center font-display text-40 font-semibold tabular-nums text-fg outline-none [field-sizing:content] placeholder:text-fg-muted"
                       />
                     </div>
                     <div className="flex flex-wrap items-center justify-center gap-2">
@@ -402,26 +402,26 @@ function DepositPageInner() {
                           type="button"
                           onClick={() => setNgnAmount(String(v))}
                           style={NAIRA_FONT.sans}
-                          className="h-9 rounded-full bg-ws-chip px-4 text-[13px] font-medium tabular-nums text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary"
+                          className="h-9 rounded-full bg-surface-strong px-4 text-[13px] font-medium tabular-nums text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg"
                         >
                           ₦{v.toLocaleString()}
                         </button>
                       ))}
                     </div>
                   </div>
-                  {error && <p className="text-[13px] text-ws-danger">{error}</p>}
+                  {error && <p className="text-[13px] text-error-text">{error}</p>}
                   <button
                     type="button"
                     disabled={!ngnAmount || startNgn.isPending}
                     onClick={() => startNgn.mutate()}
-                    className="h-[52px] w-full rounded-sm bg-ws-brand text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 disabled:pointer-events-none disabled:opacity-50"
+                    className="h-[52px] w-full rounded-sm bg-brand-solid text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 disabled:pointer-events-none disabled:opacity-50"
                   >
                     {startNgn.isPending ? "Opening secure checkout…" : "Continue to payment"}
                   </button>
                 </div>
 
                 {overview?.ngn && (
-                  <p className="text-center text-[13px] tabular-nums text-ws-muted" style={NAIRA_FONT.sans}>
+                  <p className="text-center text-[13px] tabular-nums text-fg-muted" style={NAIRA_FONT.sans}>
                     Current NGN balance: {fmtMoney(overview.ngn.availableMinor, "NGN")}
                   </p>
                 )}

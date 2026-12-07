@@ -205,11 +205,11 @@ function NavBadge({ badge }: { badge: Badge }) {
     <span
       aria-hidden
       className={cn(
-        "ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center gap-1 rounded-md px-1.5 text-[10px] font-bold leading-none tabular-nums",
-        badge.tone === "brand" ? "bg-primary/[0.12] text-ws-gold" : "bg-foreground/[0.06] text-muted-foreground",
+        "ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center gap-1 rounded-md px-1.5 text-[10px] font-semibold leading-none tabular-nums",
+        badge.tone === "brand" ? "bg-primary/[0.12] text-brand-text" : "bg-foreground/[0.06] text-muted-foreground",
       )}
     >
-      {badge.tone === "live" && <span aria-hidden className="size-1.5 rounded-full bg-credit" />}
+      {badge.tone === "live" && <span aria-hidden className="size-1.5 rounded-full bg-gain-solid" />}
       {badge.label}
     </span>
   )
@@ -238,17 +238,17 @@ function NavRow({
         className={cn(
           ROW,
           COLLAPSED_ROW,
-          "relative text-foreground/70 transition-[background-color,color,box-shadow] duration-[var(--ws-motion-fast)]",
+          "relative text-foreground/70 transition-[background-color,color,box-shadow] duration-[var(--ws-duration-fast)]",
           "hover:bg-foreground/[0.04] hover:text-foreground active:bg-foreground/[0.06] active:text-foreground",
           // Raised, not filled: the page's white on a soft shadow, the icon going green.
-          "data-active:bg-card data-active:font-semibold data-active:text-foreground data-active:shadow-sm data-active:ring-1 data-active:ring-border/80 data-active:hover:bg-card",
+          "data-active:bg-card data-active:font-semibold data-active:text-foreground data-active:shadow-raised data-active:ring-1 data-active:ring-border/80 data-active:hover:bg-card",
         )}
       >
         <span className="relative flex size-[18px] shrink-0 items-center justify-center">
           <Glyph
             icon={item.icon}
             tone={active ? "gradient" : "current"}
-            className={cn("transition-colors duration-[var(--ws-motion-fast)]", !active && "text-muted-foreground")}
+            className={cn("transition-colors duration-[var(--ws-duration-fast)]", !active && "text-muted-foreground")}
           />
           {/* Icon mode has no room for the pill; state that needs attention
               (unread, live) keeps a dot on the icon. */}
@@ -257,7 +257,7 @@ function NavRow({
               aria-hidden
               className={cn(
                 "absolute -right-1 -top-1 size-2 rounded-full ring-2 ring-card",
-                badge.tone === "brand" ? "bg-primary" : "bg-credit",
+                badge.tone === "brand" ? "bg-primary" : "bg-gain-solid",
               )}
             />
           )}
@@ -346,7 +346,7 @@ function NavGroup({
       <Collapsible open={open} onOpenChange={setOpen}>
         <CollapsibleTrigger
           className={cn(
-            "flex h-8 w-full items-center gap-2 rounded-full px-3 text-[12px] font-semibold outline-none transition-colors duration-[var(--ws-motion-fast)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sidebar-ring",
+            "flex h-8 w-full items-center gap-2 rounded-full px-3 text-[12px] font-semibold outline-none transition-colors duration-[var(--ws-duration-fast)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sidebar-ring",
             hasActive ? "text-foreground" : "text-muted-foreground/80 hover:text-foreground",
           )}
         >
@@ -362,12 +362,12 @@ function NavGroup({
             aria-hidden
             tone="current"
             className={cn(
-              "ml-auto size-3.5 shrink-0 text-muted-foreground/60 transition-transform duration-[var(--ws-motion-base)] motion-reduce:transition-none",
+              "ml-auto size-3.5 shrink-0 text-muted-foreground/60 transition-transform duration-[var(--ws-duration-standard)] motion-reduce:transition-none",
               open && "rotate-180",
             )}
           />
         </CollapsibleTrigger>
-        <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-[var(--ws-motion-base)] ease-(--ws-ease) data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none">
+        <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-[var(--ws-duration-standard)] ease-(--ease-standard) data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none">
           <SidebarMenu className="gap-0.5 pt-0.5">{children}</SidebarMenu>
         </CollapsibleContent>
       </Collapsible>
@@ -468,7 +468,7 @@ export function AppSidebar({ gated = false, openGroups = [] }: { gated?: boolean
       <div className={cn("flex min-h-0 flex-1 flex-col gap-2", isMobile && "bg-background p-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-[max(env(safe-area-inset-top),0.75rem)]")}>
         <div
           className={cn(
-            "flex min-h-0 flex-1 flex-col bg-card shadow-sm ring-1 ring-border/70",
+            "flex min-h-0 flex-1 flex-col bg-card shadow-raised ring-1 ring-border/70",
             collapsed ? "rounded-[20px]" : "rounded-[24px]",
           )}
         >
@@ -489,7 +489,7 @@ export function AppSidebar({ gated = false, openGroups = [] }: { gated?: boolean
             >
               <AcademyLogo variant="tile" size={42} />
               {!collapsed && (
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5 text-left leading-tight">
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5 text-left leading-[1.25]">
                   <span className="truncate text-[18px] font-semibold tracking-[-0.01em] text-foreground" translate="no">Academy</span>
                   <span className="truncate text-[13px] font-medium text-muted-foreground group-hover/bar:text-foreground">Switch platform</span>
                 </span>

@@ -95,15 +95,15 @@ export function CreateMeetingModal({
         onClick={() => onOpenChange(false)}
       />
       {/* Panel */}
-      <div className="relative w-full max-w-sm mx-4 bg-card border border-ws-hairline rounded-lg shadow-[var(--ws-shadow-sheet)] overflow-hidden animate-in fade-in-0 zoom-in-95 duration-[var(--ws-motion-base)]">
+      <div className="relative w-full max-w-sm mx-4 bg-card border border-line-subtle rounded-lg shadow-[var(--ws-shadow-modal)] overflow-hidden animate-in fade-in-0 zoom-in-95 duration-[var(--ws-duration-standard)]">
         {/* Header */}
         <div className="flex items-center justify-between px-5 pt-5 pb-1">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-ws-success/10 flex items-center justify-center">
-              <VideoIcon  size={17} className="text-ws-success" />
+            <div className="w-9 h-9 rounded-lg bg-success-bg-subtle flex items-center justify-center">
+              <VideoIcon  size={17} className="text-success-text" />
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-foreground">New Meeting</h2>
+              <h2 className="text-14 font-semibold text-foreground">New Meeting</h2>
               <p className="text-[11px] text-muted-foreground">Create and join instantly</p>
             </div>
           </div>
@@ -122,12 +122,12 @@ export function CreateMeetingModal({
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleCreate()}
-            className="h-10 text-sm bg-muted/30 border-ws-hairline focus-visible:ring-1 focus-visible:ring-ws-success/30"
+            className="h-10 text-14 bg-muted/30 border-line-subtle focus-visible:ring-1 focus-visible:ring-success-border"
           />
           <Button
             onClick={handleCreate}
             disabled={!newTitle.trim() || isCreating}
-            className="w-full gap-2 h-10 bg-ws-success hover:bg-ws-success/90 text-white text-sm font-medium rounded-lg"
+            className="w-full gap-2 h-10 bg-success-solid hover:bg-success-solid/90 text-white text-14 font-medium rounded-lg"
           >
             {isCreating ? (
               <>
@@ -189,7 +189,7 @@ export function MeetingQuickActions({
             <div className="w-9 h-9 rounded-lg bg-muted/80 flex items-center justify-center mb-2">
               <VideoIcon  size={17} className="text-foreground" />
             </div>
-            <h3 className="font-semibold text-sm text-foreground">Start Meeting</h3>
+            <h3 className="font-semibold text-14 text-foreground">Start Meeting</h3>
             <p className="text-muted-foreground text-[11px] mt-0.5">Start an instant meeting</p>
           </div>
         </button>
@@ -198,7 +198,7 @@ export function MeetingQuickActions({
       {/* Join card */}
       <div className="flex flex-col justify-between gap-3 p-4 rounded-card border border-border bg-card">
         <div>
-          <h3 className="text-[15px] font-semibold leading-tight">Join Meeting</h3>
+          <h3 className="text-[15px] font-semibold leading-[1.25]">Join Meeting</h3>
           <p className="text-[13px] text-muted-foreground mt-0.5">Enter a link or code</p>
         </div>
           <div className="flex gap-2">
@@ -213,7 +213,7 @@ export function MeetingQuickActions({
               }}
               onKeyDown={(e) => e.key === "Enter" && handleJoin()}
               aria-label="Meeting link or ID"
-              className="flex-1 h-11 text-sm sm:h-9"
+              className="flex-1 h-11 text-14 sm:h-9"
             />
             <Button
               onClick={handleJoin}
@@ -300,13 +300,13 @@ export function ActiveMeetingsList({
 
   if (meetings.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-ws-hairline p-8 text-center">
+      <div className="rounded-lg border border-dashed border-line-subtle p-8 text-center">
         {/* Token-drawn art: the old PNG had a dark grey backdrop (Owen, 2026-12-01). Decorative; the heading names the state. */}
         <div className="mx-auto mb-3 w-36">
           <ArtMeetings className="h-auto w-full" />
         </div>
-        <h3 className="font-semibold text-sm mb-1 text-foreground">No active meetings</h3>
-        <p className="text-xs text-muted-foreground max-w-[240px] mx-auto leading-relaxed">
+        <h3 className="font-semibold text-14 mb-1 text-foreground">No active meetings</h3>
+        <p className="text-12 text-muted-foreground max-w-[240px] mx-auto leading-[1.625]">
           {canStart
             ? "Start a meeting to collaborate with screen sharing, chat, and polls."
             : "Live classes, mentorship sessions and invitations appear here when they start."}
@@ -329,7 +329,7 @@ export function ActiveMeetingsList({
         return (
           <div
             key={meeting.id}
-            className="rounded-lg border border-ws-hairline bg-card hover:bg-muted/30 transition-all group"
+            className="rounded-lg border border-line-subtle bg-card hover:bg-muted/30 transition-all group"
           >
             <button
               className="w-full flex items-center gap-3 p-3 text-left"
@@ -343,22 +343,22 @@ export function ActiveMeetingsList({
                   <VideoIcon  size={18} className="text-muted-foreground/50" />
                 )}
                 {isActive && (
-                  <div className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-ws-success ring-2 ring-card" />
+                  <div className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-success-solid ring-2 ring-card" />
                 )}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-medium text-sm truncate">{meeting.title}</h3>
+                  <h3 className="font-medium text-14 truncate">{meeting.title}</h3>
                   {isActive && (
                     <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-muted text-[10px] font-medium text-muted-foreground shrink-0">
                       <span className="relative flex h-1.5 w-1.5">
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-ws-success" />
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-success-solid" />
                       </span>
                       Active
                     </span>
                   )}
                   {isScheduled && (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ws-chip px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-ws-muted">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-surface-strong px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-fg-muted">
                       <CalendarDaysIcon size={10} aria-hidden />
                       {meeting.scheduledAt
                         ? new Date(meeting.scheduledAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })
@@ -389,7 +389,7 @@ export function ActiveMeetingsList({
                     </>
                   ) : (
                     <>
-                      <Avatar className="w-4 h-4 border border-ws-hairline">
+                      <Avatar className="w-4 h-4 border border-line-subtle">
                         {meeting.hostAvatar && (
                           <AvatarImage src={meeting.hostAvatar} alt={hostName} />
                         )}
@@ -422,7 +422,7 @@ export function ActiveMeetingsList({
                 <button
                   type="button"
                   onClick={() => askCancel(meeting)}
-                  className="text-[11px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-danger"
+                  className="text-[11px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-error-text"
                 >
                   Cancel class
                 </button>
@@ -442,7 +442,7 @@ export function ActiveMeetingsList({
               cancellation notice.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          {cancelError && <p className="text-center text-xs text-ws-danger">{cancelError}</p>}
+          {cancelError && <p className="text-center text-12 text-error-text">{cancelError}</p>}
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isCancelling}>Keep class</AlertDialogCancel>
             <AlertDialogAction variant="destructive" disabled={isCancelling} onClick={handleConfirmCancel}>
@@ -494,7 +494,7 @@ export function MeetingHistory({
         <div className="w-10 h-10 rounded-full bg-muted/50 flex items-center justify-center mx-auto mb-3">
           <CalendarDaysIcon  size={18} className="text-muted-foreground/40" />
         </div>
-        <p className="text-xs text-muted-foreground">No meeting history yet</p>
+        <p className="text-12 text-muted-foreground">No meeting history yet</p>
       </div>
     )
   }
@@ -537,7 +537,7 @@ export function MeetingHistory({
               </div>
 
               <div className="flex-1 min-w-0">
-                <p className="text-[13px] font-medium truncate leading-tight">{entry.title}</p>
+                <p className="text-[13px] font-medium truncate leading-[1.25]">{entry.title}</p>
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <span className="text-[10px] text-muted-foreground/60">
                     {formatTimeAgo(entry.endedAt ?? entry.createdAt)}
@@ -558,7 +558,7 @@ export function MeetingHistory({
                 
                 size={13}
                 className={cn(
-                  "text-muted-foreground/40 shrink-0 transition-transform duration-[var(--ws-motion-base)]",
+                  "text-muted-foreground/40 shrink-0 transition-transform duration-[var(--ws-duration-standard)]",
                   isExpanded && "rotate-180"
                 )} />
             </button>
@@ -595,7 +595,7 @@ export function MeetingHistory({
                   <button
                     onClick={(e) => handleDelete(e, entry.id)}
                     disabled={deletingId === entry.id}
-                    className="flex items-center gap-1.5 text-[11px] text-muted-foreground/40 hover:text-ws-danger transition-colors pt-0.5"
+                    className="flex items-center gap-1.5 text-[11px] text-muted-foreground/40 hover:text-error-text transition-colors pt-0.5"
                   >
                     <Trash2Icon  size={11} />
                     Remove
@@ -627,22 +627,22 @@ export function ReturnToMeetingBanner({
     <div className="px-4 pt-2">
       <button
         onClick={onReturn}
-        className="w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-ws-success/8 border border-ws-success/15 hover:bg-ws-success/12 transition-all"
+        className="w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-success-bg-subtle border border-success-border hover:bg-success-bg-subtle transition-all"
       >
-        <div className="w-10 h-10 rounded-lg bg-ws-success/10 flex items-center justify-center shrink-0">
-          <VideoIcon  size={17} className="text-ws-success" />
+        <div className="w-10 h-10 rounded-lg bg-success-bg-subtle flex items-center justify-center shrink-0">
+          <VideoIcon  size={17} className="text-success-text" />
         </div>
         <div className="flex-1 text-left min-w-0">
-          <span className="text-sm font-medium text-foreground truncate block">
+          <span className="text-14 font-medium text-foreground truncate block">
             {meetingTitle}
           </span>
-          <span className="text-xs text-ws-success dark:text-ws-success">
+          <span className="text-12 text-success-text dark:text-success-text">
             Tap to return to meeting
           </span>
         </div>
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-ws-success" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-success-solid" />
           </span>
           <MeetingTimer startTime={meetingStartTime} />
         </div>

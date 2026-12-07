@@ -61,15 +61,15 @@ function UnderReview({ proofs, email }: { proofs: EspeeProofView[]; email: strin
     <div className="flex flex-1 justify-center px-4 py-16 sm:py-24">
       <div className="rise w-full max-w-md">
         <div className="flex flex-col items-center text-center">
-          <span className="flex size-12 items-center justify-center rounded-full bg-ws-surface text-ws-muted">
+          <span className="flex size-12 items-center justify-center rounded-full bg-surface-elevated text-fg-muted">
             <ClockIcon size={20} aria-hidden />
           </span>
-          <h1 className="mt-5 text-balance font-display text-[24px] font-semibold leading-tight tracking-[-0.015em] text-ws-primary">
+          <h1 className="mt-5 text-balance font-display text-[24px] font-semibold leading-[1.25] tracking-[-0.015em] text-fg">
             Payment received — under review
           </h1>
-          <p className="mt-2 text-pretty text-[14px] leading-relaxed text-ws-muted">
+          <p className="mt-2 text-pretty text-[14px] leading-[1.625] text-fg-muted">
             Your dashboard opens once an admin confirms your payment. We&apos;ll email{" "}
-            <span className="font-medium text-ws-primary">{email}</span>.
+            <span className="font-medium text-fg">{email}</span>.
           </p>
         </div>
 
@@ -77,7 +77,7 @@ function UnderReview({ proofs, email }: { proofs: EspeeProofView[]; email: strin
           {proofs.map((p) => (
             <li
               key={p.id}
-              className="rounded-[20px] border border-ws-hairline bg-ws-surface p-5 dark:border-transparent"
+              className="rounded-[20px] border border-line-subtle bg-surface-elevated p-5 dark:border-transparent"
             >
               <dl className="space-y-2.5 text-[14px]">
                 <Fact label="Program" value={p.courseTitle} />
@@ -91,16 +91,16 @@ function UnderReview({ proofs, email }: { proofs: EspeeProofView[]; email: strin
           ))}
         </ul>
 
-        <p className="mt-6 text-center text-[13px] leading-relaxed text-ws-muted">
+        <p className="mt-6 text-center text-[13px] leading-[1.625] text-fg-muted">
           Questions about your payment?{" "}
-          <a href={`mailto:${BRAND.supportEmail}`} className="font-medium text-ws-primary underline-offset-4 hover:underline">
+          <a href={`mailto:${BRAND.supportEmail}`} className="font-medium text-fg underline-offset-4 hover:underline">
             {BRAND.supportEmail}
           </a>
         </p>
         <div className="mt-3 flex justify-center">
           <Link
             href="/programs"
-            className="rounded-full px-3 py-1.5 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+            className="rounded-full px-3 py-1.5 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
           >
             Browse programs
           </Link>
@@ -114,29 +114,29 @@ function NotConfirmed({ rejection }: { rejection: EspeeRejectionView }) {
   return (
     <div className="flex flex-1 justify-center px-4 py-16 sm:py-24">
       <div className="rise flex w-full max-w-md flex-col items-center text-center">
-        <span className="flex size-12 items-center justify-center rounded-full bg-debit-chip text-debit">
+        <span className="flex size-12 items-center justify-center rounded-full bg-loss-bg-subtle text-loss-text">
           <ReceiptTextIcon size={20} aria-hidden />
         </span>
-        <h1 className="mt-5 font-display text-[24px] font-semibold leading-tight tracking-[-0.015em] text-ws-primary">
+        <h1 className="mt-5 font-display text-[24px] font-semibold leading-[1.25] tracking-[-0.015em] text-fg">
           Payment not confirmed
         </h1>
-        <p className="mt-2 text-pretty text-[14px] leading-relaxed text-ws-muted">
+        <p className="mt-2 text-pretty text-[14px] leading-[1.625] text-fg-muted">
           We couldn&apos;t confirm your payment of {rejection.amountLabel} for {rejection.courseTitle}.
         </p>
         {rejection.reason && (
-          <p className="mt-5 w-full whitespace-pre-wrap rounded-[14px] bg-ws-surface p-4 text-left text-[14px] leading-relaxed text-ws-primary">
+          <p className="mt-5 w-full whitespace-pre-wrap rounded-[14px] bg-surface-elevated p-4 text-left text-[14px] leading-[1.625] text-fg">
             {rejection.reason}
           </p>
         )}
         <Link
           href={rejection.checkoutPath}
-          className="mt-6 flex h-11 items-center justify-center rounded-full bg-ws-brand px-6 text-[14px] font-semibold text-ws-brand-on transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ws-page"
+          className="mt-6 flex h-11 items-center justify-center rounded-full bg-brand-solid px-6 text-[14px] font-semibold text-brand-on-solid transition-colors duration-[var(--ws-duration-fast)] hover:bg-brand-solid/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         >
           Try again
         </Link>
-        <p className="mt-4 text-[13px] text-ws-muted">
+        <p className="mt-4 text-[13px] text-fg-muted">
           Think this is a mistake?{" "}
-          <a href={`mailto:${BRAND.supportEmail}`} className="font-medium text-ws-primary underline-offset-4 hover:underline">
+          <a href={`mailto:${BRAND.supportEmail}`} className="font-medium text-fg underline-offset-4 hover:underline">
             {BRAND.supportEmail}
           </a>
         </p>
@@ -148,8 +148,8 @@ function NotConfirmed({ rejection }: { rejection: EspeeRejectionView }) {
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline gap-3">
-      <dt className="w-24 shrink-0 text-ws-muted">{label}</dt>
-      <dd className="min-w-0 flex-1 break-words font-medium text-ws-primary">{value}</dd>
+      <dt className="w-24 shrink-0 text-fg-muted">{label}</dt>
+      <dd className="min-w-0 flex-1 break-words font-medium text-fg">{value}</dd>
     </div>
   )
 }

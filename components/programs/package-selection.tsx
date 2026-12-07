@@ -135,8 +135,8 @@ export function CheckoutLink({ className, children, ...rest }: React.ComponentPr
 export function PayNote({ className }: { className?: string }) {
   const { signedIn } = usePackageSelection()
   return (
-    <p className={cn("flex items-center gap-2 text-[13px] leading-snug text-ws-muted", className)}>
-      <ShieldCheckIcon size={15} className="shrink-0 text-ws-subtle" aria-hidden />
+    <p className={cn("flex items-center gap-2 text-[13px] leading-[1.375] text-fg-muted", className)}>
+      <ShieldCheckIcon size={15} className="shrink-0 text-fg-muted" aria-hidden />
       <span>
         {signedIn
           ? "Paid from your WorldStreet wallet at checkout"
@@ -159,7 +159,7 @@ export function jumpToPackages(event: React.MouseEvent<HTMLAnchorElement>) {
 }
 
 const GOLD_CTA =
-  "flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ws-brand px-5 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ws-surface active:translate-y-px"
+  "flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-solid px-5 text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated active:translate-y-px"
 
 /**
  * The purchase card's offer (lg aside and inline below lg), for a program on
@@ -184,15 +184,15 @@ export function SelectedOffer({ fromPrice }: { fromPrice: number }) {
       <p className="flex items-baseline gap-2">
         <RollingAmount
           value={packagePriceLabel(price)}
-          className="font-display text-[44px] font-light leading-none tracking-[-0.025em] text-ws-primary"
+          className="font-display text-[44px] font-light leading-none tracking-[-0.025em] text-fg"
         />
-        {choosing && fromPrice > 0 && <span className="text-[14px] font-medium text-ws-muted">to start</span>}
+        {choosing && fromPrice > 0 && <span className="text-[14px] font-medium text-fg-muted">to start</span>}
       </p>
       <PackageDiscount key={`discount-${quoted.key}`} pkg={quoted} className="ws-animate-fade mt-2.5 flex text-[14px]" />
 
       {/* The sub-line crossfades between "what's on offer" and "what you picked". */}
       {(multiTier || singleName) && (
-        <div key={choosing ? "choose" : `plan-${selected.key}`} className="ws-animate-fade mt-2.5 text-[13.5px] text-ws-muted">
+        <div key={choosing ? "choose" : `plan-${selected.key}`} className="ws-animate-fade mt-2.5 text-[13.5px] text-fg-muted">
           {choosing ? (
             <p>
               <span className="tabular-nums">{packages.length}</span> plans · {PACKAGE_LABEL[packages[0].key]} to{" "}
@@ -200,7 +200,7 @@ export function SelectedOffer({ fromPrice }: { fromPrice: number }) {
             </p>
           ) : multiTier ? (
             <p className="flex min-w-0 items-baseline gap-1.5">
-              <span className="shrink-0 font-semibold text-ws-primary">{PACKAGE_LABEL[selected.key]}</span>
+              <span className="shrink-0 font-semibold text-fg">{PACKAGE_LABEL[selected.key]}</span>
               <span aria-hidden className="shrink-0">
                 ·
               </span>
@@ -208,7 +208,7 @@ export function SelectedOffer({ fromPrice }: { fromPrice: number }) {
               <a
                 href="#packages"
                 onClick={jumpToPackages}
-                className="ml-auto shrink-0 rounded-sm pl-2 font-semibold text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                className="ml-auto shrink-0 rounded-sm pl-2 font-semibold text-fg underline decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
               >
                 Change<span className="sr-only"> plan</span>
               </a>

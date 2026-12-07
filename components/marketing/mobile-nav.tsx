@@ -31,7 +31,7 @@ export function SoonChip({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "ml-2 inline-flex shrink-0 items-center rounded-full border border-ws-hairline px-2 py-0.5 text-[11px] font-semibold leading-none text-ws-muted",
+        "ml-2 inline-flex shrink-0 items-center rounded-full border border-line-subtle px-2 py-0.5 text-[11px] font-semibold leading-none text-fg-muted",
         className
       )}
     >
@@ -41,10 +41,10 @@ export function SoonChip({ className }: { className?: string }) {
 }
 
 const linkClass =
-  "flex min-h-11 items-center rounded-[12px] px-3 text-sm font-medium text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+  "flex min-h-11 items-center rounded-[12px] px-3 text-14 font-medium text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover"
 
 const actionClass =
-  "inline-flex h-11 flex-1 items-center justify-center rounded-full px-4 text-sm font-semibold text-ws-primary ring-1 ring-inset ring-ws-hairline transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+  "inline-flex h-11 flex-1 items-center justify-center rounded-full px-4 text-14 font-semibold text-fg ring-1 ring-inset ring-line-subtle transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover"
 
 function NavAnchor({ link, className, onClick }: { link: MarketingNavLink; className: string; onClick: () => void }) {
   return link.external ? (
@@ -95,7 +95,7 @@ export function MarketingMobileNav({
         aria-expanded={open}
         className={cn(
           // -mr-1.5: the glyph, not the hit area, lines up with the gutter.
-          "ws-touch-target -mr-1.5 flex size-10 shrink-0 items-center justify-center rounded-full text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip hover:text-ws-primary",
+          "ws-touch-target -mr-1.5 flex size-10 shrink-0 items-center justify-center rounded-full text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-strong hover:text-fg",
           className
         )}
       >
@@ -110,24 +110,24 @@ export function MarketingMobileNav({
           // the field would throw up the phone keyboard over the menu.
           // Keyboard users still land on the first control.
           initialFocus={(type) => (type === "keyboard" ? true : popupRef.current)}
-          className="gap-0 rounded-t-[20px] bg-ws-surface p-0 outline-none"
+          className="gap-0 rounded-t-[20px] bg-surface-elevated p-0 outline-none"
         >
           {/* py-2.5 + the 32px toggle centres it on the sheet's close button
               (top-3, 28px). */}
           <SheetHeader className="flex-row items-center justify-between py-2.5 pl-5 pr-12">
-            <SheetTitle className="text-base">Menu</SheetTitle>
-            <ThemeToggle className="border-transparent text-ws-muted hover:bg-ws-raised hover:text-ws-primary" />
+            <SheetTitle className="text-16">Menu</SheetTitle>
+            <ThemeToggle className="border-transparent text-fg-muted hover:bg-surface-hover hover:text-fg" />
           </SheetHeader>
 
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-3">
             <div className="px-2 pb-2 pt-1">
               <NavSearch
-                inputClassName="h-11 dark:bg-ws-sunken dark:hover:bg-ws-sunken dark:focus-visible:bg-ws-sunken"
+                inputClassName="h-11 dark:bg-surface-default dark:hover:bg-surface-default dark:focus-visible:bg-surface-default"
                 onSubmit={close}
               />
             </div>
 
-            <p className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ws-subtle">
+            <p className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-fg-muted">
               Schools
             </p>
             <ul>
@@ -138,7 +138,7 @@ export function MarketingMobileNav({
               ))}
             </ul>
 
-            <nav aria-label="Site" className="mt-2 border-t border-ws-hairline pt-2">
+            <nav aria-label="Site" className="mt-2 border-t border-line-subtle pt-2">
               {links.map((link) => (
                 <NavAnchor key={link.href} link={link} className={linkClass} onClick={close} />
               ))}
@@ -146,8 +146,8 @@ export function MarketingMobileNav({
           </div>
 
           {actions.length > 0 && (
-            <div className="border-t border-ws-hairline px-5 py-3">
-              {actionsNote && <p className="pb-3 text-[12.5px] leading-snug text-ws-muted">{actionsNote}</p>}
+            <div className="border-t border-line-subtle px-5 py-3">
+              {actionsNote && <p className="pb-3 text-[12.5px] leading-[1.375] text-fg-muted">{actionsNote}</p>}
               <div className="flex gap-2">
                 {actions.map((link) => (
                   <NavAnchor key={link.href} link={link} className={actionClass} onClick={close} />

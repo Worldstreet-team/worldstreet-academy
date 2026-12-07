@@ -34,7 +34,7 @@ export function SectionHead({
         <h2 id={id} className={SECTION_TITLE}>
           {title}
         </h2>
-        {lede && <p className="mt-4 text-pretty text-[16px] leading-relaxed text-ws-muted md:text-[17px]">{lede}</p>}
+        {lede && <p className="mt-4 text-pretty text-[16px] leading-[1.625] text-fg-muted md:text-[17px]">{lede}</p>}
       </div>
       {aside}
     </div>

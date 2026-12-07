@@ -76,7 +76,7 @@ function GlassButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "rounded-full flex items-center justify-center transition-all duration-[var(--ws-motion-base)]",
+        "rounded-full flex items-center justify-center transition-all duration-[var(--ws-duration-standard)]",
         " disabled:opacity-50",
         size === "large" ? "w-16 h-16" : "w-12 h-12",
         className
@@ -107,7 +107,7 @@ function CallTimer({ startTime }: { startTime: Date | null }) {
   const seconds = elapsed % 60
 
   return (
-    <span className="text-white/70 text-sm font-medium tabular-nums">
+    <span className="text-white/70 text-14 font-medium tabular-nums">
       {String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
     </span>
   )
@@ -1048,19 +1048,19 @@ export function VideoCall({
   if (isMinimized) {
     if (callState === "ended") {
       return (
-        <div className="fixed bottom-24 right-4 z-90 animate-in slide-in-from-bottom-4 fade-in duration-[var(--ws-motion-base)]">
-          <div className="flex items-center gap-3 px-4 py-3 rounded-lg shadow-2xl border border-ws-hairline bg-background">
+        <div className="fixed bottom-24 right-4 z-90 animate-in slide-in-from-bottom-4 fade-in duration-[var(--ws-duration-standard)]">
+          <div className="flex items-center gap-3 px-4 py-3 rounded-lg shadow-modal border border-line-subtle bg-background">
             <Avatar className="w-10 h-10">
               <AvatarImage src={callerAvatar} alt={callerName} />
-              <AvatarFallback className="text-xs">
+              <AvatarFallback className="text-12">
                 {getInitials(callerName)}
               </AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
-              <span className="text-sm font-medium text-foreground">
+              <span className="text-14 font-medium text-foreground">
                 {callerName}
               </span>
-              <span className="text-xs text-muted-foreground">Call ended</span>
+              <span className="text-12 text-muted-foreground">Call ended</span>
             </div>
             <button
               onClick={handleDismiss}
@@ -1075,32 +1075,32 @@ export function VideoCall({
 
     return (
       <div
-        className="fixed bottom-24 right-4 z-90 cursor-pointer animate-in slide-in-from-bottom-4 fade-in duration-[var(--ws-motion-base)]"
+        className="fixed bottom-24 right-4 z-90 cursor-pointer animate-in slide-in-from-bottom-4 fade-in duration-[var(--ws-duration-standard)]"
         onClick={handleRestore}
       >
         {remoteAudioElement}
-        <div className="flex items-center gap-3 px-4 py-3 rounded-lg shadow-2xl border border-ws-hairline bg-background">
+        <div className="flex items-center gap-3 px-4 py-3 rounded-lg shadow-modal border border-line-subtle bg-background">
           <div className="relative">
             <Avatar className="w-10 h-10">
               <AvatarImage src={callerAvatar} alt={callerName} />
-              <AvatarFallback className="text-xs">
+              <AvatarFallback className="text-12">
                 {getInitials(callerName)}
               </AvatarFallback>
             </Avatar>
             {externalRemoteRejoined && (
-              <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-ws-success border-2 border-background flex items-center justify-center">
+              <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-success-solid border-2 border-background flex items-center justify-center">
                 <WifiIcon  size={8} className="text-white" />
               </div>
             )}
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-medium text-foreground">
+            <span className="text-14 font-medium text-foreground">
               {callerName}
             </span>
             {callState === "connected" ? (
               <CallTimer startTime={callStartTime} />
             ) : (
-              <span className="text-xs text-muted-foreground">
+              <span className="text-12 text-muted-foreground">
                 {callState === "ringing"
                   ? isIncoming
                     ? "Incoming..."
@@ -1129,7 +1129,7 @@ export function VideoCall({
                     handleAnswer()
                   }}
                   disabled={isAnswering}
-                  className="w-9 h-9 rounded-full flex items-center justify-center bg-ws-success text-white hover:bg-ws-success/90 transition-colors disabled:opacity-50"
+                  className="w-9 h-9 rounded-full flex items-center justify-center bg-success-solid text-white hover:bg-success-solid/90 transition-colors disabled:opacity-50"
                 >
                   {isAnswering ? (
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -1186,12 +1186,12 @@ export function VideoCall({
       {remoteAudioElement}
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/80 animate-in fade-in duration-[var(--ws-motion-base)]"
+        className="absolute inset-0 bg-black/80 animate-in fade-in duration-[var(--ws-duration-standard)]"
         onClick={callState === "ended" || callState === "busy" ? handleDismiss : undefined}
       />
 
       <div
-        className="relative w-[95vw] h-[93dvh] md:w-[90vw] md:h-[90dvh] rounded-lg md:rounded-lg overflow-hidden shadow-2xl bg-black animate-in fade-in zoom-in-95 duration-[var(--ws-motion-base)]"
+        className="relative w-[95vw] h-[93dvh] md:w-[90vw] md:h-[90dvh] rounded-lg md:rounded-lg overflow-hidden shadow-modal bg-black animate-in fade-in zoom-in-95 duration-[var(--ws-duration-standard)]"
         onClick={() =>
           callState === "connected" && setShowControls(!showControls)
         }
@@ -1222,14 +1222,14 @@ export function VideoCall({
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <Avatar className="w-28 h-28 mb-5">
                 <AvatarImage src={callerAvatar} alt={callerName} />
-                <AvatarFallback className="text-3xl bg-ws-raised text-ws-primary">
+                <AvatarFallback className="text-32 bg-surface-hover text-fg">
                   {getInitials(callerName)}
                 </AvatarFallback>
               </Avatar>
-              <h3 className="text-white font-semibold text-xl">
+              <h3 className="text-white font-semibold text-20">
                 {callerName}
               </h3>
-              <p className="text-white/50 text-sm mt-1">
+              <p className="text-white/50 text-14 mt-1">
                 {callState === "ringing" &&
                   (isIncoming ? "Incoming call..." : "Ringing...")}
                 {callState === "connecting" && "Connecting..."}
@@ -1248,29 +1248,29 @@ export function VideoCall({
             {/* Remote mute indicator (video call) */}
             {isRemoteMuted && (
               <div className="absolute top-4 left-4 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50">
-                <MicOffIcon  size={12} className="text-ws-danger" />
-                <span className="text-xs text-white/80">Muted</span>
+                <MicOffIcon  size={12} className="text-error-text" />
+                <span className="text-12 text-white/80">Muted</span>
               </div>
             )}
           </>
         ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-ws-sunken">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-surface-default">
             <Avatar className="w-28 h-28 mb-5">
               <AvatarImage src={callerAvatar} alt={callerName} />
-              <AvatarFallback className="text-3xl bg-ws-raised text-ws-primary">
+              <AvatarFallback className="text-32 bg-surface-hover text-fg">
                 {getInitials(callerName)}
               </AvatarFallback>
             </Avatar>
             <div className="flex items-center gap-2">
-              <h3 className="text-white font-semibold text-xl">{callerName}</h3>
+              <h3 className="text-white font-semibold text-20">{callerName}</h3>
               {externalRemoteRejoined && callState === "connected" && (
                 <WifiIcon
                   
                   size={16}
-                  className="text-ws-success animate-pulse" />
+                  className="text-success-text animate-pulse" />
               )}
             </div>
-            <p className="text-white/50 text-sm mt-1">
+            <p className="text-white/50 text-14 mt-1">
               {callState === "ringing" &&
                 (isIncoming ? "Incoming call..." : "Ringing...")}
               {callState === "connecting" && "Connecting..."}
@@ -1278,7 +1278,7 @@ export function VideoCall({
                 <>
                   <CallTimer startTime={callStartTime} />
                   {isRemoteMuted && (
-                    <span className="ml-2 inline-flex items-center gap-1 text-ws-danger">
+                    <span className="ml-2 inline-flex items-center gap-1 text-error-text">
                       <MicOffIcon  size={10} />
                       <span className="text-[10px]">Muted</span>
                     </span>
@@ -1293,7 +1293,7 @@ export function VideoCall({
         {/* Local PIP (video calls when connected) */}
         {callState === "connected" && callType === "video" && !isVideoOff && (
           <div
-            className="absolute top-6 right-6 w-32 md:w-44 aspect-[3/4] rounded-lg overflow-hidden shadow-lg border border-white/10"
+            className="absolute top-6 right-6 w-32 md:w-44 aspect-[3/4] rounded-lg overflow-hidden shadow-overlay border border-white/10"
             style={{
               background: "rgba(0,0,0,0.3)",
               backdropFilter: "blur(4px)",
@@ -1314,7 +1314,7 @@ export function VideoCall({
         {callState === "connected" && callType === "video" && (
           <div
             className={cn(
-              "absolute top-0 left-0 right-0 flex items-center justify-between px-4 pt-4 pb-10 transition-all duration-[var(--ws-motion-base)]",
+              "absolute top-0 left-0 right-0 flex items-center justify-between px-4 pt-4 pb-10 transition-all duration-[var(--ws-duration-standard)]",
               showControls
                 ? "opacity-100"
                 : "opacity-0 pointer-events-none"
@@ -1327,7 +1327,7 @@ export function VideoCall({
           >
             <div className="flex items-center gap-2">
               <div>
-                <h3 className="text-white font-semibold text-lg">
+                <h3 className="text-white font-semibold text-16">
                   {callerName}
                 </h3>
                 <CallTimer startTime={callStartTime} />
@@ -1336,7 +1336,7 @@ export function VideoCall({
                 <WifiIcon
                   
                   size={16}
-                  className="text-ws-success animate-pulse" />
+                  className="text-success-text animate-pulse" />
               )}
             </div>
             <GlassButton onClick={handleMinimize}>
@@ -1370,7 +1370,7 @@ export function VideoCall({
                     size={28}
                     className="text-white" />
                 </GlassButton>
-                <span className="text-white/60 text-xs">Decline</span>
+                <span className="text-white/60 text-12">Decline</span>
               </div>
               <div className="flex flex-col items-center gap-2">
                 <GlassButton
@@ -1388,7 +1388,7 @@ export function VideoCall({
                       className="text-white" />
                   )}
                 </GlassButton>
-                <span className="text-white/60 text-xs">
+                <span className="text-white/60 text-12">
                   {isAnswering ? "Connecting..." : "Answer"}
                 </span>
               </div>
@@ -1402,7 +1402,7 @@ export function VideoCall({
           (callState === "connecting" && !isIncoming)) && (
           <div
             className={cn(
-              "absolute bottom-0 left-0 right-0 pb-6 pt-6 px-6 transition-all duration-[var(--ws-motion-base)]",
+              "absolute bottom-0 left-0 right-0 pb-6 pt-6 px-6 transition-all duration-[var(--ws-duration-standard)]",
               showControls || callState !== "connected"
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-4 pointer-events-none"
@@ -1483,25 +1483,25 @@ export function VideoCall({
 
         {/* Busy state — receiver is on another call */}
         {callState === "busy" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-ws-sunken">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-surface-default">
             <div className="flex flex-col items-center gap-3">
               <Avatar className="w-24 h-24 mb-3">
                 <AvatarImage src={callerAvatar} alt={callerName} />
-                <AvatarFallback className="text-2xl bg-ws-raised text-ws-primary">
+                <AvatarFallback className="text-24 bg-surface-hover text-fg">
                   {getInitials(callerName)}
                 </AvatarFallback>
               </Avatar>
-              <div className="w-14 h-14 rounded-full flex items-center justify-center bg-ws-warning/20 mb-1">
+              <div className="w-14 h-14 rounded-full flex items-center justify-center bg-warning-bg-subtle mb-1">
                 <PhoneIcon
                   
                   size={24}
-                  className="text-ws-warning" />
+                  className="text-warning-text" />
               </div>
-              <h3 className="text-white font-semibold text-lg">{callerName}</h3>
-              <p className="text-white/50 text-sm">On another call</p>
+              <h3 className="text-white font-semibold text-16">{callerName}</h3>
+              <p className="text-white/50 text-14">On another call</p>
               <button
                 onClick={handleDismiss}
-                className="mt-3 px-8 py-2.5 rounded-full text-sm font-medium bg-white/10 hover:bg-white/20 text-white transition-colors"
+                className="mt-3 px-8 py-2.5 rounded-full text-14 font-medium bg-white/10 hover:bg-white/20 text-white transition-colors"
               >
                 Close
               </button>
@@ -1511,18 +1511,18 @@ export function VideoCall({
 
         {/* Ended state — only show if we were connected or user explicitly ended */}
         {callState === "ended" && (isConnectedRef.current || isEndingRef.current) && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-ws-sunken">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-surface-default">
             <div className="flex flex-col items-center gap-3">
-              <div className="w-16 h-16 rounded-full flex items-center justify-center bg-ws-danger/20 mb-1">
+              <div className="w-16 h-16 rounded-full flex items-center justify-center bg-error-bg-subtle mb-1">
                 <PhoneOffIcon
                   
                   size={28}
-                  className="text-ws-danger" />
+                  className="text-error-text" />
               </div>
-              <p className="text-white/50 text-sm">Call ended</p>
+              <p className="text-white/50 text-14">Call ended</p>
               <button
                 onClick={handleDismiss}
-                className="mt-3 px-8 py-2.5 rounded-full text-sm font-medium bg-white/10 hover:bg-white/20 text-white transition-colors"
+                className="mt-3 px-8 py-2.5 rounded-full text-14 font-medium bg-white/10 hover:bg-white/20 text-white transition-colors"
               >
                 Close
               </button>

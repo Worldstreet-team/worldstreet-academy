@@ -78,7 +78,7 @@ export function FinishCourseButton({
             : "Finish Course →"}
       </Button>
       {error && (
-        <p role="alert" className="max-w-56 text-right text-[11px] leading-snug text-ws-danger">
+        <p role="alert" className="max-w-56 text-right text-[11px] leading-[1.375] text-error-text">
           {error}
         </p>
       )}

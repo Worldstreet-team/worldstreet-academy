@@ -162,7 +162,7 @@ function AdminCoursesInner() {
               setPage(1)
             }}
             placeholder="Search titles…"
-            className="max-w-xs h-10 text-sm"
+            className="max-w-xs h-10 text-14"
           />
           {review !== "pending" && (
             <FilterChips
@@ -183,7 +183,7 @@ function AdminCoursesInner() {
           )}
         </div>
 
-        {actionError && <p className="text-xs text-ws-danger">{actionError}</p>}
+        {actionError && <p className="text-12 text-error-text">{actionError}</p>}
 
         {isLoading ? (
           <div className="space-y-2">
@@ -205,9 +205,9 @@ function AdminCoursesInner() {
               {data.courses.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center gap-3 rounded-lg border border-ws-hairline bg-ws-surface px-3 py-2.5"
+                  className="flex items-center gap-3 rounded-lg border border-line-subtle bg-surface-elevated px-3 py-2.5"
                 >
-                  <div className="relative h-12 w-20 rounded-sm overflow-hidden bg-ws-raised shrink-0 hidden sm:block">
+                  <div className="relative h-12 w-20 rounded-sm overflow-hidden bg-surface-hover shrink-0 hidden sm:block">
                     {c.thumbnailUrl ? (
                       <Image
                         src={c.thumbnailUrl}
@@ -228,7 +228,7 @@ function AdminCoursesInner() {
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <Link
                         href={`/admin/courses/${c.id}/edit`}
-                        className="max-w-full text-sm font-medium truncate hover:underline"
+                        className="max-w-full text-14 font-medium truncate hover:underline"
                       >
                         {c.title}
                       </Link>
@@ -239,7 +239,7 @@ function AdminCoursesInner() {
                       {courseAvailability({ status: c.status as CourseStatus, availableAt: c.availableAt }) ===
                         "coming_soon" && <StatusBadge status="coming_soon" />}
                       {c.kind !== "program" && (
-                        <span className="inline-flex shrink-0 items-center rounded-full bg-ws-chip px-2 py-0.5 text-[10px] font-medium text-ws-primary">
+                        <span className="inline-flex shrink-0 items-center rounded-full bg-surface-strong px-2 py-0.5 text-[10px] font-medium text-fg">
                           {c.format ? `${KIND_LABEL[c.kind as keyof typeof KIND_LABEL]} · ${FORMAT_LABEL[c.format]}` : KIND_LABEL[c.kind as keyof typeof KIND_LABEL]}
                         </span>
                       )}
@@ -247,14 +247,14 @@ function AdminCoursesInner() {
                         <StatusBadge status={c.reviewStatus === "pending" ? "in_review" : c.reviewStatus} />
                       )}
                     </div>
-                    <p className="text-xs text-muted-foreground truncate">
+                    <p className="text-12 text-muted-foreground truncate">
                       {c.instructorName} · {isFileFormat(c.format) ? "1 file" : `${c.totalLessons} lessons`} ·{" "}
                       <Link href={`/admin/enrollments?course=${c.id}`} className="hover:underline">
                         {c.enrolledCount} students
                       </Link>
                       {c.ratingAverage ? (
                         <span className="inline-flex items-center gap-0.5 ml-1">
-                          · <StarIcon  size={10} className="text-ws-rating" />
+                          · <StarIcon  size={10} className="text-orange-500" />
                           {c.ratingAverage.toFixed(1)}
                         </span>
                       ) : null}
@@ -269,7 +269,7 @@ function AdminCoursesInner() {
                         : ""}
                     </p>
                     {c.reviewStatus === "changes_requested" && c.reviewNote && (
-                      <p className="mt-0.5 line-clamp-1 text-[11px] text-ws-muted">Changes requested: {c.reviewNote}</p>
+                      <p className="mt-0.5 line-clamp-1 text-[11px] text-fg-muted">Changes requested: {c.reviewNote}</p>
                     )}
                   </div>
                   {c.reviewStatus === "pending" && (
@@ -402,7 +402,7 @@ function AdminCoursesInner() {
               Show on website puts it back as it was.
             </DialogDescription>
           </DialogHeader>
-          {actionError && <p className="text-xs text-ws-danger">{actionError}</p>}
+          {actionError && <p className="text-12 text-error-text">{actionError}</p>}
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setHideTarget(null)}>
               Cancel

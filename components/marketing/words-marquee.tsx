@@ -106,10 +106,10 @@ export function WordsMarquee() {
     <div className="flex shrink-0 items-center">
       {WORDS.map((word) => (
         <span key={word} className="flex items-center">
-          <span className="whitespace-nowrap px-6 font-display text-2xl font-semibold tracking-[-0.01em] text-ws-subtle md:px-9 md:text-4xl">
+          <span className="whitespace-nowrap px-6 font-display text-24 font-semibold tracking-[-0.01em] text-fg-muted md:px-9 md:text-40">
             {word}
           </span>
-          <span aria-hidden className="size-1 shrink-0 rounded-full bg-ws-brand/50" />
+          <span aria-hidden className="size-1 shrink-0 rounded-full bg-brand-solid/50" />
         </span>
       ))}
     </div>

@@ -1473,7 +1473,7 @@ export default function InstructorMeetingsPage() {
     const panelOpen = activeTab !== null
 
     return (
-      <div className="fixed inset-0 z-50 flex flex-col bg-ws-page overflow-hidden">
+      <div className="fixed inset-0 z-50 flex flex-col bg-canvas overflow-hidden">
         <style>{"nav.safe-area-bottom { display: none !important; }"}</style>
 
         {/* Remote audio players */}
@@ -1484,13 +1484,13 @@ export default function InstructorMeetingsPage() {
         {/* Top bar */}
         <div className="relative z-10 flex items-center justify-between px-4 py-2 bg-transparent">
           <div className="flex items-center gap-2.5">
-            <span className="text-foreground font-semibold text-sm truncate max-w-40">
+            <span className="text-foreground font-semibold text-14 truncate max-w-40">
               {activeMeeting.title}
             </span>
             <span className="text-muted-foreground/40">·</span>
             <MeetingTimer startTime={meetingStartTime} />
             <span className="text-muted-foreground/40">·</span>
-            <span className="text-muted-foreground text-xs">{totalParticipants}</span>
+            <span className="text-muted-foreground text-12">{totalParticipants}</span>
             
             {/* Desktop carousel controls */}
             {totalSlideCount > 1 && (
@@ -1510,10 +1510,10 @@ export default function InstructorMeetingsPage() {
                         key={i}
                         onClick={() => setGridPage(i)}
                         className={cn(
-                          "h-1.5 rounded-full transition-all duration-[var(--ws-motion-base)]",
+                          "h-1.5 rounded-full transition-all duration-[var(--ws-duration-standard)]",
                           i === currentSlide
                             ? slide.type === "screenshare"
-                              ? "bg-ws-success w-4"
+                              ? "bg-success-solid w-4"
                               : "bg-foreground w-4"
                             : "bg-foreground/30 hover:bg-foreground/50 w-1.5"
                         )}
@@ -1534,7 +1534,7 @@ export default function InstructorMeetingsPage() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setShowInviteDialog(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-muted-foreground hover:text-foreground transition-colors border border-ws-hairline"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-12 font-medium text-muted-foreground hover:text-foreground transition-colors border border-line-subtle"
             >
               <LinkIcon  size={12} />
               Invite
@@ -1564,11 +1564,11 @@ export default function InstructorMeetingsPage() {
               {pendingRequests.map((req) => (
                 <div
                   key={req.userId}
-                  className="flex items-center gap-3 px-4 py-2 rounded-lg bg-ws-warning/8 dark:bg-ws-warning/6 border border-ws-warning/15 animate-in fade-in slide-in-from-top-2 duration-[var(--ws-motion-base)]"
+                  className="flex items-center gap-3 px-4 py-2 rounded-lg bg-warning-bg-subtle dark:bg-warning-bg-subtle border border-warning-border animate-in fade-in slide-in-from-top-2 duration-[var(--ws-duration-standard)]"
                 >
                   <Avatar className="w-7 h-7 shrink-0">
                     {req.avatar && <AvatarImage src={req.avatar} alt={req.name} />}
-                    <AvatarFallback className="text-[9px] bg-ws-warning/15 text-ws-warning dark:text-ws-warning">
+                    <AvatarFallback className="text-[9px] bg-warning-bg-subtle text-warning-text dark:text-warning-text">
                       {req.name
                         .split(" ")
                         .map((n) => n[0])
@@ -1577,20 +1577,20 @@ export default function InstructorMeetingsPage() {
                         .slice(0, 2)}
                     </AvatarFallback>
                   </Avatar>
-                  <span className="text-sm text-foreground font-medium flex-1 truncate">
+                  <span className="text-14 text-foreground font-medium flex-1 truncate">
                     {req.name}{" "}
                     <span className="text-muted-foreground font-normal">wants to join</span>
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => handleAdmit(req.userId)}
-                      className="h-7 px-3 rounded-lg text-xs font-medium bg-ws-success text-white hover:bg-ws-success/90 transition-colors"
+                      className="h-7 px-3 rounded-lg text-12 font-medium bg-success-solid text-white hover:bg-success-solid/90 transition-colors"
                     >
                       Admit
                     </button>
                     <button
                       onClick={() => handleDecline(req.userId)}
-                      className="h-7 px-3 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                      className="h-7 px-3 rounded-lg text-12 font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                     >
                       Decline
                     </button>
@@ -1610,14 +1610,14 @@ export default function InstructorMeetingsPage() {
                 <button
                   onClick={() => setGridPage(Math.max(0, currentSlide - 1))}
                   disabled={currentSlide === 0}
-                  className="ws-touch-target md:hidden flex absolute left-0 top-1/2 -translate-y-1/2 z-20 h-8 w-8 items-center justify-center rounded-full bg-ws-surface border border-ws-hairline text-muted-foreground hover:text-foreground hover:bg-background/80 transition-colors disabled:opacity-0 disabled:pointer-events-none"
+                  className="ws-touch-target md:hidden flex absolute left-0 top-1/2 -translate-y-1/2 z-20 h-8 w-8 items-center justify-center rounded-full bg-surface-elevated border border-line-subtle text-muted-foreground hover:text-foreground hover:bg-background/80 transition-colors disabled:opacity-0 disabled:pointer-events-none"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
                 </button>
                 <button
                   onClick={() => setGridPage(Math.min(totalSlideCount - 1, currentSlide + 1))}
                   disabled={currentSlide === totalSlideCount - 1}
-                  className="ws-touch-target md:hidden flex absolute right-0 top-1/2 -translate-y-1/2 z-20 h-8 w-8 items-center justify-center rounded-full bg-ws-surface border border-ws-hairline text-muted-foreground hover:text-foreground hover:bg-background/80 transition-colors disabled:opacity-0 disabled:pointer-events-none"
+                  className="ws-touch-target md:hidden flex absolute right-0 top-1/2 -translate-y-1/2 z-20 h-8 w-8 items-center justify-center rounded-full bg-surface-elevated border border-line-subtle text-muted-foreground hover:text-foreground hover:bg-background/80 transition-colors disabled:opacity-0 disabled:pointer-events-none"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg>
                 </button>
@@ -1689,10 +1689,10 @@ export default function InstructorMeetingsPage() {
                     key={i}
                     onClick={() => setGridPage(i)}
                     className={cn(
-                      "h-1.5 rounded-full transition-all duration-[var(--ws-motion-base)]",
+                      "h-1.5 rounded-full transition-all duration-[var(--ws-duration-standard)]",
                       i === currentSlide
                         ? slide.type === "screenshare"
-                          ? "bg-ws-success w-4"
+                          ? "bg-success-solid w-4"
                           : "bg-foreground w-4"
                         : "bg-foreground/30 hover:bg-foreground/50 w-1.5"
                     )}
@@ -1703,7 +1703,7 @@ export default function InstructorMeetingsPage() {
 
             {/* Audience strip - shows guests watching */}
             {(audienceRemoteIds.length > 0 || !localIsOnStage) && (
-              <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-muted/30 border border-ws-hairline">
+              <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-muted/30 border border-line-subtle">
                 <span className="text-[10px] text-muted-foreground font-medium shrink-0">
                   {audienceRemoteIds.length + (localIsOnStage ? 0 : 1)} watching
                 </span>
@@ -1837,16 +1837,16 @@ export default function InstructorMeetingsPage() {
         />
       )}
       {tabConflict && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ws-page/95">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/95">
           <div className="bg-card border border-border rounded-lg p-6 max-w-sm text-center space-y-4">
-            <div className="size-12 mx-auto rounded-full bg-ws-warning/10 flex items-center justify-center">
-              <svg className="size-6 text-ws-warning" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="size-12 mx-auto rounded-full bg-warning-bg-subtle flex items-center justify-center">
+              <svg className="size-6 text-warning-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
             </div>
             <div>
-              <h3 className="font-semibold text-lg">Already in Meeting</h3>
-              <p className="text-sm text-muted-foreground mt-1">
+              <h3 className="font-semibold text-16">Already in Meeting</h3>
+              <p className="text-14 text-muted-foreground mt-1">
                 You&apos;re already in this meeting in another tab. Close that tab first to join here.
               </p>
             </div>
@@ -1859,13 +1859,13 @@ export default function InstructorMeetingsPage() {
       {scheduleNotice && (
         <div
           role="status"
-          className="fixed inset-x-4 top-4 z-50 mx-auto flex max-w-md items-start gap-3 rounded-lg border border-ws-hairline bg-ws-surface px-4 py-3 shadow-lg"
+          className="fixed inset-x-4 top-4 z-50 mx-auto flex max-w-md items-start gap-3 rounded-lg border border-line-subtle bg-surface-elevated px-4 py-3 shadow-overlay"
         >
-          <p className="flex-1 text-sm text-ws-primary">{scheduleNotice}</p>
+          <p className="flex-1 text-14 text-fg">{scheduleNotice}</p>
           <button
             type="button"
             onClick={() => setScheduleNotice(null)}
-            className="text-xs font-medium text-ws-muted transition-colors hover:text-ws-primary"
+            className="text-12 font-medium text-fg-muted transition-colors hover:text-fg"
           >
             Dismiss
           </button>
@@ -1904,7 +1904,7 @@ export default function InstructorMeetingsPage() {
             {/* Active meetings - left */}
             <section className="lg:col-span-3 space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-foreground">Active Meetings</h2>
+                <h2 className="text-14 font-semibold text-foreground">Active Meetings</h2>
                 {meetings.length > 0 && (
                   <span className="text-[11px] text-muted-foreground/60">
                     {meetings.length} meeting{meetings.length !== 1 ? "s" : ""}
@@ -1921,9 +1921,9 @@ export default function InstructorMeetingsPage() {
 
             {/* History - right */}
             <section className="lg:col-span-2 space-y-3">
-              <div className="rounded-lg border border-ws-hairline bg-card overflow-hidden">
+              <div className="rounded-lg border border-line-subtle bg-card overflow-hidden">
                 <div className="px-3 pt-3 pb-1">
-                  <h2 className="text-sm font-semibold text-foreground">Recent History</h2>
+                  <h2 className="text-14 font-semibold text-foreground">Recent History</h2>
                 </div>
                 <div className="max-h-[calc(100dvh-20rem)] overflow-y-auto">
                   <MeetingHistory

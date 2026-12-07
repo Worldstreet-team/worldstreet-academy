@@ -40,10 +40,10 @@ const REVIEW_CHIP: Partial<Record<InstructorCourseItem["reviewStatus"], string>>
 function ShareRow({ url }: { url: string }) {
   const [copied, setCopied] = React.useState(false)
   return (
-    <div className="mt-2 flex items-center gap-2 rounded-md border border-ws-hairline bg-ws-surface px-3 py-2">
+    <div className="mt-2 flex items-center gap-2 rounded-md border border-line-subtle bg-surface-elevated px-3 py-2">
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-ws-subtle">Your link</p>
-        <p className="truncate text-[12px] text-ws-primary" title={url}>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-fg-muted">Your link</p>
+        <p className="truncate text-[12px] text-fg" title={url}>
           {url}
         </p>
       </div>
@@ -55,7 +55,7 @@ function ShareRow({ url }: { url: string }) {
             setTimeout(() => setCopied(false), 1600)
           })
         }}
-        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-sm border border-ws-hairline px-2.5 text-[12px] font-medium text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-sm border border-line-subtle px-2.5 text-[12px] font-medium text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover"
         aria-label="Copy your link"
       >
         {copied ? <Check size={14} strokeWidth={2} /> : <Copy size={14} strokeWidth={2} />}
@@ -66,7 +66,7 @@ function ShareRow({ url }: { url: string }) {
 }
 
 const statusText: Record<string, string> = {
-  published: "text-ws-success",
+  published: "text-success-text",
   draft: "text-white/85",
   archived: "text-white/55",
 }
@@ -127,7 +127,7 @@ export function InstructorCourseCard({
             <DropdownMenu>
               <DropdownMenuTrigger
                 aria-label={`Actions for ${course.title}`}
-                className="ws-touch-target absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-sm bg-black/45 text-white transition-colors duration-[var(--ws-motion-fast)] hover:bg-black/70"
+                className="ws-touch-target absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-sm bg-black/45 text-white transition-colors duration-[var(--ws-duration-fast)] hover:bg-black/70"
               >
                 <EllipsisVertical size={16} strokeWidth={2} />
               </DropdownMenuTrigger>

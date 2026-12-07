@@ -137,11 +137,11 @@ export default function ProfilePage() {
                   onClick={() => avatarInputRef.current?.click()}
                   disabled={isUploading}
                 >
-                  <Avatar className="h-20 w-20 ring-2 ring-ws-track">
+                  <Avatar className="h-20 w-20 ring-2 ring-surface-strong">
                     {avatarPreview && (
                       <AvatarImage src={avatarPreview} alt={fullName} />
                     )}
-                    <AvatarFallback className="text-xl bg-primary/10 text-primary">
+                    <AvatarFallback className="text-20 bg-primary/10 text-primary">
                       {initials}
                     </AvatarFallback>
                   </Avatar>
@@ -197,15 +197,15 @@ export default function ProfilePage() {
 
                 <div className="space-y-0.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-lg font-semibold">{fullName}</h2>
+                    <h2 className="text-16 font-semibold">{fullName}</h2>
                     {certificates.length > 0 && <AlumniChip />}
                   </div>
-                  <p className="break-all text-sm text-muted-foreground">{user.email}</p>
-                  <p className="text-xs text-muted-foreground capitalize">
+                  <p className="break-all text-14 text-muted-foreground">{user.email}</p>
+                  <p className="text-12 text-muted-foreground capitalize">
                     {user.role.toLowerCase()} &middot; Since {memberSince}
                   </p>
                   {avatarError && (
-                    <p role="alert" className="text-xs text-ws-danger">
+                    <p role="alert" className="text-12 text-error-text">
                       {avatarError}
                     </p>
                   )}
@@ -249,7 +249,7 @@ export default function ProfilePage() {
                     />
                   </div>
                   {saveError && (
-                    <p role="alert" className="text-xs text-ws-danger">
+                    <p role="alert" className="text-12 text-error-text">
                       {saveError}
                     </p>
                   )}
@@ -279,29 +279,29 @@ export default function ProfilePage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                      <p className="text-12 font-medium text-muted-foreground uppercase tracking-wider">
                         Full Name
                       </p>
-                      <p className="mt-1 text-sm">{fullName}</p>
+                      <p className="mt-1 text-14">{fullName}</p>
                     </div>
                     <div>
-                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                      <p className="text-12 font-medium text-muted-foreground uppercase tracking-wider">
                         Email
                       </p>
-                      <p className="mt-1 break-all text-sm">{user.email}</p>
+                      <p className="mt-1 break-all text-14">{user.email}</p>
                     </div>
                   </div>
                   {bio && (
                     <div>
-                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                      <p className="text-12 font-medium text-muted-foreground uppercase tracking-wider">
                         Bio
                       </p>
-                      <p className="mt-1 text-sm text-muted-foreground">{bio}</p>
+                      <p className="mt-1 text-14 text-muted-foreground">{bio}</p>
                     </div>
                   )}
                   <div className="flex items-center justify-between">
                     {saved && (
-                      <p className="text-xs text-ws-success flex items-center gap-1">
+                      <p className="text-12 text-success-text flex items-center gap-1">
                         <CheckIcon  size={14} />
                         Profile updated
                       </p>
@@ -328,15 +328,15 @@ export default function ProfilePage() {
           <Card className="rounded-card">
             <CardContent className="p-6 space-y-4">
               <div>
-                <h3 className="text-sm font-semibold">Certificate Signature</h3>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <h3 className="text-14 font-semibold">Certificate Signature</h3>
+                <p className="text-12 text-muted-foreground mt-0.5">
                   Your signature will appear on course certificates.
                 </p>
               </div>
 
               {signatureUrl && !showSignatureCanvas ? (
                 <div className="flex items-center gap-4">
-                  <div className="w-48 h-20 rounded-lg border border-ws-hairline bg-ws-sunken flex items-center justify-center overflow-hidden">
+                  <div className="w-48 h-20 rounded-lg border border-line-subtle bg-surface-default flex items-center justify-center overflow-hidden">
                     <img
                       src={signatureUrl}
                       alt="Your signature"
@@ -344,13 +344,13 @@ export default function ProfilePage() {
                     />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <p className="text-xs text-ws-success flex items-center gap-1">
+                    <p className="text-12 text-success-text flex items-center gap-1">
                       <CheckIcon  size={14} />
                       Signature saved
                     </p>
                     <button
                       onClick={() => setShowSignatureCanvas(true)}
-                      className="text-xs text-muted-foreground hover:text-primary underline underline-offset-2 transition-colors"
+                      className="text-12 text-muted-foreground hover:text-primary underline underline-offset-2 transition-colors"
                     >
                       Change signature
                     </button>

@@ -41,14 +41,14 @@ export function ChatHeader({
             <AvatarFallback>{name[0]?.toUpperCase()}</AvatarFallback>
           </Avatar>
           {isOnline && (
-            <div className="absolute bottom-0 right-0 h-2.5 w-2.5 bg-ws-success rounded-full border-2 border-background" />
+            <div className="absolute bottom-0 right-0 h-2.5 w-2.5 bg-success-solid rounded-full border-2 border-background" />
           )}
         </div>
 
         <div className="flex-1 min-w-0">
-          <h3 className="font-medium text-sm truncate">{name}</h3>
+          <h3 className="font-medium text-14 truncate">{name}</h3>
           {subtitle && (
-            <p className="text-xs text-muted-foreground truncate">{subtitle}</p>
+            <p className="text-12 text-muted-foreground truncate">{subtitle}</p>
           )}
         </div>
 

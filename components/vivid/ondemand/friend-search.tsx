@@ -76,7 +76,7 @@ export function FriendSearchUI() {
           value={query}
           onChange={(e) => handleInput(e.target.value)}
           placeholder="Search by name or email..."
-          className="pl-9 pr-9 h-10 text-sm bg-muted/50 border-0 focus-visible:ring-1 rounded-lg"
+          className="pl-9 pr-9 h-10 text-14 bg-muted/50 border-0 focus-visible:ring-1 rounded-lg"
         />
         {query && (
           <button
@@ -110,7 +110,7 @@ export function FriendSearchUI() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="py-6 text-center text-sm text-muted-foreground"
+              className="py-6 text-center text-14 text-muted-foreground"
             >
               No users found
             </motion.p>
@@ -145,7 +145,7 @@ export function FriendSearchUI() {
 
                 {/* Info */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground truncate">
+                  <p className="text-14 font-medium text-foreground truncate">
                     {user.fullName}
                   </p>
                   {user.role && (
@@ -160,9 +160,9 @@ export function FriendSearchUI() {
                   whileTap={{ scale: 0.98 }}
                   disabled={isAdded || isAdding}
                   onClick={() => handleAdd(user)}
-                  className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-12 font-medium transition-colors ${
                     isAdded
-                      ? "bg-ws-success/15 text-ws-success dark:text-ws-success"
+                      ? "bg-success-bg-subtle text-success-text dark:text-success-text"
                       : "bg-foreground text-background hover:bg-foreground/90 disabled:opacity-50"
                   }`}
                 >
@@ -188,7 +188,7 @@ export function FriendSearchUI() {
               userIds: [...addedIds],
             })
           }
-          className="w-full py-2.5 rounded-lg text-sm font-medium bg-foreground text-background hover:bg-foreground/90 transition-colors"
+          className="w-full py-2.5 rounded-lg text-14 font-medium bg-foreground text-background hover:bg-foreground/90 transition-colors"
         >
           Done ({addedIds.size} added)
         </motion.button>

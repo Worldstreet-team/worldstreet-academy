@@ -110,14 +110,14 @@ export function HowItWorks() {
         <Reveal
           y={18}
           duration={0.6}
-          className="mt-14 flex flex-col items-start gap-5 border-t border-ws-hairline pt-10 sm:flex-row sm:items-center sm:justify-between md:mt-16"
+          className="mt-14 flex flex-col items-start gap-5 border-t border-line-subtle pt-10 sm:flex-row sm:items-center sm:justify-between md:mt-16"
         >
-          <p className="font-display text-xl font-semibold tracking-[-0.01em] text-ws-primary md:text-2xl">
+          <p className="font-display text-20 font-semibold tracking-[-0.01em] text-fg md:text-24">
             Your journey starts here.
           </p>
           <Link
             href="/schools"
-            className="inline-flex h-12 items-center justify-center rounded-full bg-ws-brand px-8 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-brand-solid px-8 text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90"
           >
             Explore programs
           </Link>
@@ -145,14 +145,14 @@ function Heading() {
 /** The track and its beam. `progress` 0 → 1 fills it; reduced motion shows it lit. */
 function Track({ progress, ok }: { progress: MotionValue<number>; ok: boolean }) {
   return (
-    <div aria-hidden className="absolute bottom-0 left-[7px] top-1 w-px bg-ws-hairline">
+    <div aria-hidden className="absolute bottom-0 left-[7px] top-1 w-px bg-line-subtle">
       {ok ? (
         <motion.div
-          className="h-full w-px origin-top bg-gradient-to-b from-ws-gold via-ws-gold to-transparent"
+          className="h-full w-px origin-top bg-gradient-to-b from-brand-solid via-brand-solid to-transparent"
           style={{ scaleY: progress }}
         />
       ) : (
-        <div className="h-full w-px bg-ws-gold/60" />
+        <div className="h-full w-px bg-brand-solid/60" />
       )}
     </div>
   )
@@ -163,17 +163,17 @@ function Node({ lit, ok }: { lit: boolean; ok: boolean }) {
   return (
     <span
       aria-hidden
-      className="absolute left-0 top-1 flex size-4 items-center justify-center rounded-full border border-ws-hairline bg-ws-surface"
+      className="absolute left-0 top-1 flex size-4 items-center justify-center rounded-full border border-line-subtle bg-surface-elevated"
     >
       <span
         className={cn(
-          "size-1.5 rounded-full transition-colors duration-[var(--ws-motion-base)]",
-          lit ? "bg-ws-gold" : "bg-ws-subtle/60"
+          "size-1.5 rounded-full transition-colors duration-[var(--ws-duration-standard)]",
+          lit ? "bg-brand-solid" : "bg-fg-muted/60"
         )}
       />
       {lit && ok && (
         <motion.span
-          className="absolute inset-0 rounded-full border border-ws-gold"
+          className="absolute inset-0 rounded-full border border-brand-solid"
           initial={{ scale: 1, opacity: 0.8 }}
           animate={{ scale: 2.8, opacity: 0 }}
           transition={{ duration: 0.9, ease: EASE_INERTIA }}
@@ -188,17 +188,17 @@ function StepCopy({ step, lit, large }: { step: Step; lit: boolean; large?: bool
     <>
       <span
         className={cn(
-          "block font-display font-light leading-none tracking-[-0.03em] tabular-nums transition-colors duration-[var(--ws-motion-slow)]",
+          "block font-display font-light leading-none tracking-[-0.03em] tabular-nums transition-colors duration-[var(--ws-duration-slow)]",
           large ? "text-[3.25rem]" : "text-[2.75rem] md:text-[3.25rem]",
-          lit ? "text-ws-gold" : "text-ws-subtle"
+          lit ? "text-brand-text" : "text-fg-muted"
         )}
       >
         {step.step}
       </span>
-      <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.015em] text-ws-primary md:text-[1.75rem]">
+      <h3 className="mt-3 font-display text-24 font-semibold tracking-[-0.015em] text-fg md:text-[1.75rem]">
         {step.label}
       </h3>
-      <p className="mt-2.5 max-w-sm text-[15px] leading-relaxed text-ws-muted">{step.body}</p>
+      <p className="mt-2.5 max-w-sm text-[15px] leading-[1.625] text-fg-muted">{step.body}</p>
     </>
   )
 }
@@ -270,7 +270,7 @@ function StageRun() {
 
       {/* The pinned frame. Centred in the viewport, never above the navbar. */}
       <div aria-hidden className="relative min-w-0">
-        <div className="sticky top-[max(6.5rem,calc(50vh-13.5rem))] h-[27rem] overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface">
+        <div className="sticky top-[max(6.5rem,calc(50vh-13.5rem))] h-[27rem] overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated">
           {STEPS.map((step, i) => (
             <StageScreen key={step.id} step={step} index={i} target={stepRefs[i]} />
           ))}
@@ -336,12 +336,12 @@ function StageScreen({
           back and dims as this one crosses it. */}
       {index > 0 && (
         <motion.div
-          className="pointer-events-none absolute inset-0 bg-ws-page"
+          className="pointer-events-none absolute inset-0 bg-canvas"
           style={{ opacity: scrim, zIndex: index * 2 }}
         />
       )}
       <motion.div
-        className="absolute inset-0 overflow-hidden bg-ws-surface"
+        className="absolute inset-0 overflow-hidden bg-surface-elevated"
         style={{ clipPath, zIndex: index * 2 + 1 }}
       >
         <motion.div className="absolute inset-0" style={{ x }}>
@@ -396,12 +396,12 @@ function ListStep({ step, ok }: { step: Step; ok: boolean }) {
       <div
         ref={screenRef}
         aria-hidden
-        className="relative h-[24rem] min-w-0 overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface md:h-[26rem]"
+        className="relative h-[24rem] min-w-0 overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated md:h-[26rem]"
       >
         <div className="absolute inset-0">{mounted && <step.Vignette />}</div>
         {ok && (
           <motion.div
-            className="absolute inset-0 origin-right bg-ws-page will-change-transform"
+            className="absolute inset-0 origin-right bg-canvas will-change-transform"
             style={{ scaleX: cover }}
           />
         )}

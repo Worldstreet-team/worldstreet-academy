@@ -306,7 +306,7 @@ export function PackageEditor({
 
           <div className="flex items-center justify-between rounded-md border p-3">
             <div className="space-y-0.5">
-              <p className="text-sm font-medium">Most popular</p>
+              <p className="text-14 font-medium">Most popular</p>
               <p className="text-[10px] text-muted-foreground">
                 Highlights this tier on the program page. One per course.
               </p>
@@ -319,7 +319,7 @@ export function PackageEditor({
           </div>
 
           <fieldset className="space-y-2">
-            <legend className="text-[11px] font-medium uppercase tracking-wider text-ws-muted">Includes</legend>
+            <legend className="text-[11px] font-medium uppercase tracking-wider text-fg-muted">Includes</legend>
             <div className="grid grid-cols-2 gap-2">
               {ENTITLEMENT_LABELS.map(({ key, label }) => (
                 <label key={key} className="flex cursor-pointer items-center gap-2">
@@ -353,7 +353,7 @@ export function PackageEditor({
         <PlusIcon size={14} />
         {nextKey ? `Add ${PACKAGE_LABEL[nextKey]} plan` : "All three tiers added"}
       </Button>
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {error && <p className="text-12 text-destructive">{error}</p>}
     </div>
   )
 }

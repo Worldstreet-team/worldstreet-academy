@@ -69,8 +69,8 @@ export function CountryCard() {
     <Card className="rounded-card">
       <CardContent className="p-6 space-y-4">
         <div>
-          <h3 className="text-sm font-semibold">Country</h3>
-          <p className="text-xs text-muted-foreground mt-0.5">
+          <h3 className="text-14 font-semibold">Country</h3>
+          <p className="text-12 text-muted-foreground mt-0.5">
             Shown next to your name when your review appears on the {BRAND.name} homepage.
           </p>
         </div>
@@ -98,13 +98,13 @@ export function CountryCard() {
             </Button>
           )}
           {saved && !isPending && (
-            <p className="text-xs text-ws-success flex items-center gap-1">
+            <p className="text-12 text-success-text flex items-center gap-1">
               <CheckIcon size={14} />
               Saved
             </p>
           )}
         </div>
-        {error && <p className="text-xs text-ws-danger">{error}</p>}
+        {error && <p className="text-12 text-error-text">{error}</p>}
       </CardContent>
     </Card>
   )

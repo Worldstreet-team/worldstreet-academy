@@ -21,7 +21,7 @@ import { fetchTaughtPrograms, type TaughtProgramItem } from "@/lib/actions/instr
 type StatusFilter = "all" | "published" | "draft" | "archived"
 
 const TAUGHT_LINK =
-  "inline-flex min-h-11 items-center gap-1.5 font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary"
+  "inline-flex min-h-11 items-center gap-1.5 font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg"
 
 /** A program you're assigned to teach: its lessons and teaching links — no course editor, price or earnings. */
 function TaughtProgramCard({ program }: { program: TaughtProgramItem }) {
@@ -32,18 +32,18 @@ function TaughtProgramCard({ program }: { program: TaughtProgramItem }) {
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <Link
             href={`/instructor/courses/${program.id}/lessons`}
-            className="line-clamp-2 rounded-sm text-[15px] font-semibold leading-snug text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+            className="line-clamp-2 rounded-sm text-[15px] font-semibold leading-[1.375] text-fg transition-colors duration-[var(--ws-duration-fast)] hover:text-brand-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
           >
             {program.title}
           </Link>
-          <span className="truncate text-[12px] text-ws-muted">
+          <span className="truncate text-[12px] text-fg-muted">
             {[program.schoolName, `${program.enrolledCount.toLocaleString()} students`, program.status !== "published" ? `${program.status[0].toUpperCase()}${program.status.slice(1)}` : null]
               .filter(Boolean)
               .join(" · ")}
           </span>
         </div>
       </div>
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 border-t border-ws-hairline px-4 text-[13px]">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 border-t border-line-subtle px-4 text-[13px]">
         <Link href={`/instructor/courses/${program.id}/lessons`} className={TAUGHT_LINK}>
           <ListVideo size={14} strokeWidth={2} aria-hidden />
           Lessons
@@ -110,7 +110,7 @@ export default function InstructorCoursesPage() {
             action={
               <Button
                 render={<Link href="/instructor/courses/new" />}
-                className="hidden bg-ws-brand text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:bg-ws-brand hover:opacity-90 md:inline-flex"
+                className="hidden bg-brand-solid text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:bg-brand-solid hover:opacity-90 md:inline-flex"
               >
                 <Plus size={16} strokeWidth={2} />
                 New Course
@@ -119,11 +119,11 @@ export default function InstructorCoursesPage() {
           />
 
           {shareNote && (
-            <div className="flex items-start gap-3 rounded-lg border border-ws-hairline bg-ws-surface p-4">
-              <Link2 size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-ws-muted" />
+            <div className="flex items-start gap-3 rounded-lg border border-line-subtle bg-surface-elevated p-4">
+              <Link2 size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-fg-muted" />
               <div className="space-y-0.5 text-[13px]">
-                <p className="font-semibold text-ws-primary">Share your own link</p>
-                <p className="text-ws-muted">
+                <p className="font-semibold text-fg">Share your own link</p>
+                <p className="text-fg-muted">
                   Each live course below has a link with your code — copy it and send it to your audience. {shareNote}
                 </p>
               </div>
@@ -136,14 +136,14 @@ export default function InstructorCoursesPage() {
               <Search
                 size={16}
                 strokeWidth={2}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ws-muted"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted"
               />
               <input
                 type="text"
                 value={courseSearch}
                 onChange={(e) => setCourseSearch(e.target.value)}
                 placeholder="Search your courses..."
-                className="h-11 md:h-10 w-full rounded-md border border-ws-hairline bg-ws-surface pl-9 pr-3 text-base md:text-sm text-ws-primary outline-none transition-colors duration-[var(--ws-motion-fast)] placeholder:text-ws-muted focus:border-ws-muted/40"
+                className="h-11 md:h-10 w-full rounded-md border border-line-subtle bg-surface-elevated pl-9 pr-3 text-16 md:text-14 text-fg outline-none transition-colors duration-[var(--ws-duration-fast)] placeholder:text-fg-muted focus:border-fg-muted/40"
               />
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -155,14 +155,14 @@ export default function InstructorCoursesPage() {
                     type="button"
                     onClick={() => setStatusFilter(f.key)}
                     aria-pressed={active}
-                    className={`inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors duration-[var(--ws-motion-fast)] ${
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-colors duration-[var(--ws-duration-fast)] ${
                       active
-                        ? "bg-ws-chip font-semibold text-ws-primary"
-                        : "text-ws-muted hover:bg-ws-chip/60 hover:text-ws-primary"
+                        ? "bg-surface-strong font-semibold text-fg"
+                        : "text-fg-muted hover:bg-surface-strong/60 hover:text-fg"
                     }`}
                   >
                     {f.label}
-                    <span className="tabular-nums text-[11px] text-ws-subtle">{f.count}</span>
+                    <span className="tabular-nums text-[11px] text-fg-muted">{f.count}</span>
                   </button>
                 )
               })}
@@ -191,7 +191,7 @@ export default function InstructorCoursesPage() {
           ) : filteredCourses.length === 0 ? (
             <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
               <ArtSearch className="mb-4 w-40" />
-              <p className="text-sm text-ws-muted">
+              <p className="text-14 text-fg-muted">
                 {courseSearch.trim()
                   ? `No courses match "${courseSearch}"`
                   : `No ${statusFilter} courses`}
@@ -202,7 +202,7 @@ export default function InstructorCoursesPage() {
                   setCourseSearch("")
                   setStatusFilter("all")
                 }}
-                className="mt-2 text-xs font-medium text-ws-gold transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-80"
+                className="mt-2 text-12 font-medium text-brand-text transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-80"
               >
                 Clear filters
               </button>
@@ -218,10 +218,10 @@ export default function InstructorCoursesPage() {
           {taught.length > 0 && (
             <section aria-labelledby="taught-heading" className="space-y-3">
               <div className="space-y-0.5">
-                <h2 id="taught-heading" className="text-[15px] font-semibold text-ws-primary">
+                <h2 id="taught-heading" className="text-[15px] font-semibold text-fg">
                   Programs you teach
                 </h2>
-                <p className="text-[13px] text-ws-muted">
+                <p className="text-[13px] text-fg-muted">
                   You add these programs&apos; lessons and run their classes, mentorship and grading. Their owner manages the rest: the description, plans and prices.
                 </p>
               </div>

@@ -51,12 +51,12 @@ export function SubmissionFiles({
             >
               <DownloadIcon size={14} aria-hidden />
               <span className="truncate">{file.filename}</span>
-              {file.sizeBytes > 0 && <span className="tabular-nums text-ws-muted">{formatSize(file.sizeBytes)}</span>}
+              {file.sizeBytes > 0 && <span className="tabular-nums text-fg-muted">{formatSize(file.sizeBytes)}</span>}
             </Button>
           </li>
         ))}
       </ul>
-      {error && <p className="text-xs text-ws-danger">{error}</p>}
+      {error && <p className="text-12 text-error-text">{error}</p>}
     </div>
   )
 }

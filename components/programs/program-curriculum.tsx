@@ -71,7 +71,7 @@ export function ProgramCurriculum({ lessons, id }: { lessons: ProgramCurriculumL
         Program content
       </h2>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <p className="text-[14px] tabular-nums text-ws-muted">
+        <p className="text-[14px] tabular-nums text-fg-muted">
           {sectioned && <>{plural(sections.length, "section")} · </>}
           {plural(lessons.length, "lesson")}
           {totalSec > 0 && <> · {formatLength(totalSec)} total length</>}
@@ -80,16 +80,16 @@ export function ProgramCurriculum({ lessons, id }: { lessons: ProgramCurriculumL
           <button
             type="button"
             onClick={() => setOpen(allOpen ? new Set() : new Set(sections.map((s) => s.key)))}
-            className="rounded-sm text-[14px] font-semibold text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+            className="rounded-sm text-[14px] font-semibold text-fg underline decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
           >
             {allOpen ? "Collapse all sections" : "Expand all sections"}
           </button>
         )}
       </div>
 
-      <div className="mt-5 overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface dark:border-transparent">
+      <div className="mt-5 overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated dark:border-transparent">
         {sectioned ? (
-          <div className="divide-y divide-ws-hairline">
+          <div className="divide-y divide-line-subtle">
             {visibleGroups.map((group) =>
               group.title === null ? (
                 <LessonRows key={group.key} lessons={group.lessons} />
@@ -111,7 +111,7 @@ export function ProgramCurriculum({ lessons, id }: { lessons: ProgramCurriculumL
           <button
             type="button"
             onClick={() => setShowAll(true)}
-            className="flex h-12 w-full items-center justify-center border-t border-ws-hairline text-[14px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ws-brand/40"
+            className="flex h-12 w-full items-center justify-center border-t border-line-subtle text-[14px] font-semibold text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-solid/40"
           >
             {sectioned ? `Show ${plural(hiddenSections, "more section")}` : `Show all ${lessons.length.toLocaleString("en-US")} lessons`}
           </button>
@@ -146,25 +146,25 @@ function SectionGroup({ group, expanded, onToggle }: { group: Group; expanded: b
           aria-expanded={expanded}
           aria-controls={panelId}
           onClick={onToggle}
-          className="flex w-full items-center gap-3 bg-ws-raised/50 px-5 py-4 text-left transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ws-brand/40"
+          className="flex w-full items-center gap-3 bg-surface-hover/50 px-5 py-4 text-left transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-solid/40"
         >
           <ChevronDownIcon
             size={18}
             aria-hidden
             className={cn(
-              "shrink-0 text-ws-muted transition-transform duration-[var(--ws-motion-base)] ease-[var(--ws-ease)] motion-reduce:transition-none",
+              "shrink-0 text-fg-muted transition-transform duration-[var(--ws-duration-standard)] ease-[var(--ease-standard)] motion-reduce:transition-none",
               expanded && "rotate-180"
             )}
           />
-          <span className="min-w-0 flex-1 font-display text-[15px] font-semibold text-ws-primary">{group.title}</span>
-          <span className="shrink-0 text-[13px] tabular-nums text-ws-muted">
+          <span className="min-w-0 flex-1 font-display text-[15px] font-semibold text-fg">{group.title}</span>
+          <span className="shrink-0 text-[13px] tabular-nums text-fg-muted">
             {plural(group.lessons.length, "lesson")}
             {seconds > 0 && <span className="hidden sm:inline"> · {formatLength(seconds)}</span>}
           </span>
         </button>
       </h3>
       {expanded && (
-        <div id={panelId} className="ws-animate-fade border-t border-ws-hairline">
+        <div id={panelId} className="ws-animate-fade border-t border-line-subtle">
           <LessonRows lessons={group.lessons} />
         </div>
       )}
@@ -174,30 +174,30 @@ function SectionGroup({ group, expanded, onToggle }: { group: Group; expanded: b
 
 function LessonRows({ lessons }: { lessons: ProgramCurriculumLesson[] }) {
   return (
-    <ul className="divide-y divide-ws-hairline">
+    <ul className="divide-y divide-line-subtle">
       {lessons.map((lesson) => {
         const Icon = TYPE_ICON[lesson.type]
         const canPreview = lesson.isFree && lesson.videoUrl !== null
         return (
           <li key={lesson.id} className="flex items-start gap-3.5 px-5 py-3.5">
-            <Icon size={17} className="mt-[3px] shrink-0 text-ws-muted" aria-label={TYPE_LABEL[lesson.type]} role="img" />
+            <Icon size={17} className="mt-[3px] shrink-0 text-fg-muted" aria-label={TYPE_LABEL[lesson.type]} role="img" />
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1.5">
-              <span className="min-w-0 text-[14.5px] leading-snug text-ws-primary">{lesson.title}</span>
+              <span className="min-w-0 text-[14.5px] leading-[1.375] text-fg">{lesson.title}</span>
               {canPreview ? (
                 <PreviewTrigger
                   lessonId={lesson.id}
                   label={`Preview: ${lesson.title}`}
-                  className="inline-flex items-center gap-1.5 rounded-sm text-[13px] font-semibold text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                  className="inline-flex items-center gap-1.5 rounded-sm text-[13px] font-semibold text-fg underline decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                 >
                   <PlayIcon size={11} fill="currentColor" aria-hidden />
                   Preview
                 </PreviewTrigger>
               ) : lesson.isFree ? (
-                <span className="rounded-full border border-ws-hairline px-2 py-0.5 text-[11.5px] font-medium text-ws-muted">
+                <span className="rounded-full border border-line-subtle px-2 py-0.5 text-[11.5px] font-medium text-fg-muted">
                   Free lesson
                 </span>
               ) : lesson.tier ? (
-                <span className="inline-flex items-center gap-1 rounded-full border border-ws-hairline px-2 py-0.5 text-[11.5px] font-medium text-ws-muted">
+                <span className="inline-flex items-center gap-1 rounded-full border border-line-subtle px-2 py-0.5 text-[11.5px] font-medium text-fg-muted">
                   <LockIcon size={10} aria-hidden />
                   <span className="sr-only">Opens with the </span>
                   {PACKAGE_LABEL[lesson.tier]}
@@ -205,7 +205,7 @@ function LessonRows({ lessons }: { lessons: ProgramCurriculumLesson[] }) {
                 </span>
               ) : null}
             </div>
-            <span className="mt-[2px] shrink-0 text-[13px] tabular-nums text-ws-muted">
+            <span className="mt-[2px] shrink-0 text-[13px] tabular-nums text-fg-muted">
               {lesson.durationSec !== null ? formatClock(lesson.durationSec) : lesson.type === "live" ? "Live" : ""}
             </span>
           </li>

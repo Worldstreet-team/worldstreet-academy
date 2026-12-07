@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const APPLY_HREF = "/dashboard/sell/apply"
 
 const GOLD_CTA =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ws-brand px-7 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90"
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-solid px-7 text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90"
 
 /** Institutional blueprint §17's pipeline: the application, the four recorded reviews, approval and publishing. */
 const STEPS = [
@@ -54,16 +54,16 @@ export default function SellPage() {
   return (
     <div className="pb-24 md:pb-32">
       {/* Hero */}
-      <section className="border-b border-ws-hairline bg-ws-glow/50 dark:border-transparent">
+      <section className="border-b border-line-subtle bg-brand-bg-subtle/50 dark:border-transparent">
         <div className="mx-auto max-w-7xl px-6 py-14 md:py-24">
           <SectionLabel>Sell on the marketplace</SectionLabel>
           <h1
-            className="mt-4 max-w-[22ch] font-display font-semibold leading-[1.04] tracking-[-0.025em] text-ws-primary"
+            className="mt-4 max-w-[22ch] font-display font-semibold leading-[1.04] tracking-[-0.025em] text-fg"
             style={{ fontSize: "clamp(2.25rem, 5vw, 4rem)" }}
           >
             Teach what you know. Earn from every sale.
           </h1>
-          <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-ws-muted md:text-[18px]">
+          <p className="mt-5 max-w-2xl text-[16px] leading-[1.625] text-fg-muted md:text-[18px]">
             Turn your know-how into a pre-recorded course on the {BRAND.name} marketplace. We review it, publish it
             beside the Academy&rsquo;s own programs and sell it with you.
           </p>
@@ -74,7 +74,7 @@ export default function SellPage() {
             </Link>
             <Link
               href="/marketplace"
-              className="inline-flex h-12 items-center rounded-full px-2 text-[15px] font-semibold text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:decoration-current"
+              className="inline-flex h-12 items-center rounded-full px-2 text-[15px] font-semibold text-fg underline decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:decoration-current"
             >
               Browse the marketplace
             </Link>
@@ -90,28 +90,28 @@ export default function SellPage() {
             <SectionTitle id="split-heading" className="mt-3">
               You keep most of it — more when you bring the buyer.
             </SectionTitle>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ws-muted md:text-[16px]">
+            <p className="mt-4 max-w-xl text-[15px] leading-[1.625] text-fg-muted md:text-[16px]">
               Every course page you share carries your own link. A learner who buys through it earns you the larger
               share; a sale the Academy makes still pays you half. Earnings clear into your WorldStreet wallet{" "}
               {EARNINGS_CLEARING_DAYS} days after each sale.
             </p>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
-            <li className="rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:border-transparent">
-              <p className="font-display text-[56px] font-light leading-none tabular-nums tracking-[-0.03em] text-ws-primary">
+            <li className="rounded-[20px] border border-line-subtle bg-surface-elevated p-6 dark:border-transparent">
+              <p className="font-display text-[56px] font-light leading-none tabular-nums tracking-[-0.03em] text-fg">
                 {own}
               </p>
-              <p className="mt-4 text-[15px] font-semibold text-ws-primary">Sales through your link</p>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-ws-muted">
+              <p className="mt-4 text-[15px] font-semibold text-fg">Sales through your link</p>
+              <p className="mt-1.5 text-[14px] leading-[1.625] text-fg-muted">
                 You share it — on your channel, in your community, in your messages — and you keep {own}.
               </p>
             </li>
-            <li className="rounded-[20px] border border-ws-hairline bg-ws-surface p-6 dark:border-transparent">
-              <p className="font-display text-[56px] font-light leading-none tabular-nums tracking-[-0.03em] text-ws-primary">
+            <li className="rounded-[20px] border border-line-subtle bg-surface-elevated p-6 dark:border-transparent">
+              <p className="font-display text-[56px] font-light leading-none tabular-nums tracking-[-0.03em] text-fg">
                 {academy}
               </p>
-              <p className="mt-4 text-[15px] font-semibold text-ws-primary">Sales we make</p>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-ws-muted">
+              <p className="mt-4 text-[15px] font-semibold text-fg">Sales we make</p>
+              <p className="mt-1.5 text-[14px] leading-[1.625] text-fg-muted">
                 A learner finds your course on the Academy — the marketplace, search, our promotion — and you keep{" "}
                 {academy}.
               </p>
@@ -127,9 +127,9 @@ export default function SellPage() {
           </SectionTitle>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {COURSE_FORMATS.map((format) => (
-              <li key={format} className="rounded-[20px] border border-ws-hairline bg-ws-surface p-5 dark:border-transparent">
-                <p className="text-[15px] font-semibold text-ws-primary">{FORMAT_LABEL[format]}</p>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-ws-muted">{FORMAT_BLURB[format]}</p>
+              <li key={format} className="rounded-[20px] border border-line-subtle bg-surface-elevated p-5 dark:border-transparent">
+                <p className="text-[15px] font-semibold text-fg">{FORMAT_LABEL[format]}</p>
+                <p className="mt-1.5 text-[13.5px] leading-[1.625] text-fg-muted">{FORMAT_BLURB[format]}</p>
               </li>
             ))}
           </ul>
@@ -141,17 +141,17 @@ export default function SellPage() {
           <SectionTitle id="quality-heading" className="mt-3 max-w-3xl">
             Every course is reviewed before it goes live.
           </SectionTitle>
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ws-muted md:text-[16px]">
+          <p className="mt-4 max-w-2xl text-[15px] leading-[1.625] text-fg-muted md:text-[16px]">
             Learners trust the marketplace because nothing reaches it unchecked. We look for five things:
           </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {QUALITY_CRITERIA.map((item) => (
-              <li key={item.title} className="rounded-[20px] border border-ws-hairline bg-ws-surface p-5 dark:border-transparent">
-                <span className="flex size-8 items-center justify-center rounded-[9px] bg-ws-chip text-ws-primary">
+              <li key={item.title} className="rounded-[20px] border border-line-subtle bg-surface-elevated p-5 dark:border-transparent">
+                <span className="flex size-8 items-center justify-center rounded-[9px] bg-surface-strong text-fg">
                   <CheckIcon size={16} aria-hidden />
                 </span>
-                <p className="mt-4 text-[15px] font-semibold text-ws-primary">{item.title}</p>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-ws-muted">{item.body}</p>
+                <p className="mt-4 text-[15px] font-semibold text-fg">{item.title}</p>
+                <p className="mt-1.5 text-[13.5px] leading-[1.625] text-fg-muted">{item.body}</p>
               </li>
             ))}
           </ul>
@@ -164,7 +164,7 @@ export default function SellPage() {
             <SectionTitle id="steps-heading" className="mt-3">
               From application to publishing.
             </SectionTitle>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ws-muted md:text-[16px]">
+            <p className="mt-4 max-w-xl text-[15px] leading-[1.625] text-fg-muted md:text-[16px]">
               Every submission passes four recorded reviews before it is published. If one asks for changes, you&rsquo;ll see which review and why, and reviews that passed stay passed unless you change the content.
             </p>
           </div>
@@ -172,14 +172,14 @@ export default function SellPage() {
             {STEPS.map((step, i) => (
               <li
                 key={step.title}
-                className="flex gap-4 rounded-[20px] border border-ws-hairline bg-ws-surface p-5 dark:border-transparent"
+                className="flex gap-4 rounded-[20px] border border-line-subtle bg-surface-elevated p-5 dark:border-transparent"
               >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ws-chip text-[13px] font-semibold tabular-nums text-ws-primary">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-strong text-[13px] font-semibold tabular-nums text-fg">
                   {i + 1}
                 </span>
                 <div>
-                  <p className="text-[15px] font-semibold text-ws-primary">{step.title}</p>
-                  <p className="mt-1 text-[14px] leading-relaxed text-ws-muted">{step.body}</p>
+                  <p className="text-[15px] font-semibold text-fg">{step.title}</p>
+                  <p className="mt-1 text-[14px] leading-[1.625] text-fg-muted">{step.body}</p>
                 </div>
               </li>
             ))}
@@ -189,13 +189,13 @@ export default function SellPage() {
         {/* Foot CTA */}
         <section
           aria-labelledby="apply-heading"
-          className="grid gap-6 rounded-[20px] border border-ws-hairline bg-ws-surface p-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-10 dark:border-transparent"
+          className="grid gap-6 rounded-[20px] border border-line-subtle bg-surface-elevated p-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-10 dark:border-transparent"
         >
           <div>
-            <h2 id="apply-heading" className="font-display text-[clamp(1.5rem,2.6vw,2rem)] font-semibold tracking-[-0.015em] text-ws-primary">
+            <h2 id="apply-heading" className="font-display text-[clamp(1.5rem,2.6vw,2rem)] font-semibold tracking-[-0.015em] text-fg">
               Ready to sell your course?
             </h2>
-            <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ws-muted">
+            <p className="mt-2 max-w-2xl text-[15px] leading-[1.625] text-fg-muted">
               Anyone can apply to sell their own course. You&rsquo;ll need a WorldStreet account, a sample of your
               teaching and a topic that fits one of the {SCHOOLS.length} schools. This isn&rsquo;t a job with the
               Academy: staff tutor vacancies are on our careers page.

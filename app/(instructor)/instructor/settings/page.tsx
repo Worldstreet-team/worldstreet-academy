@@ -32,26 +32,26 @@ export default async function InstructorSettingsPage() {
             currentSignatureUrl={currentSignature}
           />
 
-          <div className="rounded-lg border border-ws-hairline bg-ws-surface p-6">
-            <h2 className="text-sm font-semibold text-ws-primary">Earnings & Payout</h2>
+          <div className="rounded-lg border border-line-subtle bg-surface-elevated p-6">
+            <h2 className="text-14 font-semibold text-fg">Earnings & Payout</h2>
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-md border border-ws-hairline bg-ws-raised/50 p-3">
-                <p className="text-[11px] text-ws-muted">In your Worldstreet wallet</p>
-                <p className="mt-1 font-display text-lg font-semibold tabular-nums text-ws-primary">
+              <div className="rounded-md border border-line-subtle bg-surface-hover/50 p-3">
+                <p className="text-[11px] text-fg-muted">In your Worldstreet wallet</p>
+                <p className="mt-1 font-display text-16 font-semibold tabular-nums text-fg">
                   {/* 2026-11-12: the Earnings page's format ("$6,187.15", not "$6187.15"). */}
                   {/* ${((earnings?.clearedMinor ?? 0) / 100).toFixed(2)} */}
                   {formatMinor(earnings?.clearedMinor ?? 0)}
                 </p>
               </div>
-              <div className="rounded-md border border-ws-hairline bg-ws-raised/50 p-3">
-                <p className="text-[11px] text-ws-muted">Clearing (7-day window)</p>
-                <p className="mt-1 font-display text-lg font-semibold tabular-nums text-ws-primary">
+              <div className="rounded-md border border-line-subtle bg-surface-hover/50 p-3">
+                <p className="text-[11px] text-fg-muted">Clearing (7-day window)</p>
+                <p className="mt-1 font-display text-16 font-semibold tabular-nums text-fg">
                   {/* ${((earnings?.pendingMinor ?? 0) / 100).toFixed(2)} */}
                   {formatMinor(earnings?.pendingMinor ?? 0)}
                 </p>
               </div>
             </div>
-            <p className="mt-4 border-t border-ws-hairline pt-4 text-[11px] leading-relaxed text-ws-muted">
+            <p className="mt-4 border-t border-line-subtle pt-4 text-[11px] leading-[1.625] text-fg-muted">
               {seller
                 ? `${sellerSplitNote(MARKETPLACE_SHARE_OWN_LINK, MARKETPLACE_SHARE_ACADEMY)} `
                 : "You keep an 85% share of every sale. "}
@@ -64,7 +64,7 @@ export default async function InstructorSettingsPage() {
               href={earnings?.withdrawUrl ?? "https://dashboard.worldstreetgold.com/withdraw"}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-full border border-ws-hairline bg-transparent px-3 text-sm font-medium text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+              className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-full border border-line-subtle bg-transparent px-3 text-14 font-medium text-fg transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover"
             >
               Withdraw from your wallet →
             </a>

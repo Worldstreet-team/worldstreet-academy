@@ -37,7 +37,7 @@ function whenLabel(iso: string): string {
 }
 
 function LiveDot({ className }: { className?: string }) {
-  return <span aria-hidden className={cn("inline-block size-2 shrink-0 rounded-full bg-ws-danger", className)} />
+  return <span aria-hidden className={cn("inline-block size-2 shrink-0 rounded-full bg-error-solid", className)} />
 }
 
 /* ── Add to calendar: a one-event .ics built in the browser ─────────────── */
@@ -125,7 +125,7 @@ function ClassLine({ c, eyebrow }: { c: BoardClass; eyebrow: React.ReactNode }) 
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       <Eyebrow className="inline-flex items-center gap-2">{eyebrow}</Eyebrow>
-      <p className="line-clamp-2 font-display text-[18px] font-semibold leading-snug tracking-[-0.01em] @2xl:line-clamp-1">{c.title}</p>
+      <p className="line-clamp-2 font-display text-[18px] font-semibold leading-[1.375] tracking-[-0.01em] @2xl:line-clamp-1">{c.title}</p>
       <p className="truncate text-[13px] text-muted-foreground tabular-nums">
         {whenLabel(c.startsAt)}
         {c.hostName ? ` · with ${c.hostName}` : ""}
@@ -197,7 +197,7 @@ export function ClassBand({ entry }: { entry: ClassBoardEntry | undefined }) {
       <BandShell>
         <div className="flex min-w-0 flex-col gap-1.5">
           <Eyebrow>{entry.cohortName ?? "Your cohort"}</Eyebrow>
-          <p className="font-display text-[18px] font-semibold leading-snug tracking-[-0.01em]">
+          <p className="font-display text-[18px] font-semibold leading-[1.375] tracking-[-0.01em]">
             Live classes begin {cohortDateLabel(entry.cohortStartsAt)}
           </p>
           <p className="text-[13px] text-muted-foreground">
@@ -225,7 +225,7 @@ export function ClassBand({ entry }: { entry: ClassBoardEntry | undefined }) {
       <BandShell>
         <div className="flex min-w-0 flex-col gap-1.5">
           <Eyebrow>No class scheduled yet</Eyebrow>
-          <p className="truncate font-display text-[18px] font-semibold leading-snug tracking-[-0.01em]">
+          <p className="truncate font-display text-[18px] font-semibold leading-[1.375] tracking-[-0.01em]">
             Catch up on {entry.latestRecording.title}
           </p>
           <p className="text-[13px] text-muted-foreground">Your next class will appear here with a countdown.</p>
@@ -279,7 +279,7 @@ export function LiveClassBanner({ board }: { board: ClassBoardEntry[] }) {
   const first = live[0]
   const room = first.live as BoardClass
   return (
-    <CardShell className="h-auto border-ws-danger/25">
+    <CardShell className="h-auto border-error-border">
       <div className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:gap-5">
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <LiveDot className="mt-1.5" />

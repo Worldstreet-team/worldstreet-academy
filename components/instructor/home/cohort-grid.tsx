@@ -23,9 +23,9 @@ const RECORDINGS_HREF = "/instructor/calendar#recordings"
 const MENTORSHIP_HREF = "/instructor/meetings#mentorship"
 
 const RECORDING_LABEL = {
-  stored: { text: "Ready", className: "text-ws-success" },
+  stored: { text: "Ready", className: "text-success-text" },
   pending: { text: "Processing", className: "text-muted-foreground" },
-  failed: { text: "Failed", className: "text-ws-danger" },
+  failed: { text: "Failed", className: "text-error-text" },
 } as const
 
 const STATUS_CHIP: Partial<Record<CohortCard["status"], string>> = {
@@ -60,8 +60,8 @@ function NextClassValue({ card, now, nextCohort }: { card: CohortCard; now: numb
   const next = card.nextClass
   if (next?.live) {
     return (
-      <Link href={`${SCHEDULE_HREF}?join=${next.id}`} className={cn(VALUE_LINK, "text-ws-danger")}>
-        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ws-danger" />
+      <Link href={`${SCHEDULE_HREF}?join=${next.id}`} className={cn(VALUE_LINK, "text-error-text")}>
+        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-error-solid" />
         Live now
       </Link>
     )
@@ -77,7 +77,7 @@ function NextClassValue({ card, now, nextCohort }: { card: CohortCard; now: numb
           variant="short"
           prefix="in "
           endedLabel="Now"
-          className="shrink-0 rounded-full bg-ws-chip px-2 py-0.5 text-[12px] font-semibold"
+          className="shrink-0 rounded-full bg-surface-strong px-2 py-0.5 text-[12px] font-semibold"
         />
       </span>
     )
@@ -107,7 +107,7 @@ function Cohort({ card, now, nextCohort }: { card: CohortCard; now: number; next
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <Link
             href={card.manageHref}
-            className="line-clamp-2 text-[15px] font-semibold leading-snug transition-colors hover:text-muted-foreground"
+            className="line-clamp-2 text-[15px] font-semibold leading-[1.375] transition-colors hover:text-muted-foreground"
           >
             {card.title}
           </Link>
@@ -117,7 +117,7 @@ function Cohort({ card, now, nextCohort }: { card: CohortCard; now: number; next
         </div>
       </div>
       {statusChip && (
-        <span className="mx-4 mb-2 self-start rounded-full bg-ws-chip px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+        <span className="mx-4 mb-2 self-start rounded-full bg-surface-strong px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
           {statusChip}
         </span>
       )}
@@ -200,7 +200,7 @@ export function CohortGrid({
     <section aria-labelledby="cohorts-heading" className="flex flex-col gap-3">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div className="flex flex-col">
-          <h2 id="cohorts-heading" className="text-[15px] font-semibold leading-tight">
+          <h2 id="cohorts-heading" className="text-[15px] font-semibold leading-[1.25]">
             Your cohorts
           </h2>
           <span className="text-[13px] text-muted-foreground">Every program you teach, and what it needs from you.</span>

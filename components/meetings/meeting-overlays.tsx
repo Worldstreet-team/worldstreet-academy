@@ -14,7 +14,7 @@ export function SetupOverlay({ message }: { message: string }) {
       <div className="w-16 h-16 rounded-lg flex items-center justify-center bg-muted border border-border">
         <LoaderCircleIcon  size={28} className="text-muted-foreground animate-spin" />
       </div>
-      <p className="text-muted-foreground text-sm font-medium">{message}</p>
+      <p className="text-muted-foreground text-14 font-medium">{message}</p>
     </div>
   )
 }
@@ -37,8 +37,8 @@ export function WaitingRoom({
           </div>
         </div>
         <div className="text-center space-y-2">
-          <h2 className="text-foreground text-lg font-semibold">{meetingTitle}</h2>
-          <p className="text-muted-foreground text-sm">Waiting for the host to let you in…</p>
+          <h2 className="text-foreground text-16 font-semibold">{meetingTitle}</h2>
+          <p className="text-muted-foreground text-14">Waiting for the host to let you in…</p>
         </div>
         <Button variant="outline" size="sm" onClick={onCancel} className="border-border text-muted-foreground hover:text-foreground hover:border-border bg-muted">
           Cancel
@@ -72,18 +72,18 @@ export function MeetingEndedScreen({
     <div className="fixed inset-0 z-60 bg-background flex flex-col items-center justify-center gap-6">
       <div className={cn(
         "w-20 h-20 rounded-full border-2 flex items-center justify-center",
-        reason === "left" ? "border-muted-foreground/30" : "border-ws-danger/30"
+        reason === "left" ? "border-muted-foreground/30" : "border-error-border"
       )}>
         <RenderIcon icon={reason === "left" ? ChevronRightIcon : PhoneOffIcon}
           
           size={32}
-          className={reason === "left" ? "text-muted-foreground" : "text-ws-danger"} />
+          className={reason === "left" ? "text-muted-foreground" : "text-error-text"} />
       </div>
       <div className="text-center space-y-1.5">
-        <h2 className="text-xl font-semibold text-foreground">{headings[reason]}</h2>
-        <p className="text-sm text-muted-foreground">{meetingTitle}</p>
+        <h2 className="text-20 font-semibold text-foreground">{headings[reason]}</h2>
+        <p className="text-14 text-muted-foreground">{meetingTitle}</p>
         {duration && (
-          <p className="text-xs text-muted-foreground/60">Duration: {duration}</p>
+          <p className="text-12 text-muted-foreground/60">Duration: {duration}</p>
         )}
       </div>
       <Button onClick={onReturn} size="sm" className="gap-2 mt-2">

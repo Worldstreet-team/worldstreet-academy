@@ -15,10 +15,10 @@ export default function NotFound({ bare = false }: { bare?: boolean }) {
         <header className="p-6">
           <Link href="/" className="flex items-center gap-2 w-fit">
             {/* 2026-11-12: the brand lockup, never a typed-letter "W" tile (CLAUDE.md, brand lockup). Was:
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-sm">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-semibold text-14">
               W
             </div>
-            <span className="text-lg font-bold tracking-tight">
+            <span className="text-16 font-semibold tracking-tight">
               World<span className="text-primary">Street</span>
             </span> */}
             <BrandLockup alt={BRAND.name} />
@@ -43,8 +43,8 @@ export default function NotFound({ bare = false }: { bare?: boolean }) {
 
           {/* Header and Tagline */}
           <div className="space-y-3">
-            <h1 className="text-2xl font-bold">Oops! Lost in Space</h1>
-            <p className="text-muted-foreground text-sm">
+            <h1 className="text-24 font-semibold">Oops! Lost in Space</h1>
+            <p className="text-muted-foreground text-14">
               This page doesn&apos;t exist. Let&apos;s get you back on track.
             </p>
           </div>

@@ -10,7 +10,7 @@ import { OfferEnds, PackageDiscount } from "@/components/programs/package-offer"
 import { CheckoutLink, jumpToPackages, usePackageSelection } from "@/components/programs/package-selection"
 
 const CTA =
-  "inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-ws-brand px-6 text-[14px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 active:translate-y-px"
+  "inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-brand-solid px-6 text-[14px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 active:translate-y-px"
 
 /**
  * The bottom bar, for when no offer is on screen. It follows the package
@@ -57,14 +57,14 @@ export function ProgramStickyBar({ title, fromPrice }: { title: string; fromPric
     <div
       inert={!show}
       className={cn(
-        "sticky bottom-0 z-30 border-t border-ws-hairline bg-ws-surface pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 transition-[transform,opacity] duration-[var(--ws-motion-base)] ease-[var(--ws-ease)] motion-reduce:transition-none",
+        "sticky bottom-0 z-30 border-t border-line-subtle bg-surface-elevated pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 transition-[transform,opacity] duration-[var(--ws-duration-standard)] ease-[var(--ease-standard)] motion-reduce:transition-none",
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         {/* From md the title sits on the left, with the offer's countdown under it. */}
         <div className="hidden min-w-0 md:block">
-          <p className="truncate font-display text-[15px] font-semibold text-ws-primary">{title}</p>
+          <p className="truncate font-display text-[15px] font-semibold text-fg">{title}</p>
           <OfferEnds pkg={quoted} endsAt={offerEndsAt} className="mt-1 block truncate text-[12.5px]" />
         </div>
         <div className="flex w-full min-w-0 items-center justify-between gap-4 md:w-auto md:justify-end md:gap-6">
@@ -72,7 +72,7 @@ export function ProgramStickyBar({ title, fromPrice }: { title: string; fromPric
             {multiTier && (
               <p
                 key={choosing ? "from" : selected.key}
-                className="ws-animate-fade truncate text-[12px] font-medium text-ws-muted"
+                className="ws-animate-fade truncate text-[12px] font-medium text-fg-muted"
               >
                 {choosing ? "From" : PACKAGE_LABEL[selected.key]}
               </p>
@@ -80,7 +80,7 @@ export function ProgramStickyBar({ title, fromPrice }: { title: string; fromPric
             <span className={cn("flex items-baseline gap-2", multiTier && "mt-1")}>
               <RollingAmount
                 value={packagePriceLabel(choosing ? fromPrice : selected.price)}
-                className="font-display text-[22px] font-light tracking-[-0.02em] text-ws-primary"
+                className="font-display text-[22px] font-light tracking-[-0.02em] text-fg"
               />
               {/* Phones: the struck price only — the chip joins it from sm. */}
               <PackageDiscount

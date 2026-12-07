@@ -66,11 +66,11 @@ export function PayButton({
       disabled={phase !== "idle"}
       aria-live="polite"
       className={cn(
-        "relative flex h-[52px] w-full items-center justify-center overflow-hidden rounded-full text-[15px] font-semibold transition-colors duration-[var(--ws-motion-slow)] ease-[var(--ws-ease)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-ws-page",
+        "relative flex h-[52px] w-full items-center justify-center overflow-hidden rounded-full text-[15px] font-semibold transition-colors duration-[var(--ws-duration-slow)] ease-[var(--ease-standard)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
         phase === "success"
-          ? "bg-credit-chip text-credit focus-visible:ring-credit/40"
-          : "bg-ws-brand text-ws-brand-on focus-visible:ring-ws-brand/40",
-        phase === "idle" && "hover:bg-ws-brand/90 active:translate-y-px",
+          ? "bg-gain-bg-subtle text-gain-text focus-visible:ring-gain-default/40"
+          : "bg-brand-solid text-brand-on-solid focus-visible:ring-brand-solid/40",
+        phase === "idle" && "hover:bg-brand-solid/90 active:translate-y-px",
         phase === "processing" && "cursor-progress"
       )}
     >
@@ -137,22 +137,22 @@ export function ShortfallPanel({
 }) {
   const covered = priceMinor > 0 ? Math.min(1, Math.max(0, balanceMinor / priceMinor)) : 0
   return (
-    <div role="status" className="mt-5 rounded-[14px] bg-warning-chip p-4">
-      <p className="text-[14px] font-semibold text-warning">You&apos;re {centsUsd(shortfallMinor)} short</p>
+    <div role="status" className="mt-5 rounded-[14px] bg-warning-bg-subtle p-4">
+      <p className="text-[14px] font-semibold text-warning-text">You&apos;re {centsUsd(shortfallMinor)} short</p>
       {fundsOnHub ? (
         // Programs are paid in dollars; the dashboard's Add money credits the Dollar Account (card or naira transfer).
-        <p className="mt-1 text-[13px] leading-relaxed text-ws-muted">
+        <p className="mt-1 text-[13px] leading-[1.625] text-fg-muted">
           Your wallet holds {centsUsd(balanceMinor)} of the {centsUsd(priceMinor)} this order costs. Add money to your
           Dollar Account on your WorldStreet dashboard, then come back to this tab to pay. Your order stays right here.
         </p>
       ) : (
-        <p className="mt-1 text-[13px] leading-relaxed text-ws-muted">
+        <p className="mt-1 text-[13px] leading-[1.625] text-fg-muted">
           Your wallet holds {centsUsd(balanceMinor)} of the {centsUsd(priceMinor)} this order costs. Top up and come
           back — your order stays right here.
         </p>
       )}
       {fundsOnHub && fundingOpened && (
-        <p className="mt-2 text-[13px] font-medium text-ws-primary">
+        <p className="mt-2 text-[13px] font-medium text-fg">
           Your WorldStreet dashboard opened in a new tab. Once the money is in, come back here and your balance
           updates by itself.
         </p>
@@ -164,15 +164,15 @@ export function ShortfallPanel({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(covered * 100)}
-        className="mt-3 h-1.5 overflow-hidden rounded-full bg-ws-sunken"
+        className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-default"
       >
-        <div className="h-full origin-left rounded-full bg-warning" style={{ transform: `scaleX(${covered})` }} />
+        <div className="h-full origin-left rounded-full bg-warning-solid" style={{ transform: `scaleX(${covered})` }} />
       </div>
       <button
         type="button"
         onClick={onRefresh}
         disabled={refreshing}
-        className="mt-3 inline-flex items-center gap-1.5 rounded-full py-1 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 disabled:cursor-default"
+        className="mt-3 inline-flex items-center gap-1.5 rounded-full py-1 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 disabled:cursor-default"
       >
         <RefreshCwIcon size={13} className={cn(refreshing && "animate-spin")} aria-hidden />
         {refreshing ? "Checking your balance…" : "Already topped up? Refresh balance"}

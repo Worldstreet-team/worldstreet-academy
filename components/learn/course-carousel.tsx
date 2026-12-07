@@ -29,7 +29,7 @@ export function CourseCarousel({ courses, title }: { courses: BrowseCourse[]; ti
       >
         {/* Header row: title + controls inline */}
         <div className="flex items-center justify-between mb-3">
-          <h3 className="font-semibold text-sm">{title}</h3>
+          <h3 className="font-semibold text-14">{title}</h3>
           {courses.length > 2 && (
             <div className="flex items-center gap-1">
               <CarouselPrevious className="ws-touch-target static translate-x-0 translate-y-0 h-7 w-7" />
@@ -49,25 +49,25 @@ export function CourseCarousel({ courses, title }: { courses: BrowseCourse[]; ti
                         src={course.thumbnailUrl}
                         alt={course.title}
                         fill
-                        className="object-cover transition-transform duration-[var(--ws-motion-base)]"
+                        className="object-cover transition-transform duration-[var(--ws-duration-standard)]"
                         sizes="280px"
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ws-brand/10 text-ws-gold">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-bg-subtle text-brand-text">
                           <GraduationCapIcon size={20} aria-hidden />
                         </span>
                       </div>
                     )}
                     <Badge
-                      className="absolute top-2 left-2 text-[10px] z-10 shadow-sm"
+                      className="absolute top-2 left-2 text-[10px] z-10 shadow-raised"
                       variant={course.pricing === "free" ? "default" : "secondary"}
                     >
                       {course.pricing === "free" ? "Free" : `$${course.price}`}
                     </Badge>
                   </div>
                   <CardContent className="p-3 space-y-1.5">
-                    <h4 className="font-semibold text-xs leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                    <h4 className="font-semibold text-12 leading-[1.375] line-clamp-2 group-hover:text-primary transition-colors">
                       {course.title}
                     </h4>
                     <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">

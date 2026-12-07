@@ -14,12 +14,12 @@ import { cn } from "@/lib/utils"
 /** Status chip label + wash. Shared with /dashboard/assignments. Chips are washes with full-strength text (design-system 01). */
 export const ASSESSMENT_STATUS: Record<MyAssessment["status"], { label: string; className: string }> = {
   not_started: { label: "Not started", className: "bg-foreground/[0.06] text-muted-foreground" },
-  in_progress: { label: "In progress", className: "bg-warning-chip text-warning" },
-  passed: { label: "Passed", className: "bg-credit-chip text-credit" },
-  failed: { label: "Failed", className: "bg-debit-chip text-debit" },
+  in_progress: { label: "In progress", className: "bg-warning-bg-subtle text-warning-text" },
+  passed: { label: "Passed", className: "bg-gain-bg-subtle text-gain-text" },
+  failed: { label: "Failed", className: "bg-loss-bg-subtle text-loss-text" },
   locked: { label: "Finish lessons first", className: "bg-foreground/[0.06] text-muted-foreground" },
   submitted: { label: "Submitted", className: "bg-foreground/[0.06] text-foreground" },
-  graded: { label: "Graded", className: "bg-credit-chip text-credit" },
+  graded: { label: "Graded", className: "bg-gain-bg-subtle text-gain-text" },
 }
 
 /** "Final exam" · "Knowledge check" · "Assignment" or "Project" (each with its due date). */

@@ -56,7 +56,7 @@ export default function CourseCertificatesPage() {
           <div className="">
             <Link
               href="/instructor/certificates"
-              className="mb-2 inline-flex h-10 items-center gap-1.5 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary"
+              className="mb-2 inline-flex h-10 items-center gap-1.5 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg"
             >
               <ArrowLeft size={14} strokeWidth={2} />
               Back to certificates
@@ -92,14 +92,14 @@ export default function CourseCertificatesPage() {
 
           {/* Instructor signature */}
           {!signatureLoading && (
-            <div className="rounded-lg border border-ws-hairline bg-ws-surface p-6">
+            <div className="rounded-lg border border-line-subtle bg-surface-elevated p-6">
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <h2 className="flex items-center gap-2 text-sm font-semibold text-ws-primary">
-                    <Pencil size={16} strokeWidth={2} className="text-ws-gold" />
+                  <h2 className="flex items-center gap-2 text-14 font-semibold text-fg">
+                    <Pencil size={16} strokeWidth={2} className="text-brand-text" />
                     Your Signature
                   </h2>
-                  <p className="text-xs text-ws-muted">
+                  <p className="text-12 text-fg-muted">
                     This signature appears on certificates once you sign them
                   </p>
                 </div>
@@ -113,7 +113,7 @@ export default function CourseCertificatesPage() {
                   Edit
                 </Button>
               </div>
-              <div className="mt-4 flex h-32 items-center justify-center rounded-md border border-ws-hairline bg-ws-raised/50">
+              <div className="mt-4 flex h-32 items-center justify-center rounded-md border border-line-subtle bg-surface-hover/50">
                 {instructorSignature ? (
                   <Image
                     src={instructorSignature}
@@ -124,8 +124,8 @@ export default function CourseCertificatesPage() {
                   />
                 ) : (
                   <div className="space-y-2 text-center">
-                    <Pencil size={24} strokeWidth={2} className="mx-auto text-ws-subtle" />
-                    <p className="text-xs text-ws-muted">
+                    <Pencil size={24} strokeWidth={2} className="mx-auto text-fg-muted" />
+                    <p className="text-12 text-fg-muted">
                       No signature yet. Add one in your profile.
                     </p>
                   </div>
@@ -140,7 +140,7 @@ export default function CourseCertificatesPage() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-4 rounded-lg border border-ws-hairline bg-ws-surface p-4"
+                  className="flex items-center gap-4 rounded-lg border border-line-subtle bg-surface-elevated p-4"
                 >
                   <Skeleton className="h-12 w-12 rounded-full" />
                   <div className="flex-1 space-y-2">
@@ -168,26 +168,26 @@ export default function CourseCertificatesPage() {
                 return (
                   <div
                     key={cert.id}
-                    className="rounded-lg border border-ws-hairline bg-ws-surface p-4 transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+                    className="rounded-lg border border-line-subtle bg-surface-elevated p-4 transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover"
                   >
                     <div className="flex items-center gap-4">
-                      <Avatar className="h-12 w-12 ring-1 ring-ws-hairline">
+                      <Avatar className="h-12 w-12 ring-1 ring-line-subtle">
                         {cert.studentAvatarUrl && (
                           <AvatarImage src={cert.studentAvatarUrl} alt={cert.studentName} />
                         )}
-                        <AvatarFallback className="bg-ws-chip text-sm text-ws-primary">
+                        <AvatarFallback className="bg-surface-strong text-14 text-fg">
                           {initials}
                         </AvatarFallback>
                       </Avatar>
 
                       <div className="min-w-0 flex-1">
                         <div className="mb-1 flex items-center gap-2">
-                          <h3 className="truncate text-sm font-semibold text-ws-primary">
+                          <h3 className="truncate text-14 font-semibold text-fg">
                             {cert.studentName}
                           </h3>
                           {cert.hasStudentSigned && (
                             <div
-                              className="flex items-center gap-1 rounded-full bg-ws-success/15 px-2 py-0.5 text-xs text-ws-success"
+                              className="flex items-center gap-1 rounded-full bg-success-bg-subtle px-2 py-0.5 text-12 text-success-text"
                               title="Student has signed their certificate"
                             >
                               <Check size={10} strokeWidth={2} />
@@ -195,7 +195,7 @@ export default function CourseCertificatesPage() {
                             </div>
                           )}
                         </div>
-                        <div className="flex items-center gap-4 text-xs text-ws-muted">
+                        <div className="flex items-center gap-4 text-12 text-fg-muted">
                           <span className="flex items-center gap-1">
                             <User size={12} strokeWidth={2} />
                             {cert.studentEmail}
@@ -208,7 +208,7 @@ export default function CourseCertificatesPage() {
                       </div>
 
                       {!cert.hasStudentSigned && (
-                        <div className="flex items-center gap-1 text-xs text-ws-gold">
+                        <div className="flex items-center gap-1 text-12 text-brand-text">
                           <Clock size={14} strokeWidth={2} />
                           <span>Awaiting signature</span>
                         </div>

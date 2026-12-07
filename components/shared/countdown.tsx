@@ -101,10 +101,10 @@ export function Countdown({
       {blocks.map(([value, unit]) => (
         <div
           key={unit}
-          className={cn("flex min-w-14 flex-col items-center rounded-[9px] bg-ws-chip px-2 py-1.5", blockClassName)}
+          className={cn("flex min-w-14 flex-col items-center rounded-[9px] bg-surface-strong px-2 py-1.5", blockClassName)}
         >
-          <span className="text-lg font-bold tabular-nums leading-tight">{pad(value)}</span>
-          <span className="text-[9px] uppercase tracking-wide text-ws-muted">{unit}</span>
+          <span className="text-16 font-semibold tabular-nums leading-[1.25]">{pad(value)}</span>
+          <span className="text-[9px] uppercase tracking-wide text-fg-muted">{unit}</span>
         </div>
       ))}
     </div>

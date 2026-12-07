@@ -32,10 +32,10 @@ export function MarkCompleteButton({
   if (completed) {
     return (
       <span
-        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-ws-success"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-12 font-medium text-success-text"
         style={{
           backgroundColor:
-            "color-mix(in srgb, var(--ws-status-success) 12%, transparent)",
+            "color-mix(in srgb, var(--color-success-default) 12%, transparent)",
         }}
       >
         <CircleCheck className="h-3.5 w-3.5" />
@@ -69,13 +69,13 @@ export function MarkCompleteButton({
           router.refresh()
         })
       }
-      className="ws-touch-target inline-flex h-9 items-center gap-1.5 rounded-full bg-ws-brand px-4 text-[13px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 disabled:opacity-60"
+      className="ws-touch-target inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-solid px-4 text-[13px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 disabled:opacity-60"
     >
       <Check className="h-3.5 w-3.5" />
       {isPending ? "Saving…" : "Mark as complete"}
     </button>
     {error && (
-      <span role="alert" className="ml-2 text-[11px] text-ws-danger">
+      <span role="alert" className="ml-2 text-[11px] text-error-text">
         {error}
       </span>
     )}

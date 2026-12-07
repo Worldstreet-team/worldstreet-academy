@@ -39,7 +39,7 @@ export function CourseLessonsView({ courseId, data }: { courseId: string; data: 
           <div>
             <Link
               href="/instructor/courses"
-              className="mb-2 inline-flex h-10 items-center gap-1.5 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary"
+              className="mb-2 inline-flex h-10 items-center gap-1.5 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg"
             >
               <ArrowLeft size={14} strokeWidth={2} />
               Back to Courses

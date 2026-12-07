@@ -130,7 +130,7 @@ export default async function PointsPage() {
                               {[a.courseTitle, day(a.at)].filter(Boolean).join(" · ")}
                             </span>
                           </span>
-                          <span className="shrink-0 text-[14px] font-semibold tabular-nums text-credit">+{n(a.points)}</span>
+                          <span className="shrink-0 text-[14px] font-semibold tabular-nums text-gain-text">+{n(a.points)}</span>
                         </li>
                       ))}
                     </ul>
@@ -163,7 +163,7 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
   return (
     <CardShell className="gap-1.5 p-4">
       <Eyebrow className="text-[11px]">{label}</Eyebrow>
-      <span className="text-[22px] font-semibold leading-tight tracking-[-0.01em] tabular-nums">{value}</span>
+      <span className="text-[22px] font-semibold leading-[1.25] tracking-[-0.01em] tabular-nums">{value}</span>
       {note && <span className="text-[12px] text-muted-foreground">{note}</span>}
     </CardShell>
   )

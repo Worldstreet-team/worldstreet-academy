@@ -49,11 +49,11 @@ export default async function InstructorCourseInfoPage({
       : `${secs}s`
 
   const statusChip = {
-    draft: { label: "Draft", className: "bg-ws-chip text-ws-muted" },
-    published: { label: "Published", className: "bg-ws-success/15 text-ws-success" },
-    suspended: { label: "Suspended", className: "bg-ws-warning/15 text-ws-warning" },
-    closed: { label: "Closed", className: "bg-ws-raised text-ws-subtle" },
-    archived: { label: "Archived", className: "bg-ws-raised text-ws-subtle" },
+    draft: { label: "Draft", className: "bg-surface-strong text-fg-muted" },
+    published: { label: "Published", className: "bg-success-bg-subtle text-success-text" },
+    suspended: { label: "Suspended", className: "bg-warning-bg-subtle text-warning-text" },
+    closed: { label: "Closed", className: "bg-surface-hover text-fg-muted" },
+    archived: { label: "Archived", className: "bg-surface-hover text-fg-muted" },
   }[course.status]
 
   return (
@@ -69,14 +69,14 @@ export default async function InstructorCourseInfoPage({
           <div className="flex items-center justify-between">
             <Link
               href="/instructor/courses"
-              className="inline-flex h-10 items-center gap-1.5 text-[13px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary"
+              className="inline-flex h-10 items-center gap-1.5 text-[13px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg"
             >
               <ArrowLeft size={14} strokeWidth={2} />
               Back to Courses
             </Link>
             <Button
               render={<Link href={`/instructor/courses/${course.id}/edit`} />}
-              className="bg-ws-brand text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:bg-ws-brand hover:opacity-90"
+              className="bg-brand-solid text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:bg-brand-solid hover:opacity-90"
             >
               <Pencil size={16} strokeWidth={2} />
               Edit Course
@@ -84,7 +84,7 @@ export default async function InstructorCourseInfoPage({
           </div>
 
           {/* Hero — large thumbnail */}
-          <div className="relative aspect-[21/9] w-full overflow-hidden rounded-lg bg-ws-raised">
+          <div className="relative aspect-[21/9] w-full overflow-hidden rounded-lg bg-surface-hover">
             {course.thumbnailUrl ? (
               <Image
                 src={course.thumbnailUrl}
@@ -96,7 +96,7 @@ export default async function InstructorCourseInfoPage({
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-ws-subtle">Course Thumbnail</span>
+                <span className="text-fg-muted">Course Thumbnail</span>
               </div>
             )}
           </div>
@@ -105,7 +105,7 @@ export default async function InstructorCourseInfoPage({
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusChip.className}`}
+                className={`rounded-full px-2.5 py-0.5 text-12 font-semibold ${statusChip.className}`}
               >
                 {statusChip.label}
               </span>
@@ -115,7 +115,7 @@ export default async function InstructorCourseInfoPage({
               >
                 {course.level}
               </span>
-              <span className="rounded-full bg-ws-chip px-2.5 py-0.5 text-xs font-semibold tabular-nums text-ws-gold">
+              <span className="rounded-full bg-surface-strong px-2.5 py-0.5 text-12 font-semibold tabular-nums text-brand-text">
                 {course.pricing === "free" ? "Free" : `$${course.price}`}
               </span>
             </div>
@@ -130,19 +130,19 @@ export default async function InstructorCourseInfoPage({
             <div className="space-y-6 lg:col-span-2">
               {/* Description */}
               <div className="space-y-2">
-                <h2 className="text-base font-semibold text-ws-primary">About this course</h2>
-                <p className="text-sm leading-relaxed text-ws-muted">
+                <h2 className="text-16 font-semibold text-fg">About this course</h2>
+                <p className="text-14 leading-[1.625] text-fg-muted">
                   {course.description}
                 </p>
               </div>
 
-              <div className="h-px bg-ws-hairline" />
+              <div className="h-px bg-line-subtle" />
 
               {/* Curriculum */}
               <div>
-                <h2 className="mb-4 text-base font-semibold text-ws-primary">
+                <h2 className="mb-4 text-16 font-semibold text-fg">
                   Curriculum
-                  <span className="ml-2 text-sm font-normal text-ws-muted">
+                  <span className="ml-2 text-14 font-normal text-fg-muted">
                     {lessons.length} {lessons.length === 1 ? "lesson" : "lessons"}
                   </span>
                 </h2>
@@ -151,15 +151,15 @@ export default async function InstructorCourseInfoPage({
                     {lessons.map((lesson, index) => (
                       <div
                         key={lesson.id}
-                        className="flex items-center justify-between rounded-md border border-ws-hairline bg-ws-surface p-3 transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+                        className="flex items-center justify-between rounded-md border border-line-subtle bg-surface-elevated p-3 transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ws-raised text-xs font-medium tabular-nums text-ws-muted">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-hover text-12 font-medium tabular-nums text-fg-muted">
                             {index + 1}
                           </span>
                           <div>
-                            <p className="text-sm font-medium text-ws-primary">{lesson.title}</p>
-                            <p className="text-[11px] tabular-nums text-ws-muted">
+                            <p className="text-14 font-medium text-fg">{lesson.title}</p>
+                            <p className="text-[11px] tabular-nums text-fg-muted">
                               {lesson.type === "video"
                                 ? `Video · ${lesson.duration ? `${Math.floor(lesson.duration / 60)}:${String(lesson.duration % 60).padStart(2, '0')}` : '--:--'}`
                                 : lesson.type === "live"
@@ -169,7 +169,7 @@ export default async function InstructorCourseInfoPage({
                           </div>
                         </div>
                         {lesson.isFree && (
-                          <span className="rounded-full bg-ws-chip px-2 py-0.5 text-[10px] font-medium text-ws-muted">
+                          <span className="rounded-full bg-surface-strong px-2 py-0.5 text-[10px] font-medium text-fg-muted">
                             Free Preview
                           </span>
                         )}
@@ -177,7 +177,7 @@ export default async function InstructorCourseInfoPage({
                     ))}
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-ws-hairline bg-ws-surface">
+                  <div className="rounded-lg border border-line-subtle bg-surface-elevated">
                     <EmptyState
                       art={<ArtCourses />}
                       title="No lessons yet"
@@ -189,7 +189,7 @@ export default async function InstructorCourseInfoPage({
                 )}
               </div>
 
-              <div className="h-px bg-ws-hairline" />
+              <div className="h-px bg-line-subtle" />
 
               {/* Downloadable materials — Course Materials' "Manage" lands here */}
               <div id="materials" className="scroll-mt-24">
@@ -199,40 +199,40 @@ export default async function InstructorCourseInfoPage({
 
             {/* Sidebar — stats & actions */}
             <div className="lg:col-span-1">
-              <div className="space-y-5 rounded-lg border border-ws-hairline bg-ws-surface p-5">
+              <div className="space-y-5 rounded-lg border border-line-subtle bg-surface-elevated p-5">
                 {/* Quick stats */}
                 <div className="flex items-center justify-around text-center">
                   <div>
-                    <p className="font-display text-2xl font-semibold tabular-nums text-ws-primary">
+                    <p className="font-display text-24 font-semibold tabular-nums text-fg">
                       {lessons.length}
                     </p>
-                    <p className="text-[11px] text-ws-muted">Lessons</p>
+                    <p className="text-[11px] text-fg-muted">Lessons</p>
                   </div>
-                  <div className="h-10 w-px bg-ws-hairline" />
+                  <div className="h-10 w-px bg-line-subtle" />
                   <div>
-                    <p className="font-display text-2xl font-semibold tabular-nums text-ws-primary">
+                    <p className="font-display text-24 font-semibold tabular-nums text-fg">
                       {durationLabel}
                     </p>
-                    <p className="text-[11px] text-ws-muted">Duration</p>
+                    <p className="text-[11px] text-fg-muted">Duration</p>
                   </div>
                 </div>
 
-                <div className="h-px bg-ws-hairline" />
+                <div className="h-px bg-line-subtle" />
 
                 {/* Course details */}
-                <div className="space-y-3 text-sm">
+                <div className="space-y-3 text-14">
                   <div className="flex justify-between">
-                    <span className="text-ws-muted">Level</span>
-                    <span className="font-medium capitalize text-ws-primary">{course.level}</span>
+                    <span className="text-fg-muted">Level</span>
+                    <span className="font-medium capitalize text-fg">{course.level}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-ws-muted">Price</span>
-                    <span className="font-medium tabular-nums text-ws-primary">
+                    <span className="text-fg-muted">Price</span>
+                    <span className="font-medium tabular-nums text-fg">
                       {course.pricing === "free" ? "Free" : `$${course.price}`}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-ws-muted">Status</span>
+                    <span className="text-fg-muted">Status</span>
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize ${statusChip.className}`}
                     >
@@ -241,18 +241,18 @@ export default async function InstructorCourseInfoPage({
                   </div>
                   {course.category && (
                     <div className="flex justify-between">
-                      <span className="text-ws-muted">Category</span>
-                      <span className="font-medium text-ws-primary">{course.category}</span>
+                      <span className="text-fg-muted">Category</span>
+                      <span className="font-medium text-fg">{course.category}</span>
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <span className="text-ws-muted">Type</span>
-                    <span className="font-medium text-ws-primary">{COURSE_KIND_LABEL[course.kind]}</span>
+                    <span className="text-fg-muted">Type</span>
+                    <span className="font-medium text-fg">{COURSE_KIND_LABEL[course.kind]}</span>
                   </div>
                   {course.review.status !== "none" && (
                     <div className="flex justify-between">
-                      <span className="text-ws-muted">Review</span>
-                      <span className="font-medium text-ws-primary">
+                      <span className="text-fg-muted">Review</span>
+                      <span className="font-medium text-fg">
                         {course.review.status === "pending"
                           ? "In review"
                           : course.review.status === "changes_requested"
@@ -263,12 +263,12 @@ export default async function InstructorCourseInfoPage({
                   )}
                 </div>
 
-                <div className="h-px bg-ws-hairline" />
+                <div className="h-px bg-line-subtle" />
 
                 {/* Actions */}
                 <div className="space-y-2">
                   <Button
-                    className="w-full bg-ws-brand text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:bg-ws-brand hover:opacity-90"
+                    className="w-full bg-brand-solid text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:bg-brand-solid hover:opacity-90"
                     render={<Link href={`/instructor/courses/${course.id}/edit`} />}
                   >
                     <Pencil size={16} strokeWidth={2} />

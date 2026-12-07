@@ -94,23 +94,23 @@ export function SignUp() {
 function MockAuthCard({ title }: { title: string }) {
   const persona = activePersona()
   return (
-    <div className="w-full max-w-sm rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
-      <h1 className="text-lg font-semibold">{title}</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
+    <div className="w-full max-w-sm rounded-lg border border-border bg-card p-6 text-card-foreground shadow-raised">
+      <h1 className="text-16 font-semibold">{title}</h1>
+      <p className="mt-2 text-14 text-muted-foreground">
         Mock auth is on — no real sign-in needed. You are already signed in as{" "}
         <span className="font-medium text-foreground">
           {persona.firstName} {persona.lastName}
         </span>{" "}
         ({persona.role}).
       </p>
-      <p className="mt-4 text-xs text-muted-foreground">
+      <p className="mt-4 text-12 text-muted-foreground">
         Switch personas with <code className="tabular-nums">MOCK_PERSONA</code> in{" "}
         <code className="tabular-nums">.env.local</code>, or the{" "}
         <code className="tabular-nums">mock_persona</code> cookie.
       </p>
       <a
         href="/dashboard"
-        className="mt-5 inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
+        className="mt-5 inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 text-14 font-medium text-primary-foreground"
       >
         Go to dashboard
       </a>

@@ -132,7 +132,7 @@ export function MessageBubble({ message, showAvatar = true, showTimestamp = true
         if (count === 0) {
           return (
             <div className="min-w-56 aspect-4/3 bg-muted flex items-center justify-center">
-              <div className="animate-pulse text-muted-foreground text-xs">Loading image...</div>
+              <div className="animate-pulse text-muted-foreground text-12">Loading image...</div>
             </div>
           )
         }
@@ -148,7 +148,7 @@ export function MessageBubble({ message, showAvatar = true, showTimestamp = true
               {/* Multi-media badge */}
               {count > 1 && (
                 <div
-                  className="absolute bottom-2 right-2 flex items-center gap-1 px-2 py-1 rounded-full text-white text-xs font-medium"
+                  className="absolute bottom-2 right-2 flex items-center gap-1 px-2 py-1 rounded-full text-white text-12 font-medium"
                   style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}
                 >
                   <ImageIcon  size={12} />
@@ -157,7 +157,7 @@ export function MessageBubble({ message, showAvatar = true, showTimestamp = true
               )}
             </button>
             {message.content && (
-              <p className="text-sm px-3 py-1.5">{message.content}</p>
+              <p className="text-14 px-3 py-1.5">{message.content}</p>
             )}
           </div>
         )
@@ -195,7 +195,7 @@ export function MessageBubble({ message, showAvatar = true, showTimestamp = true
                             strokeLinecap="round"
                           />
                         </svg>
-                        <span className="absolute inset-0 flex items-center justify-center text-xs font-medium text-white tabular-nums">
+                        <span className="absolute inset-0 flex items-center justify-center text-12 font-medium text-white tabular-nums">
                           {message.uploadProgress}%
                         </span>
                       </div>
@@ -210,12 +210,12 @@ export function MessageBubble({ message, showAvatar = true, showTimestamp = true
                 </>
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
-                  <div className="animate-pulse text-white/50 text-xs">Loading video...</div>
+                  <div className="animate-pulse text-white/50 text-12">Loading video...</div>
                 </div>
               )}
             </button>
             {message.content && (
-              <p className="text-sm px-3 py-1.5">{message.content}</p>
+              <p className="text-14 px-3 py-1.5">{message.content}</p>
             )}
           </div>
         )
@@ -227,8 +227,8 @@ export function MessageBubble({ message, showAvatar = true, showTimestamp = true
               <FileIcon  size={18} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium truncate">{message.fileName || "File"}</p>
-              <p className="text-xs opacity-60">{message.fileSize || "—"}</p>
+              <p className="text-14 font-medium truncate">{message.fileName || "File"}</p>
+              <p className="text-12 opacity-60">{message.fileSize || "—"}</p>
             </div>
           </div>
         )
@@ -237,7 +237,7 @@ export function MessageBubble({ message, showAvatar = true, showTimestamp = true
       case "audio":
         return (
           <div className={cn(
-            "flex items-center gap-2.5 min-w-52 transition-opacity duration-[var(--ws-motion-base)]",
+            "flex items-center gap-2.5 min-w-52 transition-opacity duration-[var(--ws-duration-standard)]",
             hasPlayed && !isPlaying && "opacity-60"
           )}>
             {message.fileUrl && (
@@ -321,7 +321,7 @@ export function MessageBubble({ message, showAvatar = true, showTimestamp = true
               {/* Thumb */}
               <div
                 className={cn(
-                  "absolute top-1/2 -translate-y-1/2 h-3 w-3 rounded-full shadow-sm",
+                  "absolute top-1/2 -translate-y-1/2 h-3 w-3 rounded-full shadow-raised",
                   message.isOwn ? "bg-primary-foreground" : "bg-foreground/70"
                 )}
                 style={{ left: `calc(${progress}% - 6px)` }}
@@ -342,10 +342,10 @@ export function MessageBubble({ message, showAvatar = true, showTimestamp = true
       default:
         // For text messages or fallback
         if (message.content) {
-          return <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+          return <p className="text-14 whitespace-pre-wrap">{message.content}</p>
         }
         // Empty message placeholder
-        return <p className="text-sm text-muted-foreground/50 italic">Message</p>
+        return <p className="text-14 text-muted-foreground/50 italic">Message</p>
     }
   }
 
@@ -355,7 +355,7 @@ export function MessageBubble({ message, showAvatar = true, showTimestamp = true
       animate={{ y: 0, scale: 1 }}
       transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
       className={cn(
-        "flex gap-2 transition-opacity duration-[var(--ws-motion-base)]",
+        "flex gap-2 transition-opacity duration-[var(--ws-duration-standard)]",
         message.isOwn ? "justify-end" : "justify-start",
         message.status === "pending" ? "opacity-60" : "opacity-100",
       )}
@@ -413,7 +413,7 @@ export function MessageBubble({ message, showAvatar = true, showTimestamp = true
           return (
             <div
               className={cn(
-                "shadow-sm",
+                "shadow-raised",
                 getBubbleRadius(),
                 isMedia ? "p-0 overflow-hidden" : "px-3 py-2",
                 message.isOwn
@@ -589,7 +589,7 @@ function FullscreenMediaViewer({
 
   return (
     <div
-      className="fixed inset-0 z-80 flex items-center justify-center animate-in fade-in duration-[var(--ws-motion-base)]"
+      className="fixed inset-0 z-80 flex items-center justify-center animate-in fade-in duration-[var(--ws-duration-standard)]"
       onClick={onClose}
     >
       {/* Glassmorphic backdrop */}
@@ -599,14 +599,14 @@ function FullscreenMediaViewer({
       <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between">
         <button
           onClick={onClose}
-          className="h-10 w-10 rounded-full bg-black/55 flex items-center justify-center hover:bg-white/20 transition-all duration-[var(--ws-motion-base)]"
+          className="h-10 w-10 rounded-full bg-black/55 flex items-center justify-center hover:bg-white/20 transition-all duration-[var(--ws-duration-standard)]"
         >
           <XIcon  size={18} className="text-white" />
         </button>
         {type === "image" && (
           <button
             onClick={handleDownload}
-            className="h-10 w-10 rounded-full bg-black/55 flex items-center justify-center hover:bg-white/20 transition-all duration-[var(--ws-motion-base)]"
+            className="h-10 w-10 rounded-full bg-black/55 flex items-center justify-center hover:bg-white/20 transition-all duration-[var(--ws-duration-standard)]"
           >
             <DownloadIcon  size={18} className="text-white" />
           </button>
@@ -651,13 +651,13 @@ function FullscreenMediaViewer({
                 )}
                 {/* Counter + dots */}
                 <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/40">
-                  <span className="text-white/80 text-xs tabular-nums mr-1">{currentIndex + 1}/{urls!.length}</span>
+                  <span className="text-white/80 text-12 tabular-nums mr-1">{currentIndex + 1}/{urls!.length}</span>
                   {urls!.map((_, i) => (
                     <button
                       key={i}
                       onClick={() => setCurrentIndex(i)}
                       className={cn(
-                        "h-1.5 rounded-full transition-all duration-[var(--ws-motion-base)]",
+                        "h-1.5 rounded-full transition-all duration-[var(--ws-duration-standard)]",
                         i === currentIndex ? "w-4 bg-white" : "w-1.5 bg-white/40 hover:bg-white/60"
                       )}
                     />
@@ -684,7 +684,7 @@ function FullscreenMediaViewer({
             {!isPlaying && (
               <button
                 onClick={togglePlay}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-16 w-16 rounded-full bg-black/55 flex items-center justify-center hover:bg-white/25 transition-all duration-[var(--ws-motion-base)]"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-16 w-16 rounded-full bg-black/55 flex items-center justify-center hover:bg-white/25 transition-all duration-[var(--ws-duration-standard)]"
               >
                 <PlayIcon  size={28} className="text-white ml-1" />
               </button>
@@ -695,13 +695,13 @@ function FullscreenMediaViewer({
               {/* Play/Pause button */}
               <button
                 onClick={togglePlay}
-                className="h-10 w-10 shrink-0 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/25 transition-all duration-[var(--ws-motion-base)]"
+                className="h-10 w-10 shrink-0 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/25 transition-all duration-[var(--ws-duration-standard)]"
               >
                 <RenderIcon icon={isPlaying ? PauseIcon : PlayIcon}  size={20} className="text-white" />
               </button>
 
               {/* Current time */}
-              <span className="text-xs text-white/80 tabular-nums min-w-10">
+              <span className="text-12 text-white/80 tabular-nums min-w-10">
                 {formatDuration(currentTime)}
               </span>
 
@@ -718,14 +718,14 @@ function FullscreenMediaViewer({
                   />
                   {/* Thumb */}
                   <div
-                    className="absolute top-1/2 -translate-y-1/2 h-3 w-3 bg-white rounded-full shadow-md"
+                    className="absolute top-1/2 -translate-y-1/2 h-3 w-3 bg-white rounded-full shadow-raised"
                     style={{ left: `calc(${progress}% - 6px)` }}
                   />
                 </div>
               </div>
 
               {/* Duration */}
-              <span className="text-xs text-white/80 tabular-nums min-w-10 text-right">
+              <span className="text-12 text-white/80 tabular-nums min-w-10 text-right">
                 {formatDuration(duration)}
               </span>
             </div>

@@ -69,14 +69,14 @@ export function AboutInstructor({
   if (!hasContent) {
     return (
       <div className="space-y-5">
-        <h2 className="text-base font-semibold">Instructor</h2>
+        <h2 className="text-16 font-semibold">Instructor</h2>
         <div className="rounded-card border border-border bg-card dark:border-transparent p-5">
           <div className="flex items-center gap-4">
-            <Avatar className="h-12 w-12 shrink-0 ring-2 ring-background shadow-sm">
+            <Avatar className="h-12 w-12 shrink-0 ring-2 ring-background shadow-raised">
               {instructorAvatarUrl && (
                 <AvatarImage src={instructorAvatarUrl} alt={instructorName} />
               )}
-              <AvatarFallback className="text-sm bg-primary/10 text-primary font-semibold">
+              <AvatarFallback className="text-14 bg-primary/10 text-primary font-semibold">
                 {initials}
               </AvatarFallback>
             </Avatar>
@@ -86,7 +86,7 @@ export function AboutInstructor({
                 <Button
                   variant="link"
                   size="sm"
-                  className="h-auto p-0 text-xs text-muted-foreground hover:text-primary"
+                  className="h-auto p-0 text-12 text-muted-foreground hover:text-primary"
                   render={<Link href={`/dashboard/instructor/${instructorId}`} />}
                 >
                   View profile
@@ -95,7 +95,7 @@ export function AboutInstructor({
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-6 gap-1 text-xs"
+                    className="h-6 gap-1 text-12"
                     onClick={handleMessage}
                     disabled={isPending}
                   >
@@ -104,7 +104,7 @@ export function AboutInstructor({
                   </Button>
                 )}
               </div>
-              {messageError && <p className="mt-1 text-[11px] text-ws-danger">{messageError}</p>}
+              {messageError && <p className="mt-1 text-[11px] text-error-text">{messageError}</p>}
             </div>
           </div>
         </div>
@@ -114,17 +114,17 @@ export function AboutInstructor({
 
   return (
     <div className="space-y-5">
-      <h2 className="text-base font-semibold">About the Instructor</h2>
+      <h2 className="text-16 font-semibold">About the Instructor</h2>
 
       {/* Instructor card — soft container, no harsh borders */}
       <div className="rounded-card border border-border bg-card dark:border-transparent p-5 space-y-4">
         {/* Top row: avatar + info + stats */}
         <div className="flex items-start gap-4">
-          <Avatar className="h-14 w-14 shrink-0 ring-2 ring-background shadow-sm">
+          <Avatar className="h-14 w-14 shrink-0 ring-2 ring-background shadow-raised">
             {instructorAvatarUrl && (
               <AvatarImage src={instructorAvatarUrl} alt={instructorName} />
             )}
-            <AvatarFallback className="text-sm bg-primary/10 text-primary font-semibold">
+            <AvatarFallback className="text-14 bg-primary/10 text-primary font-semibold">
               {initials}
             </AvatarFallback>
           </Avatar>
@@ -147,13 +147,13 @@ export function AboutInstructor({
             {(totalCourses > 0 || (totalStudents != null && totalStudents > 0) || (averageRating != null && averageRating > 0)) && (
               <div className="flex items-center gap-3 mt-2 flex-wrap">
                 {totalCourses > 0 && (
-                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1 text-12 text-muted-foreground">
                     <BookOpenIcon  size={12} className="text-primary" />
                     <span className="font-medium text-foreground">{totalCourses}</span> {totalCourses === 1 ? 'course' : 'courses'}
                   </span>
                 )}
                 {totalStudents != null && totalStudents > 0 && (
-                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1 text-12 text-muted-foreground">
                     <UsersIcon  size={12} className="text-primary" />
                     {/* 2026-11-12: a fixed locale — the server's "1,234" and a French or German browser's "1 234" / "1.234" mismatched on hydration. */}
                     {/* <span className="font-medium text-foreground">{totalStudents.toLocaleString()}</span> {totalStudents === 1 ? 'student' : 'students'} */}
@@ -161,8 +161,8 @@ export function AboutInstructor({
                   </span>
                 )}
                 {averageRating != null && averageRating > 0 && (
-                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                    <StarIcon  size={12} className="text-ws-rating" fill="currentColor" />
+                  <span className="inline-flex items-center gap-1 text-12 text-muted-foreground">
+                    <StarIcon  size={12} className="text-orange-500" fill="currentColor" />
                     <span className="font-medium text-foreground">{averageRating.toFixed(1)}</span>
                   </span>
                 )}
@@ -173,7 +173,7 @@ export function AboutInstructor({
 
         {/* Bio */}
         {instructorBio && (
-          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
+          <p className="text-14 text-muted-foreground leading-[1.625] line-clamp-3">
             {instructorBio}
           </p>
         )}
@@ -201,13 +201,13 @@ export function AboutInstructor({
             </Button>
           )}
         </div>
-        {messageError && <p className="text-[11px] text-ws-danger">{messageError}</p>}
+        {messageError && <p className="text-[11px] text-error-text">{messageError}</p>}
       </div>
 
       {/* More courses by this instructor */}
       {allCourses.length > 0 && (
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-muted-foreground">
+          <h3 className="text-14 font-medium text-muted-foreground">
             More from {instructorName.split(" ")[0]}
           </h3>
           <div className="space-y-1">
@@ -219,7 +219,7 @@ export function AboutInstructor({
             <Button
               variant="ghost"
               size="sm"
-              className="w-full text-xs text-muted-foreground"
+              className="w-full text-12 text-muted-foreground"
               render={<Link href={`/dashboard/instructor/${instructorId}`} />}
             >
               View all {allCourses.length} courses
@@ -276,7 +276,7 @@ function CourseCard({ course }: { course: InstructorCourse }) {
                 <StarIcon
                   
                   size={10}
-                  className="text-ws-rating"
+                  className="text-orange-500"
                   fill="currentColor" />
                 <span className="text-[11px] text-muted-foreground">
                   {course.rating}

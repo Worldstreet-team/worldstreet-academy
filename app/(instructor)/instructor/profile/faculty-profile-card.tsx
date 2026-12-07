@@ -44,7 +44,7 @@ export function FacultyProfileCard({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-sm">Faculty profile</CardTitle>
+        <CardTitle className="text-14">Faculty profile</CardTitle>
         <CardDescription>Shown on your public faculty page once you teach a published program.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -55,13 +55,13 @@ export function FacultyProfileCard({
           idPrefix="faculty"
           disabled={pending}
         />
-        {error && <p className="text-xs text-ws-danger">{error}</p>}
+        {error && <p className="text-12 text-error-text">{error}</p>}
         <div className="flex flex-wrap items-center gap-3">
           <Button size="sm" variant="outline" onClick={save} disabled={pending}>
             {pending ? "Saving…" : "Save faculty profile"}
           </Button>
           {saved && (
-            <p className="flex items-center gap-1 text-xs text-ws-success">
+            <p className="flex items-center gap-1 text-12 text-success-text">
               <CheckIcon size={14} aria-hidden />
               Faculty profile updated
             </p>

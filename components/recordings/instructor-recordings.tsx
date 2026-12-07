@@ -18,9 +18,9 @@ import { cn } from "@/lib/utils"
 export const INSTRUCTOR_RECORDINGS_KEY = ["instructor-recordings"] as const
 
 const STATUS: Record<InstructorRecordingView["status"], { label: string; className: string }> = {
-  pending: { label: "Processing", className: "bg-ws-chip text-ws-muted" },
-  stored: { label: "Ready", className: "bg-ws-success/10 text-ws-success" },
-  failed: { label: "Not saved", className: "bg-ws-danger/10 text-ws-danger" },
+  pending: { label: "Processing", className: "bg-surface-strong text-fg-muted" },
+  stored: { label: "Ready", className: "bg-success-bg-subtle text-success-text" },
+  failed: { label: "Not saved", className: "bg-error-bg-subtle text-error-text" },
 }
 
 function RecordingRow({
@@ -59,7 +59,7 @@ function RecordingRow({
   }
 
   return (
-    <li className="rounded-lg border border-ws-hairline bg-ws-surface p-3">
+    <li className="rounded-lg border border-line-subtle bg-surface-elevated p-3">
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-1">
           {editing ? (
@@ -95,9 +95,9 @@ function RecordingRow({
               </Button>
             </form>
           ) : (
-            <p className="truncate text-[14px] font-medium text-ws-primary">{rec.title}</p>
+            <p className="truncate text-[14px] font-medium text-fg">{rec.title}</p>
           )}
-          <p className="mt-0.5 truncate text-[12px] text-ws-muted">
+          <p className="mt-0.5 truncate text-[12px] text-fg-muted">
             {[rec.courseTitle, formatRecordedAt(rec.recordedAt), formatRecordingDuration(rec.durationSeconds)]
               .filter(Boolean)
               .join(" · ")}
@@ -105,7 +105,7 @@ function RecordingRow({
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           {rec.hidden && (
-            <span className="rounded-full bg-ws-chip px-2 py-0.5 text-[10px] font-semibold text-ws-muted">Hidden</span>
+            <span className="rounded-full bg-surface-strong px-2 py-0.5 text-[10px] font-semibold text-fg-muted">Hidden</span>
           )}
           <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", status.className)}>
             {status.label}
@@ -139,9 +139,9 @@ function RecordingRow({
         </div>
       </div>
       {rec.status === "failed" && rec.failureReason && (
-        <p className="mt-1.5 text-[12px] text-ws-muted">{rec.failureReason}</p>
+        <p className="mt-1.5 text-[12px] text-fg-muted">{rec.failureReason}</p>
       )}
-      {error && <p className="mt-1.5 text-[12px] text-ws-danger">{error}</p>}
+      {error && <p className="mt-1.5 text-[12px] text-error-text">{error}</p>}
     </li>
   )
 }
@@ -168,15 +168,15 @@ export function InstructorRecordings({ onPlay }: { onPlay: (rec: { id: string; t
   return (
     <section className="space-y-3" id="recordings">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-sm font-semibold text-ws-primary">Class recordings</h2>
-        <span className="text-[11px] text-ws-muted">Students can watch, not download</span>
+        <h2 className="text-14 font-semibold text-fg">Class recordings</h2>
+        <span className="text-[11px] text-fg-muted">Students can watch, not download</span>
       </div>
       {isLoading ? (
-        <div className="h-24 animate-pulse rounded-lg bg-ws-surface motion-reduce:animate-none" />
+        <div className="h-24 animate-pulse rounded-lg bg-surface-elevated motion-reduce:animate-none" />
       ) : data && !data.success ? (
-        <p className="rounded-card border border-ws-hairline bg-ws-surface px-4 py-6 text-sm text-ws-muted">{data.error}</p>
+        <p className="rounded-card border border-line-subtle bg-surface-elevated px-4 py-6 text-14 text-fg-muted">{data.error}</p>
       ) : recordings.length === 0 ? (
-        <p className="rounded-card border border-ws-hairline bg-ws-surface px-4 py-6 text-sm text-ws-muted">
+        <p className="rounded-card border border-line-subtle bg-surface-elevated px-4 py-6 text-14 text-fg-muted">
           Every live class is recorded. Recordings appear here within about an hour of the class ending.
         </p>
       ) : (

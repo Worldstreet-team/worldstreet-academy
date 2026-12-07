@@ -37,16 +37,16 @@ export function CourseCompletionClient({
 
         {/* Content */}
         <div className="space-y-3">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ws-gold">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-text">
             Course completed
           </p>
-          <h1 className="font-display text-3xl font-semibold tracking-[-0.02em] text-ws-primary">
+          <h1 className="font-display text-32 font-semibold tracking-[-0.02em] text-fg">
             Congratulations
           </h1>
 
-          <p className="text-ws-muted max-w-md mx-auto">
+          <p className="text-fg-muted max-w-md mx-auto">
             You&apos;ve successfully completed{" "}
-            <span className="font-semibold text-ws-primary">
+            <span className="font-semibold text-fg">
               &ldquo;{courseTitle}&rdquo;
             </span>
             . You&apos;re one step closer to mastering your skills. Keep up the
@@ -92,7 +92,7 @@ export function CourseCompletionClient({
             <Button
               variant="ghost"
               size="lg"
-              className="w-full gap-2 text-ws-muted hover:text-ws-primary"
+              className="w-full gap-2 text-fg-muted hover:text-fg"
               render={<Link href="/dashboard/certificates" />}
             >
               <GraduationCap className="h-5 w-5" />

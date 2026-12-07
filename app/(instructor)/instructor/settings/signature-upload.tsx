@@ -58,7 +58,7 @@ export function InstructorSignatureUpload({
     <div className="space-y-3">
       {preview ? (
         <div className="flex items-center gap-4">
-          <div className="w-48 h-20 rounded-lg border border-ws-hairline bg-ws-sunken flex items-center justify-center overflow-hidden">
+          <div className="w-48 h-20 rounded-lg border border-line-subtle bg-surface-default flex items-center justify-center overflow-hidden">
             <img
               src={preview}
               alt="Your signature"
@@ -91,7 +91,7 @@ export function InstructorSignatureUpload({
         <button
           onClick={() => inputRef.current?.click()}
           disabled={isUploading}
-          className="w-48 h-20 rounded-lg border-2 border-dashed border-ws-track hover:border-primary/50 transition-colors flex flex-col items-center justify-center gap-1.5 text-muted-foreground hover:text-primary"
+          className="w-48 h-20 rounded-lg border-2 border-dashed border-surface-strong hover:border-primary/50 transition-colors flex flex-col items-center justify-center gap-1.5 text-muted-foreground hover:text-primary"
         >
           {isUploading ? (
             <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none">
@@ -101,14 +101,14 @@ export function InstructorSignatureUpload({
           ) : (
             <>
               <UploadIcon  size={20} />
-              <span className="text-xs font-medium">Upload Signature</span>
+              <span className="text-12 font-medium">Upload Signature</span>
             </>
           )}
         </button>
       )}
 
       {saved && (
-        <p className="text-xs text-ws-success flex items-center gap-1">
+        <p className="text-12 text-success-text flex items-center gap-1">
           <CheckIcon  size={14} />
           Signature saved — it will appear on student certificates
         </p>

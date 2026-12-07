@@ -27,7 +27,7 @@ export function BookmarkToggleUI({ ui }: { ui: OnDemandUI }) {
   return (
     <div className="space-y-4">
       {/* Course card */}
-      <div className="rounded-lg overflow-hidden border border-ws-hairline bg-card/60">
+      <div className="rounded-lg overflow-hidden border border-line-subtle bg-card/60">
         {config.thumbnailUrl && (
           <div className="relative w-full aspect-2/1 bg-muted">
             <Image
@@ -40,7 +40,7 @@ export function BookmarkToggleUI({ ui }: { ui: OnDemandUI }) {
           </div>
         )}
         <div className="p-4">
-          <p className="text-sm font-semibold text-foreground leading-snug line-clamp-2">
+          <p className="text-14 font-semibold text-foreground leading-[1.375] line-clamp-2">
             {config.courseTitle || "Course"}
           </p>
         </div>
@@ -52,8 +52,8 @@ export function BookmarkToggleUI({ ui }: { ui: OnDemandUI }) {
         disabled={isSaving}
         onClick={handleToggle}
         className={`
-          w-full flex items-center justify-center gap-2.5 py-3 px-4 rounded-lg text-sm font-medium
-          transition-all duration-[var(--ws-motion-base)] disabled:opacity-60
+          w-full flex items-center justify-center gap-2.5 py-3 px-4 rounded-lg text-14 font-medium
+          transition-all duration-[var(--ws-duration-standard)] disabled:opacity-60
           ${isBookmarked
             ? "bg-foreground text-background"
             : "bg-accent/40 text-foreground hover:bg-accent/60"

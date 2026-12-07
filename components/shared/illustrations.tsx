@@ -5,11 +5,11 @@
  *
  * Style contract (per design system):
  * - Layered flat shapes, soft rounded geometry. Surfaces from
- *   `var(--ws-bg-raised)` / `var(--ws-bg-chip)`, outlines `var(--ws-border-hairline)`,
- *   detail strokes `var(--ws-text-subtle)` at low opacity.
- * - Brand (`var(--ws-brand-primary)`) on ONE focal element per piece.
+ *   `var(--color-surface-hover)` / `var(--color-surface-strong)`, outlines `var(--color-line-subtle)`,
+ *   detail strokes `var(--color-fg-muted)` at low opacity.
+ * - Brand (`var(--color-brand-solid)`) on ONE focal element per piece.
  * - A soft radial green halo behind each composition (~8% at center). Gradient
- *   stops use the literal logo green `#16A863` (--ac-green-500) because `var()`
+ *   stops use the literal logo green `#16A863` (--color-green-500) because `var()`
  *   inside gradient stops is unreliable cross-browser — the value is identical
  *   in both themes.
  * - Idle motion is scoped inside each `<svg>` with a unique class prefix and
@@ -41,7 +41,7 @@ function Sparkle({
     <path
       d={SPARKLE_D}
       transform={`translate(${x} ${y}) scale(${r})`}
-      fill="var(--ws-brand-primary)"
+      fill="var(--color-brand-solid)"
       className={className}
     />
   )
@@ -77,11 +77,11 @@ function RosetteMark({ cx, cy, r }: { cx: number; cy: number; r: number }) {
             cx={cx + Math.cos(a) * r * 0.92}
             cy={cy + Math.sin(a) * r * 0.92}
             r={r * 0.24}
-            fill="var(--ws-brand-primary)"
+            fill="var(--color-brand-solid)"
           />
         )
       })}
-      <circle cx={cx} cy={cy} r={r} fill="var(--ws-brand-primary)" />
+      <circle cx={cx} cy={cy} r={r} fill="var(--color-brand-solid)" />
       <circle
         cx={cx}
         cy={cy}
@@ -141,20 +141,20 @@ export function ArtCertificate({ className }: ArtProps) {
             width="116"
             height="34"
             rx="17"
-            fill="var(--ws-bg-raised)"
-            stroke="var(--ws-border-hairline)"
+            fill="var(--color-surface-hover)"
+            stroke="var(--color-line-subtle)"
           />
           {/* Faint script lines on the roll */}
           <path
             d="M58 72 H98"
-            stroke="var(--ws-text-subtle)"
+            stroke="var(--color-fg-muted)"
             strokeOpacity="0.45"
             strokeWidth="2"
             strokeLinecap="round"
           />
           <path
             d="M58 80 H88"
-            stroke="var(--ws-text-subtle)"
+            stroke="var(--color-fg-muted)"
             strokeOpacity="0.35"
             strokeWidth="2"
             strokeLinecap="round"
@@ -165,8 +165,8 @@ export function ArtCertificate({ className }: ArtProps) {
             cy="77"
             rx="9"
             ry="17"
-            fill="var(--ws-bg-chip)"
-            stroke="var(--ws-border-hairline)"
+            fill="var(--color-surface-strong)"
+            stroke="var(--color-line-subtle)"
           />
           <ellipse
             cx="156"
@@ -174,23 +174,23 @@ export function ArtCertificate({ className }: ArtProps) {
             rx="3.5"
             ry="7"
             fill="none"
-            stroke="var(--ws-text-subtle)"
+            stroke="var(--color-fg-muted)"
             strokeOpacity="0.5"
             strokeWidth="1.5"
           />
           {/* Brand ribbon band wrapping the scroll */}
-          <rect x="119" y="56" width="14" height="42" rx="4" fill="var(--ws-brand-primary)" />
+          <rect x="119" y="56" width="14" height="42" rx="4" fill="var(--color-brand-solid)" />
         </g>
         {/* Ribbon tails, tucked behind the seal */}
-        <path d="M121 102 L108 126 L117 123 L120 133 Z" fill="var(--ws-brand-primary)" opacity="0.55" />
-        <path d="M131 102 L144 126 L135 123 L132 133 Z" fill="var(--ws-brand-primary)" opacity="0.55" />
+        <path d="M121 102 L108 126 L117 123 L120 133 Z" fill="var(--color-brand-solid)" opacity="0.55" />
+        <path d="M131 102 L144 126 L135 123 L132 133 Z" fill="var(--color-brand-solid)" opacity="0.55" />
         {/* Wax seal */}
         <RosetteMark cx={126} cy={102} r={13} />
       </g>
       <Sparkle x={44} y={42} r={7} className="wsart-cert-tw1" />
       <Sparkle x={162} y={46} r={4.5} className="wsart-cert-tw2" />
       <Sparkle x={52} y={114} r={4} className="wsart-cert-tw3" />
-      <circle cx="170" cy="96" r="2" fill="var(--ws-brand-primary)" className="wsart-cert-tw2" />
+      <circle cx="170" cy="96" r="2" fill="var(--color-brand-solid)" className="wsart-cert-tw2" />
     </svg>
   )
 }
@@ -219,20 +219,20 @@ export function ArtBookmarks({ className }: ArtProps) {
       <g transform="translate(56 44) rotate(-14 17 27)" opacity="0.75">
         <path
           d="M0 5 Q0 0 5 0 H29 Q34 0 34 5 V54 L17 42.5 L0 54 Z"
-          fill="var(--ws-bg-chip)"
-          stroke="var(--ws-border-hairline)"
+          fill="var(--color-surface-strong)"
+          stroke="var(--color-line-subtle)"
         />
       </g>
       {/* Middle ribbon */}
       <g transform="translate(84 36) rotate(-2 19 30)">
         <path
           d="M0 5 Q0 0 5 0 H33 Q38 0 38 5 V60 L19 47 L0 60 Z"
-          fill="var(--ws-bg-raised)"
-          stroke="var(--ws-border-hairline)"
+          fill="var(--color-surface-hover)"
+          stroke="var(--color-line-subtle)"
         />
         <path
           d="M8 12 H30"
-          stroke="var(--ws-text-subtle)"
+          stroke="var(--color-fg-muted)"
           strokeOpacity="0.4"
           strokeWidth="2"
           strokeLinecap="round"
@@ -243,14 +243,14 @@ export function ArtBookmarks({ className }: ArtProps) {
         <g transform="translate(114 48) rotate(11 16 25)">
           <path
             d="M0 5 Q0 0 5 0 H27 Q32 0 32 5 V50 L16 39 L0 50 Z"
-            fill="var(--ws-brand-primary)"
+            fill="var(--color-brand-solid)"
           />
           <circle cx="16" cy="15" r="4" fill="rgba(0,0,0,0.16)" />
         </g>
       </g>
       <Sparkle x={50} y={112} r={4} className="wsart-bm-tw1" />
       <Sparkle x={152} y={34} r={6} className="wsart-bm-tw2" />
-      <circle cx="162" cy="106" r="2" fill="var(--ws-brand-primary)" className="wsart-bm-tw1" />
+      <circle cx="162" cy="106" r="2" fill="var(--color-brand-solid)" className="wsart-bm-tw1" />
     </svg>
   )
 }
@@ -279,22 +279,22 @@ export function ArtCourses({ className }: ArtProps) {
       {/* Cover */}
       <path
         d="M100 116 C85 106 62 104 38 109 L38 60 C62 55 85 57 100 66 C115 57 138 55 162 60 L162 109 C138 104 115 106 100 116 Z"
-        fill="var(--ws-bg-raised)"
-        stroke="var(--ws-border-hairline)"
+        fill="var(--color-surface-hover)"
+        stroke="var(--color-line-subtle)"
       />
       {/* Pages */}
       <path
         d="M100 108 C87 100 70 98 48 101 L48 64 C70 61 87 63 100 70 Z"
-        fill="var(--ws-bg-chip)"
+        fill="var(--color-surface-strong)"
       />
       <path
         d="M100 108 C113 100 130 98 152 101 L152 64 C130 61 113 63 100 70 Z"
-        fill="var(--ws-bg-chip)"
+        fill="var(--color-surface-strong)"
         opacity="0.92"
       />
       {/* Text lines following the page curve */}
       <g
-        stroke="var(--ws-text-subtle)"
+        stroke="var(--color-fg-muted)"
         strokeOpacity="0.4"
         strokeWidth="2"
         strokeLinecap="round"
@@ -307,11 +307,11 @@ export function ArtCourses({ className }: ArtProps) {
         <path d="M142 82 C130 79.5 118 80 108 83" />
       </g>
       {/* Spine */}
-      <path d="M100 70 V108" stroke="var(--ws-border-hairline)" strokeWidth="1.5" />
+      <path d="M100 70 V108" stroke="var(--color-line-subtle)" strokeWidth="1.5" />
       {/* Brand ribbon marker draping over the right page */}
       <path
         d="M97 67 C98 84 101 98 108 111 L116 106 C110 95 106 82 105 66 Z"
-        fill="var(--ws-brand-primary)"
+        fill="var(--color-brand-solid)"
       />
       {/* Floating page */}
       <g className="wsart-course-float">
@@ -320,11 +320,11 @@ export function ArtCourses({ className }: ArtProps) {
             width="22"
             height="28"
             rx="3"
-            fill="var(--ws-bg-chip)"
-            stroke="var(--ws-border-hairline)"
+            fill="var(--color-surface-strong)"
+            stroke="var(--color-line-subtle)"
           />
           <g
-            stroke="var(--ws-text-subtle)"
+            stroke="var(--color-fg-muted)"
             strokeOpacity="0.5"
             strokeWidth="1.8"
             strokeLinecap="round"
@@ -372,17 +372,17 @@ export function ArtMessages({ className }: ArtProps) {
       {/* Incoming bubble with typing dots */}
       <path
         d="M56 40 H112 C121.9 40 130 48.1 130 58 V82 C130 91.9 121.9 100 112 100 H74 L56 114 L61 100 H56 C46.1 100 38 91.9 38 82 V58 C38 48.1 46.1 40 56 40 Z"
-        fill="var(--ws-bg-raised)"
-        stroke="var(--ws-border-hairline)"
+        fill="var(--color-surface-hover)"
+        stroke="var(--color-line-subtle)"
       />
-      <circle cx="66" cy="70" r="4.5" fill="var(--ws-text-subtle)" className="wsart-msg-dot1" />
-      <circle cx="84" cy="70" r="4.5" fill="var(--ws-text-subtle)" className="wsart-msg-dot2" />
-      <circle cx="102" cy="70" r="4.5" fill="var(--ws-text-subtle)" className="wsart-msg-dot3" />
+      <circle cx="66" cy="70" r="4.5" fill="var(--color-fg-muted)" className="wsart-msg-dot1" />
+      <circle cx="84" cy="70" r="4.5" fill="var(--color-fg-muted)" className="wsart-msg-dot2" />
+      <circle cx="102" cy="70" r="4.5" fill="var(--color-fg-muted)" className="wsart-msg-dot3" />
       {/* Brand reply bubble, floating */}
       <g className="wsart-msg-float">
         <path
           d="M134 26 H160 C166.6 26 172 31.4 172 38 V52 C172 58.6 166.6 64 160 64 H146 L136 73 L139 64 H134 C127.4 64 122 58.6 122 52 V38 C122 31.4 127.4 26 134 26 Z"
-          fill="var(--ws-brand-primary)"
+          fill="var(--color-brand-solid)"
         />
         <g stroke="rgba(0,0,0,0.28)" strokeWidth="3" strokeLinecap="round">
           <path d="M134 41 H160" />
@@ -431,18 +431,18 @@ export function ArtMeetings({ className }: ArtProps) {
         width="84"
         height="78"
         rx="10"
-        fill="var(--ws-bg-raised)"
-        stroke="var(--ws-border-hairline)"
+        fill="var(--color-surface-hover)"
+        stroke="var(--color-line-subtle)"
       />
       <path
         d="M42 48 C42 42.5 46.5 38 52 38 H116 C121.5 38 126 42.5 126 48 V58 H42 Z"
-        fill="var(--ws-bg-chip)"
+        fill="var(--color-surface-strong)"
       />
       {/* Binder rings */}
-      <rect x="58" y="30" width="5" height="14" rx="2.5" fill="var(--ws-text-subtle)" opacity="0.7" />
-      <rect x="105" y="30" width="5" height="14" rx="2.5" fill="var(--ws-text-subtle)" opacity="0.7" />
+      <rect x="58" y="30" width="5" height="14" rx="2.5" fill="var(--color-fg-muted)" opacity="0.7" />
+      <rect x="105" y="30" width="5" height="14" rx="2.5" fill="var(--color-fg-muted)" opacity="0.7" />
       {/* Date dots */}
-      <g fill="var(--ws-text-subtle)" opacity="0.35">
+      <g fill="var(--color-fg-muted)" opacity="0.35">
         <circle cx="58" cy="72" r="2.8" />
         <circle cx="74" cy="72" r="2.8" />
         <circle cx="90" cy="72" r="2.8" />
@@ -461,10 +461,10 @@ export function ArtMeetings({ className }: ArtProps) {
           width="60"
           height="44"
           rx="9"
-          fill="var(--ws-bg-chip)"
-          stroke="var(--ws-border-hairline)"
+          fill="var(--color-surface-strong)"
+          stroke="var(--color-line-subtle)"
         />
-        <g fill="var(--ws-text-subtle)" opacity="0.6">
+        <g fill="var(--color-fg-muted)" opacity="0.6">
           <rect x="116" y="97" width="22" height="14" rx="3.5" />
           <path d="M141 100 L150 95.5 V112.5 L141 108 Z" />
         </g>
@@ -473,11 +473,11 @@ export function ArtMeetings({ className }: ArtProps) {
           cy="82"
           r="5.5"
           fill="none"
-          stroke="var(--ws-brand-primary)"
+          stroke="var(--color-brand-solid)"
           strokeWidth="2"
           className="wsart-meet-ping"
         />
-        <circle cx="164" cy="82" r="5.5" fill="var(--ws-brand-primary)" />
+        <circle cx="164" cy="82" r="5.5" fill="var(--color-brand-solid)" />
       </g>
       <Sparkle x={36} y={58} r={5} className="wsart-meet-tw1" />
       <Sparkle x={152} y={38} r={4} className="wsart-meet-tw2" />
@@ -513,11 +513,11 @@ export function ArtSearch({ className }: ArtProps) {
           width="88"
           height="66"
           rx="10"
-          fill="var(--ws-bg-raised)"
-          stroke="var(--ws-border-hairline)"
+          fill="var(--color-surface-hover)"
+          stroke="var(--color-line-subtle)"
         />
-        <circle cx="56" cy="54" r="6.5" fill="var(--ws-bg-chip)" />
-        <g stroke="var(--ws-text-subtle)" strokeLinecap="round">
+        <circle cx="56" cy="54" r="6.5" fill="var(--color-surface-strong)" />
+        <g stroke="var(--color-fg-muted)" strokeLinecap="round">
           <path d="M68 51 H112" strokeOpacity="0.45" strokeWidth="3.5" />
           <path d="M68 58 H98" strokeOpacity="0.35" strokeWidth="3" />
           <path d="M52 74 H116" strokeOpacity="0.35" strokeWidth="3" />
@@ -530,27 +530,27 @@ export function ArtSearch({ className }: ArtProps) {
           cx="118"
           cy="80"
           r="27"
-          fill="var(--ws-bg-chip)"
+          fill="var(--color-surface-strong)"
           fillOpacity="0.55"
-          stroke="var(--ws-text-subtle)"
+          stroke="var(--color-fg-muted)"
           strokeWidth="5"
         />
         <path
           d="M137 99 L156 118"
-          stroke="var(--ws-text-subtle)"
+          stroke="var(--color-fg-muted)"
           strokeWidth="7"
           strokeLinecap="round"
         />
         {/* Brand glint on the glass */}
         <path
           d="M103 70 A19 19 0 0 1 114 62"
-          stroke="var(--ws-brand-primary)"
+          stroke="var(--color-brand-solid)"
           strokeWidth="3.5"
           strokeLinecap="round"
           fill="none"
           opacity="0.9"
         />
-        <circle cx="124" cy="86" r="3" fill="var(--ws-brand-primary)" opacity="0.8" />
+        <circle cx="124" cy="86" r="3" fill="var(--color-brand-solid)" opacity="0.8" />
       </g>
       <Sparkle x={156} y={42} r={5} className="wsart-srch-tw1" />
       <Sparkle x={36} y={106} r={4} className="wsart-srch-tw2" />

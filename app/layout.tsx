@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Dancing_Script, Manrope, Noto_Sans } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { ThemeProvider } from "@/components/theme-provider";
-import { IconDefs } from "@/ds/components/icon";
 import { BRAND, SITE_DESCRIPTION } from "@/lib/brand";
 import { APP_URL } from "@/lib/app-url";
 import { LIGHT_ONLY } from "@/lib/theme";
@@ -113,20 +112,11 @@ export default function RootLayout({
             signUpFallbackRedirectUrl: "/dashboard",
           })}
     >
-      {/* The WorldStreet design system: data-theme (dark default, light
-          supported) on <html> — next-themes keeps it in step — and
-          data-brand on <body>, which re-colours the kit as WorldStreet
-          (gold on stone). cx-root sets the kit's base type. */}
-      {/* Light only for now (lib/theme.ts); dark stays wired for when it returns. */}
-      <html lang="en" className={manrope.variable} data-theme={LIGHT_ONLY ? "light" : "dark"} suppressHydrationWarning>
-        <body
-          data-brand="worldstreet"
-          className={`cx-root ${dancingScript.variable} ${notoSans.variable} antialiased`}
-          style={nairaStacks}
-        >
-          {/* The icon set's gradients: SVG gradients resolve where they're defined. */}
-          <IconDefs />
-          <IconDefs brand="worldstreet" />
+      {/* Joshua Miller's WorldStreet design system (7 Dec 2026): data-platform="academy" gives the
+          Academy its own brand (the system's Academy green) everywhere; light is the default and next-themes
+          puts the `dark` class on <html> when dark returns. Light only for now (lib/theme.ts). */}
+      <html lang="en" className={manrope.variable} data-platform="academy" suppressHydrationWarning>
+        <body className={`${dancingScript.variable} ${notoSans.variable} antialiased`} style={nairaStacks}>
           <ThemeProvider
             attribute="class"
             defaultTheme={LIGHT_ONLY ? "light" : "dark"}

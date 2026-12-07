@@ -43,7 +43,7 @@ export function RecordingsList({ courseId }: { courseId?: string }) {
   const scoped = Boolean(courseId)
 
   if (isLoading) {
-    return scoped ? null : <div className="h-40 animate-pulse rounded-lg bg-ws-surface motion-reduce:animate-none" />
+    return scoped ? null : <div className="h-40 animate-pulse rounded-lg bg-surface-elevated motion-reduce:animate-none" />
   }
   if (failed) {
     return scoped ? null : (
@@ -71,7 +71,7 @@ export function RecordingsList({ courseId }: { courseId?: string }) {
   return (
     <section className="space-y-3">
       {scoped && (
-        <h2 className="font-display text-lg font-semibold tracking-[-0.01em] text-ws-primary">Past classes</h2>
+        <h2 className="font-display text-16 font-semibold tracking-[-0.01em] text-fg">Past classes</h2>
       )}
       <ul className="space-y-2">
         {recordings.map((r) => {
@@ -81,25 +81,25 @@ export function RecordingsList({ courseId }: { courseId?: string }) {
               <button
                 type="button"
                 onClick={() => setPlaying(r)}
-                className="flex w-full items-center gap-3 rounded-lg border border-ws-hairline bg-ws-surface p-3 text-left transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised"
+                className="flex w-full items-center gap-3 rounded-lg border border-line-subtle bg-surface-elevated p-3 text-left transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover"
               >
-                <span className="relative flex h-12 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[9px] bg-ws-raised">
+                <span className="relative flex h-12 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[9px] bg-surface-hover">
                   {r.courseArt ? (
                     <Image src={r.courseArt} alt="" fill sizes="80px" className="object-cover" />
                   ) : (
-                    <VideoIcon size={16} className="text-ws-muted" aria-hidden />
+                    <VideoIcon size={16} className="text-fg-muted" aria-hidden />
                   )}
                   <span className="absolute inset-0 flex items-center justify-center bg-black/35">
                     <PlayIcon size={14} className="text-white" fill="currentColor" aria-hidden />
                   </span>
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[14px] font-medium text-ws-primary">{r.title}</span>
-                  <span className="block truncate text-[12px] text-ws-muted">
+                  <span className="block truncate text-[14px] font-medium text-fg">{r.title}</span>
+                  <span className="block truncate text-[12px] text-fg-muted">
                     {[!scoped && r.courseTitle, formatRecordedAt(r.recordedAt), duration].filter(Boolean).join(" · ")}
                   </span>
                 </span>
-                <span className="shrink-0 text-[12px] font-medium text-ws-muted">Watch</span>
+                <span className="shrink-0 text-[12px] font-medium text-fg-muted">Watch</span>
               </button>
             </li>
           )

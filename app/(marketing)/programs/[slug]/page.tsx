@@ -253,7 +253,7 @@ export default async function ProgramPage({
           <div className="mx-auto grid max-w-7xl grid-cols-1 grid-rows-[auto_3rem_auto_auto] px-6 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:gap-x-14">
             {/* Hero band: a full-bleed fill one step off the page behind row 1. */}
             <div aria-hidden className="relative col-[1/-1] row-start-1">
-              <div className="absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 border-b border-ws-hairline bg-ws-glow/50 dark:border-transparent" />
+              <div className="absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 border-b border-line-subtle bg-brand-bg-subtle/50 dark:border-transparent" />
             </div>
 
             <header id="program-hero" className="relative col-start-1 row-start-1 min-w-0 pb-10 sm:pt-10 lg:pb-14 lg:pt-12">
@@ -281,7 +281,7 @@ export default async function ProgramPage({
             </aside>
 
             <div className="sticky top-14 z-40 col-[1/-1] row-[2/-1] h-12 self-start sm:top-16">
-              <div aria-hidden className="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 border-b border-ws-hairline bg-ws-page" />
+              <div aria-hidden className="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 border-b border-line-subtle bg-canvas" />
               <div className="h-full lg:max-w-[calc(100%-23.5rem-3.5rem)]">
                 <SectionNav links={links} />
               </div>
@@ -295,7 +295,7 @@ export default async function ProgramPage({
                     About this program
                   </h2>
                   <div className="mt-4 max-w-[68ch]">
-                    <ClampedText text={program.description} lines={7} className="text-[16px] leading-[1.7] text-ws-primary/85" />
+                    <ClampedText text={program.description} lines={7} className="text-[16px] leading-[1.7] text-fg/85" />
                   </div>
                 </section>
               )}

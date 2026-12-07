@@ -149,9 +149,9 @@ export default function AdminUsersPage() {
           }
         />
 
-        {exportError && <p className="text-xs text-destructive">{exportError}</p>}
+        {exportError && <p className="text-12 text-destructive">{exportError}</p>}
         {leadCounts && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-12 text-muted-foreground">
             Exported {leadCounts.total.toLocaleString()} interested learners ·{" "}
             {leadCounts.withSignal.toLocaleString()} with a signal ·{" "}
             {leadCounts.signedUpOnly.toLocaleString()} signed up only
@@ -166,7 +166,7 @@ export default function AdminUsersPage() {
               setPage(1)
             }}
             placeholder="Search name, email or username…"
-            className="max-w-xs h-10 text-sm"
+            className="max-w-xs h-10 text-14"
           />
           <FilterChips
             value={role}
@@ -197,7 +197,7 @@ export default function AdminUsersPage() {
           />
         ) : (
           <>
-            <div className="rounded-lg border border-ws-hairline bg-ws-surface overflow-hidden">
+            <div className="rounded-lg border border-line-subtle bg-surface-elevated overflow-hidden">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -219,7 +219,7 @@ export default function AdminUsersPage() {
                         <div className="flex items-center gap-2.5 min-w-0">
                           <Avatar className="h-7 w-7 shrink-0">
                             {u.avatarUrl && <AvatarImage src={u.avatarUrl} />}
-                            <AvatarFallback className="text-[10px] bg-ws-chip text-ws-primary">
+                            <AvatarFallback className="text-[10px] bg-surface-strong text-fg">
                               {u.name[0]?.toUpperCase() ?? "?"}
                             </AvatarFallback>
                           </Avatar>
@@ -279,13 +279,13 @@ export default function AdminUsersPage() {
                 <SheetTitle className="flex items-center gap-3">
                   <Avatar className="h-10 w-10">
                     {selected.avatarUrl && <AvatarImage src={selected.avatarUrl} />}
-                    <AvatarFallback className="bg-ws-chip text-ws-primary">
+                    <AvatarFallback className="bg-surface-strong text-fg">
                       {selected.name[0]?.toUpperCase() ?? "?"}
                     </AvatarFallback>
                   </Avatar>
                   <div className="min-w-0 text-left">
-                    <p className="text-sm font-semibold truncate">{selected.name}</p>
-                    <p className="text-xs text-muted-foreground font-normal truncate">
+                    <p className="text-14 font-semibold truncate">{selected.name}</p>
+                    <p className="text-12 text-muted-foreground font-normal truncate">
                       {selected.email}
                     </p>
                   </div>
@@ -321,9 +321,9 @@ export default function AdminUsersPage() {
                 {detail?.latestApplication && (
                   <a
                     href={`/admin/applications/${detail.latestApplication.id}`}
-                    className="block rounded-lg border border-ws-hairline px-3 py-2 hover:bg-ws-raised transition-colors"
+                    className="block rounded-lg border border-line-subtle px-3 py-2 hover:bg-surface-hover transition-colors"
                   >
-                    <p className="text-xs font-medium">Latest instructor application</p>
+                    <p className="text-12 font-medium">Latest instructor application</p>
                     <p className="text-[11px] text-muted-foreground capitalize">
                       {detail.latestApplication.status.replace(/_/g, " ")} ·{" "}
                       {formatDate(detail.latestApplication.createdAt)}
@@ -332,14 +332,14 @@ export default function AdminUsersPage() {
                 )}
 
                 {/* Role management */}
-                <div className="space-y-2 pt-2 border-t border-ws-hairline">
-                  <p className="text-xs font-semibold">Change role</p>
+                <div className="space-y-2 pt-2 border-t border-line-subtle">
+                  <p className="text-12 font-semibold">Change role</p>
                   {selected.id === me.id ? (
-                    <p className="text-[11px] text-ws-muted">
+                    <p className="text-[11px] text-fg-muted">
                       You can&apos;t change your own role.
                     </p>
                   ) : !superMe && selected.role === "ADMIN" ? (
-                    <p className="text-[11px] text-ws-muted">
+                    <p className="text-[11px] text-fg-muted">
                       Only a super admin can change an admin&apos;s role.
                     </p>
                   ) : (
@@ -354,7 +354,7 @@ export default function AdminUsersPage() {
                             setActionError(null)
                             setPendingRole(r)
                           }}
-                          className="text-xs capitalize"
+                          className="text-12 capitalize"
                         >
                           {r.toLowerCase()}
                         </Button>
@@ -364,25 +364,25 @@ export default function AdminUsersPage() {
                   {superMe && selected.role === "ADMIN" && selected.id !== me.id && (
                     <Link
                       href="/admin/team"
-                      className="block text-[11px] text-ws-muted underline-offset-4 hover:underline"
+                      className="block text-[11px] text-fg-muted underline-offset-4 hover:underline"
                     >
                       Admin levels are on Team
                     </Link>
                   )}
-                  {actionError && <p className="text-xs text-ws-danger">{actionError}</p>}
+                  {actionError && <p className="text-12 text-error-text">{actionError}</p>}
                 </div>
 
                 {/* Faculty profile (spec §10) — instructors and admins only */}
                 {selected.role !== "USER" && (
-                  <div className="space-y-2 pt-2 border-t border-ws-hairline">
-                    <p className="text-xs font-semibold">Faculty profile</p>
-                    <p className="text-[11px] text-ws-muted">
+                  <div className="space-y-2 pt-2 border-t border-line-subtle">
+                    <p className="text-12 font-semibold">Faculty profile</p>
+                    <p className="text-[11px] text-fg-muted">
                       Specialization, biography, experience, credentials, country, links and the featured flag.
                     </p>
                     <Button
                       size="sm"
                       variant="outline"
-                      className="gap-1.5 text-xs"
+                      className="gap-1.5 text-12"
                       onClick={() => setFacultyUserId(selected.id)}
                     >
                       <UserRoundPenIcon size={14} aria-hidden />
@@ -422,7 +422,7 @@ export default function AdminUsersPage() {
           </DialogHeader>
           {/* Error surfaces inside the dialog — previously it rendered in the
               sheet, hidden behind this modal. */}
-          {actionError && <p className="text-xs text-ws-danger">{actionError}</p>}
+          {actionError && <p className="text-12 text-error-text">{actionError}</p>}
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setPendingRole(null)}>
               Cancel

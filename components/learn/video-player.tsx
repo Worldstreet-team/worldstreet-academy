@@ -685,7 +685,7 @@ export function VideoPlayer({
             transition={{ duration: 0.15 }}
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-30"
           >
-            <div className="bg-black/70 text-white text-lg font-semibold px-5 py-2.5 rounded-lg">
+            <div className="bg-black/70 text-white text-16 font-semibold px-5 py-2.5 rounded-lg">
               {osd}
             </div>
           </motion.div>
@@ -698,8 +698,8 @@ export function VideoPlayer({
           role="alert"
           className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 bg-black px-6 text-center"
         >
-          <p className="text-sm font-semibold text-white md:text-base">This video can&apos;t be played</p>
-          <p className="max-w-sm text-xs text-white/70 md:text-sm">
+          <p className="text-14 font-semibold text-white md:text-16">This video can&apos;t be played</p>
+          <p className="max-w-sm text-12 text-white/70 md:text-14">
             The lesson&apos;s video link doesn&apos;t point to a playable file. Your instructor has to update it — you can
             message them below.
           </p>
@@ -712,7 +712,7 @@ export function VideoPlayer({
           onClick={togglePlay}
           className="absolute inset-0 flex items-center justify-center bg-black/20 transition-opacity"
         >
-          <div className="flex h-12 w-12 md:h-16 md:w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg">
+          <div className="flex h-12 w-12 md:h-16 md:w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-overlay">
             <PlayIcon  size={22} className="md:hidden" />
             <PlayIcon  size={28} className="hidden md:block" />
           </div>
@@ -722,7 +722,7 @@ export function VideoPlayer({
       {/* ---- Controls bar ---- */}
       <div
         className={cn(
-          "absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/80 to-transparent px-2.5 md:px-4 pb-2 md:pb-3 pt-8 md:pt-10 transition-opacity duration-[var(--ws-motion-base)]",
+          "absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/80 to-transparent px-2.5 md:px-4 pb-2 md:pb-3 pt-8 md:pt-10 transition-opacity duration-[var(--ws-duration-standard)]",
           showControls && !showOverlay ? "opacity-100" : "opacity-0 pointer-events-none"
         )}
       >
@@ -736,7 +736,7 @@ export function VideoPlayer({
         >
           {/* Buffer bar */}
           <div
-            className="absolute top-0 left-0 h-full rounded-full bg-white/15 transition-[width] duration-[var(--ws-motion-base)]"
+            className="absolute top-0 left-0 h-full rounded-full bg-white/15 transition-[width] duration-[var(--ws-duration-standard)]"
             style={{ width: `${bufferProgress}%` }}
           />
           {/* Played progress */}
@@ -744,12 +744,12 @@ export function VideoPlayer({
             className="absolute top-0 left-0 h-full rounded-full bg-primary"
             style={{ width: `${progress}%` }}
           >
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 h-3 w-3 md:h-3.5 md:w-3.5 rounded-full bg-primary border-2 border-white shadow opacity-0 group-hover/progress:opacity-100 transition-opacity" />
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 h-3 w-3 md:h-3.5 md:w-3.5 rounded-full bg-primary border-2 border-white shadow-raised opacity-0 group-hover/progress:opacity-100 transition-opacity" />
           </div>
           {/* Hover tooltip */}
           {hoverTime !== null && (
             <div
-              className="absolute -top-8 -translate-x-1/2 bg-black/90 text-white text-[10px] px-1.5 py-0.5 rounded pointer-events-none"
+              className="absolute -top-8 -translate-x-1/2 bg-black/90 text-white text-[10px] px-1.5 py-0.5 rounded-xs pointer-events-none"
               style={{ left: hoverX }}
             >
               {formatTime(hoverTime)}
@@ -803,7 +803,7 @@ export function VideoPlayer({
                         step={0.01}
                         value={isMuted ? 0 : volume}
                         onChange={(e) => setVolumeLevel(parseFloat(e.target.value))}
-                        className="w-20 h-1 accent-primary cursor-pointer appearance-none bg-white/30 rounded-full [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow"
+                        className="w-20 h-1 accent-primary cursor-pointer appearance-none bg-white/30 rounded-full [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-raised"
                       />
                       <span className="text-white/60 text-[10px] tabular-nums w-7 text-right">
                         {Math.round((isMuted ? 0 : volume) * 100)}
@@ -814,7 +814,7 @@ export function VideoPlayer({
               </AnimatePresence>
             </div>
 
-            <span className="text-white/80 text-[10px] md:text-xs tabular-nums ml-0.5 md:ml-1">
+            <span className="text-white/80 text-[10px] md:text-12 tabular-nums ml-0.5 md:ml-1">
               {formatTime(currentTime)} / {formatTime(duration)}
             </span>
           </div>
@@ -825,7 +825,7 @@ export function VideoPlayer({
             {playbackRate !== 1 && (
               <button
                 onClick={() => changePlaybackRate(1)}
-                className="hidden md:inline-flex text-primary text-[10px] font-bold bg-primary/20 px-1.5 py-0.5 rounded hover:bg-primary/30 transition-colors"
+                className="hidden md:inline-flex text-primary text-[10px] font-semibold bg-primary/20 px-1.5 py-0.5 rounded-xs hover:bg-primary/30 transition-colors"
               >
                 {playbackRate}x
               </button>
@@ -859,7 +859,7 @@ export function VideoPlayer({
                       key={rate}
                       onClick={() => changePlaybackRate(rate)}
                       className={cn(
-                        "w-full text-left px-3 py-1.5 text-xs transition-colors flex items-center justify-between",
+                        "w-full text-left px-3 py-1.5 text-12 transition-colors flex items-center justify-between",
                         rate === playbackRate
                           ? "text-primary bg-primary/10"
                           : "text-white/70 hover:text-white hover:bg-white/5"
@@ -917,7 +917,7 @@ export function VideoPlayer({
 
           <div className="px-4 pb-5 space-y-4">
             <SheetHeader className="p-0">
-              <SheetTitle className="text-sm font-semibold">Settings</SheetTitle>
+              <SheetTitle className="text-14 font-semibold">Settings</SheetTitle>
             </SheetHeader>
 
             {/* Speed */}
@@ -929,7 +929,7 @@ export function VideoPlayer({
                     key={rate}
                     onClick={() => changePlaybackRate(rate)}
                     className={cn(
-                      "px-3 py-1.5 rounded-lg text-xs font-medium transition-colors",
+                      "px-3 py-1.5 rounded-lg text-12 font-medium transition-colors",
                       rate === playbackRate
                         ? "bg-primary text-primary-foreground"
                         : "bg-muted text-muted-foreground hover:bg-muted/80"
@@ -948,7 +948,7 @@ export function VideoPlayer({
                 onClick={() => { toggleLightsOut(); setShowMobileSettings(false) }}
                 className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-muted/50 hover:bg-muted transition-colors"
               >
-                <span className="flex items-center gap-2.5 text-sm">
+                <span className="flex items-center gap-2.5 text-14">
                   <LightbulbIcon  size={15} />
                   Lights Out
                 </span>
@@ -964,25 +964,25 @@ export function VideoPlayer({
       {/* ---- Auto-redirect countdown overlay ---- */}
       {showOverlay && nextLesson && (
         <div className="absolute inset-0 bg-black/85 flex flex-col items-center justify-center gap-3 md:gap-5 z-20 px-6">
-          <p className="text-white/60 text-xs md:text-sm">Up next</p>
-          <h3 className="text-white text-base md:text-xl font-semibold text-center max-w-lg">
+          <p className="text-white/60 text-12 md:text-14">Up next</p>
+          <h3 className="text-white text-16 md:text-20 font-semibold text-center max-w-lg">
             {nextLesson.title}
           </h3>
           <div className="flex items-center justify-center h-12 w-12 md:h-16 md:w-16 rounded-full border-2 border-white/20">
-            <span className="text-white text-xl md:text-2xl font-bold tabular-nums">
+            <span className="text-white text-20 md:text-24 font-semibold tabular-nums">
               {countdown}
             </span>
           </div>
           <div className="flex items-center gap-3">
             <button
               onClick={() => setShowOverlay(false)}
-              className="text-white/60 hover:text-white text-xs md:text-sm underline underline-offset-2 transition-colors"
+              className="text-white/60 hover:text-white text-12 md:text-14 underline underline-offset-2 transition-colors"
             >
               Cancel
             </button>
             <button
               onClick={() => router.push(`/dashboard/courses/${courseId}/learn/${nextLesson.id}`)}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-medium transition-colors"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-12 md:text-14 font-medium transition-colors"
             >
               Play Now
             </button>

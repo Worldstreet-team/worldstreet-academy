@@ -57,9 +57,9 @@ const MAX_SNAPSHOT_PARTS = 20
 const SNAPSHOT_DEBOUNCE_MS = 1_200
 
 const COLORS = {
-  ink: { label: "Ink", cssVar: "--ws-text-primary" },
-  blue: { label: "Blue", cssVar: "--ws-accent-forex" },
-  red: { label: "Red", cssVar: "--ws-status-danger" },
+  ink: { label: "Ink", cssVar: "--color-fg" },
+  blue: { label: "Blue", cssVar: "--color-blue-500" },
+  red: { label: "Red", cssVar: "--color-error-default" },
 } as const
 type ColorKey = keyof typeof COLORS
 const isColorKey = (v: unknown): v is ColorKey => typeof v === "string" && v in COLORS
@@ -478,11 +478,11 @@ export function Whiteboard({
   /* ── UI ── */
 
   const pill =
-    "flex items-center gap-1.5 rounded-full border border-ws-hairline bg-ws-surface px-3 py-1.5 text-xs font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary"
+    "flex items-center gap-1.5 rounded-full border border-line-subtle bg-surface-elevated px-3 py-1.5 text-12 font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg"
   const toolButton = (active: boolean) =>
     cn(
-      "flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-[var(--ws-motion-fast)]",
-      active ? "bg-ws-raised text-ws-primary" : "text-ws-muted hover:bg-ws-raised hover:text-ws-primary"
+      "flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-[var(--ws-duration-fast)]",
+      active ? "bg-surface-hover text-fg" : "text-fg-muted hover:bg-surface-hover hover:text-fg"
     )
 
   if (!visible) {
@@ -504,18 +504,18 @@ export function Whiteboard({
 
   return (
     <div
-      className="absolute inset-0 z-20 flex flex-col gap-2 rounded-lg bg-ws-page p-1"
+      className="absolute inset-0 z-20 flex flex-col gap-2 rounded-lg bg-canvas p-1"
       // The room's swipe-to-page handler must not see drawing gestures.
       onTouchStart={(e) => e.stopPropagation()}
       onTouchEnd={(e) => e.stopPropagation()}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 px-1 text-xs font-medium text-ws-muted">
+        <span className="flex items-center gap-1.5 px-1 text-12 font-medium text-fg-muted">
           <PresentationIcon size={13} aria-hidden />
           {isHost ? "Whiteboard · everyone sees this" : "Whiteboard"}
         </span>
         {isHost ? (
-          <div className="flex items-center gap-1 rounded-full border border-ws-hairline bg-ws-surface p-1" role="toolbar" aria-label="Whiteboard tools">
+          <div className="flex items-center gap-1 rounded-full border border-line-subtle bg-surface-elevated p-1" role="toolbar" aria-label="Whiteboard tools">
             <button type="button" className={toolButton(tool === "pen")} aria-pressed={tool === "pen"} aria-label="Pen" title="Pen" onClick={() => setTool("pen")}>
               <PenLineIcon size={14} />
             </button>
@@ -532,7 +532,7 @@ export function Whiteboard({
                   setTool("pen")
                 }}
               >
-                <span className="h-3.5 w-3.5 rounded-full ring-1 ring-ws-hairline" style={{ background: `var(${COLORS[key].cssVar})` }} />
+                <span className="h-3.5 w-3.5 rounded-full ring-1 ring-line-subtle" style={{ background: `var(${COLORS[key].cssVar})` }} />
               </button>
             ))}
             <button type="button" className={toolButton(tool === "eraser")} aria-pressed={tool === "eraser"} aria-label="Eraser" title="Eraser" onClick={() => setTool("eraser")}>
@@ -555,7 +555,7 @@ export function Whiteboard({
       {/* A strict 16:9 board, letterboxed: every client maps strokes onto the same shape. */}
       <div className="flex min-h-0 flex-1 items-center justify-center [container-type:size]">
         <div
-          className="relative aspect-video overflow-hidden rounded-md border border-ws-hairline bg-ws-surface"
+          className="relative aspect-video overflow-hidden rounded-md border border-line-subtle bg-surface-elevated"
           style={{ width: "min(100cqw, calc(100cqh * 16 / 9))" }}
         >
           <canvas

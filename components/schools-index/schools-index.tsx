@@ -193,13 +193,13 @@ export function SchoolsIndex({
               <Reveal as="h1" y={18} duration={0.8} amount={0}>
                 <span
                   id="schools-heading"
-                  className="block text-balance font-display text-[clamp(2.375rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-ws-primary"
+                  className="block text-balance font-display text-[clamp(2.375rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-fg"
                 >
                   Explore the Schools of {BRAND.name}
                 </span>
               </Reveal>
               <Reveal delay={0.08} y={14} amount={0}>
-                <p className="mt-5 max-w-md text-pretty text-[16px] leading-relaxed text-ws-muted md:text-[17px]">
+                <p className="mt-5 max-w-md text-pretty text-[16px] leading-[1.625] text-fg-muted md:text-[17px]">
                   Your future can take many directions. Choose the school that matches your interests,
                   goals and ambitions.
                 </p>
@@ -230,18 +230,18 @@ export function SchoolsIndex({
                 <p aria-live="polite" className="mt-4 flex min-h-6 flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
                   {result.active ? (
                     <>
-                      <span className="tabular-nums text-ws-muted">{summaryOf(result.hits.length, result.programCount)}</span>
+                      <span className="tabular-nums text-fg-muted">{summaryOf(result.hits.length, result.programCount)}</span>
                       <button
                         type="button"
                         onClick={toResults}
-                        className="inline-flex items-center gap-1.5 font-semibold text-ws-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 lg:hidden"
+                        className="inline-flex items-center gap-1.5 font-semibold text-fg underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 lg:hidden"
                       >
                         See results
                       </button>
                       <button
                         type="button"
                         onClick={clear}
-                        className="font-semibold text-ws-muted underline-offset-4 hover:text-ws-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                        className="font-semibold text-fg-muted underline-offset-4 hover:text-fg hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                       >
                         Clear
                       </button>
@@ -250,7 +250,7 @@ export function SchoolsIndex({
                     <>
                       <Link
                         href="/programs"
-                        className="group inline-flex items-center gap-1.5 font-semibold text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                        className="group inline-flex items-center gap-1.5 font-semibold text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                       >
                         Browse all {plural(data.total, "program")}
                         <ArrowRightIcon size={14} aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -258,7 +258,7 @@ export function SchoolsIndex({
                       {stats.freeLessons > 0 && (
                         <a
                           href="#free-lessons"
-                          className="inline-flex items-center gap-2 font-semibold text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                          className="inline-flex items-center gap-2 font-semibold text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                         >
                           <PlayIcon size={12} fill="currentColor" aria-hidden />
                           Watch a free lesson
@@ -293,9 +293,9 @@ export function SchoolsIndex({
       {/* ── The schools ────────────────────────────────────────────────── */}
       <section ref={listRef} aria-label="Schools" className="mx-auto max-w-7xl scroll-mt-24 px-6 md:scroll-mt-36">
         {result.active && !empty && (
-          <div className="mb-12 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-ws-hairline pb-5">
-            <p className="text-[15px] text-ws-muted">
-              <span className="font-semibold tabular-nums text-ws-primary">
+          <div className="mb-12 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line-subtle pb-5">
+            <p className="text-[15px] text-fg-muted">
+              <span className="font-semibold tabular-nums text-fg">
                 {summaryOf(result.hits.length, result.programCount)}
               </span>
               {query.trim() && <> for “{query.trim()}”</>}
@@ -304,7 +304,7 @@ export function SchoolsIndex({
             <button
               type="button"
               onClick={clear}
-              className="text-[14px] font-semibold text-ws-muted underline-offset-4 hover:text-ws-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+              className="text-[14px] font-semibold text-fg-muted underline-offset-4 hover:text-fg hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
             >
               Show all schools
             </button>
@@ -329,17 +329,17 @@ export function SchoolsIndex({
 
         {result.others.length > 0 && (
           <div className={cn(result.hits.length > 0 && "mt-24")}>
-            <h2 className="font-display text-[22px] font-semibold tracking-[-0.01em] text-ws-primary">
+            <h2 className="font-display text-[22px] font-semibold tracking-[-0.01em] text-fg">
               {result.hits.length > 0 ? "More programs" : "Programs"}
             </h2>
-            <p className="mt-1.5 text-[14px] text-ws-muted">
+            <p className="mt-1.5 text-[14px] text-fg-muted">
               {result.others.length === 1 ? "A program" : "Programs"} not yet part of one of the {SCHOOLS.length} schools.
             </p>
             <ul className="mt-5 grid gap-3 md:grid-cols-2">
               {result.others.map((program) => (
                 <li
                   key={program.id}
-                  className="overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface dark:border-transparent"
+                  className="overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated dark:border-transparent"
                 >
                   <ProgramLink program={program} tokens={result.tokens} />
                 </li>
@@ -364,20 +364,20 @@ function summaryOf(schools: number, programs: number): string {
 function Totals({ stats }: { stats: IndexStats }) {
   const bits: React.ReactNode[] = [
     <>
-      <b className="font-semibold text-ws-primary">{stats.schools}</b> schools
+      <b className="font-semibold text-fg">{stats.schools}</b> schools
     </>,
   ]
   if (stats.programs > 0) {
     bits.push(
       <>
-        <b className="font-semibold text-ws-primary">{stats.programs}</b> {stats.programs === 1 ? "program" : "programs"}
+        <b className="font-semibold text-fg">{stats.programs}</b> {stats.programs === 1 ? "program" : "programs"}
       </>
     )
   }
   if (stats.from !== null) {
     bits.push(
       <>
-        from <b className="font-semibold text-ws-primary">{usd(stats.from.price)}</b>{" "}
+        from <b className="font-semibold text-fg">{usd(stats.from.price)}</b>{" "}
         <PackageDiscount pkg={stats.from} chipClassName="hidden" />
       </>
     )
@@ -385,7 +385,7 @@ function Totals({ stats }: { stats: IndexStats }) {
   if (stats.instructors > 0) {
     bits.push(
       <>
-        <b className="font-semibold text-ws-primary">{stats.instructors}</b>{" "}
+        <b className="font-semibold text-fg">{stats.instructors}</b>{" "}
         {stats.instructors === 1 ? "instructor" : "instructors"}
       </>
     )
@@ -393,9 +393,9 @@ function Totals({ stats }: { stats: IndexStats }) {
   // Two halves that each keep to one line: on a phone they stack (no
   // separator stranded at a line's end); from sm they run on as one line.
   const halves = [bits.slice(0, 2), bits.slice(2)].filter((h) => h.length > 0)
-  const dot = <span aria-hidden className="text-ws-subtle">·</span>
+  const dot = <span aria-hidden className="text-fg-muted">·</span>
   return (
-    <p className="mt-6 flex flex-col gap-1 text-[15px] tabular-nums text-ws-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5">
+    <p className="mt-6 flex flex-col gap-1 text-[15px] tabular-nums text-fg-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5">
       {halves.map((half, h) => (
         <span key={h} className="flex items-center gap-x-2.5 whitespace-nowrap">
           {h > 0 && <span className="hidden sm:inline">{dot}</span>}
@@ -428,15 +428,15 @@ function NoMatch({
   onJump: (slug: SchoolSlug) => void
 }) {
   return (
-    <div className="rounded-[20px] border border-ws-hairline bg-ws-surface px-6 py-12 text-center dark:border-transparent md:px-12 md:py-16">
-      <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-ws-chip text-ws-muted">
+    <div className="rounded-[20px] border border-line-subtle bg-surface-elevated px-6 py-12 text-center dark:border-transparent md:px-12 md:py-16">
+      <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-surface-strong text-fg-muted">
         <SearchXIcon size={20} aria-hidden />
       </span>
-      <h2 className="mt-5 text-balance font-display text-[22px] font-semibold tracking-[-0.01em] text-ws-primary md:text-[26px]">
+      <h2 className="mt-5 text-balance font-display text-[22px] font-semibold tracking-[-0.01em] text-fg md:text-[26px]">
         {query ? <>Nothing matches “{query}”</> : "Nothing matches that filter"}
         {query && level !== "all" && <> at {LEVEL_LABEL[level].toLowerCase()} level</>}
       </h2>
-      <p className="mx-auto mt-2 max-w-md text-pretty text-[15px] leading-relaxed text-ws-muted">
+      <p className="mx-auto mt-2 max-w-md text-pretty text-[15px] leading-[1.625] text-fg-muted">
         Try a shorter or broader word, or start from one of the {SCHOOLS.length} schools.
       </p>
       <ul className="mx-auto mt-7 flex max-w-3xl flex-wrap justify-center gap-2">
@@ -445,7 +445,7 @@ function NoMatch({
             <button
               type="button"
               onClick={() => onJump(school.slug)}
-              className="inline-flex h-9 items-center rounded-full bg-ws-page px-4 text-[13px] font-medium text-ws-primary ring-1 ring-ws-hairline transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 dark:ring-0"
+              className="inline-flex h-9 items-center rounded-full bg-canvas px-4 text-[13px] font-medium text-fg ring-1 ring-line-subtle transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 dark:ring-0"
             >
               {school.short}
             </button>
@@ -456,13 +456,13 @@ function NoMatch({
         <button
           type="button"
           onClick={onClear}
-          className="font-semibold text-ws-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+          className="font-semibold text-fg underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
         >
           Clear search
         </button>
         <Link
           href="/programs"
-          className="group inline-flex items-center gap-1.5 font-semibold text-ws-muted hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+          className="group inline-flex items-center gap-1.5 font-semibold text-fg-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
         >
           Browse all {plural(total, "program")}
           <ArrowRightIcon size={14} aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5" />

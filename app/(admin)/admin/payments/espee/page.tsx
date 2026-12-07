@@ -82,22 +82,22 @@ export default function AdminEspeePaymentsPage() {
                   <Link
                     key={p.id}
                     href={`/admin/payments/espee/${p.id}`}
-                    className="flex items-center gap-3 rounded-lg border border-ws-hairline bg-ws-surface px-3 py-3 transition-colors hover:bg-ws-raised"
+                    className="flex items-center gap-3 rounded-lg border border-line-subtle bg-surface-elevated px-3 py-3 transition-colors hover:bg-surface-hover"
                   >
                     <Avatar className="h-9 w-9 shrink-0">
                       {p.learnerAvatar && <AvatarImage src={p.learnerAvatar} />}
-                      <AvatarFallback className="text-xs bg-ws-chip text-ws-primary">
+                      <AvatarFallback className="text-12 bg-surface-strong text-fg">
                         {p.learnerName[0]?.toUpperCase() ?? "?"}
                       </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <p className="text-sm font-medium truncate">{p.learnerName}</p>
+                        <p className="text-14 font-medium truncate">{p.learnerName}</p>
                         <span className="text-[11px] text-muted-foreground truncate hidden sm:inline">
                           {p.learnerEmail}
                         </span>
                       </div>
-                      <p className="text-xs text-muted-foreground truncate">
+                      <p className="text-12 text-muted-foreground truncate">
                         {p.courseTitle}
                         {p.packageName ? ` · ${p.packageName}` : ""}
                       </p>
@@ -107,7 +107,7 @@ export default function AdminEspeePaymentsPage() {
                     </div>
                     <div className="flex flex-col items-end gap-1 shrink-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-sm font-semibold tabular-nums">{p.amountLabel}</span>
+                        <span className="text-14 font-semibold tabular-nums">{p.amountLabel}</span>
                         <StatusBadge status={p.status} />
                       </div>
                       <span className="text-[10px] text-muted-foreground tabular-nums">
@@ -169,19 +169,19 @@ function NairaRateCard() {
   if (isLoading) return <Skeleton className="h-40 rounded-lg" />
   if (!data) {
     return (
-      <p className="rounded-lg border border-ws-hairline bg-ws-surface p-4 text-sm text-muted-foreground">
+      <p className="rounded-lg border border-line-subtle bg-surface-elevated p-4 text-14 text-muted-foreground">
         The bank transfer rate didn&apos;t load. Refresh the page to try again.
       </p>
     )
   }
 
   return (
-    <section aria-labelledby="naira-rate-heading" className="rounded-lg border border-ws-hairline bg-ws-surface p-4 sm:p-5">
+    <section aria-labelledby="naira-rate-heading" className="rounded-lg border border-line-subtle bg-surface-elevated p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id="naira-rate-heading" className="text-sm font-semibold">
+        <h2 id="naira-rate-heading" className="text-14 font-semibold">
           Bank transfer rate
         </h2>
-        <p className="text-sm tabular-nums">
+        <p className="text-14 tabular-nums">
           {data.quote ? (
             <>
               Checkout quotes <span className="font-semibold">{formatNairaRate(data.quote.ngnPerUsd)}</span> per $1
@@ -193,7 +193,7 @@ function NairaRateCard() {
         </p>
       </div>
 
-      <dl className="mt-3 grid gap-3 text-xs sm:grid-cols-2">
+      <dl className="mt-3 grid gap-3 text-12 sm:grid-cols-2">
         <div>
           <dt className="font-medium">Market rate</dt>
           <dd className="mt-0.5 tabular-nums text-muted-foreground">
@@ -242,11 +242,11 @@ function NairaRateCard() {
         )}
       </form>
       {error && (
-        <p id="naira-rate-error" role="alert" className="mt-2 text-xs text-ws-danger">
+        <p id="naira-rate-error" role="alert" className="mt-2 text-12 text-error-text">
           {error}
         </p>
       )}
-      <p className="mt-3 text-xs text-muted-foreground">
+      <p className="mt-3 text-12 text-muted-foreground">
         A pinned rate is used until you clear it. Payments already submitted keep the rate they were quoted.
       </p>
     </section>

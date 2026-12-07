@@ -80,7 +80,7 @@ export default function MyProgramsPage() {
                 <div className="relative sm:w-72">
                   <SearchIcon
                     size={16}
-                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ws-subtle"
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-fg-muted"
                   />
                   <input
                     type="text"
@@ -88,13 +88,13 @@ export default function MyProgramsPage() {
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search your programs…"
                     aria-label="Search your programs"
-                    className="h-11 w-full rounded-full border border-border bg-card pl-11 pr-4 text-base text-ws-primary outline-none transition-colors duration-[var(--ws-motion-fast)] placeholder:text-ws-subtle focus:border-ws-brand focus:ring-[1.5px] focus:ring-ws-brand md:h-10 md:text-sm"
+                    className="h-11 w-full rounded-full border border-border bg-card pl-11 pr-4 text-16 text-fg outline-none transition-colors duration-[var(--ws-duration-fast)] placeholder:text-fg-muted focus:border-brand-solid focus:ring-[1.5px] focus:ring-brand-solid md:h-10 md:text-14"
                   />
                 </div>
               </div>
 
               {filteredCourses.length === 0 ? (
-                <CardShell className="items-center justify-center px-6 py-12 text-center text-[14px] text-ws-muted">
+                <CardShell className="items-center justify-center px-6 py-12 text-center text-[14px] text-fg-muted">
                   <p>
                     {search.trim()
                       ? `No programs match "${search}"`
@@ -103,7 +103,7 @@ export default function MyProgramsPage() {
                   <button
                     type="button"
                     onClick={() => (search.trim() ? setSearch("") : setActiveTab("All"))}
-                    className="mt-1 min-h-11 text-[14px] font-medium text-ws-gold hover:opacity-80"
+                    className="mt-1 min-h-11 text-[14px] font-medium text-brand-text hover:opacity-80"
                   >
                     {search.trim() ? "Clear search" : "Show all programs"}
                   </button>

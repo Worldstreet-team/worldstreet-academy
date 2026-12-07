@@ -134,7 +134,7 @@ export function PurchasePanel({
   return (
     <div
       data-purchase
-      className="overflow-hidden rounded-[20px] border border-ws-hairline bg-ws-surface dark:border-transparent"
+      className="overflow-hidden rounded-[20px] border border-line-subtle bg-surface-elevated dark:border-transparent"
     >
       {card && (
         <div className="group-data-[compact]/purchase:hidden">
@@ -148,14 +148,14 @@ export function PurchasePanel({
         <div>
           {access.kind === "enrolled" ? (
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-ws-success/[0.14] text-ws-success">
+              <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-success-solid/[0.14] text-success-text">
                 <CircleCheckIcon size={18} aria-hidden />
               </span>
               <div className="min-w-0">
-                <p className="font-display text-[19px] font-semibold tracking-[-0.01em] text-ws-primary">
+                <p className="font-display text-[19px] font-semibold tracking-[-0.01em] text-fg">
                   {fileFormat ? `You own this ${fileFormat}` : "You're enrolled"}
                 </p>
-                <p className="mt-0.5 text-[13.5px] text-ws-muted">
+                <p className="mt-0.5 text-[13.5px] text-fg-muted">
                   {fileFormat
                     ? "Download it from your dashboard any time."
                     : planName
@@ -167,15 +167,15 @@ export function PurchasePanel({
           ) : scheduling ? (
             <>
               <p className="flex items-baseline gap-2">
-                <span className="font-display text-[44px] font-light leading-none tabular-nums tracking-[-0.025em] text-ws-primary">
+                <span className="font-display text-[44px] font-light leading-none tabular-nums tracking-[-0.025em] text-fg">
                   {packagePriceLabel(fromPrice)}
                 </span>
-                {multiTier && fromPrice > 0 && <span className="text-[14px] font-medium text-ws-muted">to start</span>}
+                {multiTier && fromPrice > 0 && <span className="text-[14px] font-medium text-fg-muted">to start</span>}
               </p>
               {/* No "Offer ends in" here: nothing can be bought until launch. */}
               <PackageDiscount pkg={cheapestOf(program.packages)} className="mt-2.5 flex text-[14px]" />
               {multiTier && (
-                <p className="mt-2.5 text-[13.5px] text-ws-muted">
+                <p className="mt-2.5 text-[13.5px] text-fg-muted">
                   <span className="tabular-nums">{program.packages.length}</span> plans ·{" "}
                   {PACKAGE_LABEL[program.packages[0].key]} to{" "}
                   {PACKAGE_LABEL[program.packages[program.packages.length - 1].key]}
@@ -191,14 +191,14 @@ export function PurchasePanel({
             <div className="mt-5">
               <Link
                 href={access.continueHref}
-                className="flex h-12 w-full items-center justify-center rounded-full bg-ws-brand px-5 text-[15px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ws-surface active:translate-y-px"
+                className="flex h-12 w-full items-center justify-center rounded-full bg-brand-solid px-5 text-[15px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated active:translate-y-px"
               >
                 {fileFormat ? `Go to your ${fileFormat}` : "Continue learning"}
               </Link>
               {upgradeHref && (
                 <Link
                   href={upgradeHref}
-                  className="mt-2.5 flex h-11 w-full items-center justify-center rounded-full text-[14px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:text-ws-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+                  className="mt-2.5 flex h-11 w-full items-center justify-center rounded-full text-[14px] font-medium text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
                 >
                   See upgrade options
                 </Link>
@@ -222,7 +222,7 @@ export function PurchasePanel({
               courseId={program.id}
               signedIn={signedIn}
               variant="full"
-              className="mt-2.5 h-12 rounded-full transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-raised hover:opacity-100"
+              className="mt-2.5 h-12 rounded-full transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-hover hover:opacity-100"
             />
           )}
         </div>
@@ -230,18 +230,18 @@ export function PurchasePanel({
         {includes.length > 0 && (
           <div
             className={cn(
-              "mt-6 border-t border-ws-hairline pt-5",
+              "mt-6 border-t border-line-subtle pt-5",
               !card && "sm:mt-0 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0"
             )}
           >
-            <p className="text-[14px] font-semibold text-ws-primary">This program includes</p>
+            <p className="text-[14px] font-semibold text-fg">This program includes</p>
             <ul className="mt-3 space-y-2.5">
               {includes.map(({ icon: Icon, label, tier }) => (
                 <li key={label} className="flex items-center gap-3 text-[14px]">
-                  <Icon size={16} className="shrink-0 text-ws-muted" aria-hidden />
-                  <span className="min-w-0 flex-1 text-ws-primary">{label}</span>
+                  <Icon size={16} className="shrink-0 text-fg-muted" aria-hidden />
+                  <span className="min-w-0 flex-1 text-fg">{label}</span>
                   {tier && (
-                    <span className="shrink-0 rounded-full border border-ws-hairline px-2 py-0.5 text-[11.5px] font-medium text-ws-muted">
+                    <span className="shrink-0 rounded-full border border-line-subtle px-2 py-0.5 text-[11.5px] font-medium text-fg-muted">
                       <span className="sr-only">with the </span>
                       {PACKAGE_LABEL[tier]}
                       <span className="sr-only"> plan</span>
@@ -277,11 +277,11 @@ export function ProgramArt({
 }) {
   const school = program.school ? SCHOOL_BY_SLUG[program.school] : null
   const art = (
-    <span className={cn("relative block aspect-video w-full overflow-hidden bg-ws-raised", className)}>
+    <span className={cn("relative block aspect-video w-full overflow-hidden bg-surface-hover", className)}>
       {program.thumbnailUrl ? (
         <Image src={program.thumbnailUrl} alt="" fill priority={priority} sizes={sizes} className="object-cover" />
       ) : (
-        <span className="absolute inset-0 flex items-center justify-center text-ws-muted">
+        <span className="absolute inset-0 flex items-center justify-center text-fg-muted">
           <SchoolIcon name={school?.icon ?? "graduation-cap"} size={36} aria-hidden />
         </span>
       )}
@@ -289,7 +289,7 @@ export function ProgramArt({
         <>
           {/* Hover deepens the scrim one step — chromatic, never a scale. */}
           <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/70 via-black/25 to-black/5" />
-          <span aria-hidden className="absolute inset-0 bg-black/0 transition-colors duration-[var(--ws-motion-fast)] group-hover/art:bg-black/15" />
+          <span aria-hidden className="absolute inset-0 bg-black/0 transition-colors duration-[var(--ws-duration-fast)] group-hover/art:bg-black/15" />
           <span aria-hidden className="absolute inset-0 flex items-center justify-center">
             <span className="flex size-14 items-center justify-center rounded-full bg-white text-black">
               <PlayIcon size={20} fill="currentColor" className="ml-0.5" />
@@ -307,7 +307,7 @@ export function ProgramArt({
   return (
     <PreviewTrigger
       label="Preview this program"
-      className="group/art block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ws-brand/60"
+      className="group/art block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-solid/60"
     >
       {art}
     </PreviewTrigger>

@@ -63,8 +63,8 @@ export function ParticipantTile({
   return (
     <div
       className={cn(
-        "relative rounded-lg overflow-hidden flex items-center justify-center transition-all duration-[var(--ws-motion-fast)]",
-        "bg-ws-raised/70",
+        "relative rounded-lg overflow-hidden flex items-center justify-center transition-all duration-[var(--ws-duration-fast)]",
+        "bg-surface-hover/70",
         cls,
       )}
       style={isSpeaking ? {
@@ -86,7 +86,7 @@ export function ParticipantTile({
         <div className="flex flex-col items-center gap-2">
           <Avatar className="w-16 h-16 ring-2 ring-white/10">
             <AvatarImage src={avatar || ""} alt={name} />
-            <AvatarFallback className="text-xl bg-black/5 dark:bg-white/10 text-foreground/80">
+            <AvatarFallback className="text-20 bg-black/5 dark:bg-white/10 text-foreground/80">
               {initials}
             </AvatarFallback>
           </Avatar>
@@ -98,14 +98,14 @@ export function ParticipantTile({
           {reactionId && (() => {
             const r = REACTIONS.find((rx) => rx.id === reactionId)
             return r ? (
-              <div className="w-8 h-8 rounded-full bg-ws-surface flex items-center justify-center">
-                <span className="text-base leading-none">{r.emoji}</span>
+              <div className="w-8 h-8 rounded-full bg-surface-elevated flex items-center justify-center">
+                <span className="text-16 leading-none">{r.emoji}</span>
               </div>
             ) : null
           })()}
           {handRaised && (
-            <div className="w-8 h-8 rounded-full bg-ws-warning/20 flex items-center justify-center">
-              <HandIcon size={14} className="text-ws-warning" />
+            <div className="w-8 h-8 rounded-full bg-warning-bg-subtle flex items-center justify-center">
+              <HandIcon size={14} className="text-warning-text" />
             </div>
           )}
         </div>
@@ -116,8 +116,8 @@ export function ParticipantTile({
           {isLocal ? "You" : name}
         </span>
         {isMuted && (
-          <div className="w-6 h-6 rounded-full border border-ws-danger/50 flex items-center justify-center">
-            <MicOffIcon  size={11} className="text-ws-danger" />
+          <div className="w-6 h-6 rounded-full border border-error-default/50 flex items-center justify-center">
+            <MicOffIcon  size={11} className="text-error-text" />
           </div>
         )}
       </div>
@@ -282,7 +282,7 @@ export function ScreenShareView({
         className="w-full h-full object-contain"
       />
       <div className="absolute bottom-2 left-2 flex items-center gap-2 px-3 py-1 rounded-full border border-white/20">
-        <ScreenShareIcon  size={12} className="text-ws-success" />
+        <ScreenShareIcon  size={12} className="text-success-text" />
         <span className="text-[11px] font-medium text-white">
           {isLocal ? "You are sharing" : `${participantName}'s screen`}
         </span>

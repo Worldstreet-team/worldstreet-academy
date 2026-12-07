@@ -12,7 +12,7 @@ export function AlumniChip({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full bg-ws-chip px-2.5 py-0.5 text-[12px] font-semibold normal-case tracking-normal text-ws-primary",
+        "inline-flex items-center gap-1 rounded-full bg-surface-strong px-2.5 py-0.5 text-[12px] font-semibold normal-case tracking-normal text-fg",
         className,
       )}
     >

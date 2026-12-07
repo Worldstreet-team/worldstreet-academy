@@ -25,17 +25,17 @@ export function Chain({
         return (
           <li key={step} className="flex items-center">
             <span className="flex items-center gap-2.5">
-              <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", last ? "bg-ws-brand" : "bg-ws-subtle")} />
+              <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", last ? "bg-brand-solid" : "bg-fg-muted")} />
               <span
                 className={cn(
                   "font-display text-[15px] font-semibold tracking-[-0.01em] md:text-[16px]",
-                  last ? "text-ws-gold" : "text-ws-primary"
+                  last ? "text-brand-text" : "text-fg"
                 )}
               >
                 {step}
               </span>
             </span>
-            {!last && <span aria-hidden className="mx-4 hidden h-px w-8 bg-ws-hairline sm:block md:w-12" />}
+            {!last && <span aria-hidden className="mx-4 hidden h-px w-8 bg-line-subtle sm:block md:w-12" />}
           </li>
         )
       })}

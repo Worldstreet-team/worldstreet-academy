@@ -79,19 +79,19 @@ function queueBookmarkCheck(courseId: string): Promise<boolean> {
 
 const chipClasses =
   "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full " +
-  "border border-ws-hairline bg-ws-chip text-ws-muted " +
-  "transition-colors hover:bg-ws-raised hover:text-ws-primary " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+  "border border-line-subtle bg-surface-strong text-fg-muted " +
+  "transition-colors hover:bg-surface-hover hover:text-fg " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
 
 const fullClasses =
   "inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm px-5 " +
-  "text-sm font-semibold transition-opacity hover:opacity-90 " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+  "text-14 font-semibold transition-opacity hover:opacity-90 " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
 
 /** Idle is a secondary action beside the page's primary CTA. */
-const fullIdleClasses = "border border-ws-hairline text-ws-primary"
+const fullIdleClasses = "border border-line-subtle text-fg"
 /** Saved steps back to a confirmed, secondary state — same height, no shift. */
-const fullSavedClasses = "border border-ws-hairline bg-ws-chip text-ws-primary"
+const fullSavedClasses = "border border-line-subtle bg-surface-strong text-fg"
 
 export function WishlistButton({
   courseId,
@@ -167,7 +167,7 @@ export function WishlistButton({
         isFull
           ? cn(fullClasses, bookmarked ? fullSavedClasses : fullIdleClasses)
           : chipClasses,
-        !isFull && bookmarked && "border-ws-brand/40 text-ws-gold hover:text-ws-gold",
+        !isFull && bookmarked && "border-brand-solid/40 text-brand-text hover:text-brand-text",
         className
       )}
     >
@@ -175,7 +175,7 @@ export function WishlistButton({
         size={isFull ? 16 : 15}
         strokeWidth={1.75}
         fill={bookmarked ? "currentColor" : "none"}
-        className={isFull && bookmarked ? "text-ws-gold" : undefined}
+        className={isFull && bookmarked ? "text-brand-text" : undefined}
         aria-hidden
       />
       {isFull && (bookmarked ? "In your wishlist" : "Add to wishlist")}

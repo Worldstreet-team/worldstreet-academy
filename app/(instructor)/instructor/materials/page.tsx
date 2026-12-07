@@ -72,7 +72,7 @@ export default async function InstructorMaterialsPage() {
                           <span className="truncate text-[12.5px] text-muted-foreground">{materialMeta(m)}</span>
                         </span>
                         {m.isFree && (
-                          <span className="shrink-0 rounded-full bg-ws-chip px-2.5 py-0.5 text-[12px] font-semibold text-muted-foreground">
+                          <span className="shrink-0 rounded-full bg-surface-strong px-2.5 py-0.5 text-[12px] font-semibold text-muted-foreground">
                             Free preview
                           </span>
                         )}

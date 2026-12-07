@@ -64,13 +64,13 @@ export function ClampedText({
           type="button"
           aria-expanded={expanded}
           onClick={() => setExpanded((v) => !v)}
-          className="mt-3 inline-flex items-center gap-1.5 rounded-sm text-[14px] font-semibold text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+          className="mt-3 inline-flex items-center gap-1.5 rounded-sm text-[14px] font-semibold text-fg underline decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
         >
           {expanded ? "Show less" : "Show more"}
           <ChevronDownIcon
             size={15}
             aria-hidden
-            className={cn("transition-transform duration-[var(--ws-motion-base)] motion-reduce:transition-none", expanded && "rotate-180")}
+            className={cn("transition-transform duration-[var(--ws-duration-standard)] motion-reduce:transition-none", expanded && "rotate-180")}
           />
         </button>
       )}

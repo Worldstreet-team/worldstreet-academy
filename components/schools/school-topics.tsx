@@ -38,14 +38,14 @@ export function SchoolTopics({ programs }: { programs: SchoolProgram[] }) {
       <SectionHead id="topics-heading" title="Topics across the programs" lede={lede} />
 
       {venn ? (
-        <div className="mt-10 grid gap-3 rounded-[20px] border border-ws-hairline bg-ws-surface p-3 dark:border-transparent lg:grid-cols-3">
+        <div className="mt-10 grid gap-3 rounded-[20px] border border-line-subtle bg-surface-elevated p-3 dark:border-transparent lg:grid-cols-3">
           <OwnColumn program={map.own[0].program} topics={map.own[0].topics} region="a" />
-          <div className="rounded-[14px] bg-ws-raised p-6 sm:p-7">
+          <div className="rounded-[14px] bg-surface-hover p-6 sm:p-7">
             <VennMark region="both" />
-            <h3 className="mt-4 font-display text-[17px] font-semibold tracking-[-0.01em] text-ws-primary">
+            <h3 className="mt-4 font-display text-[17px] font-semibold tracking-[-0.01em] text-fg">
               In both programs
             </h3>
-            <p className="mt-1 text-[13px] tabular-nums text-ws-muted">{plural(map.shared.length, "shared topic")}</p>
+            <p className="mt-1 text-[13px] tabular-nums text-fg-muted">{plural(map.shared.length, "shared topic")}</p>
             <TopicList items={map.shared.map((t) => t.text)} />
           </div>
           <OwnColumn program={map.own[1].program} topics={map.own[1].topics} region="b" />
@@ -63,7 +63,7 @@ export function SchoolTopics({ programs }: { programs: SchoolProgram[] }) {
             {map.own.map(({ program, topics }) => (
               <div
                 key={program.id}
-                className="rounded-[20px] border border-ws-hairline bg-ws-surface dark:border-transparent"
+                className="rounded-[20px] border border-line-subtle bg-surface-elevated dark:border-transparent"
               >
                 <OwnColumn program={program} topics={topics} single={single} exclusive={map.shared.length > 0} />
               </div>
@@ -95,22 +95,22 @@ function OwnColumn({
   return (
     <div className="p-6 sm:p-7">
       {region && <VennMark region={region} />}
-      <h3 className={cn("font-display text-[17px] font-semibold tracking-[-0.01em] text-ws-primary", region && "mt-4")}>
+      <h3 className={cn("font-display text-[17px] font-semibold tracking-[-0.01em] text-fg", region && "mt-4")}>
         <Link
           href={`/programs/${program.slug}`}
-          className="rounded-sm decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+          className="rounded-sm decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
         >
           {program.title}
         </Link>
       </h3>
-      <p className="mt-1 text-[13px] tabular-nums text-ws-muted">
+      <p className="mt-1 text-[13px] tabular-nums text-fg-muted">
         {single || !exclusive ? plural(topics.length, "topic") : `${plural(topics.length, "topic")} only here`}
       </p>
       <TopicList items={shown} columns={single && shown.length > 4} />
       {more > 0 && (
         <Link
           href={`/programs/${program.slug}`}
-          className="mt-5 inline-flex rounded-sm text-[13.5px] font-semibold text-ws-primary underline decoration-ws-hairline underline-offset-4 transition-colors duration-[var(--ws-motion-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+          className="mt-5 inline-flex rounded-sm text-[13.5px] font-semibold text-fg underline decoration-line-subtle underline-offset-4 transition-colors duration-[var(--ws-duration-fast)] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/40"
         >
           and {plural(more, "more topic")}
         </Link>
@@ -129,18 +129,18 @@ function SharedBlock({
   byId: Map<string, SchoolProgram["program"]>
 }) {
   return (
-    <div className="rounded-[20px] bg-ws-raised p-6 sm:p-7">
-      <h3 className="font-display text-[17px] font-semibold tracking-[-0.01em] text-ws-primary">
+    <div className="rounded-[20px] bg-surface-hover p-6 sm:p-7">
+      <h3 className="font-display text-[17px] font-semibold tracking-[-0.01em] text-fg">
         In more than one program
       </h3>
-      <p className="mt-1 text-[13px] tabular-nums text-ws-muted">{plural(shared.length, "shared topic")}</p>
+      <p className="mt-1 text-[13px] tabular-nums text-fg-muted">{plural(shared.length, "shared topic")}</p>
       <ul className="mt-5 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
         {shared.map((topic) => (
-          <li key={topic.text} className="flex items-start gap-3 text-[15px] leading-snug text-ws-primary">
-            <span aria-hidden className="mt-[0.45em] size-2 shrink-0 rounded-full ring-[1.5px] ring-ws-muted" />
+          <li key={topic.text} className="flex items-start gap-3 text-[15px] leading-[1.375] text-fg">
+            <span aria-hidden className="mt-[0.45em] size-2 shrink-0 rounded-full ring-[1.5px] ring-fg-muted" />
             <span className="min-w-0">
               {topic.text}
-              <span className="mt-0.5 block text-[12.5px] text-ws-muted">
+              <span className="mt-0.5 block text-[12.5px] text-fg-muted">
                 {topic.programIds.length === total
                   ? `All ${total} programs`
                   : topic.programIds.map((id) => byId.get(id)?.title).filter(Boolean).join(" · ")}
@@ -164,7 +164,7 @@ function VennMark({ region }: { region: "a" | "both" | "b" }) {
   const B = { cx: 21, cy: 10, r: 8.25 }
   const id = `school-venn-${region}`
   return (
-    <svg viewBox="0 0 31 20" width={37} height={24} aria-hidden className="block text-ws-primary">
+    <svg viewBox="0 0 31 20" width={37} height={24} aria-hidden className="block text-fg">
       <defs>
         {region === "both" ? (
           <clipPath id={id}>
@@ -192,8 +192,8 @@ function TopicList({ items, columns = false }: { items: string[]; columns?: bool
   return (
     <ul className={cn("mt-5 grid gap-x-10 gap-y-3", columns && "sm:grid-cols-2 lg:grid-cols-3")}>
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-3 text-[15px] leading-snug text-ws-primary">
-          <span aria-hidden className="mt-[0.45em] size-2 shrink-0 rounded-full ring-[1.5px] ring-ws-muted" />
+        <li key={item} className="flex items-start gap-3 text-[15px] leading-[1.375] text-fg">
+          <span aria-hidden className="mt-[0.45em] size-2 shrink-0 rounded-full ring-[1.5px] ring-fg-muted" />
           {item}
         </li>
       ))}

@@ -186,7 +186,7 @@ export default async function ReferralsPage() {
               <Rise delay={150}>
                 <CardShell>
                   <CardHeader title="How commission works" subtitle="Refer → Enrol → Verify → Earn" />
-                  <ul className="flex list-disc flex-col gap-2 border-t border-border px-5 py-4 pl-9 text-[13.5px] leading-relaxed">
+                  <ul className="flex list-disc flex-col gap-2 border-t border-border px-5 py-4 pl-9 text-[13.5px] leading-[1.625]">
                     {RULES.map((r) => (
                       <li key={r}>{r}</li>
                     ))}
@@ -237,12 +237,12 @@ function PartnerLevelCard({ successful }: { successful: number }) {
                   </span>
                   <span className="text-[12.5px] tabular-nums text-muted-foreground">{l.range}</span>
                 </p>
-                <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{l.perk}</p>
+                <p className="mt-1 text-[13px] leading-[1.625] text-muted-foreground">{l.perk}</p>
               </li>
             )
           })}
         </ul>
-        <p className="text-[12.5px] leading-relaxed text-muted-foreground">{PARTNER_LEVEL_NOTE}</p>
+        <p className="text-[12.5px] leading-[1.625] text-muted-foreground">{PARTNER_LEVEL_NOTE}</p>
       </div>
     </CardShell>
   )
@@ -252,7 +252,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <CardShell className="gap-1.5 p-4">
       <Eyebrow className="text-[11px]">{label}</Eyebrow>
-      <span className="text-[22px] font-semibold leading-tight tracking-[-0.01em] tabular-nums">{value}</span>
+      <span className="text-[22px] font-semibold leading-[1.25] tracking-[-0.01em] tabular-nums">{value}</span>
     </CardShell>
   )
 }
@@ -262,7 +262,7 @@ function PaidChip({ paid }: { paid: boolean }) {
     <span
       className={cn(
         "shrink-0 rounded-full px-2.5 py-1 text-[12px] font-semibold",
-        paid ? "bg-credit-chip text-credit" : "bg-foreground/[0.06] text-muted-foreground"
+        paid ? "bg-gain-bg-subtle text-gain-text" : "bg-foreground/[0.06] text-muted-foreground"
       )}
     >
       {paid ? "Paid" : "Not yet"}

@@ -93,7 +93,7 @@ export function AdminLoginForm({ level, next }: { level: "admin" | "super"; next
         />
       </div>
       {error && (
-        <p role="alert" className="text-sm text-ws-danger">
+        <p role="alert" className="text-14 text-error-text">
           {error}
         </p>
       )}

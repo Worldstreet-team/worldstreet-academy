@@ -33,7 +33,7 @@ import { cn } from "@/lib/utils"
 // const REGISTER_URL = registerUrl("/schools?start=1")
 
 const barLinkClass =
-  "inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full px-2 text-sm font-medium xl:px-3 text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip hover:text-ws-primary"
+  "inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full px-2 text-14 font-medium xl:px-3 text-fg-muted transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-strong hover:text-fg"
 
 /**
  * The bar's one gold button: "Join WMA" for guests, "Go to dashboard" once
@@ -42,7 +42,7 @@ const barLinkClass =
  * rather than pushing the menu off-screen.
  */
 const primaryClass =
-  "inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-ws-brand px-3.5 text-[13px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 max-[359px]:hidden sm:h-10 sm:px-5 sm:text-sm"
+  "inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-brand-solid px-3.5 text-[13px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 max-[359px]:hidden sm:h-10 sm:px-5 sm:text-14"
 
 /** Signed in, a phone under 400px has no room for the CTA beside the avatar and the menu; both lead the same way. */
 const signedInPrimary = cn(primaryClass, "max-[399px]:hidden")
@@ -168,7 +168,7 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
           )}
         </nav>
 
-        <ThemeToggle className="hidden h-10 w-10 border-transparent text-ws-muted hover:bg-ws-chip hover:text-ws-primary lg:flex" />
+        <ThemeToggle className="hidden h-10 w-10 border-transparent text-fg-muted hover:bg-surface-strong hover:text-fg lg:flex" />
 
         {user && gated && gate?.hasOpenProof ? (
           <Link href="/dashboard/checkout/pending" className={signedInPrimary}>
@@ -196,7 +196,7 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
           // button, and Join WMA's old register link, kept commented:
           // <Button
           //   variant="ghost"
-          //   className="hidden h-10 rounded-full px-4 text-sm font-medium text-ws-primary hover:bg-ws-chip lg:inline-flex dark:hover:bg-ws-chip"
+          //   className="hidden h-10 rounded-full px-4 text-14 font-medium text-fg hover:bg-surface-strong lg:inline-flex dark:hover:bg-surface-strong"
           //   render={<a href={loginHref} />}
           // >
           //   Sign in
@@ -212,11 +212,11 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
           <Link
             href={gated ? "/schools" : "/dashboard/profile"}
             aria-label={gated ? "Choose a program" : "Your profile"}
-            className="ws-touch-target flex size-10 shrink-0 items-center justify-center rounded-full outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+            className="ws-touch-target flex size-10 shrink-0 items-center justify-center rounded-full outline-none transition-colors duration-[var(--ws-duration-fast)] hover:bg-surface-strong focus-visible:ring-2 focus-visible:ring-brand-solid/40"
           >
-            <Avatar className="size-8 ring-1 ring-ws-hairline">
+            <Avatar className="size-8 ring-1 ring-line-subtle">
               {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
-              <AvatarFallback className="bg-ws-chip text-[10px] font-semibold text-ws-primary">
+              <AvatarFallback className="bg-surface-strong text-[10px] font-semibold text-fg">
                 {`${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}`.toUpperCase() || "U"}
               </AvatarFallback>
             </Avatar>

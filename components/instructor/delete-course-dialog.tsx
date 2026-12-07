@@ -49,16 +49,16 @@ export function DeleteCourseDialog({
         </DialogHeader>
 
         <div className="space-y-3">
-          <p className="text-sm leading-relaxed text-ws-muted">
+          <p className="text-14 leading-[1.625] text-fg-muted">
             This permanently deletes{" "}
-            <span className="font-semibold text-ws-primary">{courseTitle}</span>{" "}
+            <span className="font-semibold text-fg">{courseTitle}</span>{" "}
             along with its lessons and resources. This cannot be undone. A
             course anyone has enrolled in or paid for can&apos;t be deleted.
           </p>
           <div className="space-y-1.5">
             <label
               htmlFor="confirm-delete-course"
-              className="text-xs font-medium text-ws-muted"
+              className="text-12 font-medium text-fg-muted"
             >
               Type the course title to confirm
             </label>
@@ -85,7 +85,7 @@ function DeleteCourseForm({ courseId, matches }: { courseId: string; matches: bo
     <form action={formAction}>
       <input type="hidden" name="courseId" value={courseId} />
       {state?.error && (
-        <p role="alert" className="mb-3 text-sm leading-relaxed text-ws-danger">
+        <p role="alert" className="mb-3 text-14 leading-[1.625] text-error-text">
           {state.error}
         </p>
       )}
@@ -96,7 +96,7 @@ function DeleteCourseForm({ courseId, matches }: { courseId: string; matches: bo
         <Button
           type="submit"
           disabled={!matches || pending}
-          className="bg-ws-danger text-white transition-opacity duration-[var(--ws-motion-fast)] hover:bg-ws-danger hover:opacity-90"
+          className="bg-error-solid text-white transition-opacity duration-[var(--ws-duration-fast)] hover:bg-error-solid hover:opacity-90"
         >
           <Trash2 size={16} strokeWidth={2} />
           Delete course
@@ -119,7 +119,7 @@ export function DeleteCourseButton({
     <>
       <Button
         variant="ghost"
-        className="w-full text-ws-danger hover:text-ws-danger"
+        className="w-full text-error-text hover:text-error-text"
         onClick={() => setOpen(true)}
       >
         <Trash2 size={16} strokeWidth={2} />

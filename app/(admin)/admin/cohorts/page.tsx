@@ -174,7 +174,7 @@ export default function AdminCohortsPage() {
               ))}
             </div>
           ) : data && !data.success ? (
-            <p className="text-sm text-ws-danger">{data.error}</p>
+            <p className="text-14 text-error-text">{data.error}</p>
           ) : cohorts.length === 0 ? (
             <EmptyState
               icon={CalendarDays}
@@ -186,21 +186,21 @@ export default function AdminCohortsPage() {
               {cohorts.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center gap-3 rounded-[20px] border border-ws-hairline bg-ws-surface px-4 py-3.5"
+                  className="flex items-center gap-3 rounded-[20px] border border-line-subtle bg-surface-elevated px-4 py-3.5"
                 >
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold text-ws-primary">{c.name}</p>
-                      <span className="rounded-full bg-ws-chip px-2 py-0.5 text-[11px] font-medium text-ws-muted">
+                      <p className="font-semibold text-fg">{c.name}</p>
+                      <span className="rounded-full bg-surface-strong px-2 py-0.5 text-[11px] font-medium text-fg-muted">
                         {COHORT_STATUS_LABEL[c.status]}
                       </span>
                       {c.hidden && (
-                        <span className="rounded-full border border-ws-hairline px-2 py-0.5 text-[11px] font-medium text-ws-muted">
+                        <span className="rounded-full border border-line-subtle px-2 py-0.5 text-[11px] font-medium text-fg-muted">
                           Hidden from the website
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-ws-muted">
+                    <p className="text-14 text-fg-muted">
                       Starts {cohortDateFull(c.startsAt)} · {lagosTime(c.startsAt)} Lagos time
                       {c.endsAt && (
                         <>
@@ -209,9 +209,9 @@ export default function AdminCohortsPage() {
                         </>
                       )}
                     </p>
-                    {c.note && <p className="text-xs text-ws-subtle">{c.note}</p>}
+                    {c.note && <p className="text-12 text-fg-muted">{c.note}</p>}
                   </div>
-                  <p className="shrink-0 text-sm tabular-nums text-ws-muted">
+                  <p className="shrink-0 text-14 tabular-nums text-fg-muted">
                     {c.learners} {c.learners === 1 ? "learner" : "learners"}
                   </p>
                   <Button size="xs" variant="outline" onClick={() => openEdit(c)}>
@@ -232,7 +232,7 @@ export default function AdminCohortsPage() {
                 <DialogTitle>{`Remove ${editing.name}?`}</DialogTitle>
                 <DialogDescription>{removalEffect(editing, cohorts)}</DialogDescription>
               </DialogHeader>
-              {error && <p className="text-xs text-ws-danger">{error}</p>}
+              {error && <p className="text-12 text-error-text">{error}</p>}
               <DialogFooter>
                 <Button variant="outline" size="sm" disabled={busy} onClick={() => setConfirmRemove(false)}>
                   Keep it
@@ -263,7 +263,7 @@ export default function AdminCohortsPage() {
                     onChange={(e) => setForm({ ...form, number: e.target.value })}
                   />
                   {startedEdit && (
-                    <p className="text-xs text-ws-subtle">A started cohort keeps its number. Remove it to free the number.</p>
+                    <p className="text-12 text-fg-muted">A started cohort keeps its number. Remove it to free the number.</p>
                   )}
                 </div>
                 <div className="space-y-1.5">
@@ -278,7 +278,7 @@ export default function AdminCohortsPage() {
                     onChange={(e) => setForm({ ...form, startsAt: e.target.value })}
                   />
                   {startPast && (
-                    <p id="cohort-start-past" className="text-xs text-ws-danger">
+                    <p id="cohort-start-past" className="text-12 text-error-text">
                       {PAST_START}
                     </p>
                   )}
@@ -293,11 +293,11 @@ export default function AdminCohortsPage() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="flex items-center justify-between gap-4 text-sm font-medium text-ws-primary">
+                  <label className="flex items-center justify-between gap-4 text-14 font-medium text-fg">
                     Show on the website
                     <Switch checked={form.shown} onCheckedChange={(shown) => setForm({ ...form, shown })} />
                   </label>
-                  <p className="text-xs text-ws-subtle">
+                  <p className="text-12 text-fg-muted">
                     {form.shown
                       ? "Once it's the next cohort, the website counts down to it, and it's listed on the Academic Calendar."
                       : "Hidden: while it's the next cohort, the website shows no countdown, banner or offer timer, and it's left off the Academic Calendar. Learners placed in it still see it."}
@@ -313,13 +313,13 @@ export default function AdminCohortsPage() {
                   />
                 </div>
               </div>
-              {error && <p className="text-xs text-ws-danger">{error}</p>}
+              {error && <p className="text-12 text-error-text">{error}</p>}
               <DialogFooter>
                 {editing && (
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-ws-danger sm:mr-auto"
+                    className="text-error-text sm:mr-auto"
                     disabled={busy}
                     onClick={() => {
                       setError(null)
