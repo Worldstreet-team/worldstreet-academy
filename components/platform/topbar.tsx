@@ -27,7 +27,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { BalanceChip } from "@/components/platform/balance-chip"
-import { PlatformSwitcherPanel } from "@/components/platform/platform-switcher"
+import { PlatformSwitcherPanel } from "@/ws/nav/platform-switcher"
 import { useGated } from "@/components/platform/gate-guard"
 import { NotificationBell } from "@/components/shared/notification-bell"
 import { useUser } from "@/components/providers/user-provider"
@@ -315,6 +315,7 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
             open={switchOpen}
             onOpenChange={setSwitchOpen}
             anchor={accountRef}
+            current="academy"
             homeHref={variant === "admin" ? "/admin" : variant === "instructor" ? "/instructor" : "/dashboard"}
           />
           <DropdownMenu>

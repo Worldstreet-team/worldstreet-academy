@@ -4,7 +4,7 @@ import { headers } from "next/headers"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { MarketingMobileNav, type MarketingNavLink } from "@/components/marketing/mobile-nav"
 import { NavbarShell } from "@/components/marketing/navbar-shell"
-import { PlatformSwitcherBar } from "@/components/platform/platform-switcher"
+import { PlatformSwitcher } from "@/ws/nav/platform-switcher"
 import { NavSearch } from "@/components/marketing/nav-search"
 import { SchoolsMenu, type SchoolCounts } from "@/components/marketing/schools-menu"
 import { getCurrentUser } from "@/lib/auth/actions"
@@ -16,7 +16,6 @@ import { getStartGateState } from "@/lib/start-gate-state"
 import { getSellerStatus } from "@/lib/seller"
 import { MARKETPLACE_OPEN, SELLER_HOME } from "@/lib/marketplace"
 import { BRAND } from "@/lib/brand"
-import { BrandLockup } from "@/components/shared/brand-lockup"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 
@@ -110,11 +109,8 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
     // Marketplace header: lockup · Explore schools · search · links · theme ·
     // Sign in · the green CTA. A solid bar — see NavbarShell.
     <NavbarShell>
-      {/* The Academy lockup with a chevron is the platform switcher (Owen, 7 Dec 2026). Home is the
-          panel's first row ("You're on Academy"). */}
-      <PlatformSwitcherBar homeHref="/" className="-ml-1.5 mr-auto md:mr-1">
-        <BrandLockup alt={BRAND.name} />
-      </PlatformSwitcherBar>
+      {/* The shared switcher (ws/nav): the Academy logo with a chevron opens the panel. */}
+      <PlatformSwitcher current="academy" homeHref="/" variant="bar" className="-ml-1.5 mr-auto md:mr-1" />
 
       <SchoolsMenu counts={counts} className="hidden md:inline-flex" />
       <NavSearch className="hidden min-w-0 max-w-md flex-1 md:block" />

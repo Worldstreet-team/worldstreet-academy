@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 
 import { useSidebar } from "@/components/ui/sidebar"
 import { AcademyLogo } from "@/components/shared/academy-logo"
-import { PlatformSwitcher } from "@/components/platform/platform-switcher"
+import { PlatformDock } from "@/components/platform/platform-dock"
 import { isActive, primaryItems, type NavItem } from "@/components/platform/app-sidebar"
 import { cn } from "@/lib/utils"
 
@@ -58,7 +58,7 @@ export function PlatformBottomNav() {
           <Glyph icon={Search01Icon} tone="current" className="size-[22px]" />
         </button>
 
-        <PlatformSwitcher
+        <PlatformDock
           trigger={
             <button
               type="button"

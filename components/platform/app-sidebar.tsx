@@ -24,8 +24,7 @@ import { useEnrollments, useNotificationFeed } from "@/lib/hooks/queries"
 import { grantsAccess, isFileProductEnrollment, isMentorEnrollment } from "@/lib/dashboard-home"
 import { TOUR_OPEN_GROUP_EVENT, navTourKey } from "@/lib/dashboard-tour"
 import { cn } from "@/lib/utils"
-import { PlatformSwitcherBar } from "@/components/platform/platform-switcher"
-import { AcademyLogo } from "@/components/shared/academy-logo"
+import { PlatformSwitcher } from "@/ws/nav/platform-switcher"
 
 /**
  * Student rail (Owen's light redesign, 2026-12-01; page notes 7 Dec 2026): one white card holding
@@ -476,25 +475,8 @@ export function AppSidebar({ gated = false, openGroups = [] }: { gated?: boolean
               name and a chevron open the switcher panel. No collapse button and no "Join Live Cohort" card any
               more; All Schools is in the rows below. */}
           <div className={cn("px-3 pb-4 pt-4", collapsed && "px-0")}>
-            {/* A filled button with a "Switch platform" line under the name, so it reads as a control and not a
-                heading (Owen's page notes, 7 Dec 2026: "doesn't stand out enough", "a bit larger"). Tonal fill, no
-                outline (DS: borderless). The name is the brand, so Google Translate leaves it alone. */}
-            <PlatformSwitcherBar
-              homeHref="/dashboard"
-              chevron="updown"
-              className={cn(
-                "h-16 w-full gap-3 rounded-[20px] bg-muted pl-2.5 pr-3.5 hover:bg-foreground/[0.07] data-[popup-open]:bg-foreground/[0.07]",
-                collapsed && "mx-auto h-12 w-auto justify-center gap-0 bg-transparent px-1.5",
-              )}
-            >
-              <AcademyLogo variant="tile" size={42} />
-              {!collapsed && (
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5 text-left leading-[1.25]">
-                  <span className="truncate text-[18px] font-semibold tracking-[-0.01em] text-foreground" translate="no">Academy</span>
-                  <span className="truncate text-[13px] font-medium text-muted-foreground group-hover/bar:text-foreground">Switch platform</span>
-                </span>
-              )}
-            </PlatformSwitcherBar>
+            {/* The shared kit's rail title (ws/nav): the Academy logo, its name and "Switch platform" with up-down chevrons. */}
+            <PlatformSwitcher current="academy" homeHref="/dashboard" variant="rail" collapsed={collapsed} />
           </div>
 
           {/* The rows fade out at the bottom instead of a hard cut (Owen's page note, 7 Dec 2026). The padding

@@ -6,6 +6,8 @@
    synced from the @worldstreet registry (`pnpm exec shadcn add @worldstreet/foundation --overwrite`):
    never edit it here. The Academy's brand comes from data-platform="academy" on <html> (app/layout.tsx). */
 @import "../worldstreet/styles/index.css";
+/* The shared WorldStreet navigation kit (switcher, rail, account panel): ws/nav/, after the DS styles. */
+@import "../ws/nav/nav.css";
 
 @theme inline {
   /* Certificate-only script face, a sanctioned print-artifact exception. */
