@@ -1,5 +1,5 @@
 "use client"
-import { Glyph, ArrowRight01Icon, BookOpen01Icon, DashboardSpeed01Icon, Logout01Icon, Moon02Icon, Search01Icon, Settings01Icon, Shield01Icon, Sun03Icon, TeachingIcon, UserIcon } from "@/components/icons"
+import { Glyph, ArrowRight01Icon, DashboardSquare01Icon, BookOpen01Icon, DashboardSpeed01Icon, Logout01Icon, Moon02Icon, Search01Icon, Settings01Icon, Shield01Icon, Sun03Icon, TeachingIcon, UserIcon } from "@/components/icons"
 
 import * as React from "react"
 import Link from "next/link"
@@ -27,8 +27,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { BalanceChip } from "@/components/platform/balance-chip"
-import { PlatformSwitcherBar } from "@/components/platform/platform-switcher"
-import { AcademyLogo } from "@/components/shared/academy-logo"
+import { PlatformSwitcherPanel } from "@/components/platform/platform-switcher"
 import { useGated } from "@/components/platform/gate-guard"
 import { NotificationBell } from "@/components/shared/notification-bell"
 import { useUser } from "@/components/providers/user-provider"
@@ -164,6 +163,9 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
   const userInitials = `${user.firstName?.[0] || ""}${user.lastName?.[0] || ""}`.toUpperCase() || "U"
   const isInstructor = user.role === "INSTRUCTOR" || user.role === "ADMIN"
   const [logoutOpen, setLogoutOpen] = React.useState(false)
+  // "Switch platform" in the account menu opens the switcher panel under the picture.
+  const [switchOpen, setSwitchOpen] = React.useState(false)
+  const accountRef = React.useRef<HTMLButtonElement>(null)
   const isApple = useIsApple()
   // A learner who hasn't paid yet: the gate bounces Profile and Settings to the schools (2026-11-12).
   const gated = useGated()
@@ -199,11 +201,8 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
               variant === "platform" && "md:hidden",
             )}
           />
-          {/* The Academy logo with a chevron switches platforms (Owen, 7 Dec 2026). */}
-          <PlatformSwitcherBar homeHref={variant === "admin" ? "/admin" : variant === "instructor" ? "/instructor" : "/dashboard"}>
-            <AcademyLogo variant="tile" size={28} />
-          </PlatformSwitcherBar>
-          <span aria-hidden className="mr-1 h-5 w-px shrink-0 bg-border" />
+          {/* No platform switcher here any more (Owen's page notes, 7 Dec 2026): it is the rail's title, and
+              "Switch platform" in the account menu. */}
 
           {/* Breadcrumbs — tablet and up */}
           {crumbs.length > 1 ? (
@@ -312,8 +311,15 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
           <span aria-hidden className="mx-1 hidden h-5 w-px bg-border sm:block" />
 
           {/* Account menu — 32px avatar inside a 40px target */}
+          <PlatformSwitcherPanel
+            open={switchOpen}
+            onOpenChange={setSwitchOpen}
+            anchor={accountRef}
+            homeHref={variant === "admin" ? "/admin" : variant === "instructor" ? "/instructor" : "/dashboard"}
+          />
           <DropdownMenu>
             <DropdownMenuTrigger
+              ref={accountRef}
               aria-label="Account menu"
               className="ws-touch-target flex size-10 shrink-0 items-center justify-center rounded-full outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-accent focus-visible:ring-2 focus-visible:ring-primary/40"
             >
@@ -331,6 +337,11 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
                   <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                 </div>
               </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => setSwitchOpen(true)}>
+                <Glyph icon={DashboardSquare01Icon} />
+                Switch platform
+              </DropdownMenuItem>
               <DropdownMenuSeparator />
               {variant === "platform" && isInstructor && (
                 <>

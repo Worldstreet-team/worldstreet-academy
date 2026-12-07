@@ -367,19 +367,56 @@ export function PlatformSwitcherBar({
           </button>
         }
       />
-      <PopoverPortal>
-        <PopoverPositioner side="bottom" align="start" sideOffset={9} collisionPadding={8}>
-          {/* Keyboard opens focus the first row; a click or tap leaves no focus ring on it. */}
-          <PopoverPrimitive.Popup
-            initialFocus={(type) => type === "keyboard"}
-            className="ac-switch-pop flex max-h-(--available-height) w-[min(22rem,calc(100vw-16px))] origin-(--transform-origin) flex-col rounded-[24px] bg-popover bg-[linear-gradient(180deg,var(--ac-green-50),transparent_110px)] p-3.5 text-popover-foreground shadow-[0_28px_60px_-18px_rgb(8_68_42/0.28),0_10px_24px_-12px_rgb(0_0_0/0.16)] outline-none ring-1 ring-black/[0.07]">
-            <PopoverPrimitive.Title className="sr-only">{TITLE}</PopoverPrimitive.Title>
-            <div className="-mx-1 min-h-0 overflow-y-auto px-1">
-              <SwitchPanel homeHref={homeHref} />
-            </div>
-          </PopoverPrimitive.Popup>
-        </PopoverPositioner>
-      </PopoverPortal>
+      <SwitcherPopup homeHref={homeHref} />
+    </Popover>
+  )
+}
+
+/** The switcher panel under its anchor: the trigger by default, or another element (the account picture). */
+function SwitcherPopup({
+  homeHref,
+  anchor,
+  align = "start",
+}: {
+  homeHref: string
+  anchor?: React.RefObject<HTMLElement | null>
+  align?: "start" | "end"
+}) {
+  return (
+    <PopoverPortal>
+      <PopoverPositioner side="bottom" align={align} anchor={anchor} sideOffset={9} collisionPadding={8}>
+        {/* Keyboard opens focus the first row; a click or tap leaves no focus ring on it. */}
+        <PopoverPrimitive.Popup
+          initialFocus={(type) => type === "keyboard"}
+          className="ac-switch-pop flex max-h-(--available-height) w-[min(22rem,calc(100vw-16px))] origin-(--transform-origin) flex-col rounded-[24px] bg-popover bg-[linear-gradient(180deg,var(--ac-green-50),transparent_110px)] p-3.5 text-popover-foreground shadow-[0_28px_60px_-18px_rgb(8_68_42/0.28),0_10px_24px_-12px_rgb(0_0_0/0.16)] outline-none ring-1 ring-black/[0.07]">
+          <PopoverPrimitive.Title className="sr-only">{TITLE}</PopoverPrimitive.Title>
+          <div className="-mx-1 min-h-0 overflow-y-auto px-1">
+            <SwitchPanel homeHref={homeHref} />
+          </div>
+        </PopoverPrimitive.Popup>
+      </PopoverPositioner>
+    </PopoverPortal>
+  )
+}
+
+/**
+ * The same panel opened from the account menu's "Switch platform" (Owen's page notes, 7 Dec 2026). It has no
+ * trigger of its own: the menu item opens it, and it hangs under the account picture (`anchor`).
+ */
+export function PlatformSwitcherPanel({
+  open,
+  onOpenChange,
+  anchor,
+  homeHref,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  anchor: React.RefObject<HTMLElement | null>
+  homeHref: string
+}) {
+  return (
+    <Popover open={open} onOpenChange={onOpenChange}>
+      <SwitcherPopup homeHref={homeHref} anchor={anchor} align="end" />
     </Popover>
   )
 }

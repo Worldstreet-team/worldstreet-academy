@@ -1,5 +1,5 @@
 "use client"
-import { Glyph, ArrowDown01Icon, BookOpen01Icon, Bookmark02Icon, Calendar03Icon, Certificate01Icon, ChampionIcon, ClipboardCheckIcon, Compass01Icon, GiftIcon, HelpCircleIcon, HouseIcon, Inbox, Logout01Icon, MentoringIcon, Message01Icon, Mortarboard01Icon, ReceiptTextIcon, Task01Icon, TeachingIcon, UserMultiple02Icon, VideoReplayIcon, Wallet01Icon } from "@/components/icons"
+import { Glyph, ArrowDown01Icon, BookOpen01Icon, Bookmark02Icon, Calendar03Icon, Certificate01Icon, ChampionIcon, ClipboardCheckIcon, Compass01Icon, GiftIcon, HelpCircleIcon, HouseIcon, Inbox, MentoringIcon, Message01Icon, ReceiptTextIcon, Task01Icon, TeachingIcon, UserMultiple02Icon, VideoReplayIcon, Wallet01Icon } from "@/components/icons"
 
 import * as React from "react"
 import Link from "next/link"
@@ -9,33 +9,29 @@ import { usePathname, useRouter } from "next/navigation"
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { useUser } from "@/components/providers/user-provider"
-import { LogoutConfirmDialog } from "@/components/shared/logout-confirm-dialog"
 import { useUnreadCount } from "@/lib/hooks/use-unread-count"
 import { useOngoingCall } from "@/components/providers/call-provider"
 import { useSidebarActivity } from "@/lib/hooks/use-sidebar-activity"
 import { useEnrollments, useNotificationFeed } from "@/lib/hooks/queries"
 import { grantsAccess, isFileProductEnrollment, isMentorEnrollment } from "@/lib/dashboard-home"
-import { SCHOOLS } from "@/lib/schools"
 import { TOUR_OPEN_GROUP_EVENT, navTourKey } from "@/lib/dashboard-tour"
 import { cn } from "@/lib/utils"
+import { PlatformSwitcherBar } from "@/components/platform/platform-switcher"
+import { AcademyLogo } from "@/components/shared/academy-logo"
 
 /**
- * Student rail (Owen's light redesign, 2026-12-01): on the page background sit
- * a platform pill ("Tap to switch platforms") and one white card holding the
- * title and collapse button, the green "Join Live Cohort" card, the six
- * everyday rows and two quiet folded groups, and the user. The active row is
- * raised (white, soft shadow, green icon); the rest are plain with muted icons.
+ * Student rail (Owen's light redesign, 2026-12-01; page notes 7 Dec 2026): one white card holding
+ * the title (the Academy logo + name + chevron = the platform switcher), the everyday rows and two
+ * quiet folded groups. The account lives in the top bar's picture. The active row is raised (white,
+ * soft shadow, green icon); the rest are plain with muted icons.
  */
 
 type Icon = typeof HouseIcon
@@ -199,9 +195,6 @@ const ROW = "h-10 gap-3 rounded-full px-3 text-[14px] [&_svg]:size-[18px] focus-
 /** Icon mode: a centred 40px circle instead of the primitive's 32px square. */
 const COLLAPSED_ROW =
   "group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center"
-
-const TRIGGER =
-  "ws-icon-mono size-9 shrink-0 rounded-[10px] text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground [&_svg]:size-[18px]!"
 
 /** `label` is the visual pill; `spoken` is the state a screen reader hears after the row's name. */
 type Badge = { label: string; spoken: string; tone: "neutral" | "brand" | "live" }
@@ -400,8 +393,6 @@ export function AppSidebar({ gated = false, openGroups = [] }: { gated?: boolean
   const { activeMeetings, invites } = useSidebarActivity()
   const { data: enrollments = [] } = useEnrollments()
 
-  const userInitials =
-    `${user.firstName?.[0] || ""}${user.lastName?.[0] || ""}`.toUpperCase() || "U"
   const isInstructor = user.role === "INSTRUCTOR" || user.role === "ADMIN"
 
   // No "Continue learning" card here any more (Owen, 2026-12-01): the
@@ -482,36 +473,17 @@ export function AppSidebar({ gated = false, openGroups = [] }: { gated?: boolean
             collapsed ? "rounded-[20px]" : "rounded-[24px]",
           )}
         >
-          <div className={cn("flex items-center gap-2 pb-2 pl-5 pr-3 pt-4", collapsed && "justify-center px-0")}>
-            {!collapsed && (
-              <span className="flex-1 truncate text-[18px] font-semibold tracking-[-0.01em] text-foreground">Academy</span>
-            )}
-            <SidebarTrigger className={TRIGGER} />
+          {/* The rail's title is the platform switcher (Owen's page notes, 7 Dec 2026): the Academy logo, its
+              name and a chevron open the switcher panel. No collapse button and no "Join Live Cohort" card any
+              more; All Schools is in the rows below. */}
+          <div className={cn("px-3 pb-2 pt-3", collapsed && "px-0")}>
+            <PlatformSwitcherBar homeHref="/dashboard" className={cn("h-12 w-full pl-2 pr-2.5", collapsed && "mx-auto w-auto px-1.5")}>
+              <AcademyLogo variant="tile" size={32} />
+              {!collapsed && (
+                <span className="flex-1 truncate text-left text-[18px] font-semibold tracking-[-0.01em] text-foreground">Academy</span>
+              )}
+            </PlatformSwitcherBar>
           </div>
-
-          {/* The primary card: the real enrol path starts at the schools
-              (school → program → package → checkout; a payer joins the next cohort). */}
-          <SidebarMenu className={cn("px-3 pb-3 pt-1", collapsed && "px-0")}>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                render={<Link href="/schools" onClick={closeDrawer} />}
-                tooltip="Join Live Cohort"
-                className={cn(
-                  "h-auto gap-3 rounded-[16px] bg-(image:--ac-cta-gradient) px-3 py-3 text-primary-foreground shadow-cta outline-none transition-[filter] duration-[var(--ws-motion-fast)]",
-                  "hover:text-primary-foreground hover:brightness-110 active:text-primary-foreground active:brightness-95 focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card",
-                  "group-data-[collapsible=icon]:size-11! group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:rounded-[14px]",
-                )}
-              >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-primary-foreground/15">
-                  <Glyph icon={Mortarboard01Icon} className="size-5! text-primary-foreground" />
-                </span>
-                <span className={cn("grid min-w-0 leading-tight", collapsed && "sr-only")}>
-                  <span className="truncate text-[14px] font-semibold">Join Live Cohort</span>
-                  <span className="truncate text-[11.5px] text-primary-foreground/80">{SCHOOLS.length} Schools, One Path</span>
-                </span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
 
           <SidebarContent className={cn("gap-0 px-3 pb-3 group-data-[collapsible=icon]:overflow-y-auto", collapsed && "px-0")}>
             {gated ? (
@@ -554,54 +526,7 @@ export function AppSidebar({ gated = false, openGroups = [] }: { gated?: boolean
                 platform switcher behind the top bar's logo lists every platform. */}
           </SidebarContent>
 
-          <SidebarFooter className={cn("p-3 pt-0", collapsed && "px-0 pb-3")}>
-            <div
-              className={cn(
-                "flex items-center gap-1 rounded-[16px]",
-                collapsed ? "justify-center" : "bg-background p-1.5 ring-1 ring-border/60",
-              )}
-            >
-              <Link
-                // The profile page is behind the gate; until they've paid, the card leads to the schools.
-                href={gated ? "/schools" : "/dashboard/profile"}
-                onClick={closeDrawer}
-                aria-label={collapsed ? (gated ? "Choose a program" : "Profile") : undefined}
-                className={cn(
-                  "flex min-w-0 flex-1 items-center gap-2.5 rounded-[12px] p-1 outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sidebar-ring",
-                  collapsed && "flex-none rounded-full",
-                )}
-              >
-                <Avatar className="size-8 shrink-0 ring-1 ring-border">
-                  {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
-                  <AvatarFallback className="bg-(--ac-green-50) text-[11px] font-semibold text-(--ac-green-800)">
-                    {userInitials}
-                  </AvatarFallback>
-                </Avatar>
-                {!collapsed && (
-                  <span className="grid min-w-0 flex-1 text-left leading-tight">
-                    <span className="truncate text-[13px] font-semibold text-foreground">
-                      {user.firstName} {user.lastName}
-                    </span>
-                    <span className="truncate text-[11px] text-muted-foreground">{user.email}</span>
-                  </span>
-                )}
-              </Link>
-              {!collapsed && (
-                <LogoutConfirmDialog>
-                  {(openLogout) => (
-                    <button
-                      type="button"
-                      onClick={openLogout}
-                      aria-label="Log out"
-                      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-destructive/15 focus-visible:ring-2 focus-visible:ring-destructive/40"
-                    >
-                      <Glyph icon={Logout01Icon} className="size-4 text-destructive" />
-                    </button>
-                  )}
-                </LogoutConfirmDialog>
-              )}
-            </div>
-          </SidebarFooter>
+          {/* No profile card down here (Owen's page notes, 7 Dec 2026): the picture in the top bar opens the account menu. */}
         </div>
       </div>
     </Sidebar>

@@ -81,9 +81,6 @@ export default async function PlatformLayout({
     }
   }
 
-  // The sidebar writes `sidebar_state` when toggled, but nothing read it
-  // back — so a collapsed rail sprang open again on every navigation.
-  const sidebarOpen = (await cookies()).get("sidebar_state")?.value !== "false"
   // The rail's folded groups the learner left open (app-sidebar.tsx NavGroup).
   const openGroups = (await cookies()).get("wsa_nav_open")?.value.split(".") ?? []
 
@@ -98,7 +95,8 @@ export default async function PlatformLayout({
                 width is the hub's 4.5rem: room for the 28px icon chips inside
                 the rail's inset. The instructor and admin rails keep 3rem. */}
             <SidebarProvider
-              defaultOpen={sidebarOpen}
+              // No defaultOpen from the `sidebar_state` cookie any more (Owen's page notes, 7 Dec 2026): the collapse
+              // button is gone, so an old "collapsed" cookie must not fold the rail with no way back.
               style={{ "--sidebar-width-icon": "4.5rem" } as React.CSSProperties}
             >
               <AppSidebar gated={gated} openGroups={openGroups} />
