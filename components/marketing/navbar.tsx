@@ -17,6 +17,7 @@ import { getSellerStatus } from "@/lib/seller"
 import { MARKETPLACE_OPEN, SELLER_HOME } from "@/lib/marketplace"
 import { BRAND } from "@/lib/brand"
 import { BrandLockup } from "@/components/shared/brand-lockup"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 
 /**
@@ -42,6 +43,9 @@ const barLinkClass =
  */
 const primaryClass =
   "inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-ws-brand px-3.5 text-[13px] font-semibold text-ws-brand-on transition-opacity duration-[var(--ws-motion-fast)] hover:opacity-90 max-[359px]:hidden sm:h-10 sm:px-5 sm:text-sm"
+
+/** Signed in, a phone under 400px has no room for the CTA beside the avatar and the menu; both lead the same way. */
+const signedInPrimary = cn(primaryClass, "max-[399px]:hidden")
 
 export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
   // Server-side auth check: signed-in users get one gold path back into the
@@ -106,13 +110,11 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
     // Marketplace header: lockup · Explore schools · search · links · theme ·
     // Sign in · the green CTA. A solid bar — see NavbarShell.
     <NavbarShell>
-      {/* The Academy lockup: green Academy mark 26px + "WorldStreet" + green app eyebrow. */}
-      {/* WorldStreet mark first: switch platforms from any top nav (Owen, 2026-12-04). */}
-      <PlatformSwitcherBar className="-ml-2" />
-      <span aria-hidden className="h-5 w-px shrink-0 bg-ws-hairline" />
-      <Link href="/" className="mr-auto flex shrink-0 items-center gap-2 md:mr-1">
+      {/* The Academy lockup with a chevron is the platform switcher (Owen, 7 Dec 2026). Home is the
+          panel's first row ("You're on Academy"). */}
+      <PlatformSwitcherBar homeHref="/" className="-ml-1.5 mr-auto md:mr-1">
         <BrandLockup alt={BRAND.name} />
-      </Link>
+      </PlatformSwitcherBar>
 
       <SchoolsMenu counts={counts} className="hidden md:inline-flex" />
       <NavSearch className="hidden min-w-0 max-w-md flex-1 md:block" />
@@ -169,20 +171,20 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
         <ThemeToggle className="hidden h-10 w-10 border-transparent text-ws-muted hover:bg-ws-chip hover:text-ws-primary lg:flex" />
 
         {user && gated && gate?.hasOpenProof ? (
-          <Link href="/dashboard/checkout/pending" className={primaryClass}>
+          <Link href="/dashboard/checkout/pending" className={signedInPrimary}>
             <span className="sm:hidden">Payment</span>
             <span className="hidden sm:inline">Payment status</span>
           </Link>
         ) : user && gated ? (
           // Same words as the guest CTA (owner, 2026-11-11: "change that
           // Choose button to Join WMA"); it still leads to the school picker.
-          <Link href="/schools?start=1" className={primaryClass}>
+          <Link href="/schools?start=1" className={signedInPrimary}>
             Join {BRAND.shortName}
           </Link>
         ) : user ? (
           // Authenticated: one gold path back into the app. The label
           // shortens below sm to keep the bar inside a 360px viewport.
-          <Link href="/dashboard" className={primaryClass}>
+          <Link href="/dashboard" className={signedInPrimary}>
             <span className="sm:hidden">Dashboard</span>
             <span className="hidden sm:inline">Go to dashboard</span>
           </Link>
@@ -203,6 +205,22 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
           <a href={loginHref} className={primaryClass}>
             Join {BRAND.shortName}
           </a>
+        )}
+
+        {/* Signed in: their picture at the top right, as on every platform (Owen, 7 Dec 2026). */}
+        {user && (
+          <Link
+            href={gated ? "/schools" : "/dashboard/profile"}
+            aria-label={gated ? "Choose a program" : "Your profile"}
+            className="ws-touch-target flex size-10 shrink-0 items-center justify-center rounded-full outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-ws-chip focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+          >
+            <Avatar className="size-8 ring-1 ring-ws-hairline">
+              {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
+              <AvatarFallback className="bg-ws-chip text-[10px] font-semibold text-ws-primary">
+                {`${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}`.toUpperCase() || "U"}
+              </AvatarFallback>
+            </Avatar>
+          </Link>
         )}
 
         <MarketingMobileNav

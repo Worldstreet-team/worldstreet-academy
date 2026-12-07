@@ -11,7 +11,6 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
-  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -22,7 +21,6 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { useUser } from "@/components/providers/user-provider"
 import { LogoutConfirmDialog } from "@/components/shared/logout-confirm-dialog"
-import { PlatformSwitcher } from "@/components/platform/platform-switcher"
 import { useUnreadCount } from "@/lib/hooks/use-unread-count"
 import { useOngoingCall } from "@/components/providers/call-provider"
 import { useSidebarActivity } from "@/lib/hooks/use-sidebar-activity"
@@ -477,10 +475,7 @@ export function AppSidebar({ gated = false, openGroups = [] }: { gated?: boolean
     <Sidebar variant="floating" collapsible="icon" className={RAIL}>
       {/* The phone drawer has no floating inset of its own, so it gets the page colour and padding here. */}
       <div className={cn("flex min-h-0 flex-1 flex-col gap-2", isMobile && "bg-background p-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-[max(env(safe-area-inset-top),0.75rem)]")}>
-        <SidebarHeader className="p-0">
-          <PlatformSwitcher collapsed={collapsed} />
-        </SidebarHeader>
-
+        {/* No switcher pill here any more (Owen, 7 Dec 2026): the logo in the top bar switches platforms. */}
         <div
           className={cn(
             "flex min-h-0 flex-1 flex-col bg-card shadow-sm ring-1 ring-border/70",
@@ -556,7 +551,7 @@ export function AppSidebar({ gated = false, openGroups = [] }: { gated?: boolean
                 sidebar (owner, 2026-11-05). */}
 
             {/* No "WorldStreet" apps group any more (Owen, 2026-12-01): the
-                platform switcher in the top pill lists every platform. */}
+                platform switcher behind the top bar's logo lists every platform. */}
           </SidebarContent>
 
           <SidebarFooter className={cn("p-3 pt-0", collapsed && "px-0 pb-3")}>

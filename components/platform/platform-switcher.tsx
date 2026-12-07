@@ -7,9 +7,6 @@ import Link from "next/link"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
 import { Popover, PopoverPortal, PopoverPositioner, PopoverTrigger } from "@/components/ui/popover"
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { useSidebar } from "@/components/ui/sidebar"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { useUser } from "@/components/providers/user-provider"
 import { AcademyLogo } from "@/components/shared/academy-logo"
@@ -154,7 +151,7 @@ function VividLinks({ className }: { className?: string }) {
  * where you are, where you've been, every other platform, then Vivid.
  * It mounts on open, so each open reads the latest "recently" list.
  */
-function SwitchPanel() {
+function SwitchPanel({ homeHref }: { homeHref: string }) {
   const [recent] = React.useState(readRecentPlatforms)
   const [all, setAll] = React.useState(false)
   const others = WORLDSTREET_PLATFORMS.filter((p) => !recent.includes(p))
@@ -166,15 +163,22 @@ function SwitchPanel() {
 
   return (
     <>
-      <div data-switch-row style={stagger(0)} className="flex items-center gap-3 px-1">
+      {/* The logo opens this panel now, so its old job (going home) lives here (Owen, 7 Dec 2026). */}
+      <Link
+        href={homeHref}
+        data-switch-row
+        style={stagger(0)}
+        className="flex items-center gap-3 rounded-[16px] p-1 outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+      >
         <span data-switch-chip className="flex">
           <AcademyLogo variant="tile" size={44} />
         </span>
-        <span className="grid leading-tight">
+        <span className="grid flex-1 leading-tight">
           <span className="text-[12px] text-muted-foreground">You&apos;re on</span>
           <span className="text-[17px] font-semibold text-foreground">Academy</span>
         </span>
-      </div>
+        <span className="pr-2 text-[12px] font-medium text-muted-foreground">{homeHref === "/" ? "Home" : "Dashboard"}</span>
+      </Link>
 
       {recent.length > 0 && (
         <Section label="Jump back in" i={1}>
@@ -299,121 +303,23 @@ function DockPanel() {
 }
 
 /**
- * The neck that ties the panel to the pill, so it reads as pulled out of it.
- * Filled with the panel's top colour; only the curve gets the hairline.
+ * The phone dock: the taskbar's centre button opens it above the bar (Owen's picture, 2026-12-01).
+ * The rail's "Academy · Switch platform" pill is gone (Owen, 7 Dec 2026): the logo in the top bar switches.
  */
-function Neck() {
-  return (
-    <PopoverPrimitive.Arrow className="h-2.5 w-7 data-[side=bottom]:-top-2.5 data-[side=right]:-left-[19px] data-[side=right]:-rotate-90">
-      <svg viewBox="0 0 28 10" className="block size-full overflow-visible" aria-hidden>
-        <path d="M0 10.5C8 10.5 9 0 14 0s6 10.5 14 10.5Z" fill="var(--ac-green-50)" />
-        <path d="M0 10C8 10 9 0 14 0s6 10 14 10" fill="none" stroke="rgb(0 0 0 / 0.07)" />
-      </svg>
-    </PopoverPrimitive.Arrow>
-  )
-}
-
-/**
- * The rail's top pill: "Academy · Tap to switch platforms" (Owen, 2026-12-01).
- * Desktop pulls a panel out of it; in the phone drawer it opens a bottom
- * sheet within thumb reach. Collapsed, the pill is just the logo tile.
- */
-export function PlatformSwitcher({
-  collapsed = false,
-  trigger,
-}: {
-  collapsed?: boolean
-  /** Replaces the pill (the phone taskbar's centre button) and opens the dock above it. */
-  trigger?: React.ReactElement
-}) {
-  const { isMobile } = useSidebar()
+export function PlatformSwitcher({ trigger }: { trigger: React.ReactElement }) {
   const [open, setOpen] = React.useState(false)
-
-  const pill = (
-    <button
-      type="button"
-      aria-label={collapsed ? "Academy, switch platforms" : undefined}
-      className={cn(
-        "group/pill flex items-center text-left outline-none transition-[background-color,box-shadow,scale] duration-[var(--ws-motion-fast)] focus-visible:ring-2 focus-visible:ring-sidebar-ring active:scale-[0.98] motion-reduce:active:scale-100",
-        collapsed
-          ? "mx-auto size-11 justify-center rounded-[14px] hover:bg-foreground/[0.05]"
-          : "min-h-12 w-full gap-3 rounded-full bg-card p-1.5 pr-3 shadow-sm ring-1 ring-border/70 hover:bg-accent/60 data-[popup-open]:bg-(--ac-green-50)/60 data-[popup-open]:ring-(--ac-green-300)",
-      )}
-    >
-      <AcademyLogo variant="tile" size={36} />
-      {!collapsed && (
-        <>
-          <span className="grid min-w-0 flex-1 leading-tight">
-            <span className="truncate text-[14px] font-semibold text-foreground">Academy</span>
-            <span className="truncate text-[11.5px] text-muted-foreground">Switch platform</span>
-          </span>
-          <Glyph
-            icon={ArrowDown01Icon}
-            tone="current"
-            className="size-4 shrink-0 text-muted-foreground transition-[rotate,color] duration-[var(--ws-motion-base)] group-data-[popup-open]/pill:rotate-180 group-data-[popup-open]/pill:text-(--ac-green-700)"
-          />
-        </>
-      )}
-    </button>
-  )
-
-  if (trigger) {
-    return (
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger render={trigger} />
-        <PopoverPortal>
-          {/* Dims the page, not the taskbar (z-50) the dock grows out of. */}
-          <PopoverPrimitive.Backdrop className="fixed inset-0 z-40 bg-black/15 transition-opacity duration-[var(--ws-motion-base)] data-ending-style:opacity-0 data-starting-style:opacity-0" />
-          <PopoverPositioner side="top" align="center" sideOffset={12} collisionPadding={12}>
-            <PopoverPrimitive.Popup className="ac-switch-pop flex max-h-(--available-height) w-[min(24rem,calc(100vw-24px))] origin-(--transform-origin) flex-col rounded-[32px] bg-popover bg-[linear-gradient(180deg,var(--ac-green-50),transparent_110px)] px-4 pb-4 pt-2.5 text-popover-foreground shadow-[0_28px_60px_-18px_rgb(8_68_42/0.3),0_10px_24px_-12px_rgb(0_0_0/0.18)] outline-none ring-1 ring-black/[0.07]">
-              <div aria-hidden className="mx-auto mb-3 h-1 w-10 shrink-0 rounded-full bg-muted-foreground/20" />
-              <PopoverPrimitive.Title className="sr-only">{TITLE}</PopoverPrimitive.Title>
-              <div className="-mx-1 min-h-0 overflow-y-auto px-1">
-                <DockPanel />
-              </div>
-            </PopoverPrimitive.Popup>
-          </PopoverPositioner>
-        </PopoverPortal>
-      </Popover>
-    )
-  }
-
-  if (isMobile) {
-    return (
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetTrigger render={pill} />
-        <SheetContent
-          side="bottom"
-          className="ac-switch-sheet max-h-[88dvh] gap-0 rounded-t-[26px] bg-popover bg-[linear-gradient(180deg,var(--ac-green-50),transparent_120px)] px-4 pb-[max(env(safe-area-inset-bottom),16px)] pt-2"
-        >
-          <div aria-hidden className="mx-auto mb-3 h-1 w-10 shrink-0 rounded-full bg-muted-foreground/20" />
-          <SheetTitle className="sr-only">{TITLE}</SheetTitle>
-          <div className="min-h-0 overflow-y-auto pb-1">
-            <SwitchPanel />
-          </div>
-        </SheetContent>
-      </Sheet>
-    )
-  }
-
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <Tooltip>
-        <TooltipTrigger render={<PopoverTrigger render={pill} />} />
-        {/* Expanded, the pill says what it does; collapsed, only the tile shows. */}
-        <TooltipContent side="right" hidden={!collapsed || open}>
-          Switch platforms
-        </TooltipContent>
-      </Tooltip>
+      <PopoverTrigger render={trigger} />
       <PopoverPortal>
-        <PopoverPositioner side={collapsed ? "right" : "bottom"} align="start" sideOffset={9} collisionPadding={8}>
-          {/* Not PopoverContent: its zoom classes would fight the stretch in globals.css. */}
-          <PopoverPrimitive.Popup className="ac-switch-pop flex max-h-(--available-height) w-[22rem] origin-(--transform-origin) flex-col rounded-[24px] bg-popover bg-[linear-gradient(180deg,var(--ac-green-50),transparent_110px)] p-3.5 text-popover-foreground shadow-[0_28px_60px_-18px_rgb(8_68_42/0.28),0_10px_24px_-12px_rgb(0_0_0/0.16)] outline-none ring-1 ring-black/[0.07]">
-            <Neck />
+        {/* Dims the page, not the taskbar (z-50) the dock grows out of. */}
+        <PopoverPrimitive.Backdrop className="fixed inset-0 z-40 bg-black/15 transition-opacity duration-[var(--ws-motion-base)] data-ending-style:opacity-0 data-starting-style:opacity-0" />
+        <PopoverPositioner side="top" align="center" sideOffset={12} collisionPadding={12}>
+          <PopoverPrimitive.Popup className="ac-switch-pop flex max-h-(--available-height) w-[min(24rem,calc(100vw-24px))] origin-(--transform-origin) flex-col rounded-[32px] bg-popover bg-[linear-gradient(180deg,var(--ac-green-50),transparent_110px)] px-4 pb-4 pt-2.5 text-popover-foreground shadow-[0_28px_60px_-18px_rgb(8_68_42/0.3),0_10px_24px_-12px_rgb(0_0_0/0.18)] outline-none ring-1 ring-black/[0.07]">
+            <div aria-hidden className="mx-auto mb-3 h-1 w-10 shrink-0 rounded-full bg-muted-foreground/20" />
             <PopoverPrimitive.Title className="sr-only">{TITLE}</PopoverPrimitive.Title>
-            {/* Scrolls inside, so the neck above isn't clipped. */}
             <div className="-mx-1 min-h-0 overflow-y-auto px-1">
-              <SwitchPanel />
+              <DockPanel />
             </div>
           </PopoverPrimitive.Popup>
         </PopoverPositioner>
@@ -423,11 +329,21 @@ export function PlatformSwitcher({
 }
 
 /**
- * The top-bar trigger (Owen, 2026-12-04): the WorldStreet mark and a caret, placed before
- * Academy's own logo, so every top nav can switch platforms. No sidebar context needed,
- * so it works on the public pages too. Same panel as the rail's pill.
+ * The platform switcher (Owen, 7 Dec 2026): the platform's own logo at the top left of every top nav, with a
+ * chevron so people can see it opens. A chevron, not Google's six-dot grid: the logo is the trigger, and a
+ * grid icon beside it would be a second control for the same thing. The panel itself is the tile grid.
  */
-export function PlatformSwitcherBar({ className }: { className?: string }) {
+export function PlatformSwitcherBar({
+  children,
+  homeHref,
+  className,
+}: {
+  /** The logo: the Academy tile in the app bar, the full lockup on the public pages. */
+  children: React.ReactNode
+  /** Where "You're on Academy" goes: the logo used to link there. */
+  homeHref: string
+  className?: string
+}) {
   const [open, setOpen] = React.useState(false)
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -438,27 +354,28 @@ export function PlatformSwitcherBar({ className }: { className?: string }) {
             aria-label="Academy, switch platforms"
             title="Switch platforms"
             className={cn(
-              "group/bar inline-flex h-10 shrink-0 items-center gap-1 rounded-xl pl-2.5 pr-1.5 outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-foreground/[0.06] focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-foreground/[0.06]",
+              "group/bar inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl pl-1.5 pr-1.5 outline-none transition-colors duration-[var(--ws-motion-fast)] hover:bg-foreground/[0.06] focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-foreground/[0.06]",
               className,
             )}
           >
-            <svg viewBox="0 0 206 118" aria-hidden="true" className="h-3.5 w-auto">
-              <path fill="#FFCC29" d="M0 0h76l27 47-35 71zM130 0h76l-68 118-35-71z" />
-            </svg>
+            {children}
             <Glyph
               icon={ArrowDown01Icon}
               tone="current"
-              className="size-3.5 opacity-55 transition-[rotate] duration-[var(--ws-motion-base)] group-data-[popup-open]/bar:rotate-180"
+              className="size-4 text-muted-foreground transition-[rotate,color] duration-[var(--ws-motion-base)] group-hover/bar:text-foreground group-data-[popup-open]/bar:rotate-180"
             />
           </button>
         }
       />
       <PopoverPortal>
         <PopoverPositioner side="bottom" align="start" sideOffset={9} collisionPadding={8}>
-          <PopoverPrimitive.Popup className="ac-switch-pop flex max-h-(--available-height) w-[min(22rem,calc(100vw-16px))] origin-(--transform-origin) flex-col rounded-[24px] bg-popover bg-[linear-gradient(180deg,var(--ac-green-50),transparent_110px)] p-3.5 text-popover-foreground shadow-[0_28px_60px_-18px_rgb(8_68_42/0.28),0_10px_24px_-12px_rgb(0_0_0/0.16)] outline-none ring-1 ring-black/[0.07]">
+          {/* Keyboard opens focus the first row; a click or tap leaves no focus ring on it. */}
+          <PopoverPrimitive.Popup
+            initialFocus={(type) => type === "keyboard"}
+            className="ac-switch-pop flex max-h-(--available-height) w-[min(22rem,calc(100vw-16px))] origin-(--transform-origin) flex-col rounded-[24px] bg-popover bg-[linear-gradient(180deg,var(--ac-green-50),transparent_110px)] p-3.5 text-popover-foreground shadow-[0_28px_60px_-18px_rgb(8_68_42/0.28),0_10px_24px_-12px_rgb(0_0_0/0.16)] outline-none ring-1 ring-black/[0.07]">
             <PopoverPrimitive.Title className="sr-only">{TITLE}</PopoverPrimitive.Title>
             <div className="-mx-1 min-h-0 overflow-y-auto px-1">
-              <SwitchPanel />
+              <SwitchPanel homeHref={homeHref} />
             </div>
           </PopoverPrimitive.Popup>
         </PopoverPositioner>

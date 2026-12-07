@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/breadcrumb"
 import { BalanceChip } from "@/components/platform/balance-chip"
 import { PlatformSwitcherBar } from "@/components/platform/platform-switcher"
+import { AcademyLogo } from "@/components/shared/academy-logo"
 import { useGated } from "@/components/platform/gate-guard"
 import { NotificationBell } from "@/components/shared/notification-bell"
 import { useUser } from "@/components/providers/user-provider"
@@ -198,8 +199,10 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
               variant === "platform" && "md:hidden",
             )}
           />
-          {/* WorldStreet mark: switch platforms from the top bar (Owen, 2026-12-04). */}
-          <PlatformSwitcherBar />
+          {/* The Academy logo with a chevron switches platforms (Owen, 7 Dec 2026). */}
+          <PlatformSwitcherBar homeHref={variant === "admin" ? "/admin" : variant === "instructor" ? "/instructor" : "/dashboard"}>
+            <AcademyLogo variant="tile" size={28} />
+          </PlatformSwitcherBar>
           <span aria-hidden className="mr-1 h-5 w-px shrink-0 bg-border" />
 
           {/* Breadcrumbs — tablet and up */}
