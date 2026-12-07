@@ -8,7 +8,8 @@ import { levelChipStyle } from "@/components/shared/level-badge"
 import { AvailabilityCountdown } from "@/components/shared/availability-countdown"
 import { PackageChip, ProgramCover, ProgressTrack } from "@/components/platform/program-bits"
 import { Skel } from "@/components/ui/system"
-import { abbreviateCount, cn } from "@/lib/utils"
+import { abbreviateCount } from "@/lib/format"
+import { cn } from "@/lib/utils"
 
 /**
  * Course card — the one card used across the platform (dashboard, bookmarks,

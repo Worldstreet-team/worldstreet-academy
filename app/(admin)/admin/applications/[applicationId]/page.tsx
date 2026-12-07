@@ -98,7 +98,7 @@ const REJECTION_REASONS: { value: RejectionReason; label: string }[] = [
 import { queryKeys } from "@/lib/hooks/queries/keys"
 import { formatDate, formatDateTime, StatusBadge, FilterChips } from "@/components/admin/shared"
 import { TeachingDemoCard } from "@/components/admin/teaching-demo-card"
-import { datetimeLocalValue } from "@/lib/utils"
+import { datetimeLocalValue } from "@/lib/format"
 
 function LinkRow({ label, href }: { label: string; href?: string }) {
   if (!href) return null

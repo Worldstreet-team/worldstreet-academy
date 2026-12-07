@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { formatDate, formatDateTime } from "@/components/admin/shared"
-import { datetimeLocalValue } from "@/lib/utils"
+import { datetimeLocalValue } from "@/lib/format"
 import {
   adminRecordDemoOutcome,
   adminRequestTeachingDemo,
