@@ -76,7 +76,8 @@ export function LanguagePicker({ defaultLanguage, children }: LanguagePickerProp
           return
         }
 
-        await changeLanguage(lang.code)
+        // Only claim the language once the page is actually in it.
+        if (!(await changeLanguage(lang.code))) return
         setCurrentCode(lang.code)
 
         // Persist to DB in background

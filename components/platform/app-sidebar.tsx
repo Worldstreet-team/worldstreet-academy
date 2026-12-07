@@ -475,28 +475,36 @@ export function AppSidebar({ gated = false, openGroups = [] }: { gated?: boolean
           {/* The rail's title is the platform switcher (Owen's page notes, 7 Dec 2026): the Academy logo, its
               name and a chevron open the switcher panel. No collapse button and no "Join Live Cohort" card any
               more; All Schools is in the rows below. */}
-          <div className={cn("px-3 pb-3 pt-3", collapsed && "px-0")}>
+          <div className={cn("px-3 pb-4 pt-4", collapsed && "px-0")}>
             {/* A filled button with a "Switch platform" line under the name, so it reads as a control and not a
-                heading (Owen's page note, 7 Dec 2026: "doesn't stand out enough"). */}
+                heading (Owen's page notes, 7 Dec 2026: "doesn't stand out enough", "a bit larger"). Tonal fill, no
+                outline (DS: borderless). The name is the brand, so Google Translate leaves it alone. */}
             <PlatformSwitcherBar
               homeHref="/dashboard"
               chevron="updown"
               className={cn(
-                "h-14 w-full gap-2.5 rounded-2xl bg-muted pl-2 pr-3 ring-1 ring-border/70 hover:bg-foreground/[0.07] data-[popup-open]:bg-foreground/[0.07]",
-                collapsed && "mx-auto size-11 w-auto justify-center gap-0 bg-transparent px-1.5 ring-0",
+                "h-16 w-full gap-3 rounded-[20px] bg-muted pl-2.5 pr-3.5 hover:bg-foreground/[0.07] data-[popup-open]:bg-foreground/[0.07]",
+                collapsed && "mx-auto h-12 w-auto justify-center gap-0 bg-transparent px-1.5",
               )}
             >
-              <AcademyLogo variant="tile" size={36} />
+              <AcademyLogo variant="tile" size={42} />
               {!collapsed && (
-                <span className="flex min-w-0 flex-1 flex-col text-left leading-tight">
-                  <span className="truncate text-[16px] font-semibold tracking-[-0.01em] text-foreground">Academy</span>
-                  <span className="truncate text-[12px] font-medium text-muted-foreground group-hover/bar:text-foreground">Switch platform</span>
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5 text-left leading-tight">
+                  <span className="truncate text-[18px] font-semibold tracking-[-0.01em] text-foreground" translate="no">Academy</span>
+                  <span className="truncate text-[13px] font-medium text-muted-foreground group-hover/bar:text-foreground">Switch platform</span>
                 </span>
               )}
             </PlatformSwitcherBar>
           </div>
 
-          <SidebarContent className={cn("gap-0 px-3 pb-3 group-data-[collapsible=icon]:overflow-y-auto", collapsed && "px-0")}>
+          {/* The rows fade out at the bottom instead of a hard cut (Owen's page note, 7 Dec 2026). The padding
+              equals the fade, so the last row is fully clear once you've scrolled to the end. */}
+          <SidebarContent
+            className={cn(
+              "gap-0 px-3 pb-10 [mask-image:linear-gradient(to_bottom,black_calc(100%-2.5rem),transparent)] group-data-[collapsible=icon]:overflow-y-auto",
+              collapsed && "px-0",
+            )}
+          >
             {gated ? (
               // Not paid yet: only the pages open to them (live QA, 2026-11-12).
               <SidebarMenu className="gap-1">{rows(gatedItems)}</SidebarMenu>
@@ -504,7 +512,7 @@ export function AppSidebar({ gated = false, openGroups = [] }: { gated?: boolean
               <>
                 <SidebarMenu className="gap-1">{rows(primary)}</SidebarMenu>
 
-                <div className={cn("mt-3 flex flex-col", collapsed && "mt-2 border-t border-sidebar-border pt-2")}>
+                <div className={cn("mt-5 flex flex-col gap-2", collapsed && "mt-2 gap-0 border-t border-sidebar-border pt-2")}>
                   <NavGroup
                     id="more"
                     label="More"

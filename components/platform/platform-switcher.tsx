@@ -102,7 +102,7 @@ function FilledTile({ platform: p, i }: { platform: WorldStreetPlatform; i: numb
 
 function Section({ label, i, children }: { label?: string; i: number; children: React.ReactNode }) {
   return (
-    <section className="mt-3">
+    <section className="mt-3 first:mt-0">
       {label && (
         <h3 data-switch-row style={stagger(i)} className="px-1 pb-1.5 text-[12px] font-medium text-muted-foreground">{label}</h3>
       )}
@@ -163,30 +163,32 @@ function SwitchPanel({ homeHref }: { homeHref: string }) {
 
   return (
     <>
+      {/* Recently visited first, at the very top (Owen's page note, 7 Dec 2026). This device's own list:
+          it fills as you open platforms from here, so a first-time visitor starts with "You're on". */}
+      {recent.length > 0 && (
+        <Section label="Recently visited" i={0}>
+          {recent.map((p, n) => (
+            <Tile key={p.id} platform={p} i={n} />
+          ))}
+        </Section>
+      )}
+
       {/* The logo opens this panel now, so its old job (going home) lives here (Owen, 7 Dec 2026). */}
       <Link
         href={homeHref}
         data-switch-row
-        style={stagger(0)}
-        className="flex items-center gap-3 rounded-[16px] p-1 outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+        style={stagger(recent.length)}
+        className={cn("flex items-center gap-3 rounded-[16px] p-1 outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-sidebar-ring", recent.length > 0 && "mt-4")}
       >
         <span data-switch-chip className="flex">
           <AcademyLogo variant="tile" size={44} />
         </span>
         <span className="grid flex-1 leading-tight">
           <span className="text-[12px] text-muted-foreground">You&apos;re on</span>
-          <span className="text-[17px] font-semibold text-foreground">Academy</span>
+          <span className="text-[17px] font-semibold text-foreground" translate="no">Academy</span>
         </span>
         <span className="pr-2 text-[12px] font-medium text-muted-foreground">{homeHref === "/" ? "Home" : "Dashboard"}</span>
       </Link>
-
-      {recent.length > 0 && (
-        <Section label="Jump back in" i={1}>
-          {recent.map((p, n) => (
-            <Tile key={p.id} platform={p} i={1 + n} />
-          ))}
-        </Section>
-      )}
 
       <Section label="More from WorldStreet" i={base}>
         {shown.map((p, n) => (

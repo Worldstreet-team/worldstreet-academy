@@ -105,10 +105,20 @@ function enforceHiddenGoogleUI() {
 // Public API
 // ─────────────────────────────────────────────────────────────────────────────
 
+/** Google reads this cookie when its widget starts, so a saved language applies on every page load. */
+function setGoogTransCookie(langCode: string) {
+  clearGoogTransCookies()
+  document.cookie = `googtrans=/en/${langCode}; path=/`
+}
+
 /**
  * Programmatically change the page language via the hidden Google Translate select.
+ * Resolves false when the widget never loaded (blocked, offline), so the picker
+ * doesn't claim a language the page isn't in. The widget can take 5–6 s to
+ * appear on a cold load, hence the long wait.
  */
-export function changeLanguage(langCode: string): Promise<void> {
+export function changeLanguage(langCode: string): Promise<boolean> {
+  setGoogTransCookie(langCode)
   return new Promise((resolve) => {
     const attempt = (tries: number) => {
       const select = document.querySelector<HTMLSelectElement>(".goog-te-combo")
@@ -117,17 +127,17 @@ export function changeLanguage(langCode: string): Promise<void> {
         select.dispatchEvent(new Event("change"))
         setTimeout(() => {
           enforceHiddenGoogleUI()
-          resolve()
+          resolve(true)
         }, 800)
         return
       }
       if (tries > 0) {
         setTimeout(() => attempt(tries - 1), 300)
       } else {
-        resolve()
+        resolve(false)
       }
     }
-    attempt(15)
+    attempt(50)
   })
 }
 
@@ -161,9 +171,13 @@ export function resetToEnglish(): Promise<void> {
     const interval = setInterval(clearGoogTransCookies, 50)
     setTimeout(() => clearInterval(interval), 2000)
 
-    // 5. Resolve once the DOM restore has settled (~500ms)
+    // 5. Resolve once the DOM restore has settled (~500ms). Google often ignores the
+    //    "show original" change and leaves the page translated (checked 7 Dec 2026), so a
+    //    page still translated reloads: the cookie is gone, so it comes back in English.
     setTimeout(() => {
       enforceHiddenGoogleUI()
+      // Google wraps every translated string in <font style="vertical-align: inherit">.
+      if (document.querySelector('html.translated-ltr, html.translated-rtl, font[style*="vertical-align: inherit"]')) window.location.reload()
       resolve()
     }, 500)
   })
@@ -193,9 +207,12 @@ export function TranslateScript({ initialLanguage }: TranslateScriptProps) {
     // Patch DOM once to prevent React crashes
     patchDomForTranslate()
 
-    // Clear stale cookies for English / unset users
+    // The saved language (the database) decides, not a cookie left from another session:
+    // Google translates on start from this cookie, so the page and the picker agree.
     if (!initialLanguage || initialLanguage === "en") {
       clearGoogTransCookies()
+    } else {
+      setGoogTransCookie(initialLanguage)
     }
 
     // Create hidden container for the widget
