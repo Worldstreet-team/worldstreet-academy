@@ -466,7 +466,6 @@ export function AppSidebar({ gated = false, openGroups = [] }: { gated?: boolean
     <Sidebar variant="floating" collapsible="icon" className={RAIL}>
       {/* The phone drawer has no floating inset of its own, so it gets the page colour and padding here. */}
       <div className={cn("flex min-h-0 flex-1 flex-col gap-2", isMobile && "bg-background p-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-[max(env(safe-area-inset-top),0.75rem)]")}>
-        {/* No switcher pill here any more (Owen, 7 Dec 2026): the logo in the top bar switches platforms. */}
         <div
           className={cn(
             "flex min-h-0 flex-1 flex-col bg-card shadow-sm ring-1 ring-border/70",
@@ -476,11 +475,23 @@ export function AppSidebar({ gated = false, openGroups = [] }: { gated?: boolean
           {/* The rail's title is the platform switcher (Owen's page notes, 7 Dec 2026): the Academy logo, its
               name and a chevron open the switcher panel. No collapse button and no "Join Live Cohort" card any
               more; All Schools is in the rows below. */}
-          <div className={cn("px-3 pb-2 pt-3", collapsed && "px-0")}>
-            <PlatformSwitcherBar homeHref="/dashboard" className={cn("h-12 w-full pl-2 pr-2.5", collapsed && "mx-auto w-auto px-1.5")}>
-              <AcademyLogo variant="tile" size={32} />
+          <div className={cn("px-3 pb-3 pt-3", collapsed && "px-0")}>
+            {/* A filled button with a "Switch platform" line under the name, so it reads as a control and not a
+                heading (Owen's page note, 7 Dec 2026: "doesn't stand out enough"). */}
+            <PlatformSwitcherBar
+              homeHref="/dashboard"
+              chevron="updown"
+              className={cn(
+                "h-14 w-full gap-2.5 rounded-2xl bg-muted pl-2 pr-3 ring-1 ring-border/70 hover:bg-foreground/[0.07] data-[popup-open]:bg-foreground/[0.07]",
+                collapsed && "mx-auto size-11 w-auto justify-center gap-0 bg-transparent px-1.5 ring-0",
+              )}
+            >
+              <AcademyLogo variant="tile" size={36} />
               {!collapsed && (
-                <span className="flex-1 truncate text-left text-[18px] font-semibold tracking-[-0.01em] text-foreground">Academy</span>
+                <span className="flex min-w-0 flex-1 flex-col text-left leading-tight">
+                  <span className="truncate text-[16px] font-semibold tracking-[-0.01em] text-foreground">Academy</span>
+                  <span className="truncate text-[12px] font-medium text-muted-foreground group-hover/bar:text-foreground">Switch platform</span>
+                </span>
               )}
             </PlatformSwitcherBar>
           </div>

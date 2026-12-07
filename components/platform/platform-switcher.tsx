@@ -1,5 +1,5 @@
 "use client"
-import { ArrowDown01Icon, ArrowLeftIcon, Glyph, Icon, Settings01Icon } from "@/components/icons"
+import { ArrowDown01Icon, ArrowLeftIcon, ChevronsUpDownIcon, Glyph, Icon, Settings01Icon } from "@/components/icons"
 
 import * as React from "react"
 import Image from "next/image"
@@ -337,12 +337,15 @@ export function PlatformSwitcherBar({
   children,
   homeHref,
   className,
+  chevron = "down",
 }: {
   /** The logo: the Academy tile in the app bar, the full lockup on the public pages. */
   children: React.ReactNode
   /** Where "You're on Academy" goes: the logo used to link there. */
   homeHref: string
   className?: string
+  /** "updown" = the stacked chevrons most apps use for a switcher (the rail's title). */
+  chevron?: "down" | "updown"
 }) {
   const [open, setOpen] = React.useState(false)
   return (
@@ -360,9 +363,12 @@ export function PlatformSwitcherBar({
           >
             {children}
             <Glyph
-              icon={ArrowDown01Icon}
+              icon={chevron === "updown" ? ChevronsUpDownIcon : ArrowDown01Icon}
               tone="current"
-              className="size-4 text-muted-foreground transition-[rotate,color] duration-[var(--ws-motion-base)] group-hover/bar:text-foreground group-data-[popup-open]/bar:rotate-180"
+              className={cn(
+                "size-4 text-muted-foreground transition-[rotate,color] duration-[var(--ws-motion-base)] group-hover/bar:text-foreground",
+                chevron === "down" && "group-data-[popup-open]/bar:rotate-180",
+              )}
             />
           </button>
         }
