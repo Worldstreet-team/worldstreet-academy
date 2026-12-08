@@ -488,9 +488,8 @@ export default async function CourseDetailPage({
           )}
         </div>
 
-        {/* Mobile/tablet action bar — sits above the bottom nav on mobile,
-            flush to the viewport bottom once the nav disappears at md */}
-        <div className="fixed inset-x-0 bottom-[60px] z-40 rounded-t-[20px] border-t border-line-subtle bg-surface-elevated px-4 py-3 md:bottom-0 lg:hidden">
+        {/* Mobile/tablet action bar — flush to the viewport bottom; the phone dock hides on this page (bottom-nav.tsx) */}
+        <div className="fixed inset-x-0 bottom-0 z-40 rounded-t-[20px] border-t border-line-subtle bg-surface-elevated px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
           <div className="mx-auto flex max-w-3xl items-center justify-between gap-4">
             <div className="min-w-0">
               <p className="text-[11px] text-fg-muted">

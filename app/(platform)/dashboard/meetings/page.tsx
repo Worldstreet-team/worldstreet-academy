@@ -1468,7 +1468,7 @@ export default function MeetingsPage() {
 
     return (
       <div className="fixed inset-0 z-50 flex flex-col bg-canvas overflow-hidden">
-        <style>{"nav.safe-area-bottom { display: none !important; }"}</style>
+        <style>{"nav.safe-area-bottom, nav.wsn-dock { display: none !important; }"}</style>
 
         {/* Remote audio players */}
         {Array.from(remoteParticipants.entries()).map(([id, p]) => (
