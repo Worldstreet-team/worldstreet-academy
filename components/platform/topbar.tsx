@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/breadcrumb"
 import { BalanceChip } from "@/components/platform/balance-chip"
 import { PlatformSwitcherPanel } from "@/ws/nav/platform-switcher"
+import { PlatformDots } from "@/components/marketing/platform-dots"
 import { useGated } from "@/components/platform/gate-guard"
 import { NotificationBell } from "@/components/shared/notification-bell"
 import { useUser } from "@/components/providers/user-provider"
@@ -306,6 +307,7 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
             </LanguagePicker>
           )}
 
+          <PlatformDots current="academy" homeHref={variant === "admin" ? "/admin" : variant === "instructor" ? "/instructor" : "/dashboard"} className="text-foreground" />
           <NotificationBell />
 
           <span aria-hidden className="mx-1 hidden h-5 w-px bg-border sm:block" />

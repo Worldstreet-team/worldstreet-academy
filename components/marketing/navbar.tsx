@@ -4,7 +4,8 @@ import { headers } from "next/headers"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { MarketingMobileNav, type MarketingNavLink } from "@/components/marketing/mobile-nav"
 import { NavbarShell } from "@/components/marketing/navbar-shell"
-import { PlatformSwitcher } from "@/ws/nav/platform-switcher"
+import { PlatformDots } from "@/components/marketing/platform-dots"
+import { BrandLockup } from "@/components/shared/brand-lockup"
 import { NavSearch } from "@/components/marketing/nav-search"
 import { SchoolsMenu, type SchoolCounts } from "@/components/marketing/schools-menu"
 import { getCurrentUser } from "@/lib/auth/actions"
@@ -109,8 +110,10 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
     // Marketplace header: lockup · Explore schools · search · links · theme ·
     // Sign in · the green CTA. A solid bar — see NavbarShell.
     <NavbarShell>
-      {/* The shared switcher (ws/nav): the Academy logo with a chevron opens the panel. */}
-      <PlatformSwitcher current="academy" homeHref="/" variant="bar" className="-ml-1.5 mr-auto md:mr-1" />
+      {/* min-w-0 + truncate: under ~390px the lockup's words give way, never the dots or the CTA. */}
+      <Link href="/" aria-label="Academy home" className="mr-auto min-w-0 md:mr-1">
+        <BrandLockup truncate />
+      </Link>
 
       <SchoolsMenu counts={counts} className="hidden md:inline-flex" />
       <NavSearch className="hidden min-w-0 max-w-md flex-1 md:block" />
@@ -164,6 +167,8 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
           )}
         </nav>
 
+        {/* The nine dots open the WorldStreet platform switcher (ws/nav panel). */}
+        <PlatformDots current="academy" className="text-fg-muted" />
         <ThemeToggle className="hidden h-10 w-10 border-transparent text-fg-muted hover:bg-surface-strong hover:text-fg lg:flex" />
 
         {user && gated && gate?.hasOpenProof ? (

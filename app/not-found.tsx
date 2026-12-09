@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { BrandLockup } from "@/components/shared/brand-lockup"
+import { PlatformDots } from "@/components/marketing/platform-dots"
 import { BRAND } from "@/lib/brand"
 
 /** `bare`: inside the marketing layout (app/(marketing)/not-found.tsx), whose navbar already carries the lockup. */
@@ -12,7 +13,7 @@ export default function NotFound({ bare = false }: { bare?: boolean }) {
     <div className={bare ? "flex flex-col py-16" : "min-h-dvh flex flex-col bg-background"}>
       {/* Logo at top left */}
       {!bare && (
-        <header className="p-6">
+        <header className="flex items-center justify-between p-6">
           <Link href="/" className="flex items-center gap-2 w-fit">
             {/* 2026-11-12: the brand lockup, never a typed-letter "W" tile (CLAUDE.md, brand lockup). Was:
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-semibold text-14">
@@ -23,6 +24,7 @@ export default function NotFound({ bare = false }: { bare?: boolean }) {
             </span> */}
             <BrandLockup alt={BRAND.name} />
           </Link>
+          <PlatformDots current="academy" className="text-fg-muted" />
         </header>
       )}
 

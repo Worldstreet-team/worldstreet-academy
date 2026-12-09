@@ -65,6 +65,11 @@ export const SLIDE_MS = 6000
 const WIPE_MS = 1900
 /** In-out with a long tail: the curtain gathers, crosses, and lands softly. */
 const EASE_CURTAIN = "cubic-bezier(0.45, 0, 0.2, 1)"
+// Element.animate() only takes real CSS easing functions: a token name like "ease-exit" throws a TypeError
+// that took the whole landing down to the error page (8 Dec 2026). These are the design system's
+// --ws-ease-standard and --ws-ease-exit (worldstreet/styles/motion.css), written out.
+const EASE_DS_STANDARD = "cubic-bezier(0.22, 1, 0.36, 1)"
+const EASE_DS_EXIT = "cubic-bezier(0.7, 0, 0.84, 0)"
 /** Longest a transition waits for its picture before it goes anyway. */
 const LOAD_WAIT_MS = 1500
 
@@ -288,7 +293,7 @@ function Curtain({
             [{ transform: `translateX(${dir * CURTAIN_TRAVEL}%)` }, { transform: "translateX(0)" }],
             { duration: WIPE_MS, easing: EASE_CURTAIN }
           )
-        : c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-standard" })
+        : c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: EASE_DS_STANDARD })
       if (ok) {
         f.animate([{ transform: `translateX(${-dir * FRAME_TRAVEL}%)` }, { transform: "translateX(0)" }], {
           duration: WIPE_MS,
@@ -308,7 +313,7 @@ function Curtain({
         easing: EASE_CURTAIN,
         fill: "forwards",
       })
-      s.animate([{ opacity: 0 }, { opacity: 0.55 }], { duration: WIPE_MS, easing: "ease-exit", fill: "forwards" })
+      s.animate([{ opacity: 0 }, { opacity: 0.55 }], { duration: WIPE_MS, easing: EASE_DS_EXIT, fill: "forwards" })
       return
     }
 

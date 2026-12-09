@@ -24,7 +24,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
         <div style={{ maxWidth: 420, textAlign: "center" }}>
           <h1 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>Something went wrong</h1>
           <p style={{ fontSize: 14, lineHeight: 1.6, color: "#78716C", marginTop: 8 }}>
-            The Academy didn&apos;t load. Try again — if it keeps happening, come back in a few minutes.
+            The Academy didn&apos;t load. Try again. If it keeps happening, come back in a few minutes.
           </p>
           {error.digest && <p style={{ fontSize: 11, color: "#78716C", marginTop: 8 }}>Ref: {error.digest}</p>}
           <button

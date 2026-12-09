@@ -31,7 +31,7 @@ export default function RootError({
       <div className="w-full max-w-md rounded-[20px] border border-line-subtle bg-surface-elevated p-6 text-center sm:p-8">
         <h1 className="font-display text-20 font-semibold text-fg">Something went wrong</h1>
         <p className="mt-2 text-14 leading-[1.625] text-fg-muted">
-          This page didn&apos;t load. Try again — if it keeps happening, come back in a few minutes.
+          This page didn&apos;t load. Try again. If it keeps happening, come back in a few minutes.
         </p>
         {error.digest && <p className="mt-2 text-[11px] tabular-nums text-fg-muted">Ref: {error.digest}</p>}
         <div className="mt-6 flex flex-col items-center justify-center gap-2 sm:flex-row">

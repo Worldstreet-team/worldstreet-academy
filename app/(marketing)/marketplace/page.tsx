@@ -28,7 +28,7 @@ export const metadata: Metadata = MARKETPLACE_OPEN
       description: `Pre-recorded courses from practitioners, quality-reviewed by ${BRAND.name}. Learn on your schedule.`,
       alternates: { canonical: appUrl("/marketplace") },
     }
-  : { title: "Marketplace — coming soon", robots: { index: false } }
+  : { title: "Marketplace: coming soon", robots: { index: false } }
 
 // Publishing and reviews change the shelf under a cached render.
 export const revalidate = 0

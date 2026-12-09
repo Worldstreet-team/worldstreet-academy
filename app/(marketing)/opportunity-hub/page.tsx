@@ -4,7 +4,7 @@ import { ComingSoon } from "@/components/marketing/coming-soon"
 import { worldOf } from "@/lib/institution"
 
 export const metadata: Metadata = {
-  title: "Opportunity Hub — coming soon",
+  title: "Opportunity Hub: coming soon",
   robots: { index: false },
 }
 
