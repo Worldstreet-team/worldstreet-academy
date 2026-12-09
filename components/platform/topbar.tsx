@@ -307,7 +307,7 @@ export function Topbar({ title, variant = "platform", breadcrumbOverrides }: Top
             </LanguagePicker>
           )}
 
-          <PlatformDots current="academy" homeHref={variant === "admin" ? "/admin" : variant === "instructor" ? "/instructor" : "/dashboard"} className="text-foreground" />
+          <PlatformDots current="academy" homeHref={variant === "admin" ? "/admin" : variant === "instructor" ? "/instructor" : "/dashboard"} className="ws-touch-target text-foreground" />
           <NotificationBell />
 
           <span aria-hidden className="mx-1 hidden h-5 w-px bg-border sm:block" />

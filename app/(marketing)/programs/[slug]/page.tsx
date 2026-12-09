@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description,
     alternates: { canonical: url },
     // A page's openGraph REPLACES the inherited one, so set it only with a thumbnail
-    // to show; without one the page keeps the site card (app/opengraph-image.tsx)
+    // to show; without one the page keeps the site card (app/opengraph-image.png)
     // and Next fills og:title/description from the fields above.
     ...(program.thumbnailUrl
       ? {

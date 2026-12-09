@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND.name}`,
   },
   description: SITE_DESCRIPTION,
-  // Every page inherits this card and app/opengraph-image.tsx unless its own metadata sets openGraph.
+  // Every page inherits this card and app/opengraph-image.png unless its own metadata sets openGraph.
   openGraph: {
     siteName: BRAND.name,
     type: "website",

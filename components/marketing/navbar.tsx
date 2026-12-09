@@ -42,7 +42,7 @@ const barLinkClass =
  * rather than pushing the menu off-screen.
  */
 const primaryClass =
-  "inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-brand-solid px-3.5 text-[13px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 max-[359px]:hidden sm:h-10 sm:px-5 sm:text-14"
+  "inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-brand-solid px-3.5 text-[13px] font-semibold text-brand-on-solid transition-opacity duration-[var(--ws-duration-fast)] hover:opacity-90 max-[359px]:hidden sm:h-10 sm:px-5 sm:text-14"
 
 /** Signed in, a phone under 400px has no room for the CTA beside the avatar and the menu; both lead the same way. */
 const signedInPrimary = cn(primaryClass, "max-[399px]:hidden")
@@ -111,7 +111,7 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
     // Sign in · the green CTA. A solid bar — see NavbarShell.
     <NavbarShell>
       {/* min-w-0 + truncate: under ~390px the lockup's words give way, never the dots or the CTA. */}
-      <Link href="/" aria-label="Academy home" className="mr-auto min-w-0 md:mr-1">
+      <Link href="/" aria-label="Academy home" className="mr-auto flex min-h-11 min-w-0 items-center md:mr-1">
         <BrandLockup truncate />
       </Link>
 
@@ -168,7 +168,7 @@ export async function Navbar({ showFaculty }: { showFaculty: boolean }) {
         </nav>
 
         {/* The nine dots open the WorldStreet platform switcher (ws/nav panel). */}
-        <PlatformDots current="academy" className="text-fg-muted" />
+        <PlatformDots current="academy" className="ws-touch-target text-fg-muted" />
         <ThemeToggle className="hidden h-10 w-10 border-transparent text-fg-muted hover:bg-surface-strong hover:text-fg lg:flex" />
 
         {user && gated && gate?.hasOpenProof ? (
