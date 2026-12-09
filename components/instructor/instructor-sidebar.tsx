@@ -214,7 +214,8 @@ export function InstructorSidebar({ seller = false }: { seller?: boolean }) {
   const userInitials =
     `${user.firstName?.[0] || ""}${user.lastName?.[0] || ""}`.toUpperCase() || "U"
 
-  const liveCount = activeMeetings.length + invites.length
+  // Scheduled classes are in the list too: only count what is live now.
+  const liveCount = activeMeetings.filter((m) => m.status === "active").length + invites.length
 
   const railItems = seller ? sellerItems : teachItems
 

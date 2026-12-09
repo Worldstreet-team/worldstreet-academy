@@ -467,7 +467,8 @@ export function AppSidebar({ gated = false }: { gated?: boolean }) {
 
   // Only enrollments that still open the player count as "in progress".
   const inProgressCount = enrollments.filter((e) => grantsAccess(e) && !isFileProductEnrollment(e) && e.progress < 100).length
-  const liveCount = activeMeetings.length + invites.length
+  // Scheduled classes are in the list too: only count what is live now.
+  const liveCount = activeMeetings.filter((m) => m.status === "active").length + invites.length
   const hasMentorship = enrollments.some(isMentorEnrollment)
   const inboxUnread = useNotificationFeed().data?.unreadCount ?? 0
 

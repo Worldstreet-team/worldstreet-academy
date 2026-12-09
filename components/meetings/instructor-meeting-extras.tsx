@@ -398,7 +398,7 @@ export function CourseMeetingCards({
                         className="flex items-center gap-1.5 h-8 px-3.5 rounded-lg text-[11px] font-semibold text-white bg-black/55 border border-white/20 hover:bg-black/70 transition-colors shrink-0"
                       >
                         <VideoIcon  size={13} />
-                        Start Call
+                        Start class
                       </button>
                     </div>
                   </div>

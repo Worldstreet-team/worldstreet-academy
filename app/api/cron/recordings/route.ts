@@ -3,7 +3,8 @@ import { Readable } from "node:stream"
 import type { ReadableStream as NodeReadableStream } from "node:stream/web"
 import connectDB from "@/lib/db"
 import { Meeting, Recording } from "@/lib/db/models"
-import { getRecording, listMeetingRecordings, realtimeConfigured, type RTKRecording } from "@/lib/realtime"
+import { closeRoom, getRecording, listMeetingRecordings, realtimeConfigured, roomIsEmpty, type RTKRecording } from "@/lib/realtime"
+import { closeAllAttendance } from "@/lib/attendance"
 import { hasPrivateResourceBucket, putPrivateObjectStream, recordingKey } from "@/lib/r2"
 
 /**
@@ -57,6 +58,41 @@ function isDuplicateKey(error: unknown): boolean {
   return typeof error === "object" && error !== null && (error as { code?: number }).code === 11000
 }
 
+/** A class is left alone this long after it starts, so a host who drops out can come back. */
+const ABANDONED_AFTER_MS = 30 * 60_000
+
+/**
+ * 2026-12-09: a host who closes the tab without pressing End left the class
+ * "live" for good (students saw a phantom class for days). End every live
+ * meeting that is older than the grace period and has nobody connected.
+ */
+async function endAbandonedMeetings(now: number): Promise<number> {
+  // startedAt, not createdAt: a scheduled class is created days before it goes live.
+  const cutoff = new Date(now - ABANDONED_AFTER_MS)
+  const stale = await Meeting.find({
+    status: "active",
+    $or: [{ startedAt: { $lt: cutoff } }, { startedAt: null, createdAt: { $lt: cutoff } }],
+  })
+    .select("meetingId")
+    .limit(50)
+    .lean()
+  let ended = 0
+  for (const m of stale) {
+    if (!m.meetingId || !(await roomIsEmpty(m.meetingId))) continue
+    const endedAt = new Date()
+    const res = await Meeting.updateOne(
+      { _id: m._id, status: "active" },
+      { $set: { status: "ended", endedAt, "participants.$[p].status": "left", "participants.$[p].leftAt": endedAt } },
+      { arrayFilters: [{ "p.status": "admitted" }] }
+    )
+    if (res.modifiedCount !== 1) continue
+    ended++
+    await closeAllAttendance(m._id.toString(), endedAt)
+    await closeRoom(m.meetingId).catch((err) => console.error("[Cron] closeRoom failed:", err))
+  }
+  return ended
+}
+
 export async function POST(request: NextRequest) {
   const secret = process.env.CRON_SECRET
   const auth = request.headers.get("authorization") ?? ""
@@ -72,6 +108,10 @@ export async function POST(request: NextRequest) {
 
   await connectDB()
   const startedAt = Date.now()
+  const abandonedEnded = await endAbandonedMeetings(startedAt).catch((err) => {
+    console.error("[Cron] ending abandoned classes failed:", err)
+    return 0
+  })
   const windowStart = new Date(startedAt - WINDOW_MS)
 
   // Past the window: whatever is still uncopied is gone on RealtimeKit's side.
@@ -257,5 +297,6 @@ export async function POST(request: NextRequest) {
     failed,
     waiting,
     expired: expired.modifiedCount,
+    abandonedEnded,
   })
 }

@@ -194,8 +194,8 @@ export function MeetingQuickActions({
             <div className="w-9 h-9 rounded-lg bg-muted/80 flex items-center justify-center mb-2">
               <VideoIcon  size={17} className="text-foreground" />
             </div>
-            <h3 className="font-semibold text-sm text-foreground">Start Meeting</h3>
-            <p className="text-muted-foreground text-[11px] mt-0.5">Start an instant meeting</p>
+            <h3 className="font-semibold text-sm text-foreground">Quick call</h3>
+            <p className="text-muted-foreground text-[11px] mt-0.5">Not a class: not recorded, students aren&apos;t notified</p>
           </div>
         </button>
       )}
@@ -247,6 +247,7 @@ export function ActiveMeetingsList({
   userId,
   onRejoin,
   canStart = true,
+  inRoomId,
 }: {
   meetings: MeetingWithDetails[]
   isLoading: boolean
@@ -254,6 +255,8 @@ export function ActiveMeetingsList({
   onRejoin: (meeting: MeetingWithDetails) => void
   /** Hosts only. A learner sees Join alone. */
   canStart?: boolean
+  /** The meeting this tab is inside (minimised). Its End stays in the room controls. */
+  inRoomId?: string
 }) {
   const invalidateMeetings = useInvalidateMeetings()
   // Cancel a scheduled class (the host's only undo for a mistyped one) — confirmed first.
@@ -275,8 +278,9 @@ export function ActiveMeetingsList({
     try {
       // endMeeting works on any status for the host; an ended class leaves
       // Upcoming classes, the reminder cron and invites.
-      // Only while it is still scheduled: a list left open past the start must not end a live class.
-      const result = await endMeeting(cancelTarget.id, { onlyIfScheduled: true })
+      // Cancel class: only while it is still scheduled, so a list left open past the start
+      // can't end a live class by accident. End for everyone (2026-12-09) ends an active one on purpose.
+      const result = await endMeeting(cancelTarget.id, endingLive ? undefined : { onlyIfScheduled: true })
       if (result.success) {
         setConfirmOpen(false)
         invalidateMeetings()
@@ -291,6 +295,8 @@ export function ActiveMeetingsList({
       setIsCancelling(false)
     }
   }
+
+  const endingLive = cancelTarget?.status === "active"
 
   if (isLoading) {
     return (
@@ -334,6 +340,9 @@ export function ActiveMeetingsList({
         const hostName = isHostMe ? "You" : meeting.hostName
         // Scheduled course classes only — interviews have their own pipeline.
         const canCancel = isScheduled && isHostMe && !!meeting.courseId
+        // 2026-12-09: End lived only inside the room, so a host whose room never connected
+        // had a class stuck "live" with no way to close it.
+        const canEnd = isActive && isHostMe && meeting.id !== inRoomId
 
         return (
           <div
@@ -426,14 +435,14 @@ export function ActiveMeetingsList({
                 </div>
               </div>
             </button>
-            {canCancel && (
+            {(canCancel || canEnd) && (
               <div className="flex justify-end px-3 pb-2">
                 <button
                   type="button"
                   onClick={() => askCancel(meeting)}
                   className="text-[11px] font-medium text-ws-muted transition-colors duration-[var(--ws-motion-fast)] hover:text-ws-danger"
                 >
-                  Cancel class
+                  {canEnd ? "End for everyone" : "Cancel class"}
                 </button>
               </div>
             )}
@@ -444,18 +453,24 @@ export function ActiveMeetingsList({
       <AlertDialog open={confirmOpen} onOpenChange={(open) => !isCancelling && setConfirmOpen(open)}>
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>Cancel this class?</AlertDialogTitle>
+            <AlertDialogTitle>{endingLive ? "End this for everyone?" : "Cancel this class?"}</AlertDialogTitle>
             <AlertDialogDescription>
               {cancelTarget ? `“${cancelTarget.title}” ` : "The class "}
-              leaves your students&apos; upcoming classes and its reminders stop. Students aren&apos;t sent a
-              cancellation notice.
+              {endingLive ? (
+                <>closes now for you and your students, and moves to your history.</>
+              ) : (
+                <>
+                  leaves your students&apos; upcoming classes and its reminders stop. Students aren&apos;t sent a
+                  cancellation notice.
+                </>
+              )}
             </AlertDialogDescription>
           </AlertDialogHeader>
           {cancelError && <p className="text-center text-xs text-ws-danger">{cancelError}</p>}
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isCancelling}>Keep class</AlertDialogCancel>
+            <AlertDialogCancel disabled={isCancelling}>{endingLive ? "Keep it open" : "Keep class"}</AlertDialogCancel>
             <AlertDialogAction variant="destructive" disabled={isCancelling} onClick={handleConfirmCancel}>
-              {isCancelling ? "Cancelling…" : "Cancel class"}
+              {isCancelling ? (endingLive ? "Ending…" : "Cancelling…") : endingLive ? "End for everyone" : "Cancel class"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

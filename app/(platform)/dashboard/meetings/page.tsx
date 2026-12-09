@@ -867,6 +867,13 @@ export default function MeetingsPage() {
       } catch (err) {
         console.error("[Meeting] Failed to join RTK room:", err)
         setSetupMessage(null)
+        // 2026-12-09: a room that wouldn't connect left the learner on a blank room with no word
+        // (the instructor page already says so).
+        setActiveMeeting(null)
+        // 2026-12-09: the setup after joinRoom can throw too; don't stay in the room unseen.
+        rtkClient.leaveRoom().catch(() => {})
+        setIsJoined(false)
+        setJoinError("Couldn't connect you to the class room. Check your connection, then try again.")
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1193,6 +1200,7 @@ export default function MeetingsPage() {
       else await rtkClient.client?.self.enableAudio()
     } catch (e) {
       console.error("Toggle mute:", e)
+      setIsMuted(!next) // blocked mic: don't show "on" when nobody can hear
     }
   }
 
@@ -1213,6 +1221,7 @@ export default function MeetingsPage() {
       }
     } catch (e) {
       console.error("Toggle video:", e)
+      setIsVideoOff(!next)
     }
   }
 
@@ -1935,6 +1944,7 @@ export default function MeetingsPage() {
                 userId={user.id}
                 onRejoin={handleRejoin}
                 canStart={canStart}
+                inRoomId={activeMeeting?.id}
               />
             </section>
 

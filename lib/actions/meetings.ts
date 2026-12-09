@@ -5,7 +5,7 @@ import { Types } from "mongoose"
 import connectDB from "@/lib/db"
 import { Meeting, MentorshipSession, User, Course, Enrollment, type IMeeting, type IMeetingInvite, type IMeetingParticipant, type MeetingStatus } from "@/lib/db/models"
 import { getCurrentUser } from "@/lib/auth"
-import { createMeeting as createRTKMeeting, addParticipant } from "@/lib/realtime"
+import { createMeeting as createRTKMeeting, addParticipant, closeRoom } from "@/lib/realtime"
 import { emitEvent, emitEventToMany, type MeetingEventPayload } from "@/lib/call-events"
 import { sendMeetingNotificationEmail, sendMeetingInviteEmail } from "@/lib/email"
 import { getCourseAccess } from "@/lib/course-access"
@@ -790,7 +790,7 @@ export async function startMeeting(meetingId: string): Promise<{
 
 export async function endMeeting(
   meetingId: string,
-  /** The "Cancel class" button: end it only while it hasn't started, so a stale list never ends a live class. */
+  /** Set by the "Cancel class" button only: end it only while it hasn't started, so a stale list never ends a live class. */
   opts?: { onlyIfScheduled?: boolean }
 ): Promise<{
   success: boolean
@@ -863,6 +863,8 @@ export async function endMeeting(
     // await meeting.save()
     // await closeAllAttendance(meeting._id.toString(), meeting.endedAt ?? new Date())
     await closeAllAttendance(meeting._id.toString(), endedAt)
+    // Close the room on the video service too, or a forgotten tab stays in it and the recording runs on.
+    if (meeting.meetingId) backgroundSave(closeRoom(meeting.meetingId))
     // Don't block response — participants will get notified asynchronously
     if (participantIdsToNotify.length > 0) {
       backgroundSave(emitEventToMany(participantIdsToNotify, endPayload))
@@ -891,7 +893,8 @@ export async function getMyMeetings(): Promise<{
     const meetings = await Meeting.find({
       $or: [
         { hostId: userId },
-        { "participants.userId": userId, "participants.status": "admitted" },
+        // $elemMatch: without it, a student who left matched on the host's admitted row and saw the class as theirs.
+        { participants: { $elemMatch: { userId, status: "admitted" } } },
       ],
       status: { $ne: "ended" },
     })
@@ -1984,6 +1987,11 @@ export async function createCourseMeeting(
     // The caller must teach this course: its owner or its assigned faculty (lib/teaching.ts).
     const course = await teachesCourse(currentUser, courseId, "title thumbnailUrl packages format status")
     if (!course || course.status !== "published") return { success: false, error: "Course not found" }
+
+    // A crashed tab plus a second "Start" made two live rooms and two rounds of notices.
+    if (!scheduledAt && (await Meeting.exists({ courseId: course._id, hostId: currentUser.id, status: "active" }))) {
+      return { success: false, error: "You already have a live class for this course. Rejoin it, or end it, from Active Meetings." }
+    }
 
     // Create the RTK room up front — for a scheduled class too, like interviews,
     // so the host's join at start time is instant (joinMeeting flips it live).

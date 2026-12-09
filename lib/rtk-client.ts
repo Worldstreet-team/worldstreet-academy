@@ -154,6 +154,8 @@ export const rtkClient: RTKClientManager = {
       while (_isJoining) {
         await new Promise((r) => setTimeout(r, 50))
       }
+      // The join we waited on may have failed: don't report "joined" for it.
+      if (!_isInRoom) throw new Error("Join failed")
       return
     }
     _isJoining = true

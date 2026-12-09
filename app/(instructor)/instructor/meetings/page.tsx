@@ -827,6 +827,9 @@ export default function InstructorMeetingsPage() {
         // 2026-11-12: a room that wouldn't connect dropped the host back on the lobby with no word,
         // still holding the half-joined meeting. Say so; the class stays in Active Meetings to retry.
         setActiveMeeting(null)
+        // 2026-12-09: the setup after joinRoom can throw too; don't stay in the room unseen.
+        rtkClient.leaveRoom().catch(() => {})
+        setIsJoined(false)
         setScheduleNotice("Couldn't connect you to the class room. Check your connection, then try again from Active Meetings.")
       }
     },
@@ -1208,6 +1211,7 @@ export default function InstructorMeetingsPage() {
       else await rtkClient.client?.self.enableAudio()
     } catch (e) {
       console.error("Toggle mute:", e)
+      setIsMuted(!next) // blocked mic: don't show "on" when nobody can hear
     }
   }
 
@@ -1228,6 +1232,7 @@ export default function InstructorMeetingsPage() {
       }
     } catch (e) {
       console.error("Toggle video:", e)
+      setIsVideoOff(!next)
     }
   }
 
@@ -1916,6 +1921,7 @@ export default function InstructorMeetingsPage() {
                 isLoading={isLoadingMeetings}
                 userId={user.id}
                 onRejoin={handleRejoin}
+                inRoomId={activeMeeting?.id}
               />
             </section>
 

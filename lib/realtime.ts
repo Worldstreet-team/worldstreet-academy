@@ -8,8 +8,9 @@
 const REALTIME_ORG_ID = process.env.CLOUDFLARE_REALTIME_ORG_ID!
 const REALTIME_API_KEY = process.env.CLOUDFLARE_REALTIME_API_KEY!
 
-// RealtimeKit uses Dyte's REST API under the hood
-const BASE_URL = "https://api.dyte.io/v2"
+// 2026-12-09: Cloudflare's own host. The legacy dyte.io hosts are being switched off
+// (socket-edge.dyte.io stopped answering after 24 Nov 2026: no call or class could connect).
+const BASE_URL = "https://api.realtime.cloudflare.com/v2"
 
 // Basic Auth with OrgId:ApiKey (base64-encoded)
 const BASIC_AUTH = typeof Buffer !== "undefined"
@@ -119,16 +120,23 @@ export async function addParticipant(
 }
 
 /**
- * End a meeting session (kicks all participants)
+ * Close a room on RealtimeKit: drop everyone still connected (which ends the
+ * session and its recording), then mark the room INACTIVE so nobody rejoins.
+ * 2026-12-09: before this, ending a class only changed our database: a forgotten
+ * tab stayed in the room and the recording kept running.
  */
-export async function endMeeting(meetingId: string): Promise<void> {
-  // The meeting auto-ends when last participant leaves
-  // This is a force-end via API if needed
-  try {
-    await cfFetch(`/meetings/${meetingId}`, { method: "DELETE" })
-  } catch {
-    // Meeting may already be ended — that's ok
-  }
+export async function closeRoom(meetingId: string): Promise<void> {
+  // 404 = nobody is connected, which is the state we want.
+  await cfFetch(`/meetings/${meetingId}/active-session/kick-all`, { method: "POST", body: "{}" }).catch(() => {})
+  await cfFetch(`/meetings/${meetingId}`, { method: "PATCH", body: JSON.stringify({ status: "INACTIVE" }) })
+}
+
+/** True only when RealtimeKit says nobody is connected (404). Any other failure is "don't know" = false. */
+export async function roomIsEmpty(meetingId: string): Promise<boolean> {
+  const res = await fetch(`${BASE_URL}/meetings/${meetingId}/active-session`, {
+    headers: { Authorization: `Basic ${BASIC_AUTH}` },
+  }).catch(() => null)
+  return res?.status === 404
 }
 
 // ── Recordings ──
