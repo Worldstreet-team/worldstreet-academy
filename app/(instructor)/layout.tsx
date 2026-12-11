@@ -34,6 +34,14 @@ export default async function InstructorLayout({
   const isFaculty = user.role === "INSTRUCTOR" || user.role === "ADMIN"
   const sellerStatus = isFaculty ? "none" : await getSellerStatus(user.id)
   const seller = sellerStatus === "approved"
+  if (!isFaculty) {
+    // 2026-12-10: class links shared before today point here; send learners on to the class.
+    const h = await headers()
+    const search = h.get("x-next-search") ?? ""
+    if (h.get("x-next-pathname") === "/instructor/meetings" && new URLSearchParams(search).has("join")) {
+      redirect(`/dashboard/meetings${search}`)
+    }
+  }
   if (!isFaculty && !seller) {
     redirect(sellerStatus === "applied" || sellerStatus === "rejected" ? "/dashboard/sell/apply" : "/dashboard/become-instructor")
   }

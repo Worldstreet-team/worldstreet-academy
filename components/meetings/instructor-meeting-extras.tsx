@@ -28,6 +28,7 @@ type InvitedUser = {
   email: string
   name: string
   status: "inviting" | "invited" | "already_in_call" | "error"
+  error?: string
 }
 
 type SearchResult = {
@@ -114,7 +115,7 @@ export function InstructorInviteDialog({
       } else if (result.success) {
         next.set(email, { email, name: result.userName || name, status: "invited" })
       } else {
-        next.set(email, { email, name, status: "error" })
+        next.set(email, { email, name, status: "error", error: result.status === "not_found" ? "No Academy account with this email" : result.error })
       }
       return next
     })
@@ -270,7 +271,7 @@ export function InstructorInviteDialog({
                       {inv.status === "inviting" && <LoaderCircleIcon  size={10} className="text-muted-foreground animate-spin shrink-0" />}
                       {inv.status === "invited" && <CircleCheckIcon  size={10} className="text-ws-success shrink-0" />}
                       {inv.status === "already_in_call" && <span className="text-[9px] text-ws-success shrink-0">In call</span>}
-                      {inv.status === "error" && <span className="text-[9px] text-ws-danger shrink-0">Failed</span>}
+                      {inv.status === "error" && <span className="text-[9px] text-ws-danger shrink-0 max-w-[60%] text-right">{inv.error || "Failed"}</span>}
                     </div>
                   ))}
                 </div>
@@ -333,15 +334,27 @@ export function CourseMeetingCards({
     )
   }
 
-  if (courses.length === 0) return null
+  // 2026-12-10: was `return null`, so faculty with no program saw no way to schedule and no reason why.
+  // 2026-12-11: the heading shows here too. Tutors reported "no section that said schedule a live class".
+  if (courses.length === 0) {
+    return (
+      <div className="space-y-1 rounded-lg border border-ws-hairline bg-card p-4">
+        <h2 className="text-sm font-semibold text-foreground">Schedule a live class</h2>
+        <p className="text-xs text-muted-foreground">
+          You have no program to hold a class in yet. A live class belongs to a published program you teach: ask an
+          admin to add you as its faculty, and it will show here. A quick call is not recorded.
+        </p>
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-foreground">Your Courses</h2>
+        <h2 className="text-sm font-semibold text-foreground">Schedule a live class</h2>
         <div className="flex items-center gap-1.5">
           <span className="text-[11px] text-muted-foreground/60 mr-1">
-            Start a session for your students
+            Recorded and saved for your students
           </span>
           <button
             onClick={() => api?.scrollPrev()}
@@ -398,7 +411,7 @@ export function CourseMeetingCards({
                         className="flex items-center gap-1.5 h-8 px-3.5 rounded-lg text-[11px] font-semibold text-white bg-black/55 border border-white/20 hover:bg-black/70 transition-colors shrink-0"
                       >
                         <VideoIcon  size={13} />
-                        Start class
+                        Start or schedule
                       </button>
                     </div>
                   </div>

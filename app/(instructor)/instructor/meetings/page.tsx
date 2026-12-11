@@ -1203,7 +1203,7 @@ export default function InstructorMeetingsPage() {
 
   async function toggleMute() {
     // Guests cannot unmute - audio is disabled until promoted to stage
-    if (myRole === "guest" && isMuted) return
+    // 2026-12-11: no longer blocked. Learners in a class could hear the tutor but never answer.
     const next = !isMuted
     setIsMuted(next)
     try {
@@ -1549,7 +1549,9 @@ export default function InstructorMeetingsPage() {
                 open={showInviteDialog}
                 onOpenChange={setShowInviteDialog}
                 meetingId={activeMeeting.id}
-                meetingLink={`${window.location.origin}${MEETINGS_PATH}?join=${activeMeeting.id}`}
+                // 2026-12-10: the shared link is the learners' page. /instructor is faculty only, so an
+                // invited learner landed on the tutor application instead of the class.
+                meetingLink={`${window.location.origin}/dashboard/meetings?join=${activeMeeting.id}`}
               />
             )}
             <button

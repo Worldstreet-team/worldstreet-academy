@@ -127,32 +127,30 @@ export function MeetingControls({
         </button>
       </div>
 
-      {/* Primary controls row */}
+      {/* Primary controls row. 2026-12-11: its labels show on phones too; learners saw bare icons and did not know how to speak. */}
       <div className="pointer-events-auto flex items-center gap-0.5 md:gap-1 px-1.5 md:px-2.5 py-1.5 md:py-2 rounded-lg bg-black/55 border border-white/10">
-        {/* Guest: Request to speak */}
+        {/* Guest: ask the host for the stage (camera and screen share) */}
         {isGuest && (
-          <button onClick={onRequestStage} disabled={hasRequestedStage}
+          <button onClick={onRequestStage} disabled={hasRequestedStage} title="Ask the host to let you turn your camera on"
             className="flex flex-col items-center gap-0.5 px-1 md:px-2 shrink-0 disabled:opacity-60">
             <div className={cn("w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all",
               hasRequestedStage ? "bg-ws-warning/20 ring-1 ring-ws-warning/40" : "bg-ws-success/15 hover:bg-ws-success/25")}>
-              <MicIcon  size={16} className={cn("md:w-4.5! md:h-4.5!",
+              <VideoIcon  size={16} className={cn("md:w-4.5! md:h-4.5!",
                 hasRequestedStage ? "text-ws-warning" : "text-ws-success")} />
             </div>
-            <span className="text-[9px] text-muted-foreground font-medium hidden md:block">
-              {hasRequestedStage ? "Requested" : "Speak"}
+            <span className="text-[9px] text-muted-foreground font-medium">
+              {hasRequestedStage ? "Requested" : "Join stage"}
             </span>
           </button>
         )}
 
-        {/* Mute - hidden for guests */}
-        {!isGuest && (
-          <button onClick={onToggleMute} className="flex flex-col items-center gap-0.5 px-1 md:px-2 shrink-0">
-            <div className={cn("w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all", isMuted ? "bg-foreground/90" : "bg-transparent")}>
-              <RenderIcon icon={isMuted ? MicOffIcon : MicIcon}  size={16} className={cn("md:w-4.5! md:h-4.5!", isMuted ? "text-background" : "text-foreground")} />
-            </div>
-            <span className="text-[9px] text-muted-foreground font-medium hidden md:block">{isMuted ? "Unmute" : "Mute"}</span>
-          </button>
-        )}
+        {/* Mute - 2026-12-11: guests get it too, so the audience can talk without waiting for the host */}
+        <button onClick={onToggleMute} className="flex flex-col items-center gap-0.5 px-1 md:px-2 shrink-0">
+          <div className={cn("w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all", isMuted ? "bg-foreground/90" : "bg-transparent")}>
+            <RenderIcon icon={isMuted ? MicOffIcon : MicIcon}  size={16} className={cn("md:w-4.5! md:h-4.5!", isMuted ? "text-background" : "text-foreground")} />
+          </div>
+          <span className="text-[9px] text-muted-foreground font-medium">{isMuted ? "Unmute" : "Mute"}</span>
+        </button>
 
         {/* Video - hidden for guests */}
         {!isGuest && (
@@ -160,7 +158,7 @@ export function MeetingControls({
             <div className={cn("w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all", isVideoOff ? "bg-foreground/90" : "bg-transparent")}>
               <RenderIcon icon={isVideoOff ? VideoOffIcon : VideoIcon}  size={16} className={cn("md:w-4.5! md:h-4.5!", isVideoOff ? "text-background" : "text-foreground")} />
             </div>
-            <span className="text-[9px] text-muted-foreground font-medium hidden md:block">{isVideoOff ? "Start" : "Stop"}</span>
+            <span className="text-[9px] text-muted-foreground font-medium">{isVideoOff ? "Start" : "Stop"}</span>
           </button>
         )}
 
@@ -257,7 +255,7 @@ export function MeetingControls({
               <PhoneOffIcon  size={18} className="text-white" />
             )}
           </div>
-          <span className="text-[9px] text-muted-foreground font-medium hidden md:block">{isEndingMeeting ? "Ending..." : isHost ? "End" : "Leave"}</span>
+          <span className="text-[9px] text-muted-foreground font-medium">{isEndingMeeting ? "Ending..." : isHost ? "End" : "Leave"}</span>
         </button>
       </div>
     </div>

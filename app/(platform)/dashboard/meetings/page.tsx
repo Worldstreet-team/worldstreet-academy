@@ -1192,7 +1192,7 @@ export default function MeetingsPage() {
 
   async function toggleMute() {
     // Guests cannot unmute - audio is disabled until promoted to stage
-    if (myRole === "guest" && isMuted) return
+    // 2026-12-11: no longer blocked. Learners in a class could hear the tutor but never answer.
     const next = !isMuted
     setIsMuted(next)
     try {
