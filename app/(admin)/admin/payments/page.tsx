@@ -2,7 +2,12 @@
 import { CircleDollarSignIcon } from "@/components/icons"
 
 import * as React from "react"
+import Link from "next/link"
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
+import { useUser } from "@/components/providers/user-provider"
+import { isSuperAdmin } from "@/lib/admin-levels"
+import { transferLabel } from "@/lib/payment-channels"
+import { isNewSince, type FeedMethod, type FeedRow, type FeedStatus } from "@/lib/payments-feed"
 import { Topbar } from "@/components/platform/topbar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -32,6 +37,7 @@ import {
   adminGetOrderDetail,
   adminListEarnings,
   adminRunReconciliation,
+  adminListIncomingPayments,
   type ReconcileFinding,
 } from "@/lib/actions/admin-payments"
 import { refundEnrollment } from "@/lib/actions/earnings"
@@ -45,6 +51,205 @@ import {
   Pagination,
 } from "@/components/admin/shared"
 
+
+/* ═════════════ Incoming tab (super admin) ═════════════ */
+
+/** How often the feed re-reads while the tab is visible; TanStack pauses it while the browser tab is hidden. */
+const INCOMING_POLL_MS = 15_000
+
+function methodLabel(method: string): string {
+  return method === "wallet" ? "WorldStreet wallet" : transferLabel(method)
+}
+
+/** Where a row opens: a transfer proof's review page, or the paid-outside learners list. Orders stay on this page. */
+function rowHref(row: FeedRow): string | null {
+  if (row.source === "proof") return `/admin/payments/espee/${row.id}`
+  if (row.source === "grant") return "/admin/enrollments/add"
+  return null
+}
+
+function IncomingRow({ row, isNew }: { row: FeedRow; isNew: boolean }) {
+  const body = (
+    <>
+      <div className="min-w-0 flex-1">
+        <p className="flex items-center gap-2 text-14 font-medium text-fg">
+          <span className="truncate">{row.payerName}</span>
+          {isNew && (
+            <span className="inline-flex shrink-0 items-center rounded-full bg-brand-bg-subtle px-2 py-0.5 text-[10px] font-medium text-brand-text">
+              New
+            </span>
+          )}
+        </p>
+        {row.payerEmail && row.payerEmail !== row.payerName && (
+          <p className="truncate text-12 text-fg-muted">{row.payerEmail}</p>
+        )}
+        <p className="truncate text-12 text-fg-secondary">{row.forWhat}</p>
+        <p className="truncate text-[11px] text-fg-muted tabular-nums">
+          {methodLabel(row.method)} · {formatDateTime(row.at)} · {row.reference}
+        </p>
+      </div>
+      <div className="flex shrink-0 flex-col items-end gap-1">
+        <span className="text-14 font-semibold tabular-nums text-fg">{money(row.amountMinor, row.currency)}</span>
+        <StatusBadge status={row.status} />
+      </div>
+    </>
+  )
+  const href = rowHref(row)
+  // A new row takes the unread ring (DESIGN.md allows a 2px unread ring) besides the "New" label.
+  const className = `flex items-start gap-3 rounded-lg px-2 py-3 -mx-2 ${isNew ? "ring-2 ring-inset ring-brand-solid" : ""}`
+  return (
+    <li>
+      {href ? (
+        <Link href={href} className={`${className} transition-colors hover:bg-surface-hover`}>
+          {body}
+        </Link>
+      ) : (
+        <div className={className}>{body}</div>
+      )}
+    </li>
+  )
+}
+
+function IncomingTab() {
+  const [status, setStatus] = React.useState<FeedStatus>("all")
+  const [method, setMethod] = React.useState<FeedMethod>("all")
+  const [page, setPage] = React.useState(1)
+  // The server's clock at the first load: anything created after it is marked new.
+  const [seenUntil, setSeenUntil] = React.useState<string | null>(null)
+
+  const { data, isLoading, isError, dataUpdatedAt } = useQuery({
+    queryKey: queryKeys.adminIncomingPayments({ status, method, page }),
+    // A failed read throws, so one blip mid-poll keeps the last good list instead of blanking it.
+    queryFn: async () => {
+      const result = await adminListIncomingPayments({ status, method, page })
+      if (!result) throw new Error("Payments didn't load")
+      return result
+    },
+    refetchInterval: INCOMING_POLL_MS,
+    // Keep the list on screen while a filter or page loads, instead of flashing skeletons.
+    placeholderData: (previous) => previous,
+  })
+
+  if (data && seenUntil === null) setSeenUntil(data.now)
+  const newCount = data ? data.rows.filter((r) => isNewSince(r, seenUntil)).length : 0
+
+  return (
+    <div className="space-y-6">
+      {/* Totals: confirmed money per currency, never added across currencies. */}
+      <section aria-labelledby="incoming-totals" className="space-y-2">
+        <h2 id="incoming-totals" className="text-14 font-semibold text-fg">
+          Money in
+        </h2>
+        {isLoading ? (
+          <Skeleton className="h-12 rounded-lg" />
+        ) : !data ? (
+          <p className="text-12 text-error-text">Totals didn&apos;t load. This page tries again on its own.</p>
+        ) : data.totals.length === 0 ? (
+          <p className="text-12 text-fg-muted">No paid orders in the last 30 days.</p>
+        ) : (
+          <dl className="space-y-3">
+            {data.totals.map((t) => (
+              <div key={t.currency} className="grid grid-cols-3 gap-3">
+                {(
+                  [
+                    ["Today", t.todayMinor],
+                    ["7 days", t.d7Minor],
+                    ["30 days", t.d30Minor],
+                  ] as const
+                ).map(([label, minor]) => (
+                  <div key={label} className="min-w-0">
+                    <dt className="text-12 text-fg-muted">
+                      {label}
+                      {data.totals.length > 1 ? ` · ${t.currency}` : ""}
+                    </dt>
+                    {/* Never truncated: a cut-off amount is a wrong amount. */}
+                    <dd className="break-words text-16 font-semibold tabular-nums text-fg">{money(minor, t.currency)}</dd>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </dl>
+        )}
+        <p className="text-[11px] text-fg-muted">
+          Paid and enrolled orders, by the Lagos day each order was made (an approved transfer counts on its approval
+          day). Listed below but not counted: transfer proofs waiting on review, paid-outside learners not yet opened,
+          and payments approved or recorded for a learner who already had the program.
+        </p>
+      </section>
+
+      <div className="space-y-2">
+        <FilterChips
+          value={status}
+          onChange={(v) => {
+            setStatus(v)
+            setPage(1)
+          }}
+          options={[
+            { value: "all", label: "All" },
+            { value: "paid", label: "Paid" },
+            { value: "in_progress", label: "In progress" },
+            { value: "failed", label: "Failed" },
+            { value: "refunded", label: "Refunded" },
+          ]}
+        />
+        <FilterChips
+          value={method}
+          onChange={(v) => {
+            setMethod(v)
+            setPage(1)
+          }}
+          options={[
+            { value: "all", label: "Any method" },
+            { value: "wallet", label: "Wallet" },
+            { value: "espee", label: "ESPEES" },
+            { value: "bank", label: "Bank" },
+            { value: "usdt", label: "USDT" },
+          ]}
+        />
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-12 text-fg-muted">
+        <span>
+          <span aria-live="polite">
+            {newCount > 0
+              ? `${newCount} new since you opened this page`
+              : "Updates on its own while this page is open"}
+          </span>
+          {dataUpdatedAt > 0 && ` · checked ${new Date(dataUpdatedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" })}`}
+          {isError && data && (
+            <span className="text-error-text"> · couldn&apos;t refresh, showing the last result</span>
+          )}
+        </span>
+        {newCount > 0 && data && (
+          <Button size="sm" variant="ghost" onClick={() => setSeenUntil(data.now)}>
+            Mark as seen
+          </Button>
+        )}
+      </div>
+
+      {isLoading ? (
+        <div className="space-y-2">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Skeleton key={i} className="h-16 rounded-lg" />
+          ))}
+        </div>
+      ) : !data ? (
+        <p className="text-14 text-error-text">Payments didn&apos;t load. This page tries again on its own every 15 seconds.</p>
+      ) : data.rows.length === 0 ? (
+        <EmptyState icon={CircleDollarSignIcon} title="No payments" description="No payments match these filters." />
+      ) : (
+        <>
+          <ul>
+            {data.rows.map((row) => (
+              <IncomingRow key={row.key} row={row} isNew={isNewSince(row, seenUntil)} />
+            ))}
+          </ul>
+          <Pagination page={data.page} pageCount={data.pageCount} onPageChange={setPage} />
+        </>
+      )}
+    </div>
+  )
+}
 
 /* ═════════════ Orders tab ═════════════ */
 
@@ -486,6 +691,8 @@ function ReconcileTab() {
 /* ═════════════ Page ═════════════ */
 
 export default function AdminPaymentsPage() {
+  // Cosmetic: adminListIncomingPayments enforces the super admin on the server.
+  const superAdmin = isSuperAdmin(useUser())
   return (
     <>
       <Topbar variant="admin" />
@@ -493,15 +700,25 @@ export default function AdminPaymentsPage() {
         <div className="mx-auto w-full max-w-7xl space-y-8">
         <PageHeader
           title="Payments"
-          subline="Orders, instructor earnings and wallet reconciliation."
+          subline={
+            superAdmin
+              ? "Every payment as it comes in, orders, instructor earnings and wallet reconciliation."
+              : "Orders, instructor earnings and wallet reconciliation."
+          }
         />
 
-        <Tabs defaultValue="orders">
+        <Tabs defaultValue={superAdmin ? "incoming" : "orders"}>
           <TabsList>
+            {superAdmin && <TabsTrigger value="incoming">Incoming</TabsTrigger>}
             <TabsTrigger value="orders">Orders</TabsTrigger>
             <TabsTrigger value="earnings">Earnings</TabsTrigger>
             <TabsTrigger value="reconcile">Reconcile</TabsTrigger>
           </TabsList>
+          {superAdmin && (
+            <TabsContent value="incoming">
+              <IncomingTab />
+            </TabsContent>
+          )}
           <TabsContent value="orders">
             <OrdersTab />
           </TabsContent>

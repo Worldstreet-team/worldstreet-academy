@@ -1,11 +1,23 @@
 "use server"
 
 import connectDB from "@/lib/db"
-import { Order, PaymentEvent, Enrollment, Earning } from "@/lib/db/models"
+import { Order, PaymentEvent, Enrollment, Earning, ManualPayment, AccessGrant } from "@/lib/db/models"
 import type { PackageKey } from "@/lib/db/models"
-import { requireAdmin } from "@/lib/auth/admin"
+import { requireAdmin, requireSuperAdmin } from "@/lib/auth/admin"
 import { TRANSFER_METHODS } from "@/lib/payment-channels"
+import { PACKAGE_LABEL } from "@/lib/entitlements"
 import { getWalletCharge, listUserCharges, walletEnabled, type UserChargeItem } from "@/lib/wallet"
+import {
+  feedMethodOf,
+  feedStatusOf,
+  mergeFeedPage,
+  totalsByCurrency,
+  windowStarts,
+  type CurrencyTotals,
+  type FeedMethod,
+  type FeedRow,
+  type FeedStatus,
+} from "@/lib/payments-feed"
 
 const PAGE_SIZE = 20
 
@@ -369,5 +381,225 @@ export async function adminRunReconciliation(): Promise<{
   } catch (error) {
     console.error("Admin reconciliation error:", error)
     return { success: false, error: "Reconciliation failed", findings: [], checkedOrders: 0 }
+  }
+}
+
+/* ═════════════ Incoming payments feed (super admin) ═════════════ */
+
+/** The deepest page the feed serves: each source is read `page * PAGE_SIZE` rows deep. */
+const FEED_MAX_PAGE = 50
+
+type Populated = { firstName?: string; lastName?: string; email?: string; title?: string } | null
+const nameOf = (u: Populated) => (u ? `${u.firstName ?? ""} ${u.lastName ?? ""}`.trim() : "")
+const planOf = (key: PackageKey | null | undefined) => (key ? PACKAGE_LABEL[key] : null)
+const joinFor = (course: Populated, plan: string | null) =>
+  [course?.title ?? "A course no longer listed", plan].filter(Boolean).join(" · ")
+
+const ORDER_STATUS_GROUP: Record<FeedStatus, string[] | null> = {
+  all: null,
+  paid: ["paid", "enrolled"],
+  in_progress: ["pending", "payment_requested"],
+  failed: ["failed", "cancelled"],
+  refunded: ["refunded"],
+}
+
+function orderQuery(status: FeedStatus, method: FeedMethod): Record<string, unknown> {
+  const q: Record<string, unknown> = {}
+  const statuses = ORDER_STATUS_GROUP[status]
+  if (statuses) q.status = { $in: statuses }
+  // Orders written before paymentMethod existed have none: they were wallet charges.
+  if (method === "wallet") q.paymentMethod = { $in: ["wallet", null] }
+  else if (method === "usdt") q.paymentMethod = { $in: ["usdt_trc20", "usdt_bep20"] }
+  else if (method !== "all") q.paymentMethod = method
+  return q
+}
+
+/** A transfer method filter on a proof or grant; null = this source has none of that method. */
+function transferMethodQuery(method: FeedMethod, legacyEspee: boolean): Record<string, unknown> | null {
+  if (method === "all") return {}
+  if (method === "wallet") return null
+  if (method === "usdt") return { method: { $in: ["usdt_trc20", "usdt_bep20"] } }
+  // Older proofs have no method: they were ESPEE.
+  if (method === "espee" && legacyEspee) return { method: { $in: ["espee", null] } }
+  return { method }
+}
+
+/**
+ * Transfer proofs not yet an order: waiting on review, declined, or approved
+ * onto a seat the learner already had (no order is written then).
+ */
+function proofQuery(status: FeedStatus, method: FeedMethod): Record<string, unknown> | null {
+  const byStatus: Record<FeedStatus, Record<string, unknown> | null> = {
+    all: { $or: [{ status: { $in: ["submitted", "rejected"] } }, { status: "approved", order: null }] },
+    paid: { status: "approved", order: null },
+    in_progress: { status: "submitted" },
+    failed: { status: "rejected" },
+    refunded: null,
+  }
+  const s = byStatus[status]
+  const m = transferMethodQuery(method, true)
+  return s && m ? { ...s, ...m } : null
+}
+
+/**
+ * Paid-outside learners an admin recorded and that are not yet an order:
+ * waiting for the learner's first sign-in, or opened onto a seat they already
+ * had. Cancelled ones were withdrawn, not paid.
+ */
+function grantQuery(status: FeedStatus, method: FeedMethod): Record<string, unknown> | null {
+  if (status !== "all" && status !== "paid") return null
+  const m = transferMethodQuery(method, false)
+  return m ? { $or: [{ status: "waiting" }, { status: "opened", order: null }], ...m } : null
+}
+
+export type IncomingPayments = {
+  rows: FeedRow[]
+  total: number
+  page: number
+  pageCount: number
+  /** Paid and enrolled orders per currency, Lagos days. */
+  totals: CurrencyTotals[]
+  /** The server's clock when this was read, for the "new" marker. */
+  now: string
+}
+
+/**
+ * Every incoming payment of every kind, newest first (Owen, 2026-12-14). Read
+ * only. Super admin only: it includes transfer proofs and paid-outside
+ * learners, which the CTO gave the super admin alone (2026-11-08).
+ */
+export async function adminListIncomingPayments(filters?: {
+  status?: string
+  method?: string
+  page?: number
+}): Promise<IncomingPayments | null> {
+  try {
+    const now = new Date()
+    await connectDB()
+    await requireSuperAdmin()
+
+    // Allowlisted: a browser can send anything here, including a Mongo operator object.
+    const status = feedStatusOf(filters?.status)
+    const method = feedMethodOf(filters?.method)
+    const page = Math.min(FEED_MAX_PAGE, Math.max(1, Math.floor(Number(filters?.page)) || 1))
+    const depth = page * PAGE_SIZE
+
+    const oq = orderQuery(status, method)
+    const pq = proofQuery(status, method)
+    const gq = grantQuery(status, method)
+    const { today, d7, d30 } = windowStarts(now)
+
+    const [orders, orderCount, proofs, proofCount, grants, grantCount, totalsAgg] = await Promise.all([
+      Order.find(oq)
+        .sort({ createdAt: -1 })
+        .limit(depth)
+        .select("user course reference status amountMinor currency paymentMethod packageKey kind fromPackageKey createdAt")
+        .populate("user", "firstName lastName email")
+        .populate("course", "title")
+        .lean(),
+      Order.countDocuments(oq),
+      pq
+        ? ManualPayment.find(pq)
+            .sort({ createdAt: -1 })
+            .limit(depth)
+            .select("user course status amountMinor currency method packageKey packageName createdAt")
+            .populate("user", "firstName lastName email")
+            .populate("course", "title")
+            .lean()
+        : [],
+      pq ? ManualPayment.countDocuments(pq) : 0,
+      gq
+        ? AccessGrant.find(gq)
+            .sort({ createdAt: -1 })
+            .limit(depth)
+            .select("name email course status amountMinor method packageKey packageName reference createdAt")
+            .populate("course", "title")
+            .lean()
+        : [],
+      gq ? AccessGrant.countDocuments(gq) : 0,
+      Order.aggregate([
+        { $match: { status: { $in: ["paid", "enrolled"] }, createdAt: { $gte: d30 } } },
+        {
+          $group: {
+            _id: { $ifNull: ["$currency", "USD"] },
+            todayMinor: { $sum: { $cond: [{ $gte: ["$createdAt", today] }, "$amountMinor", 0] } },
+            d7Minor: { $sum: { $cond: [{ $gte: ["$createdAt", d7] }, "$amountMinor", 0] } },
+            d30Minor: { $sum: "$amountMinor" },
+          },
+        },
+      ]),
+    ])
+
+    const orderRows = orders.map((o): FeedRow => {
+      const buyer = o.user as unknown as Populated
+      const plan =
+        o.kind === "upgrade"
+          ? `Upgrade${planOf(o.fromPackageKey) ? ` from ${planOf(o.fromPackageKey)}` : ""}${planOf(o.packageKey) ? ` to ${planOf(o.packageKey)}` : ""}`
+          : planOf(o.packageKey)
+      return {
+        key: `order:${o._id}`,
+        source: "order",
+        id: o._id.toString(),
+        status: o.status,
+        amountMinor: o.amountMinor,
+        currency: o.currency || "USD",
+        method: o.paymentMethod ?? "wallet",
+        payerName: nameOf(buyer) || "Unknown",
+        payerEmail: buyer?.email ?? "",
+        forWhat: joinFor(o.course as unknown as Populated, plan),
+        reference: o.reference,
+        at: o.createdAt.toISOString(),
+      }
+    })
+    const proofRows = proofs.map((p): FeedRow => {
+      const learner = p.user as unknown as Populated
+      return {
+        key: `proof:${p._id}`,
+        source: "proof",
+        id: p._id.toString(),
+        status: p.status,
+        amountMinor: p.amountMinor,
+        currency: p.currency || "USD",
+        method: p.method ?? "espee",
+        payerName: nameOf(learner) || "Unknown",
+        payerEmail: learner?.email ?? "",
+        forWhat: joinFor(p.course as unknown as Populated, p.packageName ?? planOf(p.packageKey)),
+        reference: `Transfer proof ${p._id}`,
+        at: p.createdAt.toISOString(),
+      }
+    })
+    const grantRows = grants.map((g): FeedRow => ({
+      key: `grant:${g._id}`,
+      source: "grant",
+      id: g._id.toString(),
+      status: g.status,
+      amountMinor: g.amountMinor,
+      // Grants are recorded in US cents and carry no currency.
+      currency: "USD",
+      method: g.method,
+      payerName: g.name || g.email,
+      payerEmail: g.email,
+      forWhat: joinFor(g.course as unknown as Populated, g.packageName ?? planOf(g.packageKey)),
+      reference: g.reference ? `Recorded by an admin · ${g.reference}` : "Recorded by an admin",
+      at: g.createdAt.toISOString(),
+    }))
+
+    const total = orderCount + proofCount + grantCount
+    return {
+      rows: mergeFeedPage([orderRows, proofRows, grantRows], page, PAGE_SIZE),
+      total,
+      page,
+      pageCount: Math.min(FEED_MAX_PAGE, Math.max(1, Math.ceil(total / PAGE_SIZE))),
+      totals: totalsByCurrency(
+        (totalsAgg as (Omit<CurrencyTotals, "currency"> & { _id: string })[]).map(({ _id, ...t }) => ({
+          currency: _id,
+          ...t,
+        }))
+      ),
+      now: now.toISOString(),
+    }
+  } catch (error) {
+    console.error("Admin incoming payments error:", error)
+    return null
   }
 }
