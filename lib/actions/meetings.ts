@@ -1893,6 +1893,43 @@ export async function muteParticipant(
   }
 }
 
+// ── Mute everyone (host only) ──
+
+export async function muteAllParticipants(
+  meetingId: string,
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const currentUser = await initAction()
+    if (!currentUser) return { success: false, error: "Unauthorized" }
+    if (!isId(meetingId)) return { success: false, error: "Meeting not found" }
+
+    const meeting = await Meeting.findById(meetingId).select("participants.userId participants.status hostId").lean()
+    if (!meeting || meeting.hostId.toString() !== currentUser.id) {
+      return { success: false, error: "Only the host can mute everyone" }
+    }
+    const targetIds = [
+      ...new Set(meeting.participants.filter((p) => p.status === "admitted").map((p) => p.userId.toString())),
+    ].filter((id) => id !== currentUser.id)
+
+    // Same event as a single mute, so every client already handles it. People can unmute themselves after.
+    const eventPayload: MeetingEventPayload = {
+      type: "meeting:mute-participant",
+      meetingId,
+      meetingTitle: "",
+      userId: currentUser.id,
+      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userAvatar: currentUser.avatarUrl,
+      muteType: "audio",
+    }
+    await emitEventToMany(targetIds, eventPayload)
+
+    return { success: true }
+  } catch (error) {
+    console.error("Error muting everyone:", error)
+    return { success: false, error: "Failed to mute everyone" }
+  }
+}
+
 // ── Toggle screen share permission (host only) ──
 
 export async function toggleScreenSharePermission(

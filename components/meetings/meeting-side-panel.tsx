@@ -60,6 +60,7 @@ function PeopleTab({
   screenSharePermissions,
   onKick,
   onMuteParticipant,
+  onMuteAll,
   onToggleScreenSharePerm,
   onInviteToStage,
   onRemoveFromStage,
@@ -82,6 +83,7 @@ function PeopleTab({
   screenSharePermissions: Map<string, boolean>
   onKick: (userId: string) => void
   onMuteParticipant: (userId: string, muteType: "audio" | "video" | "screenshare") => void
+  onMuteAll: () => void
   onToggleScreenSharePerm: (userId: string) => void
   onInviteToStage: (userId: string) => void
   onRemoveFromStage: (userId: string) => void
@@ -113,6 +115,7 @@ function PeopleTab({
     (p) => p.userId !== userId && !Array.from(remoteParticipants.values()).some((rp) => (rp.userId || "") === p.userId)
   )
 
+  const anyoneUnmuted = Array.from(remoteParticipants.values()).some((p) => p.audioEnabled)
   const totalOnStage = stageEntries.length + (isLocalOnStage ? 1 : 0)
   const totalAudience = audienceEntries.length + (!isLocalOnStage ? 1 : 0)
 
@@ -153,9 +156,17 @@ function PeopleTab({
 
       {/* On Stage */}
       <div className="px-4 py-3">
-        <p className="text-[11px] font-medium text-muted-foreground/80 uppercase tracking-wider mb-1.5">
-          On Stage · {totalOnStage}
-        </p>
+        <div className="flex items-center justify-between mb-1.5">
+          <p className="text-[11px] font-medium text-muted-foreground/80 uppercase tracking-wider">
+            On Stage · {totalOnStage}
+          </p>
+          {isHost && anyoneUnmuted && (
+            <button onClick={onMuteAll} className="h-7 px-2.5 rounded-md flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors">
+              <MicOffIcon size={12} />
+              Mute everyone
+            </button>
+          )}
+        </div>
         
         <div className="space-y-px">
           {/* Local user (if on stage) */}
@@ -636,6 +647,7 @@ export function MeetingSidePanel({
   screenSharePermissions,
   onKick,
   onMuteParticipant,
+  onMuteAll,
   onToggleScreenSharePerm,
   onInviteToStage,
   onRemoveFromStage,
@@ -679,6 +691,7 @@ export function MeetingSidePanel({
   screenSharePermissions: Map<string, boolean>
   onKick: (userId: string) => void
   onMuteParticipant: (userId: string, muteType: "audio" | "video" | "screenshare") => void
+  onMuteAll: () => void
   onToggleScreenSharePerm: (userId: string) => void
   onInviteToStage: (userId: string) => void
   onRemoveFromStage: (userId: string) => void
@@ -770,6 +783,7 @@ export function MeetingSidePanel({
           screenSharePermissions={screenSharePermissions}
           onKick={onKick}
           onMuteParticipant={onMuteParticipant}
+          onMuteAll={onMuteAll}
           onToggleScreenSharePerm={onToggleScreenSharePerm}
           onInviteToStage={onInviteToStage}
           onRemoveFromStage={onRemoveFromStage}

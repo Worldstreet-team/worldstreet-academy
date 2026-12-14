@@ -27,6 +27,7 @@ import {
   createMeetingPoll,
   voteMeetingPoll,
   muteParticipant,
+  muteAllParticipants,
   toggleScreenSharePermission,
   deleteMeetingHistory,
   inviteToStage,
@@ -1314,6 +1315,10 @@ export default function InstructorMeetingsPage() {
     if (activeMeeting) await muteParticipant(activeMeeting.id, userId, muteType)
   }
 
+  async function handleMuteAll() {
+    if (activeMeeting) await muteAllParticipants(activeMeeting.id)
+  }
+
   async function handleToggleScreenSharePerm(userId: string) {
     if (!activeMeeting) return
     const current = screenSharePermissions.get(userId) ?? true
@@ -1778,6 +1783,7 @@ export default function InstructorMeetingsPage() {
             screenSharePermissions={screenSharePermissions}
             onKick={handleKick}
             onMuteParticipant={handleMuteParticipant}
+            onMuteAll={handleMuteAll}
             onToggleScreenSharePerm={handleToggleScreenSharePerm}
             onInviteToStage={handleInviteToStage}
             onRemoveFromStage={handleRemoveFromStage}
