@@ -22,7 +22,7 @@ export default async function InstructorEarningsPage() {
         <div className="mx-auto w-full max-w-5xl space-y-8">
           <PageHeader
             title="Earnings"
-            subline="Your share of every sale, from the ledger."
+            subline="What the Academy has paid you, and your share of any marketplace sale."
             action={
               earnings ? (
                 <a
@@ -37,13 +37,38 @@ export default async function InstructorEarningsPage() {
             }
           />
 
-          {!earnings || earnings.rows.length === 0 ? (
+          {earnings && earnings.academyPay.length > 0 && (
             <CardShell>
-              <EmptyState
-                title="No earnings yet"
-                description="Your share of each sale appears here once a learner buys one of your programs."
+              <CardHeader
+                title="Paid by the Academy"
+                subtitle={`${formatMinor(earnings.academyPaidMinor)} in all, sent to your WorldStreet wallet`}
               />
+              <ul className="divide-y divide-border">
+                {earnings.academyPay.map((p) => (
+                  <li key={p.id} className="flex items-center justify-between gap-4 px-5 py-3">
+                    <div className="min-w-0">
+                      <p className="truncate text-[14px] font-medium">{p.note}</p>
+                      <p className="text-[12px] text-muted-foreground tabular-nums">
+                        {shortDate(p.paidAt)}
+                        {p.courseTitle && <> · {p.courseTitle}</>}
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-[14px] font-semibold tabular-nums">{formatMinor(p.amountMinor)}</span>
+                  </li>
+                ))}
+              </ul>
             </CardShell>
+          )}
+
+          {!earnings || earnings.rows.length === 0 ? (
+            earnings && earnings.academyPay.length > 0 ? null : (
+              <CardShell>
+                <EmptyState
+                  title="No earnings yet"
+                  description="Payments from the Academy appear here once an administrator approves them."
+                />
+              </CardShell>
+            )
           ) : (
             <>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

@@ -2,7 +2,7 @@
 
 import connectDB from "@/lib/db"
 import { Types } from "mongoose"
-import { Course, Enrollment, User, Order, PaymentEvent, Earning, type IEarning } from "@/lib/db/models"
+import { Course, Enrollment, User, Order, PaymentEvent, Earning, InstructorPayment, type IEarning } from "@/lib/db/models"
 import { getCurrentUser } from "@/lib/auth/actions"
 import { getSellerStatus } from "@/lib/seller"
 import { maskedName } from "@/lib/masked-name"
@@ -46,6 +46,13 @@ export type InstructorEarnings = {
   rows: EarningRow[]
   /** Net per program (sales minus refunds, not reversed; partner commissions excluded), highest first. */
   byCourse: { courseId: string; courseTitle: string; netMinor: number; sales: number }[]
+  /**
+   * What the Academy has paid this instructor by agreement (2026-12-13,
+   * lib/actions/admin-instructor-pay.ts), newest first. Paid ones only, and
+   * apart from the sales ledger: none of it comes from a sale.
+   */
+  academyPay: { id: string; amountMinor: number; note: string; courseTitle: string | null; paidAt: string }[]
+  academyPaidMinor: number
 }
 
 /** Of these earnings' enrollments, the ones refunded or cancelled — whose earnings must not pay out. */
@@ -194,7 +201,7 @@ export async function getMyInstructorEarnings(): Promise<InstructorEarnings | nu
 
     await clearMaturedEarnings(user.id)
 
-    const [rows, aggregates, courseGroups] = await Promise.all([
+    const [rows, aggregates, courseGroups, pay] = await Promise.all([
       Earning.find({ instructor: user.id })
         .populate("course", "title")
         .populate("student", "firstName lastName")
@@ -215,6 +222,11 @@ export async function getMyInstructorEarnings(): Promise<InstructorEarnings | nu
         { $match: { instructor: new Types.ObjectId(user.id), kind: { $in: ["sale", "adjustment"] }, status: { $ne: "reversed" } } },
         { $group: { _id: "$course", netMinor: { $sum: "$netMinor" }, sales: { $sum: { $cond: [{ $eq: ["$kind", "sale"] }, 1, 0] } } } },
       ]),
+      InstructorPayment.find({ instructor: user.id, status: "paid" })
+        .populate("course", "title")
+        .sort({ decidedAt: -1 })
+        .limit(100)
+        .lean(),
     ])
 
     const titles = new Map(
@@ -241,6 +253,14 @@ export async function getMyInstructorEarnings(): Promise<InstructorEarnings | nu
       clearingDays: 7,
       withdrawUrl: WITHDRAW_URL,
       byCourse,
+      academyPay: pay.map((p) => ({
+        id: p._id.toString(),
+        amountMinor: p.amountMinor,
+        note: p.note,
+        courseTitle: (p.course as unknown as { title?: string } | null)?.title ?? null,
+        paidAt: (p.decidedAt ?? p.updatedAt).toISOString(),
+      })),
+      academyPaidMinor: pay.reduce((sum, p) => sum + p.amountMinor, 0),
       rows: rows.map((r) => {
         const student = r.student as unknown as { firstName?: string; lastName?: string } | null
         return {

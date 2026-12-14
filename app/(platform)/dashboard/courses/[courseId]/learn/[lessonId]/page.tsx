@@ -89,7 +89,8 @@ export default async function LessonPage({
     getCourseWatchProgress(courseId),
     // The class community is a private group: learners only, never staff previewing.
     classCommunityUrl(access),
-    assignedFacultyFor([courseId]),
+    // An enrolled learner sees the faculty who teach their own plan.
+    assignedFacultyFor([courseId], access ? new Map([[courseId, access.packageKey]]) : undefined),
   ])
   // Who teaches it: the program's assigned faculty when it has any, else its owner (lib/teaching.ts).
   const assigned = facultyByCourse.get(courseId)

@@ -172,28 +172,44 @@ export type SaleSplit = {
  *   program       anyone                 referral      85%
  *   program       no code                —             85%
  *
+ * The two marketplace figures are the defaults: an admin can change the
+ * Academy's commission (/admin/instructor-pay), and a caller booking a marketplace
+ * sale passes the shares in force (`marketplaceShares`, lib/marketplace-shares.ts).
+ *
  * A code the buyer owns is ignored: never a self-referral. "New economy"
  * courses follow the program row. The commission is booked apart from this
  * (`bookReferralCommission`): only ever on a "referral" sale, so never on one
  * the seller's own link made. With no code, or when this can't be decided,
  * the sale is the Academy's — the "no code" rows.
  */
+/**
+ * Whether a sale books an automatic share to the course's owner (team,
+ * 2026-12-13). Only a marketplace sale does. The Academy's own programs and
+ * New Economy courses book none: their tutors are paid what the Academy agreed
+ * with each of them, entered by an admin (lib/actions/admin-instructor-pay.ts).
+ */
+export function paysSellerShare(kind: CourseKind): boolean {
+  return kind === "marketplace"
+}
+
 export function splitSale(input: {
   kind: CourseKind
   sellerId: string
   buyerId: string
   referrer: Referrer | null
+  /** Marketplace only: the seller's shares in force. Missing = the defaults. */
+  shares?: { ownLink: number; academy: number }
 }): SaleSplit {
   const ref = input.referrer && input.referrer.userId !== input.buyerId ? input.referrer : null
   const referral: SaleAttribution | null = ref ? { code: ref.code, userId: ref.userId, kind: "referral" } : null
   if (input.kind === "marketplace") {
     if (ref && ref.userId === input.sellerId) {
       return {
-        share: MARKETPLACE_SHARE_OWN_LINK,
+        share: input.shares?.ownLink ?? MARKETPLACE_SHARE_OWN_LINK,
         attribution: { code: ref.code, userId: ref.userId, kind: "seller_link" },
       }
     }
-    return { share: MARKETPLACE_SHARE_ACADEMY, attribution: referral }
+    return { share: input.shares?.academy ?? MARKETPLACE_SHARE_ACADEMY, attribution: referral }
   }
   return { share: INSTRUCTOR_REVENUE_SHARE, attribution: referral }
 }

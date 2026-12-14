@@ -5,11 +5,9 @@ import { HandbookAcknowledge } from "@/components/instructor/handbook-acknowledg
 import { getMyHandbookStatus } from "@/lib/actions/instructor-onboarding"
 import {
   EARNINGS_CLEARING_DAYS,
-  INSTRUCTOR_REVENUE_SHARE,
-  MARKETPLACE_SHARE_ACADEMY,
-  MARKETPLACE_SHARE_OWN_LINK,
   REFERRAL_RATE_BY_PLAN,
 } from "@/lib/db/models"
+import { marketplaceShares } from "@/lib/marketplace-shares"
 import { HANDBOOK_APPROVED, handbookPageBySlug, handbookSections } from "@/lib/faculty-handbook"
 
 export default async function HandbookPageView({ params }: { params: Promise<{ slug: string }> }) {
@@ -17,11 +15,10 @@ export default async function HandbookPageView({ params }: { params: Promise<{ s
   const page = handbookPageBySlug(slug)
   if (!page) notFound()
 
-  const status = await getMyHandbookStatus()
+  const [status, shares] = await Promise.all([getMyHandbookStatus(), marketplaceShares()])
   const sections = handbookSections(page.key, {
-    facultyShare: INSTRUCTOR_REVENUE_SHARE,
-    creatorShareOwnLink: MARKETPLACE_SHARE_OWN_LINK,
-    creatorShareAcademy: MARKETPLACE_SHARE_ACADEMY,
+    creatorShareOwnLink: shares.ownLink,
+    creatorShareAcademy: shares.academy,
     referralRates: REFERRAL_RATE_BY_PLAN,
     clearingDays: EARNINGS_CLEARING_DAYS,
   })

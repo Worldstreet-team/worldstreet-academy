@@ -11,6 +11,7 @@ import {
   type CourseKind,
   type CourseReviewStatus,
   type ICourse,
+  type PackageKey,
 } from "@/lib/db/models"
 import type { CourseStatus } from "@/lib/db/models/course"
 import { requireAdmin } from "@/lib/auth/admin"
@@ -19,7 +20,8 @@ import { PROGRAM_KIND_FILTER, courseKindOf } from "@/lib/course-kind"
 import { courseFormatOf, hasDeliverable, isFileFormat, type CourseFormat } from "@/lib/course-format"
 import { creatorPublishRefusal } from "@/lib/course-review"
 import { courseDeletionRefusal, deleteCourseAndContent, isLiveOnWebsite } from "@/lib/course-deletion"
-import { isOnSale } from "@/lib/entitlements"
+import { PACKAGE_KEYS, PACKAGE_LABEL, isOnSale } from "@/lib/entitlements"
+import { plansTaught } from "@/lib/teaching"
 
 const PAGE_SIZE = 20
 const OBJECT_ID = /^[a-f0-9]{24}$/
@@ -497,6 +499,8 @@ export type TeachingFacultyMember = {
   avatarUrl: string | null
   /** False once their role is no longer INSTRUCTOR or ADMIN: still listed, but not teaching. */
   teaching: boolean
+  /** The plans they teach; null = every plan. */
+  plans: PackageKey[] | null
 }
 
 type TeachingResult<T> = { success: true; data: T } | { success: false; error: string }
@@ -512,7 +516,7 @@ export async function adminListTeachingFaculty(courseId: string): Promise<Teachi
     await requireAdmin()
     if (typeof courseId !== "string" || !OBJECT_ID.test(courseId)) return { success: false, error: "Program not found" }
 
-    const course = await Course.findById(courseId).select("teachingFaculty").lean()
+    const course = await Course.findById(courseId).select("teachingFaculty teachingPlans").lean()
     if (!course) return { success: false, error: "Program not found" }
     const ids = (course.teachingFaculty ?? []).map((id) => id.toString())
     if (ids.length === 0) return { success: true, data: [] }
@@ -531,6 +535,7 @@ export async function adminListTeachingFaculty(courseId: string): Promise<Teachi
             email: u.email,
             avatarUrl: u.avatarUrl ?? null,
             teaching: u.role === "INSTRUCTOR" || u.role === "ADMIN",
+            plans: plansTaught(course, id),
           },
         ]
       }),
@@ -604,7 +609,7 @@ export async function adminRemoveTeachingFaculty(courseId: string, userId: strin
 
     const updated = await Course.updateOne(
       { _id: course._id, teachingFaculty: parsed.data.userId },
-      { $pull: { teachingFaculty: parsed.data.userId } }
+      { $pull: { teachingFaculty: parsed.data.userId, teachingPlans: { faculty: parsed.data.userId } } }
     )
     if (updated.modifiedCount === 0) return { success: false, error: "They don't teach this program." }
 
@@ -649,3 +654,62 @@ export async function adminRemoveTeachingFaculty(courseId: string, userId: strin
 
 /** Ensure the User model is registered before populate("instructor") in serverless cold paths. */
 void User
+
+const TeachingPlansInput = z.object({
+  courseId: z.string().regex(OBJECT_ID, "Program not found"),
+  userId: z.string().regex(OBJECT_ID, "Faculty member not found"),
+  plans: z.array(z.enum(PACKAGE_KEYS)).max(PACKAGE_KEYS.length),
+})
+
+/**
+ * Set the plans an assigned faculty member teaches on a program (team,
+ * 2026-12-13). Every plan, or none ticked, clears the limit: they teach the
+ * whole program. A limit narrows whose learners are theirs (lib/teaching.ts);
+ * it touches no money.
+ */
+export async function adminSetTeachingPlans(
+  courseId: string,
+  userId: string,
+  plans: PackageKey[]
+): Promise<TeachingResult<{ userId: string; plans: PackageKey[] | null }>> {
+  try {
+    await connectDB()
+    await requireAdmin()
+    const parsed = TeachingPlansInput.safeParse({ courseId, userId, plans })
+    if (!parsed.success) return { success: false, error: parsed.error.issues[0]?.message ?? "Check the form and try again" }
+
+    const chosen = PACKAGE_KEYS.filter((key) => parsed.data.plans.includes(key))
+    const limit = chosen.length === 0 || chosen.length === PACKAGE_KEYS.length ? null : chosen
+
+    const course = await Course.findOne({ _id: parsed.data.courseId, teachingFaculty: parsed.data.userId, ...PROGRAM_KIND_FILTER })
+      .select("title")
+      .lean()
+    if (!course) return { success: false, error: "They don't teach this program." }
+
+    // Drop their row, then write the new one: two targeted writes, never the whole array.
+    await Course.updateOne({ _id: course._id }, { $pull: { teachingPlans: { faculty: parsed.data.userId } } })
+    if (limit) {
+      await Course.updateOne(
+        { _id: course._id, teachingFaculty: parsed.data.userId },
+        { $push: { teachingPlans: { faculty: parsed.data.userId, plans: limit } } }
+      )
+    }
+
+    await notifyUser(parsed.data.userId, {
+      type: "system",
+      title: `Your plans on ${course.title} changed`,
+      body: limit
+        ? `You now teach the ${limit.map((key) => PACKAGE_LABEL[key]).join(" and ")} ${limit.length === 1 ? "plan" : "plans"}. Learners on other plans have another tutor.`
+        : "You now teach every plan of this program.",
+      href: "/instructor/students",
+      courseId: course._id.toString(),
+    })
+
+    revalidatePath(`/admin/courses/${course._id.toString()}/edit`)
+    revalidatePath("/instructor")
+    return { success: true, data: { userId: parsed.data.userId, plans: limit } }
+  } catch (error) {
+    console.error("Admin set teaching plans error:", error)
+    return { success: false, error: "Couldn't save their plans" }
+  }
+}

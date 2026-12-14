@@ -21,13 +21,17 @@ import {
   adminAddTeachingFaculty,
   adminListTeachingFaculty,
   adminRemoveTeachingFaculty,
+  adminSetTeachingPlans,
   type TeachingFacultyMember,
 } from "@/lib/actions/admin-courses"
+import { PACKAGE_KEYS, PACKAGE_LABEL } from "@/lib/entitlements"
+import type { PackageKey } from "@/lib/db/models/course"
 
 /*
  * A program's teaching faculty on its admin edit page (owner, 2026-10-19).
  * Assigned faculty run the program's classes, mentorship and grading
- * (lib/teaching.ts); ownership and the sales share stay with its owner.
+ * (lib/teaching.ts); ownership and the sales share stay with its owner. Each
+ * member teaches every plan unless an admin limits them to some (2026-12-13).
  */
 
 const SECTION = "rounded-[20px] border border-ws-hairline bg-ws-surface p-5"
@@ -71,6 +75,25 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
     onError: () => setRemoveError("Couldn't remove them from this program"),
   })
 
+  const [plansError, setPlansError] = React.useState<string | null>(null)
+  const setPlans = useMutation({
+    mutationFn: (input: { member: TeachingFacultyMember; plans: PackageKey[] }) =>
+      adminSetTeachingPlans(courseId, input.member.id, input.plans),
+    onSuccess: (res) => {
+      setPlansError(res.success ? null : res.error)
+      void refresh()
+    },
+    onError: () => setPlansError("Couldn't save their plans"),
+  })
+
+  /** Tick or untick one plan. The last ticked plan stays: a tutor always teaches at least one. */
+  function togglePlan(member: TeachingFacultyMember, key: PackageKey) {
+    const current = member.plans ?? [...PACKAGE_KEYS]
+    const next = current.includes(key) ? current.filter((k) => k !== key) : [...current, key]
+    if (next.length === 0 || setPlans.isPending) return
+    setPlans.mutate({ member, plans: next })
+  }
+
   function submit(e: React.FormEvent) {
     e.preventDefault()
     if (!email.trim() || add.isPending) return
@@ -86,8 +109,8 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
         Teaching faculty · <span className="tabular-nums">{data?.success ? members.length : "—"}</span>
       </h2>
       <p className="mt-1 text-[13px] text-ws-muted">
-        Assigned faculty run this program&apos;s classes, mentorship and grading. The program&apos;s owner and its sales
-        share don&apos;t change.
+        Assigned faculty run this program&apos;s classes, mentorship and grading. The program&apos;s owner doesn&apos;t
+        change, and their pay is entered under Instructor pay. Untick a plan and that plan&apos;s learners go to the faculty who still teach it.
       </p>
 
       <div className="mt-3 divide-y divide-ws-hairline">
@@ -117,20 +140,49 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
                   </Badge>
                 )}
               </div>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => {
-                  setRemoveError(null)
-                  setRemoving(m)
-                }}
-              >
-                Remove
-              </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                <div role="group" aria-label={`Plans ${m.name} teaches`} className="flex flex-wrap gap-1.5">
+                  {PACKAGE_KEYS.map((key) => {
+                    const on = !m.plans || m.plans.includes(key)
+                    const last = on && (m.plans ?? PACKAGE_KEYS).length === 1
+                    return (
+                      <Button
+                        key={key}
+                        type="button"
+                        size="sm"
+                        variant={on ? "secondary" : "outline"}
+                        aria-pressed={on}
+                        disabled={setPlans.isPending || last}
+                        title={last ? "They teach at least one plan. Remove them to stop them teaching." : undefined}
+                        className={on ? undefined : "text-ws-muted line-through"}
+                        onClick={() => togglePlan(m, key)}
+                      >
+                        {PACKAGE_LABEL[key]}
+                      </Button>
+                    )
+                  })}
+                </div>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    setRemoveError(null)
+                    setRemoving(m)
+                  }}
+                >
+                  Remove
+                </Button>
+              </div>
             </div>
           ))
         )}
       </div>
+
+      {plansError && (
+        <p role="alert" className="mt-2 text-xs text-ws-danger">
+          {plansError}
+        </p>
+      )}
 
       <form onSubmit={submit} className="mt-4 flex flex-wrap items-end gap-3">
         <div className="w-full max-w-sm space-y-1.5">

@@ -31,12 +31,14 @@ import { ensureCertificateTier } from "@/lib/certificate-standing"
 import { POINTS, awardPoints, pointKey } from "@/lib/points"
 import { PACKAGE_KEYS, PACKAGE_LABEL, PACKAGE_RANK, isOnSale, packageFor, sellsPackages } from "@/lib/entitlements"
 import { courseKindOf } from "@/lib/course-kind"
+import { marketplaceShares } from "@/lib/marketplace-shares"
 import { kindIsOpen } from "@/lib/marketplace"
 import {
   bookReferralCommission,
   referralCookieCode,
   sellerLinkCookieCode,
   referrerFor,
+  paysSellerShare,
   splitSale,
   type Referrer,
 } from "@/lib/referrals"
@@ -757,7 +759,9 @@ export async function purchaseCourse(input: {
     // sale is booked as the Academy's, with no code.
     const courseKind = courseKindOf(course)
     const sellerId = course.instructor.toString()
-    const academySale = splitSale({ kind: courseKind, sellerId, buyerId: user.id, referrer: null })
+    // A marketplace seller's shares are the admin's setting (/admin/instructor-pay).
+    const shares = courseKind === "marketplace" ? await marketplaceShares() : undefined
+    const academySale = splitSale({ kind: courseKind, sellerId, buyerId: user.id, referrer: null, shares })
     let split = academySale
     let referrer: Referrer | null = null
     if (isPaid && order) {
@@ -770,7 +774,7 @@ export async function purchaseCourse(input: {
           sellerRef && sellerRef.userId === sellerId && sellerRef.source === "link"
             ? sellerRef
             : await referrerFor(user.id, await referralCookieCode())
-        split = splitSale({ kind: courseKind, sellerId, buyerId: user.id, referrer })
+        split = splitSale({ kind: courseKind, sellerId, buyerId: user.id, referrer, shares })
         if (split.attribution) {
           await Order.updateOne({ _id: order._id }, { $set: { attribution: split.attribution } })
         }
@@ -791,13 +795,15 @@ export async function purchaseCourse(input: {
     }
 
     // Instructor earnings: ledger row stays pending through the clearing
-    // window, then clears into their central wallet balance.
+    // window, then clears into their central wallet balance. Marketplace sales
+    // only (2026-12-13, `paysSellerShare`): an Academy program books no share.
+    const sellerEarns = paysSellerShare(courseKind)
     if (isPaid) {
       const availableAt = new Date(Date.now() + EARNINGS_CLEARING_DAYS * 24 * 60 * 60 * 1000)
       const feeMinor = Math.round(amountMinor * (1 - split.share))
       const netMinor = amountMinor - feeMinor
       try {
-        const instructor = await User.findById(course.instructor).select("authUserId")
+        const instructor = sellerEarns ? await User.findById(course.instructor).select("authUserId") : null
         if (instructor?.authUserId) {
           await Earning.create({
             enrollment: enrollment._id,
@@ -858,7 +864,7 @@ export async function purchaseCourse(input: {
       await User.findByIdAndUpdate(course.instructor, {
         $inc: {
           ...(isActivation ? {} : { "instructorProfile.totalStudents": 1 }),
-          "instructorProfile.totalEarnings": isPaid ? price * split.share : 0,
+          "instructorProfile.totalEarnings": isPaid && sellerEarns ? price * split.share : 0,
         },
       })
     } catch (err) {
@@ -1464,12 +1470,14 @@ export async function upgradeEnrollment(input: {
     // their account's referrer. Any error books it as the Academy's.
     const courseKind = courseKindOf(course)
     const sellerId = course.instructor.toString()
-    const academySale = splitSale({ kind: courseKind, sellerId, buyerId: user.id, referrer: null })
+    // A marketplace seller's shares are the admin's setting (/admin/instructor-pay).
+    const shares = courseKind === "marketplace" ? await marketplaceShares() : undefined
+    const academySale = splitSale({ kind: courseKind, sellerId, buyerId: user.id, referrer: null, shares })
     let split = academySale
     let referrer: Referrer | null = null
     try {
       referrer = await referrerFor(user.id, await referralCookieCode())
-      split = splitSale({ kind: courseKind, sellerId, buyerId: user.id, referrer })
+      split = splitSale({ kind: courseKind, sellerId, buyerId: user.id, referrer, shares })
       if (split.attribution) {
         await Order.updateOne({ _id: ord._id }, { $set: { attribution: split.attribution } })
       }
@@ -1486,11 +1494,12 @@ export async function upgradeEnrollment(input: {
       ).catch((err) => console.error("[Referrals] failed to save who invited the buyer:", err))
     }
 
-    // The instructor's share of the upgrade, on the same terms as a sale.
+    // The seller's share of the upgrade, on the same terms as a sale: marketplace only.
+    const sellerEarns = paysSellerShare(courseKind)
     const feeMinor = Math.round(paidNowMinor * (1 - split.share))
     const netMinor = paidNowMinor - feeMinor
     try {
-      const instructor = await User.findById(course.instructor).select("authUserId")
+      const instructor = sellerEarns ? await User.findById(course.instructor).select("authUserId") : null
       if (instructor?.authUserId) {
         await Earning.create({
           enrollment: enrollment._id,
@@ -1534,7 +1543,7 @@ export async function upgradeEnrollment(input: {
 
     try {
       await User.findByIdAndUpdate(course.instructor, {
-        $inc: { "instructorProfile.totalEarnings": (paidNowMinor / 100) * split.share },
+        $inc: { "instructorProfile.totalEarnings": sellerEarns ? (paidNowMinor / 100) * split.share : 0 },
       })
     } catch (err) {
       console.error("[Payments] upgraded, but the instructor's counter didn't update:", err)
@@ -2064,7 +2073,7 @@ export async function submitMentorshipIntake(
 
     const buyer = `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() || user.email
     // The owner and the program's assigned faculty, who run its mentorship.
-    void courseTeacherIds(access.course.id)
+    void courseTeacherIds(access.course.id, access.packageKey)
       .catch(() => [access.course.instructorId])
       .then((ids) =>
         notifyUsers(ids, {

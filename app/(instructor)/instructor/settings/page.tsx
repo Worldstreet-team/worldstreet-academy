@@ -3,16 +3,17 @@ import { PageHeader } from "@/components/shared/page-header"
 import { getMySignature } from "@/lib/actions/signature"
 import { getMyInstructorEarnings } from "@/lib/actions/earnings"
 import { getCurrentUser } from "@/lib/auth"
-import { MARKETPLACE_SHARE_ACADEMY, MARKETPLACE_SHARE_OWN_LINK } from "@/lib/db/models"
+import { marketplaceShares } from "@/lib/marketplace-shares"
 import { sellerSplitNote } from "@/lib/marketplace"
 import { formatMinor } from "@/lib/teaching-home"
 import { InstructorProfileClient } from "./instructor-profile-client"
 
 export default async function InstructorSettingsPage() {
-  const [currentSignature, currentUser, earnings] = await Promise.all([
+  const [currentSignature, currentUser, earnings, shares] = await Promise.all([
     getMySignature(),
     getCurrentUser(),
     getMyInstructorEarnings(),
+    marketplaceShares(),
   ])
   // An approved marketplace seller (no faculty role) earns on the marketplace split.
   const seller = currentUser?.role === "USER"
@@ -53,7 +54,7 @@ export default async function InstructorSettingsPage() {
             </div>
             <p className="mt-4 border-t border-ws-hairline pt-4 text-[11px] leading-relaxed text-ws-muted">
               {seller
-                ? `${sellerSplitNote(MARKETPLACE_SHARE_OWN_LINK, MARKETPLACE_SHARE_ACADEMY)} `
+                ? `${sellerSplitNote(shares.ownLink, shares.academy)} `
                 : "You keep an 85% share of every sale. "}
               Earnings clear into your central Worldstreet
               wallet balance {earnings?.clearingDays ?? 7} days after each sale (refund

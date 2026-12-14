@@ -225,7 +225,10 @@ export async function getMyMentorship(): Promise<MyMentorship> {
         .select("firstName lastName role")
         .lean(),
       // A program with assigned faculty is mentored by them, not its owner (lib/teaching.ts).
-      assignedFacultyFor(mentored.map((m) => m.course._id.toString())),
+      assignedFacultyFor(
+        mentored.map((m) => m.course._id.toString()),
+        new Map(mentored.map((m) => [m.course._id.toString(), "executive" as const]))
+      ),
     ])
     const instructorsById = new Map(instructors.map((u) => [u._id.toString(), u]))
     const mentorName = (course: (typeof mentored)[number]["course"]) => {
@@ -311,7 +314,7 @@ export async function requestMentorshipSession(input: {
     }
 
     // Everyone who teaches the program may answer it: its owner and its assigned faculty.
-    const teacherIds = await courseTeacherIds(access.course.id).catch(() => [access.course.instructorId])
+    const teacherIds = await courseTeacherIds(access.course.id, "executive").catch(() => [access.course.instructorId])
     const [course, teachers] = await Promise.all([
       Course.findById(access.course.id).select("title").lean(),
       User.find({ _id: { $in: teacherIds } }).select("firstName email").lean(),
@@ -380,7 +383,7 @@ export async function cancelMentorshipSession(
     const isInstructor =
       (user.role === "INSTRUCTOR" || user.role === "ADMIN") &&
       (session.instructor.toString() === user.id ||
-        (session.status === "requested" && Boolean(await teachesCourse(user, session.course.toString()))))
+        (session.status === "requested" && Boolean(await teachesCourse(user, session.course.toString(), "_id", "executive"))))
     if (!isStudent && !isInstructor) return { success: false, error: "Session not found" }
     if (session.status !== "requested" && session.status !== "confirmed") {
       return { success: false, error: "This session is already closed" }
@@ -483,7 +486,8 @@ export async function getMentorshipQueue(): Promise<MentorshipQueue> {
 
     // Owned and assigned programs (lib/teaching.ts). Requests are found by course too;
     // a confirmed session is listed for the one who runs it (`instructor`).
-    const courses = await Course.find(teachingFilter(user)).select("title packages").lean()
+    // Mentorship is Executive work: faculty limited to other plans see none of it.
+    const courses = await Course.find(teachingFilter(user, "executive")).select("title packages").lean()
     const [enrollments, requested, confirmed] = await Promise.all([
       Enrollment.find({
         course: { $in: courses.map((c) => c._id) },
@@ -574,7 +578,7 @@ export async function confirmMentorshipSession(
     }
 
     // The session's instructor, or anyone who teaches its course (lib/teaching.ts).
-    const taught = await taughtCourseIds(user)
+    const taught = await taughtCourseIds(user, "executive")
     const session = await MentorshipSession.findOne({
       _id: parsed.data.sessionId,
       $or: [{ instructor: user.id }, { course: { $in: taught } }],
@@ -718,7 +722,7 @@ export async function saveMentorRoadmap(
     const enrollment = await Enrollment.findById(parsed.data.enrollmentId).select("user course packageKey status").lean()
     if (!enrollment) return { success: false, error: "Student not found" }
     // Its owner or its teaching faculty (lib/teaching.ts).
-    const course = await Course.findOne({ _id: enrollment.course, ...teachingFilter(user) })
+    const course = await Course.findOne({ _id: enrollment.course, ...teachingFilter(user, "executive") })
       .select("instructor packages title")
       .lean()
     if (!course) return { success: false, error: "Student not found" }

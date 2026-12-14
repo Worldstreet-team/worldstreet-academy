@@ -283,6 +283,13 @@ export async function joinMeeting(meetingId: string): Promise<{
           startsAt: meeting.scheduledAt.toISOString(),
         }
       }
+      // 2026-12-13: a host who chose "Leave" (class stays live) is back in the room.
+      const hostRow = meeting.participants.find((p) => p.userId.toString() === currentUser.id)
+      if (hostRow?.status === "left" && meeting.status === "active") {
+        hostRow.status = "admitted"
+        hostRow.leftAt = undefined
+        await meeting.save()
+      }
       // A scheduled meeting (e.g. an interview) goes live the moment the host
       // joins — no separate "start" step needed from the meetings page.
       if (meeting.status === "scheduled") {
@@ -459,6 +466,20 @@ export async function joinMeeting(meetingId: string): Promise<{
     // Already pending
     if (existingP?.status === "pending") {
       return { success: true, requiresApproval: true, meeting: { id: meeting._id.toString(), title: meeting.title, hostId: meeting.hostId.toString(), hostName: "", hostAvatar: null, status: meeting.status, meetingId: meeting.meetingId, participantCount: 0, maxParticipants: meeting.settings.maxParticipants, settings: serializeSettings(meeting.settings), createdAt: meeting.createdAt.toISOString() } }
+    }
+
+    // 2026-12-13: a room with no course (a quick meeting, an interview) is invite-only.
+    // Its link used to admit any signed-in account as a guest, so one forwarded link
+    // filled a class with strangers. Faculty, admins and the host's invitees get in;
+    // people already in the room (handled above) are not thrown out.
+    if (
+      !meeting.courseId &&
+      !meeting.mentorshipSessionId &&
+      currentUser.role !== "ADMIN" &&
+      currentUser.role !== "INSTRUCTOR" &&
+      !(meeting.invites ?? []).some((inv) => inv.userId?.toString() === currentUser.id)
+    ) {
+      return { success: false, error: "This meeting is invite-only. Ask the host to invite you by email." }
     }
 
     // Add as new participant

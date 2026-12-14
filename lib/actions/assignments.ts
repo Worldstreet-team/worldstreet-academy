@@ -11,7 +11,14 @@ import { getCourseAccess } from "@/lib/course-access"
 import { entitlementsFor } from "@/lib/entitlements"
 import { POINTS, awardPoints, gradePoints, pointKey } from "@/lib/points"
 import { ensureCertificateTier } from "@/lib/certificate-standing"
-import { courseTeacherIds, teachesCourse, teachingFilter } from "@/lib/teaching"
+import {
+  courseTeacherIds,
+  enrollmentsOutsideLimits,
+  planLimitsFor,
+  teachesCourse,
+  teachingFilter,
+  withinPlanLimits,
+} from "@/lib/teaching"
 import { COHORT_TIME_ZONE } from "@/lib/cohort"
 import {
   generatePresignedDownloadUrl,
@@ -44,6 +51,26 @@ async function courseStaff(user: Viewer, courseId: string) {
   if (user.role !== "INSTRUCTOR" && user.role !== "ADMIN") return null
   if (user.role === "ADMIN") return Course.findById(courseId).select("instructor title").lean()
   return teachesCourse(user, courseId, "instructor title")
+}
+
+/**
+ * Enrollments whose work this viewer doesn't grade: learners on plans they
+ * don't teach on these courses (lib/teaching.ts). Empty for admins, owners and
+ * faculty who teach every plan.
+ */
+async function notMyLearners(user: Viewer, courseIds: { toString(): string }[]) {
+  if (user.role === "ADMIN") return []
+  return enrollmentsOutsideLimits(await planLimitsFor(user.id, courseIds))
+}
+
+/** Whether this viewer grades the submission: staff on its course, and the learner is on a plan they teach. */
+async function gradesSubmission(user: Viewer, submission: { course: { toString(): string }; enrollment?: { toString(): string } | null }) {
+  const course = await courseStaff(user, submission.course.toString())
+  if (!course || user.role === "ADMIN" || !submission.enrollment) return course
+  const limits = await planLimitsFor(user.id, [submission.course])
+  if (limits.size === 0) return course
+  const seat = await Enrollment.findById(submission.enrollment).select("packageKey").lean()
+  return withinPlanLimits(limits, submission.course, seat?.packageKey) ? course : null
 }
 
 function fullName(person: { firstName?: string | null; lastName?: string | null } | null | undefined, fallback: string) {
@@ -119,7 +146,10 @@ export async function getCourseAssignments(courseId: string): Promise<CourseAssi
     if (!course) return null
 
     const assignments = await Assignment.find({ course: courseId }).sort({ createdAt: 1 }).lean()
-    const submissions = await Submission.find({ assignment: { $in: assignments.map((a) => a._id) } })
+    const submissions = await Submission.find({
+      assignment: { $in: assignments.map((a) => a._id) },
+      enrollment: { $nin: await notMyLearners(user, [courseId]) },
+    })
       .sort({ submittedAt: 1 })
       .lean()
     const students = await User.find({ _id: { $in: submissions.map((s) => s.user) } })
@@ -207,7 +237,12 @@ export async function getMyAssignments(): Promise<
       .lean()
     const counts = assignments.length
       ? await Submission.aggregate<{ _id: Types.ObjectId; submissions: number; waiting: number }>([
-          { $match: { assignment: { $in: assignments.map((a) => a._id) } } },
+          {
+            $match: {
+              assignment: { $in: assignments.map((a) => a._id) },
+              enrollment: { $nin: await notMyLearners(user, courses.map((c) => c._id)) },
+            },
+          },
           {
             $group: {
               _id: "$assignment",
@@ -403,7 +438,7 @@ export async function gradeSubmission(input: {
 
     const submission = await Submission.findById(parsed.data.submissionId).select("course user assignment enrollment").lean()
     if (!submission) return { success: false, error: "Submission not found" }
-    const course = await courseStaff(user, submission.course.toString())
+    const course = await gradesSubmission(user, submission)
     if (!course) return { success: false, error: "Submission not found" }
 
     const viewedAt = new Date(parsed.data.submittedAt)
@@ -478,10 +513,10 @@ export async function getSubmissionFileUrl(
     if (!parsed.success) return { success: false, error: "File not found" }
     if (!hasPrivateResourceBucket()) return { success: false, error: "File storage isn't available right now" }
 
-    const submission = await Submission.findById(parsed.data.submissionId).select("user course files").lean()
+    const submission = await Submission.findById(parsed.data.submissionId).select("user course files enrollment").lean()
     if (!submission) return { success: false, error: "File not found" }
     const isOwner = submission.user.toString() === user.id
-    if (!isOwner && !(await courseStaff(user, submission.course.toString()))) {
+    if (!isOwner && !(await gradesSubmission(user, submission))) {
       return { success: false, error: "File not found" }
     }
     const file = (submission.files ?? [])[parsed.data.fileIndex]
@@ -759,7 +794,7 @@ export async function submitAssignment(input: {
     }
 
     // The owner and the program's assigned faculty all grade it.
-    void courseTeacherIds(gate.assignment.course.toString())
+    void courseTeacherIds(gate.assignment.course.toString(), gate.access.packageKey)
       .catch(() => [gate.access.course.instructorId])
       .then((ids) =>
         notifyUsers(ids, {

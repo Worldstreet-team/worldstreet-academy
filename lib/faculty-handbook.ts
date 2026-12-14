@@ -25,11 +25,8 @@ export type HandbookPage = {
 }
 
 export type HandbookFigures = {
-  /** INSTRUCTOR_REVENUE_SHARE */
-  facultyShare: number
-  /** MARKETPLACE_SHARE_OWN_LINK */
+  /** The marketplace shares in force (`marketplaceShares`, lib/marketplace-shares.ts). */
   creatorShareOwnLink: number
-  /** MARKETPLACE_SHARE_ACADEMY */
   creatorShareAcademy: number
   /** REFERRAL_RATE_BY_PLAN (Basic, Standard, Executive) */
   referralRates: { basic: number; standard: number; executive: number }
@@ -127,6 +124,9 @@ export function handbookSections(key: HandbookKey, figures: HandbookFigures): Ha
           blocks: [
             p(
               "Each learner buys a plan — Basic, Standard or Executive — and the plan decides what they receive: live classes, instructor Q&A, assignments, a certificate, private mentorship and priority support. The platform enforces it: a learner can't join a class, message you or submit work that their plan doesn't include. Promise learners only what their plan includes."
+            ),
+            p(
+              "You may teach every plan of a program, or only some of them: an administrator sets this when they assign you, and tells you when it changes. If you teach only some plans, your students, grading, mentorship requests and messages are those plans' learners; a learner on another plan has another tutor. The program's lessons and live classes stay shared by its whole faculty."
             ),
           ],
         },
@@ -235,7 +235,17 @@ export function handbookSections(key: HandbookKey, figures: HandbookFigures): Ha
               item("When you start a class, learners whose plan includes live classes are told it is live and join from their dashboard."),
               item(
                 "Every class is recorded. The recording appears for those learners once it has been processed; the player has no download button. You can rename or hide a recording."
-              )
+              ),
+              item(
+                "Who can join: only learners enrolled on a plan with live classes, the program's faculty, admins and people you invite. A forwarded link lets nobody else in. Always start an official class from its program, not as a quick meeting."
+              ),
+              item(
+                "To bring in a guest, use Invite inside the class and enter their email. A quick meeting (one with no program) is invite-only for learners."
+              ),
+              item(
+                "The red button gives you two choices. Leave class: you step out, the class stays live and you rejoin from Live Classroom. End class for everyone: closes the class for all, and it can't be reopened."
+              ),
+              item("Removing someone from a class also stops them rejoining it.")
             ),
           ],
         },
@@ -262,7 +272,9 @@ export function handbookSections(key: HandbookKey, figures: HandbookFigures): Ha
           heading: "How you are paid",
           blocks: [
             list(
-              item(`You earn ${sharePercent(figures.facultyShare)} of every sale of your programs.`),
+              item(
+                "Academy programs: you are paid what the Academy agreed with you, not a share of each sale. An administrator enters each payment, a second one approves it, and it lands in your WorldStreet wallet. Every payment is listed under Earnings."
+              ),
               item(
                 `In the Academy Marketplace, you keep ${sharePercent(figures.creatorShareOwnLink)} of sales made through your own link and ${sharePercent(figures.creatorShareAcademy)} of sales the Academy makes.`
               ),

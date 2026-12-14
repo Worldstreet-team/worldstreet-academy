@@ -187,6 +187,13 @@ export interface ICourse extends Document {
    * lib/teaching.ts, which counts an assignment only while the person is faculty.
    */
   teachingFaculty: Types.ObjectId[]
+  /**
+   * The plans an assigned faculty member teaches (team, 2026-12-13: a tutor may
+   * teach every plan, or only Basic or Standard). One row per limited member;
+   * no row, or an empty `plans`, means every plan. Additive: the Go API ignores
+   * it. Read through lib/teaching.ts (`plansTaught`, `teachesPlan`).
+   */
+  teachingPlans: { faculty: Types.ObjectId; plans: PackageKey[] }[]
   createdAt: Date
   updatedAt: Date
 }
@@ -388,6 +395,16 @@ const CourseSchema = new Schema<ICourse>(
       type: [{ type: Schema.Types.ObjectId, ref: "User" }],
       default: [],
       index: true,
+    },
+    teachingPlans: {
+      type: [
+        {
+          _id: false,
+          faculty: { type: Schema.Types.ObjectId, ref: "User", required: true },
+          plans: { type: [{ type: String, enum: ["basic", "standard", "executive"] }], default: [] },
+        },
+      ],
+      default: [],
     },
   },
   {

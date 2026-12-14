@@ -1,4 +1,5 @@
 "use client"
+import { useState } from "react"
 import { ChartColumnIcon, HandIcon, SmilePlusIcon, MessageCircleIcon, MicIcon, MicOffIcon, PhoneOffIcon, ScreenShareIcon, UsersIcon, VideoIcon, VideoOffIcon, Volume2Icon, XIcon } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
@@ -34,6 +35,8 @@ type MeetingControlsProps = {
   onTabChange: (tab: ActiveTab | null) => void
   onRequestStage: () => void
   onEndMeeting: () => void
+  /** Host only: step out and keep the class live. With it, the host's red button opens a Leave / End choice. */
+  onLeaveMeeting?: () => void
 }
 
 export function MeetingControls({
@@ -63,7 +66,12 @@ export function MeetingControls({
   onTabChange,
   onRequestStage,
   onEndMeeting,
+  onLeaveMeeting,
 }: MeetingControlsProps) {
+  // 2026-12-13: the host's one-tap "End" closed the class for everyone by accident.
+  // The host now picks: leave (class stays live) or end for everyone, with a confirm.
+  const hostChoice = isHost && !!onLeaveMeeting
+  const [endMenu, setEndMenu] = useState<"closed" | "choose" | "confirm">("closed")
   const isGuest = myRole === "guest"
   const totalBadge = pendingRequestCount + stageRequestCount
   return (
@@ -247,16 +255,53 @@ export function MeetingControls({
         <div className="w-px h-6 md:h-8 bg-white/10 dark:bg-white/6 mx-0.5 shrink-0" />
 
         {/* End call */}
-        <button onClick={onEndMeeting} disabled={isEndingMeeting} className="flex flex-col items-center gap-0.5 px-1 md:px-2 shrink-0 disabled:opacity-70">
-          <div className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center bg-ws-danger/85">
-            {isEndingMeeting ? (
-              <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-            ) : (
-              <PhoneOffIcon  size={18} className="text-white" />
-            )}
-          </div>
-          <span className="text-[9px] text-muted-foreground font-medium">{isEndingMeeting ? "Ending..." : isHost ? "End" : "Leave"}</span>
-        </button>
+        <div className="relative shrink-0">
+          {hostChoice && endMenu !== "closed" && (
+            <div role="dialog" aria-label="Leave or end the class"
+              className="absolute bottom-full right-0 mb-3 w-64 rounded-lg bg-ws-surface border border-border dark:border-white/10 shadow-[var(--ws-shadow-nav)] p-2 text-left">
+              {endMenu === "choose" ? (
+                <>
+                  <button onClick={() => { setEndMenu("closed"); onLeaveMeeting?.() }}
+                    className="w-full rounded-md px-3 py-2 text-left hover:bg-muted transition-colors">
+                    <span className="block text-sm font-medium text-foreground">Leave class</span>
+                    <span className="block text-xs text-muted-foreground">The class stays live. You can rejoin.</span>
+                  </button>
+                  <button onClick={() => setEndMenu("confirm")}
+                    className="w-full rounded-md px-3 py-2 text-left hover:bg-muted transition-colors">
+                    <span className="block text-sm font-medium text-ws-danger">End class for everyone</span>
+                    <span className="block text-xs text-muted-foreground">Closes the class. It can&apos;t be reopened.</span>
+                  </button>
+                </>
+              ) : (
+                <div className="px-3 py-2">
+                  <p className="text-sm font-medium text-foreground">End the class for everyone?</p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">Everyone is removed and the class can&apos;t be reopened.</p>
+                  <div className="mt-3 flex justify-end gap-2">
+                    <button onClick={() => setEndMenu("closed")}
+                      className="rounded-md px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition-colors">Cancel</button>
+                    <button onClick={() => { setEndMenu("closed"); onEndMeeting() }}
+                      className="rounded-md px-3 py-1.5 text-xs font-medium text-white bg-ws-danger hover:bg-ws-danger/90 transition-colors">End class</button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+          <button
+            onClick={() => (hostChoice ? setEndMenu((m) => (m === "closed" ? "choose" : "closed")) : onEndMeeting())}
+            disabled={isEndingMeeting}
+            aria-haspopup={hostChoice ? "dialog" : undefined}
+            aria-expanded={hostChoice ? endMenu !== "closed" : undefined}
+            className="flex flex-col items-center gap-0.5 px-1 md:px-2 disabled:opacity-70">
+            <div className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center bg-ws-danger/85">
+              {isEndingMeeting ? (
+                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ) : (
+                <PhoneOffIcon  size={18} className="text-white" />
+              )}
+            </div>
+            <span className="text-[9px] text-muted-foreground font-medium">{isEndingMeeting ? "Ending..." : isHost ? "End" : "Leave"}</span>
+          </button>
+        </div>
       </div>
     </div>
   )

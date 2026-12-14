@@ -94,19 +94,22 @@ export default async function CourseDetailPage({
   const waiting = isEnrolled && !start
 
   // Fetch instructor courses + recommendations in parallel
-  const [instructorCourses, enrolledFromInstructor, otherCourses, program, calendar, facultyByCourse] = await Promise.all([
+  const [instructorCourses, enrolledFromInstructor, otherCourses, program, calendar] = await Promise.all([
     fetchInstructorPublicCourses(course.instructorId),
     fetchEnrolledCoursesFromInstructor(course.instructorId).catch(() => []),
     fetchOtherCourses(courseId),
     fetchProgramById(courseId),
     getCohortCalendar(),
-    // Assigned faculty teach the program, so they stand in for its owner here (lib/teaching.ts).
-    assignedFacultyFor([courseId]),
   ])
-  const faculty = facultyByCourse.get(courseId) ?? []
 
   // Q&A follows the package; visitors without an enrollment keep today's behaviour.
   const courseAccess = currentUser ? await getCourseAccess(currentUser.id, courseId) : null
+  // Assigned faculty teach the program, so they stand in for its owner here (lib/teaching.ts);
+  // an enrolled learner sees the ones who teach their own plan.
+  const faculty =
+    (await assignedFacultyFor([courseId], courseAccess ? new Map([[courseId, courseAccess.packageKey]]) : undefined)).get(
+      courseId
+    ) ?? []
   // The class community is a private group: only an access-granting enrollment sees its link.
   const communityUrl = await classCommunityUrl(courseAccess)
 

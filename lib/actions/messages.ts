@@ -61,7 +61,7 @@ const CONTACTS_RULE = "You can message classmates and tutors from your programs,
 /** The courses a learner is in, and the ids of the people who teach them. */
 async function studyCircle(userId: string): Promise<{ courseIds: Types.ObjectId[]; teacherIds: Set<string> }> {
   const seats = await Enrollment.find({ user: userId, status: { $in: STUDYING } })
-    .select("course")
+    .select("course packageKey")
     .limit(MAX_CIRCLE_COURSES)
     .lean()
   const courseIds = seats.map((s) => s.course)
@@ -70,7 +70,11 @@ async function studyCircle(userId: string): Promise<{ courseIds: Types.ObjectId[
   // courseTeacherIds (lib/teaching.ts) for every course at once: the owner, plus assignedFacultyFor.
   const [owners, faculty] = await Promise.all([
     Course.find({ _id: { $in: courseIds } }).select("instructor").lean(),
-    assignedFacultyFor(courseIds.map((id) => id.toString())),
+    // Only the faculty who teach the learner's own plan.
+    assignedFacultyFor(
+      courseIds.map((id) => id.toString()),
+      new Map(seats.map((s) => [s.course.toString(), s.packageKey]))
+    ),
   ])
   for (const course of owners) if (course.instructor) teacherIds.add(course.instructor.toString())
   for (const members of faculty.values()) for (const member of members) teacherIds.add(member.id)

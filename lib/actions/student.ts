@@ -1068,7 +1068,11 @@ export async function fetchMyEnrollments(): Promise<StudentEnrollment[]> {
           courseKindOf(e.course as unknown as PopulatedCourse) === "program"
       )
     )
-    const facultyByCourse = await assignedFacultyFor(courseIds)
+    // Each program's faculty for the learner's own plan (lib/teaching.ts).
+    const facultyByCourse = await assignedFacultyFor(
+      courseIds,
+      new Map(enrollments.map((e) => [(e.course as unknown as PopulatedCourse)._id.toString(), e.packageKey]))
+    )
 
     return enrollments.map((enrollment) => {
       const course = enrollment.course as unknown as PopulatedCourse

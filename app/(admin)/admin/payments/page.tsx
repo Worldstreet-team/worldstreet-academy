@@ -208,7 +208,7 @@ function OrdersTab() {
 
                 {detail.earning && (
                   <div className="rounded-lg border border-ws-hairline px-2.5 py-2 flex items-center justify-between">
-                    <span className="text-muted-foreground">Instructor earning</span>
+                    <span className="text-muted-foreground">Seller share (automatic)</span>
                     <span className="flex items-center gap-2">
                       {money(detail.earning.netMinor)}
                       <StatusBadge status={detail.earning.status} />

@@ -7,7 +7,7 @@ import { Topbar } from "@/components/platform/topbar"
 import { SellerApplyPanel } from "@/components/sell/seller-apply-panel"
 import { getMySellerApplication } from "@/lib/actions/seller-applications"
 import { getCachedUser } from "@/lib/auth/cached"
-import { MARKETPLACE_SHARE_ACADEMY, MARKETPLACE_SHARE_OWN_LINK } from "@/lib/db/models"
+import { marketplaceShares } from "@/lib/marketplace-shares"
 import { MARKETPLACE_OPEN, sellerSplitNote } from "@/lib/marketplace"
 
 export const metadata: Metadata = { title: "Sell on the marketplace" }
@@ -20,7 +20,7 @@ export const metadata: Metadata = { title: "Sell on the marketplace" }
  */
 export default async function SellApplyPage() {
   if (!MARKETPLACE_OPEN) redirect("/marketplace")
-  const [user, data] = await Promise.all([getCachedUser(), getMySellerApplication()])
+  const [user, data, shares] = await Promise.all([getCachedUser(), getMySellerApplication(), marketplaceShares()])
 
   return (
     <>
@@ -44,7 +44,7 @@ export default async function SellApplyPage() {
           <SellerApplyPanel
             data={data}
             defaultName={user ? `${user.firstName} ${user.lastName}`.trim() : ""}
-            splitNote={sellerSplitNote(MARKETPLACE_SHARE_OWN_LINK, MARKETPLACE_SHARE_ACADEMY)}
+            splitNote={sellerSplitNote(shares.ownLink, shares.academy)}
           />
         ) : (
           <p className="rounded-[20px] border border-ws-hairline bg-card p-6 text-center text-[14px] text-muted-foreground dark:border-transparent">

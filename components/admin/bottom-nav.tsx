@@ -1,5 +1,5 @@
 "use client"
-import { BookOpen, CalendarDays, ClipboardCheck, Ellipsis, GraduationCap, HandshakeIcon, House, Inbox, ReceiptText, ShieldCheck, Star, Store, Users, Wallet, type IconComponent } from "@/components/icons"
+import { BookOpen, CalendarDays, CircleDollarSign, ClipboardCheck, Ellipsis, GraduationCap, HandshakeIcon, House, Inbox, ReceiptText, ShieldCheck, Star, Store, Users, Wallet, type IconComponent } from "@/components/icons"
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -55,6 +55,12 @@ const moreItems: BottomNavItem[] = [
     href: "/admin/payments/espee",
     icon: ReceiptText,
     match: (p: string) => p.startsWith("/admin/payments/espee"),
+  },
+  {
+    title: "Instructor pay",
+    href: "/admin/instructor-pay",
+    icon: CircleDollarSign,
+    match: (p: string) => p.startsWith("/admin/instructor-pay"),
   },
   {
     title: "Courses",

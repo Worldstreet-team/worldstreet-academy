@@ -1,5 +1,5 @@
 "use client"
-import { BookOpen, CalendarDays, ClipboardCheck, GraduationCap, HandshakeIcon, House, Inbox, LayoutDashboard, LogOut, ReceiptText, ShieldCheck, Star, Store, Users, Wallet, type IconComponent } from "@/components/icons"
+import { BookOpen, CalendarDays, CircleDollarSign, ClipboardCheck, GraduationCap, HandshakeIcon, House, Inbox, LayoutDashboard, LogOut, ReceiptText, ShieldCheck, Star, Store, Users, Wallet, type IconComponent } from "@/components/icons"
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
@@ -69,6 +69,12 @@ const manageItems: NavItem[] = [
     href: "/admin/payments/espee",
     icon: ReceiptText,
     match: (p) => p.startsWith("/admin/payments/espee"),
+  },
+  {
+    title: "Instructor pay",
+    href: "/admin/instructor-pay",
+    icon: CircleDollarSign,
+    match: (p) => p.startsWith("/admin/instructor-pay"),
   },
   {
     title: "Courses",

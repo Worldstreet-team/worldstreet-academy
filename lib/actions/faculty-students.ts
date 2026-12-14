@@ -30,7 +30,7 @@ import { isoOrNull } from "@/lib/faculty-format"
 import { isFileFormat } from "@/lib/course-format"
 import { canAccessLesson, includesMentorship } from "@/lib/entitlements"
 import { cohortsFor, masteryFor, type CohortTag, type MasteryResult, type SeamEnrollment } from "@/lib/faculty-seams"
-import { taughtCourseIds, teachesCourse } from "@/lib/teaching"
+import { planLimitsFor, taughtCourseIds, teachesCourse, withinPlanLimits } from "@/lib/teaching"
 
 /*
  * My Students: every active or completed learner in the programs the caller
@@ -110,8 +110,10 @@ async function loadScoped(
 
   const admin = me.role === "ADMIN"
   const scopeIds = admin ? null : await taughtCourseIds(me)
+  // Faculty limited to some plans of a program see only those plans' learners (lib/teaching.ts).
+  const limits = scopeIds ? await planLimitsFor(me.id, scopeIds) : new Map()
 
-  const all: LeanEnrollment[] =
+  const all: LeanEnrollment[] = (
     scopeIds && scopeIds.length === 0
       ? []
       : await Enrollment.find({
@@ -122,6 +124,7 @@ async function loadScoped(
             "user course status packageKey progress bestScorePercent examPassed purchasedAt activatedAt createdAt lastAccessedAt"
           )
           .lean<LeanEnrollment[]>()
+  ).filter((r) => withinPlanLimits(limits, r.course, r.packageKey))
 
   const courseIds = [...new Set(all.map((r) => r.course.toString()))]
   const courses = courseIds.length ? await Course.find({ _id: { $in: courseIds } }).select("title format").lean() : []
@@ -383,6 +386,10 @@ export async function getStudentPerformance(
         ? await Course.findById(enrollment.course).select(fields).lean()
         : await teachesCourse(me, enrollment.course.toString(), fields)
     if (!course) return NOT_FOUND
+    // A learner on a plan this faculty member doesn't teach isn't theirs (lib/teaching.ts).
+    if (me.role !== "ADMIN" && !withinPlanLimits(await planLimitsFor(me.id, [enrollment.course]), enrollment.course, enrollment.packageKey)) {
+      return NOT_FOUND
+    }
     // Only the owner (or an admin) has a course page; assigned faculty grade from the program's assignments.
     const owned = me.role === "ADMIN" || course.instructor?.toString() === me.id
 

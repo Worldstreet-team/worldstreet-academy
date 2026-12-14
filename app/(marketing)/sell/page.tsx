@@ -6,16 +6,20 @@ import { redirect } from "next/navigation"
 import { BRAND } from "@/lib/brand"
 import { SCHOOLS } from "@/lib/schools"
 import { appUrl } from "@/lib/app-url"
-import { EARNINGS_CLEARING_DAYS, MARKETPLACE_SHARE_ACADEMY, MARKETPLACE_SHARE_OWN_LINK } from "@/lib/db/models"
+import { EARNINGS_CLEARING_DAYS } from "@/lib/db/models"
+import { marketplaceShares } from "@/lib/marketplace-shares"
 import { COURSE_FORMATS, FORMAT_BLURB, FORMAT_LABEL } from "@/lib/course-format"
 import { REVIEW_CHECKS, REVIEW_CHECK_DETAILS } from "@/lib/review-checks"
 import { MARKETPLACE_OPEN, QUALITY_CRITERIA, sharePercent } from "@/lib/marketplace"
 import { SectionLabel, SectionTitle } from "@/components/marketing/section-heading"
 
-export const metadata: Metadata = {
-  title: "Sell your course",
-  description: `Sell a pre-recorded course on the ${BRAND.name} marketplace. Keep ${sharePercent(MARKETPLACE_SHARE_OWN_LINK)} of sales through your own link.`,
-  alternates: { canonical: appUrl("/sell") },
+export async function generateMetadata(): Promise<Metadata> {
+  const shares = await marketplaceShares()
+  return {
+    title: "Sell your course",
+    description: `Sell a pre-recorded course on the ${BRAND.name} marketplace. Keep ${sharePercent(shares.ownLink)} of sales through your own link.`,
+    alternates: { canonical: appUrl("/sell") },
+  }
 }
 
 const APPLY_HREF = "/dashboard/sell/apply"
@@ -46,10 +50,11 @@ const STEPS = [
  * details (Owen, 2026-11-05); the hub's sign-in comes first for a guest.
  * While the marketplace is Coming soon (MARKETPLACE_OPEN) it sends to that page.
  */
-export default function SellPage() {
+export default async function SellPage() {
   if (!MARKETPLACE_OPEN) redirect("/marketplace")
-  const own = sharePercent(MARKETPLACE_SHARE_OWN_LINK)
-  const academy = sharePercent(MARKETPLACE_SHARE_ACADEMY)
+  const shares = await marketplaceShares()
+  const own = sharePercent(shares.ownLink)
+  const academy = sharePercent(shares.academy)
 
   return (
     <div className="pb-24 md:pb-32">

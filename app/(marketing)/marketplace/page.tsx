@@ -7,7 +7,7 @@ import { appUrl } from "@/lib/app-url"
 import { SCHOOLS, SCHOOL_BY_SLUG, countProgramsBySchool, schoolSlugOf } from "@/lib/schools"
 import { fetchBrowseCourses, type BrowseCourse } from "@/lib/actions/student"
 import { getCachedUser } from "@/lib/auth/cached"
-import { MARKETPLACE_SHARE_ACADEMY, MARKETPLACE_SHARE_OWN_LINK } from "@/lib/db/models"
+import { marketplaceShares } from "@/lib/marketplace-shares"
 import {
   MARKETPLACE_OPEN,
   isMarketplaceSort,
@@ -91,10 +91,11 @@ function sortCourses(courses: BrowseCourse[], sort: MarketplaceFilterValues["sor
  */
 export default async function MarketplacePage({ searchParams }: Search) {
   if (!MARKETPLACE_OPEN) return <ComingSoon world={worldOf("marketplace")} />
-  const [user, catalogue, params] = await Promise.all([
+  const [user, catalogue, params, shares] = await Promise.all([
     getCachedUser(),
     fetchBrowseCourses({ kind: "marketplace" }),
     searchParams,
+    marketplaceShares(),
   ])
   const signedIn = Boolean(user)
   const filters = readFilters(params)
@@ -241,8 +242,8 @@ export default async function MarketplacePage({ searchParams }: Search) {
             Teach what you know
           </h2>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ws-muted">
-            Approved Marketplace Creators keep {sharePercent(MARKETPLACE_SHARE_OWN_LINK)} of every sale through their own link
-            and {sharePercent(MARKETPLACE_SHARE_ACADEMY)} of the sales we make for them.
+            Approved Marketplace Creators keep {sharePercent(shares.ownLink)} of every sale through their own link
+            and {sharePercent(shares.academy)} of the sales we make for them.
           </p>
         </div>
         <Link

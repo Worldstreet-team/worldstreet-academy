@@ -894,7 +894,8 @@ export default function MeetingsPage() {
         else rtkClient.client?.self.enableAudio().catch(() => {})
         meetingCtx.setMeetingMuted(next)
       },
-      onEndMeeting: () => handleEndMeeting(),
+      // The small floating bar has no room for a confirm, so a host only leaves from it.
+      onEndMeeting: () => (isHost ? handleHostLeave() : handleEndMeeting()),
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeMeeting, isJoined, isMuted])
@@ -1188,6 +1189,14 @@ export default function MeetingsPage() {
     } catch {
       /* noop */
     }
+  }
+
+  // 2026-12-13: the host steps out and the class stays live; they rejoin from the list.
+  function handleHostLeave() {
+    if (!activeMeeting || isEndingMeeting) return
+    const meetingId = activeMeeting.id
+    handleMeetingEnd("left")
+    leaveMeeting(meetingId).catch(() => {})
   }
 
   async function toggleMute() {
@@ -1534,13 +1543,16 @@ export default function MeetingsPage() {
             )}
           </div>
           <div className="flex items-center gap-2">
-            <button
-              onClick={copyMeetingLink}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-muted-foreground hover:text-foreground transition-colors border border-ws-hairline"
-            >
-              <RenderIcon icon={copiedLink ? CircleCheckIcon : LinkIcon}  size={12} />
-              {copiedLink ? "Copied!" : "Invite"}
-            </button>
+            {/* 2026-12-13: host only. Students must not hand the class link around. */}
+            {isHost && (
+              <button
+                onClick={copyMeetingLink}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-muted-foreground hover:text-foreground transition-colors border border-ws-hairline"
+              >
+                <RenderIcon icon={copiedLink ? CircleCheckIcon : LinkIcon}  size={12} />
+                {copiedLink ? "Copied!" : "Invite"}
+              </button>
+            )}
             <button
               onClick={() => meetingCtx.setMinimized(true)}
               className="flex items-center justify-center w-8 h-8 rounded-full text-muted-foreground hover:text-foreground hover:bg-white/10 transition-colors"
@@ -1842,6 +1854,7 @@ export default function MeetingsPage() {
           }}
           onRequestStage={handleRequestStage}
           onEndMeeting={handleEndMeeting}
+          onLeaveMeeting={handleHostLeave}
         />
       </div>
     )

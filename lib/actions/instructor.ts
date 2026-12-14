@@ -12,8 +12,6 @@ import {
   Lesson,
   User,
   ICourse,
-  MARKETPLACE_SHARE_ACADEMY,
-  MARKETPLACE_SHARE_OWN_LINK,
   type CourseKind,
   type CourseReviewStatus,
   type ICoursePackage,
@@ -53,6 +51,7 @@ import { appUrl } from "@/lib/app-url"
 import { referralPath } from "@/lib/referral-link"
 import { ensureReferralCode } from "@/lib/referrals"
 import { sellerSplitNote } from "@/lib/marketplace"
+import { marketplaceShares, type MarketplaceShares } from "@/lib/marketplace-shares"
 import { creatorPublishRefusal, requestCourseReview, requestLiveCourseReview } from "@/lib/course-review"
 import { courseDeletionRefusal, deleteCourseAndContent, isLiveOnWebsite } from "@/lib/course-deletion"
 import { lessonVideoUrlError } from "@/lib/lesson-video"
@@ -372,10 +371,10 @@ function lessonCount(raw: string | null): number | null {
 const NEW_ECONOMY_CATEGORY = "New Economy"
 
 /** A seller's link to one course, with their referral code. */
-function shareLink(slug: string, code: string): SellerShareLink {
+function shareLink(slug: string, code: string, shares: MarketplaceShares): SellerShareLink {
   return {
     url: appUrl(referralPath(`/programs/${slug}`, code)),
-    note: sellerSplitNote(MARKETPLACE_SHARE_OWN_LINK, MARKETPLACE_SHARE_ACADEMY),
+    note: sellerSplitNote(shares.ownLink, shares.academy),
   }
 }
 
@@ -434,13 +433,14 @@ export async function fetchInstructorCourses(): Promise<InstructorCourseItem[]> 
     const sellable = (c: (typeof courses)[number]) => courseKindOf(c) === "marketplace" && c.status === "published"
     const code =
       isSellerOnly(instructor) && courses.some(sellable) ? await sellerCode(instructor._id.toString()) : null
+    const shares = code ? await marketplaceShares() : null
 
     return courses.map((course) => ({
       id: course._id.toString(),
       slug: course.slug,
       kind: courseKindOf(course),
       reviewStatus: course.review?.status ?? "none",
-      share: code && sellable(course) ? shareLink(course.slug, code) : null,
+      share: code && shares && sellable(course) ? shareLink(course.slug, code, shares) : null,
       title: course.title,
       thumbnailUrl: course.thumbnailUrl,
       status: course.status,
@@ -571,7 +571,7 @@ export async function fetchCourseForEdit(courseId: string) {
             note: course.review?.checks?.[key]?.note ?? null,
           })),
         },
-        share: code ? shareLink(course.slug, code) : null,
+        share: code ? shareLink(course.slug, code, await marketplaceShares()) : null,
         title: course.title,
         description: course.description,
         shortDescription: course.shortDescription ?? "",

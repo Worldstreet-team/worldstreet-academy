@@ -14,7 +14,7 @@ import {
 import { canAccessLesson, entitlementsFor } from "@/lib/entitlements"
 import type { CourseFormat } from "@/lib/course-format"
 import { safeWebUrl } from "@/lib/faculty"
-import { teachingFilter } from "@/lib/teaching"
+import { teachesPlan, teachingFilter } from "@/lib/teaching"
 
 /**
  * Package-aware access for one student on one course — the single lookup the
@@ -115,18 +115,23 @@ export async function instructorQaRefusal(
   // Their role decides whether assignments count (an unknown account owns at most).
   const recipient = await User.findById(recipientId).select("role").lean()
   const taught = await Course.find(teachingFilter({ id: recipientId, role: recipient?.role ?? "USER" }))
-    .select("_id packages format")
+    .select("_id packages format instructor teachingPlans")
     .lean()
   if (taught.length === 0) return null
-  const enrollments = await Enrollment.find({
+  const coursesById = new Map(taught.map((c) => [c._id.toString(), c]))
+  const seats = await Enrollment.find({
     user: user.id,
     course: { $in: taught.map((c) => c._id) },
     status: { $in: ["active", "completed"] },
   })
     .select("course packageKey")
     .lean()
+  // Only seats on a plan this person teaches are "with" them (lib/teaching.ts).
+  const enrollments = seats.filter((e) => {
+    const course = coursesById.get(e.course.toString())
+    return course ? teachesPlan(course, recipientId, e.packageKey) : false
+  })
   if (enrollments.length === 0) return null
-  const coursesById = new Map(taught.map((c) => [c._id.toString(), c]))
   const includesQa = enrollments.some((e) => {
     const course = coursesById.get(e.course.toString())
     return course ? entitlementsFor(course, e).instructorQa : false
