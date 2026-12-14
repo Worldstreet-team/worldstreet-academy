@@ -1,13 +1,12 @@
 "use client"
-import { PauseIcon, PlayIcon } from "@/components/icons"
 
 import * as React from "react"
 
-import { SLIDE_MS } from "@/components/marketing/hero-stage"
-import { cn } from "@/lib/utils"
+/** How long each featured program holds the hero's stage. */
+export const SLIDE_MS = 6000
 
 /**
- * The slideshow's clock: calls `onDone` once the current slide has been on
+ * The featured program's clock: calls `onDone` once the current slide has been on
  * stage for SLIDE_MS of RUNNING time. Holding (`running` false) keeps what
  * is left, so a hover or a hidden tab resumes where it stopped; a new slide
  * (`slide`) starts a fresh dwell.
@@ -37,26 +36,32 @@ export function useSlideClock(slide: number, running: boolean, onDone: () => voi
   }, [slide, running])
 }
 
-/**
- * The slideshow's pause/play (WCAG 2.2.2), without a visible control row
- * (owner, 2026-09-18: "not necessary"). It is the hero's first stop in the
- * tab order and in reading order, clipped out of sight until it takes
- * keyboard focus, when it appears as a pill in the stage's top-right corner.
- * Absolutely placed in both states, so it never takes or reserves space.
- * Under reduced motion nothing plays, and it is not rendered.
- */
-export function HeroPauseToggle({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      className={cn(
-        "absolute right-3 top-3 z-10 inline-flex h-9 items-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-surface-hover px-3.5 text-[13px] font-medium text-fg ring-1 ring-inset ring-fg/15",
-        "[clip-path:inset(50%)] focus-visible:[clip-path:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-solid/60"
-      )}
-    >
-      {paused ? <PlayIcon size={14} aria-hidden /> : <PauseIcon size={14} aria-hidden />}
-      {paused ? "Play background slideshow" : "Pause background slideshow"}
-    </button>
-  )
+/** Whether a real share of `ref` is on screen. A `display: none` element never is. */
+export function useOnScreen(ref: React.RefObject<HTMLElement | null>) {
+  const [on, setOn] = React.useState(false)
+  React.useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        const e = entries[entries.length - 1]
+        setOn(e.isIntersecting && e.intersectionRatio >= 0.2)
+      },
+      { threshold: [0, 0.2, 0.4] }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [ref])
+  return on
+}
+
+export function useTabVisible() {
+  const [visible, setVisible] = React.useState(true)
+  React.useEffect(() => {
+    const sync = () => setVisible(document.visibilityState === "visible")
+    sync()
+    document.addEventListener("visibilitychange", sync)
+    return () => document.removeEventListener("visibilitychange", sync)
+  }, [])
+  return visible
 }

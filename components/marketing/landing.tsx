@@ -105,8 +105,8 @@ export async function Landing() {
       {/* Reading progress — a gold line on the navbar's foot, landing only */}
       <ScrollProgress />
 
-      {/* Hero — the still claim over a slideshow of students, the school picker and its CTAs (institutional blueprint §18) */}
-      <HeroWall counts={schoolCounts} cheapest={schoolFrom} signedIn={signedIn} registerUrl={REGISTER_URL} cohortOpen={calendar.next !== null} />
+      {/* Hero — the claim, search over the real catalogue, school chips and the live programs (rebuilt 2026-12-14) */}
+      <HeroWall programs={published} counts={schoolCounts} cheapest={schoolFrom} signedIn={signedIn} registerUrl={REGISTER_URL} cohortOpen={calendar.next !== null} />
 
       {/* Live cohort — "Cohort 00N — Starts …", the countdown and Explore Programs / Join Cohort; gone once it begins */}
       <CohortBanner variant="band" cohort={calendar.next} className="pt-14 md:pt-20" />

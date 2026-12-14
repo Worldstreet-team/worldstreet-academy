@@ -5,7 +5,6 @@ import Link from "next/link"
 import { SCHOOLS, type FromPrice, type SchoolSlug } from "@/lib/schools"
 import { PackageDiscount } from "@/components/programs/package-offer"
 import { useStartSchool } from "@/components/marketing/start-school-store"
-import { useMotionOK } from "@/components/marketing/motion/bus"
 import { cn } from "@/lib/utils"
 
 /**
@@ -26,7 +25,6 @@ import { cn } from "@/lib/utils"
 export function StickySchoolBar({ cheapest }: { cheapest: Record<SchoolSlug, FromPrice | null> }) {
   const picked = useStartSchool((s) => s.picked)
   const [show, setShow] = React.useState(false)
-  const ok = useMotionOK()
 
   React.useEffect(() => {
     const cta = document.getElementById("hero-cta")
@@ -44,7 +42,9 @@ export function StickySchoolBar({ cheapest }: { cheapest: Record<SchoolSlug, Fro
         past = !entry.isIntersecting && entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0)
         sync()
       },
-      { threshold: 0, rootMargin: cta && ok ? "-30% 0px 0px 0px" : "-64px 0px 0px 0px" }
+      // The hero's CTA row no longer fades out (hero rebuilt 2026-12-14), so the bar waits until it is under the navbar:
+      // the old 30% line put two green CTAs on screen at once. Was: cta && ok ? "-30% 0px 0px 0px" : "-64px 0px 0px 0px"
+      { threshold: 0, rootMargin: "-64px 0px 0px 0px" }
     )
     leadIO.observe(lead)
     const finaleIO = new IntersectionObserver(
@@ -59,7 +59,7 @@ export function StickySchoolBar({ cheapest }: { cheapest: Record<SchoolSlug, Fro
       leadIO.disconnect()
       finaleIO.disconnect()
     }
-  }, [ok])
+  }, [])
 
   const school = picked ? SCHOOLS.find((s) => s.slug === picked)! : null
   const from = school ? cheapest[school.slug] : null
