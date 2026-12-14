@@ -6,6 +6,7 @@ import connectDB from "@/lib/db"
 import { Course, Earning, Enrollment, PaymentEvent, User, type CourseKind, type ICoursePackage, type PackageKey } from "@/lib/db/models"
 import type { EnrollmentStatus } from "@/lib/db/models/enrollment"
 import { requireAdmin, requireSuperAdmin } from "@/lib/auth/admin"
+import { isSuperAdmin } from "@/lib/admin-levels"
 import { courseAvailability } from "@/lib/types/course"
 import type { CourseStatus } from "@/lib/types/course"
 import { PACKAGE_RANK, entitlementsFor, isPackageKey, packageFor } from "@/lib/entitlements"
@@ -117,7 +118,8 @@ export async function adminListEnrollments(filters?: {
   const empty = { enrollments: [], total: 0, page: 1, pageCount: 1, courseTitle: null }
   try {
     await connectDB()
-    await requireAdmin()
+    // 2026-12-14 (Owen): what a learner paid is the super admin's to see; others get 0.
+    const showMoney = isSuperAdmin(await requireAdmin())
 
     const page = Math.max(1, filters?.page ?? 1)
     const query: Record<string, unknown> = {}
@@ -216,7 +218,7 @@ export async function adminListEnrollments(filters?: {
           .filter((p) => p.enabled)
           .sort((a, b) => PACKAGE_RANK[a.key] - PACKAGE_RANK[b.key])
           .map((p) => ({ key: p.key, name: p.name })),
-        pricePaid: e.pricePaid ?? 0,
+        pricePaid: showMoney ? (e.pricePaid ?? 0) : 0,
         enrolledAt: e.createdAt.toISOString(),
         preEnrolledAt: e.preEnrolledAt ? new Date(e.preEnrolledAt).toISOString() : null,
         activatedAt: e.activatedAt ? new Date(e.activatedAt).toISOString() : null,
@@ -507,7 +509,7 @@ export async function adminExportEnrollments(filters?: {
 }): Promise<{ success: boolean; csv?: string; error?: string }> {
   try {
     await connectDB()
-    await requireAdmin()
+    const showMoney = isSuperAdmin(await requireAdmin())
 
     // Reuse the list path page by page so the projection logic stays single-source.
     const all: AdminEnrollmentRow[] = []
@@ -553,7 +555,7 @@ export async function adminExportEnrollments(filters?: {
           r.status,
           r.payment,
           r.packageName,
-          r.pricePaid,
+          showMoney ? r.pricePaid : "",
           r.enrolledAt,
           r.preEnrolledAt,
           r.activatedAt,

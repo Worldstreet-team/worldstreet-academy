@@ -39,6 +39,8 @@ const MAX_ROWS = 25
 const EMAIL_GAP_MS = 600
 /** "Send the email again" no more often than this. */
 const RESEND_AFTER_MS = 10 * 60 * 1000
+/** Held learners sent their access per call. The page calls again until none are left. */
+const SEND_BATCH = 10
 const PAGE_SIZE = 25
 const BLOCKED = ["suspended", "cancelled", "expired"]
 const LAGOS_DAY = new Intl.DateTimeFormat("en-CA", {
@@ -182,7 +184,9 @@ export async function adminPaidLearnerPrograms(): Promise<PaidLearnerProgram[]> 
  * reads "already has access" and a waiting one "already added".
  */
 export async function adminAddPaidLearners(
-  rows: PaidLearnerInput[]
+  rows: PaidLearnerInput[],
+  /** Owner, 2026-12-14: save the learners now, tell them later (adminSendHeldAccess). Nothing opens or sends. */
+  opts?: { hold?: boolean }
 ): Promise<{ success: true; data: PaidLearnerResult[] } | { success: false; error: string }> {
   try {
     await connectDB()
@@ -192,6 +196,7 @@ export async function adminAddPaidLearners(
 
     const adminName = adminNameOf(admin)
     const adminEmail = normalizeGrantEmail(admin.email)
+    const hold = opts?.hold === true
     const programs = new Map<string, ProgramDoc | null>()
     const programOf = async (id: string) => {
       if (!programs.has(id)) {
@@ -288,6 +293,11 @@ export async function adminAddPaidLearners(
           throw err
         }
 
+        if (hold) {
+          results.push(out("waiting", "Saved. Nothing sent yet: send their access when you are ready."))
+          continue
+        }
+
         // An account made between the lookup above and the insert would miss the grant: look again.
         const account = user ?? (await User.findOne({ email: row.email }).select("_id").lean())
         if (account) {
@@ -348,9 +358,11 @@ export async function adminListPaidLearners(filters?: {
   page: number
   pageCount: number
   counts: Record<AccessGrantStatus, number>
+  /** Waiting and never emailed: what "Send access" would reach. */
+  notSent: number
 }> {
   const counts: Record<AccessGrantStatus, number> = { waiting: 0, opened: 0, cancelled: 0 }
-  const empty = { rows: [], total: 0, page: 1, pageCount: 1, counts }
+  const empty = { rows: [], total: 0, page: 1, pageCount: 1, counts, notSent: 0 }
   try {
     await connectDB()
     await requireSuperAdmin()
@@ -363,7 +375,7 @@ export async function adminListPaidLearners(filters?: {
       query.$or = [{ email: rx }, { name: rx }, { reference: rx }]
     }
 
-    const [grants, total, byStatus] = await Promise.all([
+    const [grants, total, byStatus, notSent] = await Promise.all([
       AccessGrant.find(query)
         .sort({ createdAt: -1 })
         .skip((page - 1) * PAGE_SIZE)
@@ -372,6 +384,7 @@ export async function adminListPaidLearners(filters?: {
         .lean(),
       AccessGrant.countDocuments(query),
       AccessGrant.aggregate<{ _id: AccessGrantStatus; n: number }>([{ $group: { _id: "$status", n: { $sum: 1 } } }]),
+      AccessGrant.countDocuments({ status: "waiting", emailedAt: null }),
     ])
     for (const s of byStatus) if (s._id in counts) counts[s._id] = s.n
 
@@ -407,10 +420,73 @@ export async function adminListPaidLearners(filters?: {
       }
     })
 
-    return { rows, total, page, pageCount: Math.max(1, Math.ceil(total / PAGE_SIZE)), counts }
+    return { rows, total, page, pageCount: Math.max(1, Math.ceil(total / PAGE_SIZE)), counts, notSent }
   } catch (error) {
     console.error("Admin list paid learners error:", error)
     return empty
+  }
+}
+
+/**
+ * Sends access to the learners saved with `hold` (waiting, never emailed),
+ * SEND_BATCH per call, oldest first. An account with the email gets the
+ * program opened (with its notice and emails); the rest get "your place is
+ * ready". `after` is the last id of the previous call, so a row that fails is
+ * passed over, not retried forever; `next` is null when the list is done.
+ */
+export async function adminSendHeldAccess(
+  after?: string | null
+): Promise<{ success: true; opened: number; emailed: number; failed: number; next: string | null } | { success: false; error: string }> {
+  try {
+    await connectDB()
+    const admin = await requireSuperAdmin()
+    if (after != null && !OBJECT_ID.test(after)) return { success: false, error: "Not found" }
+    const adminEmail = normalizeGrantEmail(admin.email)
+    const grants = await AccessGrant.find({ status: "waiting", emailedAt: null, ...(after ? { _id: { $gt: after } } : {}) })
+      .sort({ _id: 1 })
+      .limit(SEND_BATCH)
+      .populate("course", "title")
+      .lean()
+    let opened = 0
+    let emailed = 0
+    let failed = 0
+    for (const grant of grants) {
+      // Four eyes, as on "Open it now": another admin sends yours.
+      if (grant.email === adminEmail) {
+        failed++
+        continue
+      }
+      const user = await User.findOne({ email: grant.email }).select("_id").lean()
+      if (user) {
+        const res = await openAccessGrant(grant._id.toString(), user._id.toString(), { how: `by ${adminNameOf(admin)}`, awaitEmails: true })
+        if (res.ok) opened++
+        else failed++
+      } else {
+        const course = grant.course as unknown as { title?: string } | null
+        const sent = await emailAccessReady({
+          _id: grant._id,
+          email: grant.email,
+          name: grant.name ?? null,
+          packageName: grant.packageName ?? null,
+          courseTitle: course?.title ?? "your program",
+        })
+        if (sent) emailed++
+        else failed++
+      }
+      await pause(EMAIL_GAP_MS)
+    }
+    revalidatePath("/admin/enrollments")
+    revalidatePath("/admin/enrollments/add")
+    return {
+      success: true,
+      opened,
+      emailed,
+      failed,
+      next: grants.length === SEND_BATCH ? grants[grants.length - 1]._id.toString() : null,
+    }
+  } catch (error) {
+    console.error("Admin send held access error:", error)
+    return { success: false, error: "Couldn't send. Try again." }
   }
 }
 

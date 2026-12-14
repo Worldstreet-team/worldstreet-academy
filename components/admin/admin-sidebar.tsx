@@ -168,7 +168,8 @@ export function AdminSidebar() {
   const items = superAdmin
     ? manageItems.flatMap((item) => (item.href === "/admin/users" ? [item, teamItem] : [item]))
     : // Transfer receipts are the super admin's to reconcile (CTO, 2026-11-08).
-      manageItems.filter((item) => item.href !== "/admin/payments/espee")
+      // 2026-12-14 (Owen): so is what people paid; regular admins see headcounts, not money.
+      manageItems.filter((item) => !item.href.startsWith("/admin/payments"))
 
   // Prefetch all navigation routes on mount for faster transitions
   useEffect(() => {

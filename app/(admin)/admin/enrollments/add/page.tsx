@@ -6,6 +6,7 @@ import Link from "next/link"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { Topbar } from "@/components/platform/topbar"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
@@ -23,6 +24,7 @@ import {
   adminListPaidLearners,
   adminOpenPaidLearner,
   adminPaidLearnerPrograms,
+  adminSendHeldAccess,
   type PaidLearnerInput,
   type PaidLearnerOutcome,
   type PaidLearnerProgram,
@@ -402,6 +404,7 @@ function ListUpload({ programs }: { programs: PaidLearnerProgram[] }) {
   const [results, setResults] = React.useState<Map<number, PaidLearnerResult>>(new Map())
   const [progress, setProgress] = React.useState<{ done: number; total: number } | null>(null)
   const [runError, setRunError] = React.useState<string | null>(null)
+  const [hold, setHold] = React.useState(false)
   const inputRef = React.useRef<HTMLInputElement>(null)
 
   const ready = rows.filter((r) => r.input && !results.has(r.line))
@@ -435,7 +438,7 @@ function ListUpload({ programs }: { programs: PaidLearnerProgram[] }) {
     try {
       for (let i = 0; i < todo.length; i += BATCH) {
         const chunk = todo.slice(i, i + BATCH)
-        const res = await adminAddPaidLearners(chunk.map((r) => r.input as PaidLearnerInput))
+        const res = await adminAddPaidLearners(chunk.map((r) => r.input as PaidLearnerInput), { hold })
         if (!res.success) {
           setRunError(res.error)
           break
@@ -541,6 +544,13 @@ function ListUpload({ programs }: { programs: PaidLearnerProgram[] }) {
               </TableBody>
             </Table>
           </div>
+          <div className="mt-3 flex items-start gap-2">
+            <Checkbox id="pl-hold" checked={hold} onCheckedChange={(v) => setHold(Boolean(v))} className="mt-0.5" />
+            <Label htmlFor="pl-hold" className="text-xs font-normal leading-snug text-muted-foreground">
+              Don&apos;t tell them yet. Save the learners now; nothing opens and no email goes out until you press
+              &ldquo;Send access&rdquo; under Recorded payments.
+            </Label>
+          </div>
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <Button type="button" size="sm" onClick={() => void addAll()} disabled={ready.length === 0 || progress !== null}>
               <UserPlusIcon size={14} />
@@ -577,6 +587,35 @@ function RecordedList() {
   const { data, isLoading } = useQuery({
     queryKey: queryKeys.adminPaidLearners(filters),
     queryFn: () => adminListPaidLearners(filters),
+  })
+
+  // Learners saved with "Don't tell them yet": open or email each one, a batch per call.
+  const [confirmSend, setConfirmSend] = React.useState(false)
+  const sendHeld = useMutation({
+    mutationFn: async () => {
+      const sum = { opened: 0, emailed: 0, failed: 0 }
+      let after: string | null = null
+      do {
+        const res = await adminSendHeldAccess(after)
+        if (!res.success) throw new Error(res.error)
+        sum.opened += res.opened
+        sum.emailed += res.emailed
+        sum.failed += res.failed
+        after = res.next
+      } while (after)
+      return sum
+    },
+    onSuccess: (sum) =>
+      setActionMessage({
+        tone: sum.failed > 0 ? "text-ws-danger" : "text-ws-success",
+        text: `${sum.opened} opened, ${sum.emailed} emailed${sum.failed > 0 ? `, ${sum.failed} didn't send: they are still listed below` : ""}.`,
+      }),
+    onError: (err) => setActionMessage({ tone: "text-ws-danger", text: err instanceof Error ? err.message : "Couldn't send. Try again." }),
+    onSettled: () => {
+      setConfirmSend(false)
+      queryClient.invalidateQueries({ queryKey: ["admin", "paid-learners"] })
+      queryClient.invalidateQueries({ queryKey: ["admin", "enrollments"] })
+    },
   })
 
   const act = useMutation({
@@ -618,6 +657,28 @@ function RecordedList() {
           options={STATUS_FILTERS.map((f) => ({ ...f, count: f.value === "all" ? undefined : data?.counts[f.value] }))}
         />
       </div>
+      {data && data.notSent > 0 && (
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-ws-hairline bg-ws-surface p-3">
+          <p className="text-xs text-muted-foreground">
+            {data.notSent} learner{data.notSent === 1 ? " has" : "s have"} not been told yet. Sending opens the program for
+            those with an account and emails the rest.
+          </p>
+          {confirmSend ? (
+            <>
+              <Button type="button" size="sm" onClick={() => sendHeld.mutate()} disabled={sendHeld.isPending}>
+                {sendHeld.isPending ? "Sending…" : `Yes, send to ${data.notSent}`}
+              </Button>
+              <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmSend(false)} disabled={sendHeld.isPending}>
+                Not yet
+              </Button>
+            </>
+          ) : (
+            <Button type="button" size="sm" variant="outline" onClick={() => setConfirmSend(true)}>
+              Send access
+            </Button>
+          )}
+        </div>
+      )}
       {actionMessage && (
         <p role="status" className={`text-xs ${actionMessage.tone}`}>
           {actionMessage.text}

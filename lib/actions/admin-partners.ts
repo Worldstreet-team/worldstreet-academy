@@ -2,16 +2,23 @@
 
 import connectDB from "@/lib/db"
 import { requireAdmin } from "@/lib/auth/admin"
+import { isSuperAdmin } from "@/lib/admin-levels"
 import { partnerRows, type PartnerRow } from "@/lib/referrals"
 import { partnerLevelFor } from "@/lib/partner-levels"
 
 export async function adminListPartners(): Promise<
-  { success: true; data: { rows: PartnerRow[]; inactive: number } } | { success: false; error: string }
+  | { success: true; data: { rows: PartnerRow[]; inactive: number; showRevenue: boolean } }
+  | { success: false; error: string }
 > {
   try {
     await connectDB()
-    await requireAdmin()
-    return { success: true, data: await partnerRows() }
+    // 2026-12-14 (Owen): what learners paid is the super admin's to see; others get 0.
+    const showRevenue = isSuperAdmin(await requireAdmin())
+    const { rows, inactive } = await partnerRows()
+    return {
+      success: true,
+      data: { rows: showRevenue ? rows : rows.map((r) => ({ ...r, revenueMinor: 0 })), inactive, showRevenue },
+    }
   } catch (error) {
     console.error("Admin partners error:", error)
     return { success: false, error: "Failed to load partners" }
@@ -26,7 +33,7 @@ export async function adminExportPartnersCsv(): Promise<
 > {
   try {
     await connectDB()
-    await requireAdmin()
+    const showRevenue = isSuperAdmin(await requireAdmin())
     const { rows } = await partnerRows()
 
     // Names are typed by learners: a leading = + - @ would run as a formula
@@ -62,7 +69,7 @@ export async function adminExportPartnersCsv(): Promise<
         r.signUps,
         r.enrolled,
         quote(partnerLevelFor(r.enrolled)?.name ?? ""),
-        usd(r.revenueMinor),
+        showRevenue ? usd(r.revenueMinor) : "",
         usd(r.commissionPendingMinor),
         usd(r.commissionPaidMinor),
       ].join(","),

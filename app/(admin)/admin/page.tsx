@@ -27,7 +27,11 @@ export default function AdminOverviewPage() {
         <div className="mx-auto w-full max-w-7xl space-y-8">
           <PageHeader
             title="Platform overview"
-            subline="Users, money and instructor pipeline at a glance."
+            subline={
+              data && !data.showMoney
+                ? "Users, classes and instructor pipeline at a glance."
+                : "Users, money and instructor pipeline at a glance."
+            }
           />
 
           {/* 2026-11-12: six tiles (revenue split by channel) sit in three columns. */}
@@ -74,6 +78,9 @@ export default function AdminOverviewPage() {
                 />
                 {/* 2026-11-12 (Owen): wallet payments and payments recorded outside the platform
                     apart, with the total kept. Instructor earnings come from wallet sales only. */}
+                {/* 2026-12-14 (Owen): money is the super admin's; a regular admin sees headcounts below. */}
+                {data.showMoney && (
+                  <>
                 {/* <StatTile
                   label="Gross revenue"
                   value={money(data.totals.grossRevenueMinor)}
@@ -100,9 +107,67 @@ export default function AdminOverviewPage() {
                   context="Both together"
                   icon={<CircleDollarSign size={20} strokeWidth={2} />}
                 />
+                  </>
+                )}
+              </div>
+
+              {/* 2026-12-14 (Owen): how many people each class and each live session has. */}
+              <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2 gap-4">
+                <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <h2 className="text-sm font-semibold text-ws-primary">Learners per class</h2>
+                    <Link
+                      href="/admin/courses"
+                      className="text-xs font-medium text-ws-muted transition-colors hover:text-ws-primary"
+                    >
+                      View all
+                    </Link>
+                  </div>
+                  {data.learnersByProgram.length === 0 ? (
+                    <p className="text-xs text-ws-muted py-6 text-center">No learners yet.</p>
+                  ) : (
+                    <div className="space-y-1">
+                      {data.learnersByProgram.map((c) => (
+                        <Link
+                          key={c.id}
+                          href={`/admin/enrollments?course=${c.id}`}
+                          className="flex items-center justify-between gap-3 rounded-sm px-2 py-2 transition-colors hover:bg-ws-raised"
+                        >
+                          <span className="min-w-0 truncate text-xs font-medium text-ws-primary">{c.title}</span>
+                          <span className="shrink-0 text-xs tabular-nums text-ws-muted">
+                            {c.learners.toLocaleString()} {c.learners === 1 ? "learner" : "learners"}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
+                  <h2 className="mb-3 text-sm font-semibold text-ws-primary">Recent live sessions</h2>
+                  {data.recentSessions.length === 0 ? (
+                    <p className="text-xs text-ws-muted py-6 text-center">No live sessions yet.</p>
+                  ) : (
+                    <div className="space-y-1">
+                      {data.recentSessions.map((s) => (
+                        <div key={s.id} className="flex items-center justify-between gap-3 rounded-sm px-2 py-2">
+                          <div className="min-w-0">
+                            <p className="truncate text-xs font-medium text-ws-primary">{s.title}</p>
+                            <p className="text-[10px] text-ws-muted">
+                              {s.live ? "Live now" : s.startedAt ? formatDateTime(s.startedAt) : "—"}
+                            </p>
+                          </div>
+                          <span className="shrink-0 text-xs tabular-nums text-ws-muted">
+                            {s.people.toLocaleString()} joined
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* 14-day revenue */}
+              {data.showMoney && (
               <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
                 {/* 2026-11-12: the total split by channel; each bar stacks WorldStreet (gold) under outside (grey). */}
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
@@ -165,6 +230,7 @@ export default function AdminOverviewPage() {
                   )
                 })()}
               </div>
+              )}
 
               {/* 2026-11-12: minmax(0,1fr) tracks; a long payment reference widened the track past a
                   phone's edge, hiding the status badges and times. Was:
@@ -213,6 +279,7 @@ export default function AdminOverviewPage() {
                 </div>
 
                 {/* Recent payment events */}
+                {data.showMoney && (
                 <div className="rounded-lg border border-ws-hairline bg-ws-surface p-4">
                   <div className="flex items-center justify-between mb-3">
                     <h2 className="text-sm font-semibold text-ws-primary">Recent payment events</h2>
@@ -250,6 +317,7 @@ export default function AdminOverviewPage() {
                     </div>
                   )}
                 </div>
+                )}
               </div>
             </>
           )}

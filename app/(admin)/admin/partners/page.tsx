@@ -98,7 +98,7 @@ export default function AdminPartnersPage() {
                     <TableHead className="hidden text-right md:table-cell">Sign-ups</TableHead>
                     <TableHead className="hidden text-right md:table-cell">Enrolled</TableHead>
                     <TableHead className="hidden lg:table-cell">Level</TableHead>
-                    <TableHead className="text-right">Revenue</TableHead>
+                    {res.data.showRevenue && <TableHead className="text-right">Revenue</TableHead>}
                     <TableHead className="text-right">Commission</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -122,7 +122,9 @@ export default function AdminPartnersPage() {
                       <TableCell className="hidden whitespace-nowrap text-[12.5px] text-muted-foreground lg:table-cell">
                         {partnerLevelFor(r.enrolled)?.name ?? "—"}
                       </TableCell>
-                      <TableCell className="text-right tabular-nums">{money(r.revenueMinor)}</TableCell>
+                      {res.data.showRevenue && (
+                        <TableCell className="text-right tabular-nums">{money(r.revenueMinor)}</TableCell>
+                      )}
                       <TableCell className="text-right tabular-nums">
                         <p>{money(r.commissionPendingMinor + r.commissionPaidMinor)}</p>
                         <p className="text-[11px] text-muted-foreground">{money(r.commissionPendingMinor)} pending</p>

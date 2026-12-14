@@ -1,5 +1,6 @@
 "use server"
 
+import type { Types } from "mongoose"
 import connectDB from "@/lib/db"
 import {
   User,
@@ -7,10 +8,12 @@ import {
   Enrollment,
   Order,
   Earning,
+  Meeting,
   InstructorApplication,
   PaymentEvent,
 } from "@/lib/db/models"
 import { requireAdmin } from "@/lib/auth/admin"
+import { isSuperAdmin } from "@/lib/admin-levels"
 import { COHORT_TIME_ZONE, COHORT_UTC_OFFSET, lagosLocal } from "@/lib/cohort"
 import { TRANSFER_METHODS } from "@/lib/payment-channels"
 
@@ -29,6 +32,16 @@ const DAY_MS = 24 * 60 * 60 * 1000
 const RECORDED_OUTSIDE = { $in: [{ $ifNull: ["$paymentMethod", "wallet"] }, [...TRANSFER_METHODS]] }
 
 export type AdminOverview = {
+  /**
+   * 2026-12-14 (Owen): money is the super admin's to see. For a regular admin
+   * this is false and every money figure below is 0 or empty; they get the
+   * headcounts (learnersByProgram, recentSessions) instead.
+   */
+  showMoney: boolean
+  /** Learners with access (active or completed) per program, most first. */
+  learnersByProgram: { id: string; title: string; learners: number }[]
+  /** The latest live classes that ran, with how many people joined each. */
+  recentSessions: { id: string; title: string; startedAt: string | null; live: boolean; people: number }[]
   totals: {
     users: number
     instructors: number
@@ -74,7 +87,7 @@ export type AdminOverview = {
 export async function getAdminOverview(): Promise<AdminOverview | null> {
   try {
     await connectDB()
-    await requireAdmin()
+    const showMoney = isSuperAdmin(await requireAdmin())
 
     const [
       users,
@@ -86,6 +99,8 @@ export async function getAdminOverview(): Promise<AdminOverview | null> {
       earningsAgg,
       recentApps,
       recentEvents,
+      learnerAgg,
+      sessions,
     ] = await Promise.all([
       User.countDocuments({}),
       User.countDocuments({ role: { $in: ["INSTRUCTOR", "ADMIN"] } }),
@@ -112,8 +127,27 @@ export async function getAdminOverview(): Promise<AdminOverview | null> {
         .limit(6)
         .populate("user", "firstName lastName avatarUrl")
         .lean(),
-      PaymentEvent.find({}).sort({ createdAt: -1 }).limit(8).lean(),
+      showMoney ? PaymentEvent.find({}).sort({ createdAt: -1 }).limit(8).lean() : [],
+      Enrollment.aggregate([
+        { $match: { status: { $in: ["active", "completed"] } } },
+        { $group: { _id: "$course", learners: { $sum: 1 } } },
+        { $sort: { learners: -1 } },
+        { $limit: 12 },
+      ]),
+      Meeting.find({ courseId: { $ne: null }, status: { $in: ["active", "ended"] } })
+        .sort({ startedAt: -1 })
+        .limit(8)
+        .select("title status startedAt participants.status")
+        .lean(),
     ])
+    const learnerRows = learnerAgg as { _id: Types.ObjectId | null; learners: number }[]
+    const programTitles = new Map(
+      (
+        await Course.find({ _id: { $in: learnerRows.map((r) => r._id).filter(Boolean) } })
+          .select("title")
+          .lean()
+      ).map((c) => [c._id.toString(), c.title]),
+    )
 
     // Revenue per day over the trailing 14 days (paid/enrolled orders).
     // 2026-11-12: Lagos days, the admins' and the Academy's. The server's UTC days put an
@@ -183,6 +217,18 @@ export async function getAdminOverview(): Promise<AdminOverview | null> {
     }
 
     return {
+      showMoney,
+      learnersByProgram: learnerRows
+        .filter((r) => r._id && programTitles.has(r._id.toString()))
+        .map((r) => ({ id: r._id!.toString(), title: programTitles.get(r._id!.toString())!, learners: r.learners })),
+      recentSessions: sessions.map((m) => ({
+        id: m._id.toString(),
+        title: m.title,
+        startedAt: m.startedAt ? new Date(m.startedAt).toISOString() : null,
+        live: m.status === "active",
+        // Everyone who got into the room, whether they are still in it or left.
+        people: (m.participants ?? []).filter((p) => p.status === "admitted" || p.status === "left").length,
+      })),
       totals: {
         users,
         instructors,
@@ -190,11 +236,11 @@ export async function getAdminOverview(): Promise<AdminOverview | null> {
         publishedCourses,
         activeEnrollments,
         // grossRevenueMinor: (revenueAgg as { total: number }[])[0]?.total ?? 0,
-        grossRevenueMinor: worldStreetRevenueMinor + outsideRevenueMinor,
-        worldStreetRevenueMinor,
-        outsideRevenueMinor,
-        pendingEarningsMinor,
-        clearedEarningsMinor,
+        grossRevenueMinor: showMoney ? worldStreetRevenueMinor + outsideRevenueMinor : 0,
+        worldStreetRevenueMinor: showMoney ? worldStreetRevenueMinor : 0,
+        outsideRevenueMinor: showMoney ? outsideRevenueMinor : 0,
+        pendingEarningsMinor: showMoney ? pendingEarningsMinor : 0,
+        clearedEarningsMinor: showMoney ? clearedEarningsMinor : 0,
       },
       recentApplications: recentApps.map((a) => {
         const applicant = a.user as unknown as {
@@ -219,7 +265,7 @@ export async function getAdminOverview(): Promise<AdminOverview | null> {
         reference: e.reference,
         createdAt: e.createdAt.toISOString(),
       })),
-      revenueByDay,
+      revenueByDay: showMoney ? revenueByDay : [],
       funnel,
     }
   } catch (error) {

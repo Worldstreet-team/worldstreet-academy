@@ -3,7 +3,8 @@
 import connectDB from "@/lib/db"
 import { Order, PaymentEvent, Enrollment, Earning } from "@/lib/db/models"
 import type { PackageKey } from "@/lib/db/models"
-import { requireAdmin } from "@/lib/auth/admin"
+// 2026-12-14 (Owen): what people paid is the super admin's to see; every action here is theirs.
+import { requireSuperAdmin } from "@/lib/auth/admin"
 import { TRANSFER_METHODS } from "@/lib/payment-channels"
 import { getWalletCharge, listUserCharges, walletEnabled, type UserChargeItem } from "@/lib/wallet"
 
@@ -30,7 +31,7 @@ export async function adminListOrders(filters?: {
   const empty = { orders: [], total: 0, page: 1, pageCount: 1 }
   try {
     await connectDB()
-    await requireAdmin()
+    await requireSuperAdmin()
 
     const page = Math.max(1, filters?.page ?? 1)
     const query: Record<string, unknown> = {}
@@ -87,7 +88,7 @@ export type AdminOrderDetail = AdminOrderRow & {
 export async function adminGetOrderDetail(orderId: string): Promise<AdminOrderDetail | null> {
   try {
     await connectDB()
-    await requireAdmin()
+    await requireSuperAdmin()
     // 2026-11-12: ids are checked as 24-hex first; an object is read as a Mongo operator.
     if (typeof orderId !== "string" || !/^[a-f0-9]{24}$/.test(orderId)) return null
 
@@ -167,7 +168,7 @@ export async function adminListEarnings(filters?: {
   const empty = { earnings: [], total: 0, page: 1, pageCount: 1 }
   try {
     await connectDB()
-    await requireAdmin()
+    await requireSuperAdmin()
 
     const page = Math.max(1, filters?.page ?? 1)
     const query: Record<string, unknown> = {}
@@ -231,7 +232,7 @@ export async function adminRunReconciliation(): Promise<{
 }> {
   try {
     await connectDB()
-    await requireAdmin()
+    await requireSuperAdmin()
 
     if (!walletEnabled()) {
       return {

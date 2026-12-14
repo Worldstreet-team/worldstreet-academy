@@ -119,13 +119,16 @@ export function AdminBottomNav() {
   const pathname = usePathname()
   const user = useUser()
   // Transfer receipts are the super admin's to reconcile (CTO, 2026-11-08).
-  const shownMore = isSuperAdmin(user) ? [teamItem, ...moreItems] : moreItems.filter((item) => item.href !== "/admin/payments/espee")
+  // 2026-12-14 (Owen): so is what people paid; a regular admin's bar has no Payments.
+  const superAdmin = isSuperAdmin(user)
+  const shownNav = superAdmin ? navItems : navItems.filter((item) => item.href !== "/admin/payments")
+  const shownMore = superAdmin ? [teamItem, ...moreItems] : moreItems.filter((item) => item.href !== "/admin/payments/espee")
   const moreActive = shownMore.some((item) => item.match?.(pathname) ?? pathname === item.href)
 
   return (
     <nav className="fixed bottom-0 inset-x-0 z-50 border-t border-ws-hairline bg-ws-surface md:hidden safe-area-bottom">
       <div className="flex items-end justify-around px-2 pt-1 pb-2">
-        {navItems.map((item) => {
+        {shownNav.map((item) => {
           const active = item.match?.(pathname) ?? pathname === item.href
           const Icon = item.icon
           return (
