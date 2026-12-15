@@ -61,7 +61,18 @@ export function currentCohort(cohorts: readonly CohortView[], now: number): Coho
   return started.length ? started[started.length - 1] : null
 }
 
-/** The first cohort starting at or after the enrolment, else the latest one. */
+/**
+ * Late joiners (Academy team, 2026-12-15): someone who enrols in a cohort's
+ * first two weeks joins that cohort. Before this, anyone who paid a day after
+ * Cohort 001 started was shown under Cohort 002.
+ */
+export const LATE_JOIN_DAYS = 14
+
+/**
+ * The cohort in session when they enrolled, while it is still taking late
+ * joiners; else the first cohort starting at or after the enrolment, else the
+ * latest one.
+ */
 export function cohortForEnrolment(
   cohorts: readonly CohortView[],
   enrolledAt: Date
@@ -69,6 +80,14 @@ export function cohortForEnrolment(
   const all = sorted(cohorts)
   if (!all.length) return null
   const at = enrolledAt.getTime()
+  const running = currentCohort(all, at)
+  if (
+    running &&
+    at - Date.parse(running.startsAt) <= LATE_JOIN_DAYS * 86_400_000 &&
+    !(running.endsAt && Date.parse(running.endsAt) <= at)
+  ) {
+    return running
+  }
   return all.find((c) => Date.parse(c.startsAt) >= at) ?? all[all.length - 1]
 }
 
