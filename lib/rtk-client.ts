@@ -53,6 +53,15 @@ interface RTKClientManager {
 
   /** Whether the client has joined a room */
   isInRoom: boolean
+
+  /** Turn the mic on with a track this module owns. Throws when the mic is blocked or the SDK refuses. */
+  micOn(): Promise<void>
+
+  /** Mute and RELEASE the microphone (the SDK's own mute keeps it captured). */
+  micOff(): Promise<void>
+
+  /** The live mic track while unmuted (for the speaking meter); null when muted. */
+  micTrack: MediaStreamTrack | null
 }
 
 // Module-level state — survives React lifecycle
@@ -60,6 +69,19 @@ let _client: RTKClientInstance | null = null
 let _isInRoom = false
 let _isInitializing = false
 let _isJoining = false
+/*
+ * 2026-12-15: the class mic. The SDK's disableAudio() only sets track.enabled = false, so a
+ * phone that unmuted once kept its microphone captured for the rest of the class and stayed
+ * on the quiet call-volume sound ("can barely hear the instructor"). We own the track
+ * instead (self.enableAudio(customTrack)) and stop it on mute, which gives the phone its
+ * normal loud media sound back.
+ */
+let _mic: MediaStreamTrack | null = null
+
+function _stopMic() {
+  _mic?.stop()
+  _mic = null
+}
 const _listeners: Array<{
   event: string
   target: RTKListenerTarget
@@ -93,6 +115,39 @@ export const rtkClient: RTKClientManager = {
 
   get isInRoom() {
     return _isInRoom
+  },
+
+  get micTrack() {
+    return _mic && _mic.readyState === "live" ? _mic : null
+  },
+
+  async micOn() {
+    if (!_client) throw new Error("RTK client not initialized")
+    if (_client.self.audioEnabled) return
+    // Same processing the SDK asks for by default.
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: { autoGainControl: true, echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+    })
+    const [track] = stream.getAudioTracks()
+    _stopMic()
+    _mic = track
+    await _client.self.enableAudio(track)
+    // The SDK swallows its own errors (no permission in this room, an update already running).
+    if (!_client.self.audioEnabled) {
+      _stopMic()
+      throw new Error("Microphone could not be turned on")
+    }
+  },
+
+  async micOff() {
+    // A track the SDK opened itself (not ours) would stay captured after its mute: stop it too.
+    const sdkTrack = _client?.self.rawAudioTrack
+    try {
+      await _client?.self.disableAudio()
+    } finally {
+      if (sdkTrack && sdkTrack !== _mic) sdkTrack.stop()
+      _stopMic()
+    }
   },
 
   async init(authToken, defaults) {
@@ -170,6 +225,7 @@ export const rtkClient: RTKClientManager = {
   },
 
   async leaveRoom() {
+    _stopMic()
     if (!_client || !_isInRoom) return
     try {
       console.log("[RTK-Client] Leaving room...")
@@ -181,6 +237,7 @@ export const rtkClient: RTKClientManager = {
   },
 
   async destroy() {
+    _stopMic()
     if (_client) {
       // Remove all listeners from the actual client
       for (const { event, target, callback } of _listeners) {

@@ -437,7 +437,7 @@ export default function InstructorMeetingsPage() {
         case "meeting:mute-participant": {
           const muteType = (e as MeetingEventPayload & { muteType?: string }).muteType || "audio"
           if (muteType === "audio") {
-            rtkClient.client?.self.disableAudio().catch(() => {})
+            rtkClient.micOff().catch(() => {})
             setIsMuted(true)
           } else if (muteType === "video") {
             rtkClient.client?.self.disableVideo().catch(() => {})
@@ -483,7 +483,7 @@ export default function InstructorMeetingsPage() {
             setMyRole(newRole as MeetingRole)
             setHasRequestedStage(false)
             if (newRole === "guest") {
-              rtkClient.client?.self.disableAudio().catch(() => {})
+              rtkClient.micOff().catch(() => {})
               rtkClient.client?.self.disableVideo().catch(() => {})
               rtkClient.client?.self.disableScreenShare().catch(() => {})
               setIsMuted(true)
@@ -697,12 +697,20 @@ export default function InstructorMeetingsPage() {
     let audioContext: AudioContext | null = null
     let analyser: AnalyserNode | null = null
     let dataArray: Uint8Array | null = null
-    let stream: MediaStream | null = null
+    let cancelled = false
 
     async function setupAudioAnalysis() {
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+        // 2026-12-15: read the class's own mic track. A second getUserMedia here kept the
+        // microphone open and can silence the first track on iPhones.
+        let track = rtkClient.micTrack
+        for (let i = 0; !track && !cancelled && i < 20; i++) {
+          await new Promise((r) => setTimeout(r, 250))
+          track = rtkClient.micTrack
+        }
+        if (!track || cancelled) return
         audioContext = new AudioContext()
+        const stream = new MediaStream([track])
         analyser = audioContext.createAnalyser()
         analyser.fftSize = 256
         const source = audioContext.createMediaStreamSource(stream)
@@ -728,8 +736,8 @@ export default function InstructorMeetingsPage() {
 
     return () => {
       if (animationId) cancelAnimationFrame(animationId)
+      cancelled = true
       if (audioContext) audioContext.close().catch(() => {})
-      if (stream) stream.getTracks().forEach((t) => t.stop())
       setMySpeakingLevel(0)
     }
   }, [isJoined, isMuted, activeMeeting])
@@ -848,8 +856,8 @@ export default function InstructorMeetingsPage() {
       onToggleMute: () => {
         const next = !isMuted
         setIsMuted(next)
-        if (next) rtkClient.client?.self.disableAudio().catch(() => {})
-        else rtkClient.client?.self.enableAudio().catch(() => {})
+        if (next) rtkClient.micOff().catch(() => {})
+        else rtkClient.micOn().catch(() => {})
         meetingCtx.setMeetingMuted(next)
       },
       // The small floating bar has no room for a confirm, so a host only leaves from it.
@@ -1056,7 +1064,7 @@ export default function InstructorMeetingsPage() {
         await joinRTKAndSetup(result.authToken)
         // Enforce RTK-level audio/video disable for guests after joining
         if (role === "guest") {
-          rtkClient.client?.self.disableAudio().catch(() => {})
+          rtkClient.micOff().catch(() => {})
           rtkClient.client?.self.disableVideo().catch(() => {})
         }
         // Broadcast to other tabs that we've joined
@@ -1100,7 +1108,7 @@ export default function InstructorMeetingsPage() {
         await joinRTKAndSetup(result.authToken)
         // Enforce RTK-level audio/video disable for guests after joining
         if (role === "guest") {
-          rtkClient.client?.self.disableAudio().catch(() => {})
+          rtkClient.micOff().catch(() => {})
           rtkClient.client?.self.disableVideo().catch(() => {})
         }
         const details = await getMeetingDetails(meeting.id)
@@ -1217,8 +1225,8 @@ export default function InstructorMeetingsPage() {
     const next = !isMuted
     setIsMuted(next)
     try {
-      if (next) await rtkClient.client?.self.disableAudio()
-      else await rtkClient.client?.self.enableAudio()
+      if (next) await rtkClient.micOff()
+      else await rtkClient.micOn()
     } catch (e) {
       console.error("Toggle mute:", e)
       setIsMuted(!next) // blocked mic: don't show "on" when nobody can hear
@@ -1623,7 +1631,7 @@ export default function InstructorMeetingsPage() {
         )}
 
         {/* Video area */}
-        <div className="relative flex-1 p-2 md:p-3 overflow-hidden flex flex-col gap-1.5">
+        <div className="relative flex-1 p-2 pb-36 md:p-3 overflow-hidden flex flex-col gap-1.5">
           <div className="relative flex-1 flex flex-col gap-2">
             {/* Mobile prev/next arrows overlaid on sides */}
             {totalSlideCount > 1 && (
