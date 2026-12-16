@@ -168,6 +168,7 @@ function useCommandItems(
       ["Payments", "/admin/payments", "Orders and refunds", ChartNoAxesColumnIcon],
       ["Courses", "/admin/courses", "Programs, faculty, hide or show", BookOpenIcon],
       ["Enrollments", "/admin/enrollments", "Seats, plans and exports", BookOpenIcon],
+      ["Paid learners", "/admin/enrollments/paid", "Who has paid, their plan, full or part payment", UserIcon],
       ["Cohorts", "/admin/cohorts", "Start dates and the website countdown", SettingsIcon],
       ["Partners", "/admin/partners", "Referral partners and CSV", ChartNoAxesColumnIcon],
       ["Reviews", "/admin/reviews", "Program reviews", BookmarkIcon],

@@ -13,9 +13,9 @@ import {
   type ICoursePackage,
   type PackageKey,
 } from "@/lib/db/models"
-import { requireSuperAdmin } from "@/lib/auth/admin" // CTO 2026-11-08: transfers and outside payments are reconciled by the super admin only
+import { requireAdmin, requireSuperAdmin } from "@/lib/auth/admin" // CTO 2026-11-08: transfers and outside payments are reconciled by the super admin only
 import { registerUrl } from "@/lib/auth/login-url"
-import { PACKAGE_KEYS, PACKAGE_RANK, packageFor, sellsPackages } from "@/lib/entitlements"
+import { PACKAGE_KEYS, PACKAGE_LABEL, PACKAGE_RANK, packageFor, sellsPackages } from "@/lib/entitlements"
 import { OPENS_DASHBOARD_FILTER } from "@/lib/start-gate"
 import { TRANSFER_METHODS, transferLabel, type TransferMethod } from "@/lib/payment-channels"
 import { normalizeGrantEmail, openAccessGrant } from "@/lib/access-grants"
@@ -562,5 +562,111 @@ export async function adminEmailPaidLearner(grantId: string): Promise<{ success:
   } catch (error) {
     console.error("Admin email paid learner error:", error)
     return { success: false, error: "Couldn't send the email. Try again." }
+  }
+}
+
+/* ─── The paid-learner register: every admin, read-only, no amounts ─── */
+
+export type PaidRegisterPayment = "full" | "part" | "unconfirmed"
+
+export type PaidRegisterRow = {
+  id: string
+  email: string
+  name: string | null
+  courseTitle: string
+  /** "Basic", "Standard", "Executive"; null on a program that sells no plans. */
+  tier: string | null
+  payment: PaidRegisterPayment
+  /** The program is open on their account; false = recorded, not opened yet. */
+  open: boolean
+  paidAt: string
+}
+
+/**
+ * Full or part payment, read from the note the super admin recorded with the
+ * payment (the model has no field for it).
+ * shortcut: wording-based, so a note must say "part payment" or "not confirmed";
+ * add a real field to AccessGrant if the team starts recording balances.
+ */
+function paymentFromNote(note: string | null | undefined): PaidRegisterPayment {
+  const text = note ?? ""
+  // A later line in the same note can confirm it ("full payment confirmed by the team").
+  if (/part[\s-]?pa(y|id)/i.test(text)) return "part"
+  if (/not confirmed|unconfirmed/i.test(text) && !/payment confirmed/i.test(text)) return "unconfirmed"
+  return "full"
+}
+
+const TEST_NOTE = /test user/i
+const REGISTER_PAGE = 50
+
+/**
+ * Who has a paid place (Owen, 2026-12-15: the team must see the list on the
+ * admin side, with the tier and full or part payment, and no prices). Any
+ * admin can read it; amounts, references and how they paid stay on the super
+ * admin's page. Cancelled records and internal test accounts are left out.
+ */
+export async function adminPaidLearnerRegister(filters?: {
+  payment?: PaidRegisterPayment | "all"
+  search?: string
+  page?: number
+}): Promise<{
+  rows: PaidRegisterRow[]
+  total: number
+  page: number
+  pageCount: number
+  learners: number
+  open: number
+  counts: Record<PaidRegisterPayment, number>
+}> {
+  const counts: Record<PaidRegisterPayment, number> = { full: 0, part: 0, unconfirmed: 0 }
+  const empty = { rows: [], total: 0, page: 1, pageCount: 1, learners: 0, open: 0, counts }
+  try {
+    await connectDB()
+    await requireAdmin()
+
+    // shortcut: reads every record and pages in memory (under 200 today); page in Mongo past a few thousand.
+    const grants = await AccessGrant.find({ status: { $ne: "cancelled" } })
+      .select("email name course packageKey note paidAt status")
+      .populate("course", "title")
+      .lean()
+
+    const all: PaidRegisterRow[] = grants
+      .filter((g) => !TEST_NOTE.test(g.note ?? ""))
+      .map((g) => {
+        const course = g.course as unknown as { title?: string } | null
+        return {
+          id: g._id.toString(),
+          email: g.email,
+          name: g.name ?? null,
+          courseTitle: course?.title ?? "(deleted program)",
+          tier: g.packageKey ? PACKAGE_LABEL[g.packageKey] : null,
+          payment: paymentFromNote(g.note),
+          open: g.status === "opened",
+          paidAt: g.paidAt.toISOString(),
+        }
+      })
+      .sort((a, b) => a.courseTitle.localeCompare(b.courseTitle) || (a.name ?? a.email).localeCompare(b.name ?? b.email))
+
+    for (const r of all) counts[r.payment]++
+    const needle = filters?.search?.trim().toLowerCase()
+    const matched = all.filter(
+      (r) =>
+        (!filters?.payment || filters.payment === "all" || r.payment === filters.payment) &&
+        (!needle || `${r.name ?? ""} ${r.email} ${r.courseTitle}`.toLowerCase().includes(needle))
+    )
+    const pageCount = Math.max(1, Math.ceil(matched.length / REGISTER_PAGE))
+    const page = Math.min(Math.max(1, Math.floor(filters?.page ?? 1)), pageCount)
+    return {
+      rows: matched.slice((page - 1) * REGISTER_PAGE, page * REGISTER_PAGE),
+      total: matched.length,
+      page,
+      pageCount,
+      learners: new Set(all.map((r) => r.email)).size,
+      open: all.filter((r) => r.open).length,
+      counts,
+    }
+  } catch (error) {
+    console.error("Admin paid learner register error:", error)
+    return empty
   }
 }
