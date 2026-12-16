@@ -63,85 +63,316 @@ export type MeetingEmailData = {
 }
 
 /* ─── Shared Styles ───
-   Email HTML can't read CSS variables, so the DS v2 LIGHT values are inlined
-   as literals (design-tokens/tokens.css, light mode, sRGB approximations):
-   body #F8F7F6 (sunken) · surface #FFFFFF · raised #F5F4F3 · hairline #E9E7E5 ·
-   ink #292524 · muted #837A72 · subtle #8A8177 · gold #EAB308 on ink #1C1917 ·
-   success #047857. Keep these in sync with the token file. */
+   Email HTML can't read CSS variables, so the brand values are inlined as
+   literals: stone #0C0A09 (the Academy's dark ground, the header band) ·
+   ink #1C1917 · body text #44403C · muted #78716C · hairline #E7E5E4 ·
+   page #F5F3F0 · gold #EAB308 on ink (the one button) · success #047857.
+   2026-12-14 (Owen: "match the brand"): every email opens with the lockup on
+   stone, reads left-aligned at 15px, and closes with the brand promise. */
 
 const base = {
-  fontFamily: "'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+  fontFamily: "'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
 }
 
 const body: React.CSSProperties = {
-  backgroundColor: "#F8F7F6",
+  backgroundColor: "#F5F3F0",
   margin: 0,
-  padding: "40px 0",
+  padding: "32px 12px",
 }
 
 const card: React.CSSProperties = {
   backgroundColor: "#ffffff",
-  borderRadius: "20px",
-  maxWidth: "460px",
+  borderRadius: "16px",
+  maxWidth: "560px",
   margin: "0 auto",
   overflow: "hidden",
-  border: "1px solid #E9E7E5",
+  border: "1px solid #E7E5E4",
 }
 
 const contentPad: React.CSSProperties = {
-  padding: "32px 32px 36px",
-  textAlign: "center" as const,
+  padding: "36px 36px 32px",
+  textAlign: "left" as const,
 }
 
 const heading: React.CSSProperties = {
-  fontFamily: "'Manrope', -apple-system, 'Segoe UI', Roboto, sans-serif",
-  fontSize: "20px",
-  fontWeight: 600,
-  color: "#292524",
-  margin: "0 0 6px",
-  lineHeight: "1.35",
+  fontFamily: base.fontFamily,
+  fontSize: "26px",
+  fontWeight: 700,
+  color: "#1C1917",
+  margin: "0 0 14px",
+  lineHeight: "1.25",
+  letterSpacing: "-0.3px",
 }
 
 const sub: React.CSSProperties = {
-  fontSize: "13px",
-  color: "#837A72",
-  margin: "0",
-  lineHeight: "1.5",
+  fontSize: "15px",
+  wordBreak: "break-word" as const, // a long link must wrap on a phone
+  color: "#44403C",
+  margin: "0 0 14px",
+  lineHeight: "1.6",
 }
 
 const muted: React.CSSProperties = {
-  fontSize: "12px",
-  color: "#8A8177",
-  margin: "4px 0 0",
+  fontSize: "13px",
+  color: "#78716C",
+  margin: "0 0 12px",
+  lineHeight: "1.5",
 }
 
 const cta: React.CSSProperties = {
   display: "inline-block",
   backgroundColor: "#EAB308", // brand/primary
   color: "#1C1917", // brand/on-primary
-  borderRadius: "7px",
-  padding: "11px 36px",
-  fontWeight: 600,
-  fontSize: "14px",
+  borderRadius: "10px",
+  padding: "14px 30px",
+  fontWeight: 700,
+  fontSize: "15px",
   textDecoration: "none",
 }
 
 const linkSmall: React.CSSProperties = {
-  fontSize: "11px",
-  color: "#8A8177",
+  fontSize: "12px",
+  color: "#A8A29E",
   textDecoration: "underline",
   wordBreak: "break-all" as const,
 }
 
 const footer: React.CSSProperties = {
   textAlign: "center" as const,
-  padding: "20px 0 8px",
+  padding: "24px 12px 8px",
 }
 
 const footerText: React.CSSProperties = {
-  fontSize: "11px",
-  color: "#8A8177",
+  fontSize: "12px",
+  color: "#78716C",
+  margin: "0 0 4px",
+  lineHeight: "1.5",
+}
+
+/* ─── Brand frame: the lockup on stone, and the closing lines ─── */
+
+// Always the production origin: an inbox can't load an image from localhost.
+const MARK_URL = "https://academy.worldstreetgold.com/brand/wsa-mark.png"
+
+/** Links inside a paragraph read in the brand's deep gold, not the default blue. */
+function BrandHead() {
+  return (
+    <Head>
+      <meta name="color-scheme" content="light" />
+      {/* Manrope loads where the inbox allows web fonts (Apple Mail); the rest fall back to the system sans. */}
+      <style>
+        {"@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap');" +
+          "p a { color: #A16207 !important; }" +
+          "@media (max-width: 480px) { .frame-title { font-size: 27px !important; line-height: 31px !important; } }"}
+      </style>
+    </Head>
+  )
+}
+
+function BrandHeader() {
+  return (
+    <Section style={{ backgroundColor: "#0C0A09", padding: "22px 36px" }}>
+      <table cellPadding={0} cellSpacing={0} role="presentation">
+        <tr>
+          <td style={{ verticalAlign: "middle", paddingRight: "12px" }}>
+            <Img src={MARK_URL} alt="" width={38} height={22} style={{ display: "block" }} />
+          </td>
+          <td style={{ verticalAlign: "middle" }}>
+            <Text style={{ margin: 0, fontSize: "17px", lineHeight: "20px", fontWeight: 700, color: "#ffffff" }}>
+              {BRAND.wordmark}
+            </Text>
+            <Text
+              style={{
+                margin: 0,
+                fontSize: "10px",
+                lineHeight: "14px",
+                fontWeight: 700,
+                letterSpacing: "1.8px",
+                textTransform: "uppercase" as const,
+                color: "#EAB308",
+              }}
+            >
+              {BRAND.eyebrow}
+            </Text>
+          </td>
+        </tr>
+      </table>
+    </Section>
+  )
+}
+
+function BrandFooter() {
+  return (
+    <>
+      <Text style={{ ...footerText, fontWeight: 700, color: "#44403C" }}>{BRAND.name}</Text>
+      <Text style={footerText}>{BRAND.promise}</Text>
+      <Text style={footerText}>
+        Need help? <Link href={`mailto:${BRAND.supportEmail}`} style={{ color: "#78716C", textDecoration: "underline" }}>{BRAND.supportEmail}</Link>
+      </Text>
+    </>
+  )
+}
+
+/**
+ * The facts a learner looks for first (program, plan, the email to sign in
+ * with), in one panel. 2026-12-15 (Owen: "further improve the templates").
+ */
+const HAIRLINE = "1px solid #E7E5E4"
+
+/** The small capital label that names a block: one voice for Facts, Steps and the portal list. */
+const label: React.CSSProperties = {
   margin: 0,
+  fontSize: "11px",
+  lineHeight: "16px",
+  fontWeight: 700,
+  letterSpacing: "1.4px",
+  textTransform: "uppercase" as const,
+  color: "#78716C",
+}
+
+function Facts({ rows }: { rows: readonly (readonly [string, React.ReactNode])[] }) {
+  return (
+    <table cellPadding={0} cellSpacing={0} role="presentation" width="100%" style={{ margin: "0 0 32px", borderTop: HAIRLINE }}>
+      <tbody>
+        {rows.map(([name, value]) => (
+          <tr key={name}>
+            <td width={116} style={{ padding: "13px 12px 13px 0", borderBottom: HAIRLINE, verticalAlign: "top" }}>
+              <Text style={{ ...label, lineHeight: "22px" }}>{name}</Text>
+            </td>
+            <td style={{ padding: "13px 0", borderBottom: HAIRLINE, verticalAlign: "top" }}>
+              <Text style={{ margin: 0, fontSize: "15px", lineHeight: "22px", fontWeight: 700, color: "#1C1917", wordBreak: "break-word" as const }}>
+                {value}
+              </Text>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+/** What to do next, in order: a large gold numeral, then one plain sentence. */
+function Steps({ items }: { items: readonly React.ReactNode[] }) {
+  return (
+    <table cellPadding={0} cellSpacing={0} role="presentation" width="100%" style={{ margin: "0 0 8px" }}>
+      <tbody>
+        {items.map((item, i) => (
+          <tr key={i}>
+            <td width={44} style={{ verticalAlign: "top", padding: "14px 0", borderBottom: HAIRLINE }}>
+              <Text style={{ margin: 0, fontSize: "24px", lineHeight: "24px", fontWeight: 800, letterSpacing: "-0.5px", color: "#CA8A04" }}>
+                {i + 1}
+              </Text>
+            </td>
+            <td style={{ verticalAlign: "top", padding: "14px 0", borderBottom: HAIRLINE }}>
+              <Text style={{ ...sub, margin: 0, color: "#292524" }}>{item}</Text>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+const stepsTitle: React.CSSProperties = { ...label, margin: "0 0 10px" }
+
+/* ─── Frame (2026-12-15, Owen: "still looks like AI slop") ───
+   The learner emails: the message is the headline, set large on stone with the
+   lockup above it; the facts and steps follow on white under small capital
+   labels and hairlines; one gold button. No photo (Owen, 16 Dec). Tutor and
+   admin emails still use BrandHeader until this look is approved. */
+
+function Frame({
+  preview,
+  eyebrow,
+  title,
+  lead,
+  children,
+  ctaLabel,
+  ctaUrl,
+}: {
+  preview: string
+  eyebrow?: string
+  title: string
+  lead?: React.ReactNode
+  children?: React.ReactNode
+  ctaLabel: string
+  ctaUrl: string
+}) {
+  return (
+    <Html style={base} lang="en">
+      <BrandHead />
+      <Preview>{preview}</Preview>
+      <Body style={body}>
+        <Container style={{ ...card, maxWidth: "600px", borderRadius: "20px", border: "none" }}>
+          <table cellPadding={0} cellSpacing={0} role="presentation" width="100%" style={{ backgroundColor: "#0C0A09" }}>
+            <tbody>
+              <tr>
+                <td style={{ padding: "28px 32px 0" }}>
+                  <table cellPadding={0} cellSpacing={0} role="presentation">
+                    <tbody>
+                      <tr>
+                        <td style={{ verticalAlign: "middle", paddingRight: "10px" }}>
+                          <Img src={MARK_URL} alt="" width={31} height={18} style={{ display: "block" }} />
+                        </td>
+                        <td style={{ verticalAlign: "middle" }}>
+                          <Text style={{ margin: 0, fontSize: "14px", lineHeight: "18px", fontWeight: 700, color: "#ffffff" }}>
+                            {BRAND.wordmark} <span style={{ color: "#A8A29E", fontWeight: 500 }}>{BRAND.eyebrow}</span>
+                          </Text>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style={{ padding: "44px 32px 40px", verticalAlign: "bottom" }}>
+                  {eyebrow ? (
+                    <Text style={{ ...label, color: "#EAB308", margin: "0 0 12px" }}>{eyebrow}</Text>
+                  ) : null}
+                  <Text
+                    className="frame-title"
+                    style={{ margin: 0, fontSize: "34px", lineHeight: "38px", fontWeight: 800, letterSpacing: "-0.9px", color: "#ffffff" }}
+                  >
+                    {title}
+                  </Text>
+                  {lead ? (
+                    <Text style={{ margin: "14px 0 0", fontSize: "15px", lineHeight: "23px", color: "#D6D3D1" }}>{lead}</Text>
+                  ) : null}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <Section style={{ padding: "32px 32px 36px", textAlign: "left" as const }}>
+            {children}
+            <Section style={{ marginTop: "28px" }}>
+              <Button href={ctaUrl} style={{ ...cta, padding: "16px 34px", fontSize: "16px" }}>
+                {ctaLabel}
+              </Button>
+            </Section>
+            <Text style={{ ...muted, fontSize: "12px", margin: "18px 0 0" }}>
+              If the button does not open, copy this link into your browser:
+              <br />
+              <Link href={ctaUrl} style={{ ...linkSmall, color: "#78716C" }}>
+                {ctaUrl}
+              </Link>
+            </Text>
+          </Section>
+        </Container>
+
+        <Section style={footer}>
+          <Text style={{ ...label, color: "#A16207", margin: "0 0 8px" }}>{BRAND.promise}</Text>
+          <Text style={footerText}>{BRAND.name}</Text>
+          <Text style={footerText}>
+            Need help? Write to{" "}
+            <Link href={`mailto:${BRAND.supportEmail}`} style={{ color: "#78716C", textDecoration: "underline" }}>
+              {BRAND.supportEmail}
+            </Link>
+          </Text>
+        </Section>
+      </Body>
+    </Html>
+  )
 }
 
 /* ─── Avatar Components ─── */
@@ -202,8 +433,8 @@ function AvatarStack({
 
   return (
     <Row style={{ marginBottom: "20px" }}>
-      <Column align="center">
-        <table cellPadding={0} cellSpacing={0} style={{ margin: "0 auto" }}>
+      <Column align="left">
+        <table cellPadding={0} cellSpacing={0}>
           <tr>
             <td>
               <AvatarCircle src={hostAvatar} initial={hostInitial} />
@@ -228,10 +459,11 @@ function MeetingNotificationEmail({ data }: { data: MeetingEmailData }) {
 
   return (
     <Html style={base}>
-      <Head />
+      <BrandHead />
       <Preview>{previewText}</Preview>
       <Body style={body}>
         <Container style={card}>
+          <BrandHeader />
           {/* Course thumbnail banner */}
           {data.courseThumbnailUrl && (
             <Section style={{ padding: 0 }}>
@@ -277,7 +509,7 @@ function MeetingNotificationEmail({ data }: { data: MeetingEmailData }) {
         </Container>
 
         <Section style={footer}>
-          <Text style={footerText}>{BRAND.name}</Text>
+          <BrandFooter />
         </Section>
       </Body>
     </Html>
@@ -293,10 +525,11 @@ function MeetingInviteEmail({
 }) {
   return (
     <Html style={base}>
-      <Head />
+      <BrandHead />
       <Preview>{data.hostName} invited you to {data.meetingTitle}</Preview>
       <Body style={body}>
         <Container style={card}>
+          <BrandHeader />
           <Section style={contentPad}>
             <AvatarStack
               hostAvatar={data.hostAvatarUrl}
@@ -328,7 +561,7 @@ function MeetingInviteEmail({
         </Container>
 
         <Section style={footer}>
-          <Text style={footerText}>{BRAND.name}</Text>
+          <BrandFooter />
         </Section>
       </Body>
     </Html>
@@ -350,10 +583,11 @@ export type ApplicationEmailData = {
 function ApplicationReceivedEmail({ data }: { data: ApplicationEmailData }) {
   return (
     <Html style={base}>
-      <Head />
+      <BrandHead />
       <Preview>We received your instructor application</Preview>
       <Body style={body}>
         <Container style={card}>
+          <BrandHeader />
           <Section style={contentPad}>
             <AvatarStack
               hostAvatar={data.applicantAvatarUrl}
@@ -381,7 +615,7 @@ function ApplicationReceivedEmail({ data }: { data: ApplicationEmailData }) {
         </Container>
 
         <Section style={footer}>
-          <Text style={footerText}>{BRAND.name}</Text>
+          <BrandFooter />
         </Section>
       </Body>
     </Html>
@@ -392,7 +626,7 @@ function ApplicationDecisionEmail({ data }: { data: ApplicationEmailData }) {
   const approved = data.decision === "approved"
   return (
     <Html style={base}>
-      <Head />
+      <BrandHead />
       <Preview>
         {approved
           ? "You're approved — welcome to the instructor team!"
@@ -400,6 +634,7 @@ function ApplicationDecisionEmail({ data }: { data: ApplicationEmailData }) {
       </Preview>
       <Body style={body}>
         <Container style={card}>
+          <BrandHeader />
           <Section style={contentPad}>
             <AvatarStack
               hostAvatar={data.applicantAvatarUrl}
@@ -435,7 +670,7 @@ function ApplicationDecisionEmail({ data }: { data: ApplicationEmailData }) {
         </Container>
 
         <Section style={footer}>
-          <Text style={footerText}>{BRAND.name}</Text>
+          <BrandFooter />
         </Section>
       </Body>
     </Html>
@@ -460,10 +695,11 @@ function InterviewInviteEmail({ data }: { data: InterviewEmailData }) {
   })
   return (
     <Html style={base}>
-      <Head />
+      <BrandHead />
       <Preview>Your instructor interview is scheduled</Preview>
       <Body style={body}>
         <Container style={card}>
+          <BrandHeader />
           <Section style={contentPad}>
             <AvatarStack
               hostAvatar={data.hostAvatarUrl}
@@ -499,7 +735,7 @@ function InterviewInviteEmail({ data }: { data: InterviewEmailData }) {
         </Container>
 
         <Section style={footer}>
-          <Text style={footerText}>{BRAND.name}</Text>
+          <BrandFooter />
         </Section>
       </Body>
     </Html>
@@ -529,10 +765,11 @@ function SimplePipelineEmail({
 }) {
   return (
     <Html style={base}>
-      <Head />
+      <BrandHead />
       <Preview>{preview}</Preview>
       <Body style={body}>
         <Container style={card}>
+          <BrandHeader />
           <Section style={contentPad}>
             <AvatarStack hostAvatar={avatarUrl} hostName={avatarName} />
             <Text style={heading}>{title}</Text>
@@ -550,7 +787,7 @@ function SimplePipelineEmail({
           </Section>
         </Container>
         <Section style={footer}>
-          <Text style={footerText}>{BRAND.name}</Text>
+          <BrandFooter />
         </Section>
       </Body>
     </Html>
@@ -1032,70 +1269,66 @@ function EnrollmentConfirmationEmail({ data }: { data: EnrollmentEmailData }) {
   const courseUrl = `${APP_URL}/dashboard/courses/${data.courseId}`
   const dashboardUrl = appUrl("/dashboard")
   return (
-    <Html style={base}>
-      <Head />
-      <Preview>
-        {data.availableAtIso ? `You're enrolled in ${data.courseTitle}` : `Enrollment confirmed: ${data.courseTitle}`}
-      </Preview>
-      <Body style={body}>
-        <Container style={card}>
-          <Section style={contentPad}>
-            <Text style={heading}>{data.availableAtIso ? "You're enrolled" : "Enrollment confirmed"}</Text>
-            {data.availableAtIso ? (
+    <Frame
+      preview={data.availableAtIso ? `You're enrolled in ${data.courseTitle}` : `${data.courseTitle} is open for you`}
+      eyebrow={data.availableAtIso ? "Seat reserved" : "Enrollment confirmed"}
+      title={data.availableAtIso ? "You're enrolled" : "Your program is open"}
+      lead={
+        data.availableAtIso
+          ? `${data.firstName ? `${data.firstName}, your` : "Your"} seat on ${data.courseTitle} is reserved.`
+          : `${data.firstName ? `${data.firstName}, everything` : "Everything"} is ready. Start whenever you like.`
+      }
+      ctaLabel={data.availableAtIso ? "View the course" : "Start learning"}
+      ctaUrl={courseUrl}
+    >
+      {data.availableAtIso ? (
+        <>
+          <Facts
+            rows={[
+              ["Program", data.courseTitle],
+              ["Opens on", formatLaunch(data.availableAtIso)],
+              ["Sign in with", data.to],
+            ]}
+          />
+          <Text style={sub}>
+            Nothing was charged today.
+            {data.isPaid
+              ? ` Payment ($${data.price.toFixed(2)}) is only asked for when the course is live and you choose to start.`
+              : ""}
+          </Text>
+          {/* Sign-in details (owner meeting 2026-10-03). Never a password:
+              the account is the WorldStreet account they signed up with. */}
+          <Text style={sub}>
+            We will email you the moment it goes live. Until then, sign in at{" "}
+            <Link href={dashboardUrl}>{dashboardUrl}</Link> to open the WMA Student Portal.
+          </Text>
+        </>
+      ) : (
+        <>
+          <Facts
+            rows={[
+              ["Program", data.courseTitle],
+              ...(data.packageName ? ([["Plan", data.packageName]] as const) : []),
+              ["Sign in with", data.to],
+            ]}
+          />
+          <Text style={stepsTitle}>What to do next</Text>
+          <Steps
+            items={[
               <>
-                <Text style={sub}>
-                  {data.firstName ? `${data.firstName} — you` : "You"}&apos;re in.
-                  Your seat on <strong>{data.courseTitle}</strong> is reserved.
-                </Text>
-                <Text style={sub}>
-                  The course isn&apos;t live yet — it opens on{" "}
-                  <strong>{formatLaunch(data.availableAtIso)}</strong>. Nothing
-                  was charged today{data.isPaid
-                    ? ` — payment ($${data.price.toFixed(2)}) is only asked for when the course is live and you choose to start`
-                    : ""}.
-                </Text>
-                <Text style={muted}>
-                  We&apos;ll email you the moment it goes live.
-                </Text>
-              </>
-            ) : (
+                Sign in at <Link href={dashboardUrl}>{dashboardUrl}</Link> with your WorldStreet account.
+              </>,
               <>
-                <Text style={sub}>
-                  Welcome to {BRAND.name}. Your learning journey starts now.
-                </Text>
-                <Text style={sub}>
-                  You now have access to <strong>{data.courseTitle}</strong>
-                  {data.packageName ? ` — ${data.packageName}` : ""}.
-                </Text>
-              </>
-            )}
-
-            {/* Sign-in details (owner meeting 2026-10-03). Never a password:
-                the account is the WorldStreet account they signed up with. */}
-            <Text style={{ ...sub, marginTop: "12px" }}>
-              Sign in at <Link href={dashboardUrl}>{dashboardUrl}</Link> with <strong>{data.to}</strong> to open
-              the WMA Student Portal.
-            </Text>
-
-            <Section style={{ marginTop: "28px" }}>
-              <Button href={courseUrl} style={cta}>
-                {data.availableAtIso ? "View the course" : "Start learning"}
-              </Button>
-            </Section>
-
-            <Hr style={{ borderColor: "#E4E4E9", margin: "24px 0 16px" }} />
-
-            <Link href={courseUrl} style={linkSmall}>
-              {courseUrl}
-            </Link>
-          </Section>
-        </Container>
-
-        <Section style={footer}>
-          <Text style={footerText}>{BRAND.name}</Text>
-        </Section>
-      </Body>
-    </Html>
+                Open <Link href={appUrl("/dashboard/my-courses")}>My programs</Link> to start your lessons.
+              </>,
+              <>
+                Check <Link href={appUrl("/dashboard/meetings")}>My classes</Link> for your live class times.
+              </>,
+            ]}
+          />
+        </>
+      )}
+    </Frame>
   )
 }
 
@@ -1142,56 +1375,46 @@ const PORTAL_MAP = [
 function WelcomeEmail({ data }: { data: WelcomeEmailData }) {
   const portalUrl = appUrl("/dashboard")
   return (
-    <Html style={base}>
-      <Head />
-      <Preview>Your WMA Student Portal is ready</Preview>
-      <Body style={body}>
-        <Container style={card}>
-          <Section style={contentPad}>
-            <Text style={heading}>{`Welcome to ${BRAND.name}`}</Text>
-            <Text style={sub}>
-              {`${data.firstName ? `${data.firstName}, your` : "Your"} payment is confirmed and your place at the Academy is ready.`}
-            </Text>
-            <Text style={sub}>
-              {/* No "password": an account opened with Google or KingsChat has none (2026-11-11). */}
-              Sign in at <Link href={portalUrl}>{portalUrl}</Link> with your WorldStreet account for{" "}
-              <strong>{data.to}</strong>, the same way you sign in on worldstreetgold.com.
-            </Text>
-            {data.cohortStartLabel ? (
-              <Text style={sub}>
-                Your cohort begins on <strong>{data.cohortStartLabel}</strong>.
-              </Text>
-            ) : null}
-            <Text style={{ ...sub, fontWeight: 600 }}>Your WMA Student Portal</Text>
-            {PORTAL_MAP.map((row) => (
-              <Text key={row.path} style={sub}>
-                <Link href={appUrl(row.path)}>
-                  <strong>{row.label}</strong>
-                </Link>{" "}
-                — {row.body}
-              </Text>
-            ))}
-            <Text style={muted}>What each page holds depends on the plan you chose.</Text>
-
-            <Section style={{ marginTop: "28px" }}>
-              <Button href={portalUrl} style={cta}>
-                Open the Student Portal
-              </Button>
-            </Section>
-
-            <Hr style={{ borderColor: "#E4E4E9", margin: "24px 0 16px" }} />
-
-            <Link href={portalUrl} style={linkSmall}>
-              {portalUrl}
-            </Link>
-          </Section>
-        </Container>
-
-        <Section style={footer}>
-          <Text style={footerText}>{BRAND.name}</Text>
-        </Section>
-      </Body>
-    </Html>
+    <Frame
+      preview="Your WMA Student Portal is ready"
+      eyebrow="Payment confirmed"
+      title="Welcome to the Academy"
+      lead={`${data.firstName ? `${data.firstName}, your` : "Your"} place at ${BRAND.name} is ready.`}
+      ctaLabel="Open the Student Portal"
+      ctaUrl={portalUrl}
+    >
+      <Facts
+        rows={[
+          ["Sign in with", data.to],
+          ...(data.cohortStartLabel ? ([["Cohort begins", data.cohortStartLabel]] as const) : []),
+        ]}
+      />
+      <Text style={sub}>
+        {/* No "password": an account opened with Google or KingsChat has none (2026-11-11). */}
+        Sign in at <Link href={portalUrl}>{portalUrl}</Link> with your WorldStreet account, the same way you sign in
+        on worldstreetgold.com.
+      </Text>
+      <Text style={{ ...stepsTitle, marginTop: "28px" }}>Your WMA Student Portal</Text>
+      <table cellPadding={0} cellSpacing={0} role="presentation" width="100%" style={{ margin: "0 0 14px", borderTop: HAIRLINE }}>
+        <tbody>
+          {PORTAL_MAP.map((row) => (
+            <tr key={row.path}>
+              <td width={150} style={{ padding: "12px 12px 12px 0", borderBottom: HAIRLINE, verticalAlign: "top" }}>
+                <Text style={{ margin: 0, fontSize: "15px", lineHeight: "22px" }}>
+                  <Link href={appUrl(row.path)}>
+                    <strong>{row.label}</strong>
+                  </Link>
+                </Text>
+              </td>
+              <td style={{ padding: "12px 0", borderBottom: HAIRLINE, verticalAlign: "top" }}>
+                <Text style={{ ...muted, margin: 0, fontSize: "14px", lineHeight: "22px" }}>{row.body}</Text>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <Text style={muted}>What each page holds depends on the plan you chose.</Text>
+    </Frame>
   )
 }
 
@@ -1236,42 +1459,21 @@ function CourseLiveEmail({ data }: { data: CourseLiveEmailData }) {
     ? `from $${data.price.toLocaleString("en-US")}`
     : `$${data.price.toFixed(2)}`
   return (
-    <Html style={base}>
-      <Head />
-      <Preview>{data.courseTitle} is now live</Preview>
-      <Body style={body}>
-        <Container style={card}>
-          <Section style={contentPad}>
-            <Text style={heading}>Your course is now live</Text>
-            <Text style={sub}>
-              {data.firstName ? `${data.firstName} — the` : "The"} wait is over:{" "}
-              <strong>{data.courseTitle}</strong> just went live.
-            </Text>
-            <Text style={sub}>
-              {data.isPaid
-                ? `Start whenever you're ready — payment (${priceLabel}) happens at the door, and your seat is already reserved.`
-                : "It's free and your seat is already reserved — jump straight in."}
-            </Text>
-
-            <Section style={{ marginTop: "28px" }}>
-              <Button href={courseUrl} style={cta}>
-                {data.isPaid ? `Start course — ${priceLabel}` : "Start course"}
-              </Button>
-            </Section>
-
-            <Hr style={{ borderColor: "#E4E4E9", margin: "24px 0 16px" }} />
-
-            <Link href={courseUrl} style={linkSmall}>
-              {courseUrl}
-            </Link>
-          </Section>
-        </Container>
-
-        <Section style={footer}>
-          <Text style={footerText}>{BRAND.name}</Text>
-        </Section>
-      </Body>
-    </Html>
+    <Frame
+      preview={`${data.courseTitle} is now live`}
+      eyebrow="Now live"
+      title="Your course is live"
+      lead={`${data.firstName ? `${data.firstName}, you` : "You"} can start today.`}
+      ctaLabel={data.isPaid ? `Start course (${priceLabel})` : "Start course"}
+      ctaUrl={courseUrl}
+    >
+      <Facts rows={[["Program", data.courseTitle], ["Your seat", "Reserved"]]} />
+      <Text style={sub}>
+        {data.isPaid
+          ? `Start whenever you are ready. Payment (${priceLabel}) happens when you start, and your seat is already reserved.`
+          : "It is free and your seat is already reserved, so you can go straight in."}
+      </Text>
+    </Frame>
   )
 }
 
@@ -1321,34 +1523,23 @@ function FinishEnrollingEmail({ data }: { data: FinishEnrollingEmailData }) {
         ? "free"
         : `${data.fromPrice ? "from " : ""}$${data.price.toLocaleString("en-US")}`
   return (
-    <Html style={base}>
-      <Head />
-      <Preview>{data.courseTitle} is saved for you</Preview>
-      <Body style={body}>
-        <Container style={card}>
-          <Section style={contentPad}>
-            <Text style={heading}>Your place is saved</Text>
-            <Text style={sub}>
-              {data.firstName ? `${data.firstName}, you` : "You"} chose <strong>{data.courseTitle}</strong> in the{" "}
-              {data.schoolName}. It is still here{priceLabel ? ` (${priceLabel})` : ""} whenever you are ready.
-            </Text>
-            {data.final && <Text style={muted}>This is the last reminder we&apos;ll send about it.</Text>}
-            <Section style={{ marginTop: "28px" }}>
-              <Button href={url} style={cta}>
-                Finish enrolling
-              </Button>
-            </Section>
-            <Hr style={{ borderColor: "#E4E4E9", margin: "24px 0 16px" }} />
-            <Link href={url} style={linkSmall}>
-              {url}
-            </Link>
-          </Section>
-        </Container>
-        <Section style={footer}>
-          <Text style={footerText}>{BRAND.name}</Text>
-        </Section>
-      </Body>
-    </Html>
+    <Frame
+      preview={`${data.courseTitle} is saved for you`}
+      eyebrow="Saved for you"
+      title="Your place is saved"
+      lead={`${data.firstName ? `${data.firstName}, it` : "It"} is still here whenever you are ready.`}
+      ctaLabel="Finish enrolling"
+      ctaUrl={url}
+    >
+      <Facts
+        rows={[
+          ["Program", data.courseTitle],
+          ["School", data.schoolName],
+          ...(priceLabel ? ([["Price", priceLabel]] as const) : []),
+        ]}
+      />
+      {data.final && <Text style={muted}>This is the last reminder we&apos;ll send about it.</Text>}
+    </Frame>
   )
 }
 
@@ -1377,42 +1568,25 @@ export async function sendFinishEnrollingEmail(data: FinishEnrollingEmailData) {
 /** One message, one button — the learner-facing ESPEE notices. */
 function PaymentNoticeEmail({
   preview,
+  eyebrow,
   title,
+  lead,
   children,
   ctaLabel,
   ctaUrl,
 }: {
   preview: string
+  eyebrow?: string
   title: string
+  lead?: React.ReactNode
   children: React.ReactNode
   ctaLabel: string
   ctaUrl: string
 }) {
   return (
-    <Html style={base}>
-      <Head />
-      <Preview>{preview}</Preview>
-      <Body style={body}>
-        <Container style={card}>
-          <Section style={contentPad}>
-            <Text style={heading}>{title}</Text>
-            {children}
-            <Section style={{ marginTop: "28px" }}>
-              <Button href={ctaUrl} style={cta}>
-                {ctaLabel}
-              </Button>
-            </Section>
-            <Hr style={{ borderColor: "#E9E7E5", margin: "24px 0 16px" }} />
-            <Link href={ctaUrl} style={linkSmall}>
-              {ctaUrl}
-            </Link>
-          </Section>
-        </Container>
-        <Section style={footer}>
-          <Text style={footerText}>{BRAND.name}</Text>
-        </Section>
-      </Body>
-    </Html>
+    <Frame preview={preview} eyebrow={eyebrow} title={title} lead={lead} ctaLabel={ctaLabel} ctaUrl={ctaUrl}>
+      {children}
+    </Frame>
   )
 }
 
@@ -1485,7 +1659,7 @@ export async function sendEspeeProofReceivedEmail(data: EspeeLearnerEmailData) {
           <Text style={sub}>
             {data.firstName ? `Thanks, ${data.firstName}. We` : "Thanks. We"} received your proof of{" "}
             <strong>{data.amountLabel}</strong> for <strong>{data.courseTitle}</strong>
-            {data.packageName ? ` — ${data.packageName}` : ""}.
+            {data.packageName ? `, ${data.packageName}` : ""}.
           </Text>
           <Text style={sub}>
             Our team checks every transfer by hand. The WMA Student Portal opens once it&apos;s confirmed, and we&apos;ll
@@ -1525,7 +1699,7 @@ export async function sendEspeePaymentRejectedEmail(
           <Text style={sub}>
             {data.firstName ? `${data.firstName}, we` : "We"} couldn&apos;t confirm your {data.methodLabel} payment of{" "}
             <strong>{data.amountLabel}</strong> for <strong>{data.courseTitle}</strong>
-            {data.packageName ? ` — ${data.packageName}` : ""}.
+            {data.packageName ? `, ${data.packageName}` : ""}.
           </Text>
           <Text
             style={{
@@ -1575,7 +1749,6 @@ export async function sendAccessReadyEmail(data: {
   if (!data.to) return { success: false, error: "No recipient" }
   const academyUrl = appUrl("/dashboard")
   const registerHref = data.registerHref.startsWith("/") ? `${APP_URL}${data.registerHref}` : data.registerHref
-  const program = `${data.courseTitle}${data.packageName ? ` — ${data.packageName}` : ""}`
   try {
     const { error } = await resend.emails.send({
       from: FROM_EMAIL,
@@ -1583,22 +1756,35 @@ export async function sendAccessReadyEmail(data: {
       subject: `Your place is ready: ${data.courseTitle}`,
       react: (
         <PaymentNoticeEmail
-          preview={`${data.courseTitle} is ready for you. You won't pay again.`}
+          preview={`${data.courseTitle} is ready for you. There is nothing to pay on the website.`}
+          eyebrow="Payment recorded"
           title="Your place is ready"
-          ctaLabel="Open the Academy"
-          ctaUrl={academyUrl}
+          lead={`${data.name ? `${data.name}, we` : "We"} have recorded your payment. There is nothing to pay on the website.`}
+          ctaLabel="Create your account"
+          ctaUrl={registerHref}
         >
-          <Text style={sub}>
-            {data.name ? `${data.name}, we` : "We"} have recorded your payment for <strong>{program}</strong>. Your
-            place is ready, and you won&apos;t be asked to pay again.
-          </Text>
-          <Text style={sub}>
-            Sign in to the Academy with your WorldStreet account for <strong>{data.to}</strong>. Your program opens
-            as soon as you do.
-          </Text>
-          <Text style={{ ...muted, marginTop: "12px" }}>
-            No WorldStreet account yet? <Link href={registerHref}>Create one with this email address</Link>, then
-            come back to the Academy.
+          <Facts
+            rows={[
+              ["Program", data.courseTitle],
+              ...(data.packageName ? ([["Plan", data.packageName]] as const) : []),
+              ["Sign in with", data.to],
+            ]}
+          />
+          <Text style={stepsTitle}>How to get in</Text>
+          <Steps
+            items={[
+              <>
+                Create your free WorldStreet account with <strong>{data.to}</strong>. It must be this exact email
+                address.
+              </>,
+              <>
+                Sign in to the Academy at <Link href={academyUrl}>{academyUrl}</Link>.
+              </>,
+              <>Your program opens by itself the first time you sign in.</>,
+            ]}
+          />
+          <Text style={{ ...muted, marginTop: "16px" }}>
+            Already have a WorldStreet account with this email? <Link href={academyUrl}>Sign in to the Academy</Link>.
           </Text>
         </PaymentNoticeEmail>
       ),
