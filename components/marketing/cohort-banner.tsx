@@ -6,11 +6,17 @@ import { PACKAGE_LABEL } from "@/lib/entitlements"
 import { cn } from "@/lib/utils"
 import { CardShell, Eyebrow } from "@/components/ui/system"
 import { CohortCountdown, WhileCohortUpcoming } from "@/components/shared/cohort-countdown"
+import { Countdown } from "@/components/shared/countdown"
 import { GOLD_CTA } from "@/components/schools/cta"
 
 type Props = (
   | { variant: "bar" }
-  | { variant: "band"; className?: string }
+  | {
+      variant: "band"
+      /** The cohort in session now (`getCohortCalendar().ongoing`): its own card beside the upcoming one. */
+      ongoing?: CohortView | null
+      className?: string
+    }
   | {
       variant: "strip"
       /** One line under the headline: what to do on this page to join. */
@@ -31,9 +37,10 @@ type Props = (
  *   bar    one line above the navbar on every marketing page, the whole bar a
  *          link to /schools; its copy shortens on small screens so it stays
  *          one line at 360px
- *   band   the landing's section right after the hero: headline, pitch, the
- *          block countdown, Explore Programs and the gold
- *          "Join Cohort"
+ *   band   the landing's section right after the hero (2026-12-15, Academy
+ *          team): a card for the ongoing cohort (time left, "Join Ongoing
+ *          Cohort") and one for the upcoming cohort (time until it starts,
+ *          "Join Upcoming Cohort"); either shows without the other
  *   strip  a compact card for the schools and program pages, beside the
  *          choice it asks for (the school list, a school's programs, the
  *          packages); no action of its own, since the choice is right there
@@ -43,13 +50,14 @@ type Props = (
  */
 export function CohortBanner(props: Props) {
   const { cohort } = props
+  if (props.variant === "band") {
+    return <CohortBand ongoing={props.ongoing ?? null} upcoming={cohort} className={props.className} />
+  }
   if (!cohort) return null
   return (
     <WhileCohortUpcoming startsAt={cohort.startsAt}>
       {props.variant === "bar" ? (
         <CohortBar cohort={cohort} />
-      ) : props.variant === "band" ? (
-        <CohortBand cohort={cohort} className={props.className} />
       ) : (
         <CohortStrip cohort={cohort} note={props.note} className={props.className} />
       )}
@@ -109,45 +117,103 @@ function CohortBar({ cohort }: { cohort: CohortView }) {
   )
 }
 
-function CohortBand({ cohort, className }: { cohort: CohortView; className?: string }) {
+function CohortBand({
+  ongoing,
+  upcoming,
+  className,
+}: {
+  ongoing: CohortView | null
+  upcoming: CohortView | null
+  className?: string
+}) {
+  if (!ongoing && !upcoming) return null
+  const pair = ongoing !== null && upcoming !== null
   return (
-    <section id="cohort" aria-labelledby="cohort-heading" className={cn("mx-auto max-w-7xl scroll-mt-24 px-6", className)}>
-      <CardShell className="gap-8 p-6 sm:p-8 md:p-10 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12">
-        <div>
-          <LiveEyebrow />
-          <h2
-            id="cohort-heading"
-            className="mt-4 text-balance font-display text-[clamp(1.875rem,3.2vw,2.625rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-ws-primary"
-          >
-            {`${cohort.name} — Starts ${cohortDateLabel(cohort.startsAt)}`}
-          </h2>
-          <p className="mt-4 max-w-xl text-pretty text-[16px] leading-relaxed text-ws-muted md:text-[17px]">
-            Learn live with your tutor, rewatch every class from your dashboard, and choose the plan that fits:{" "}
-            {PACKAGE_LABEL.basic}, {PACKAGE_LABEL.standard} or {PACKAGE_LABEL.executive}.
-          </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link
-              href="/programs"
-              className="inline-flex h-12 w-full items-center justify-center rounded-full border border-ws-hairline px-7 text-[15px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40 sm:w-auto"
-            >
-              Explore Programs
-            </Link>
-            <Link href="/schools" className={cn(GOLD_CTA, "w-full sm:w-auto")}>
-              Join Cohort
-            </Link>
-          </div>
-        </div>
-        {/* Phones: four equal tiles across the card; from sm, fixed tiles.
-            The min sizes hold the tiles' room before they mount, so the
-            headline never re-wraps when the time appears. */}
-        <CohortCountdown
-          startsAt={cohort.startsAt}
-          variant="blocks"
-          className="flex min-h-[78px] w-full gap-2 sm:min-h-[94px] sm:w-auto sm:min-w-[22.25rem] sm:gap-3"
-          blockClassName="min-w-0 flex-1 bg-ws-chip px-2 py-3 sm:min-w-20 sm:flex-none sm:py-4 [&>span:first-child]:text-[28px] sm:[&>span:first-child]:text-[34px] [&>span:last-child]:mt-1 [&>span:last-child]:text-[10px]"
-        />
-      </CardShell>
+    <section
+      id="cohort"
+      aria-label="Cohorts"
+      className={cn("mx-auto grid max-w-7xl scroll-mt-24 gap-4 px-6", pair && "lg:grid-cols-2", className)}
+    >
+      {ongoing &&
+        (ongoing.endsAt ? (
+          <WhileCohortUpcoming startsAt={ongoing.endsAt}>
+            <CohortCard cohort={ongoing} state="ongoing" primary wide={!pair} />
+          </WhileCohortUpcoming>
+        ) : (
+          <CohortCard cohort={ongoing} state="ongoing" primary wide={!pair} />
+        ))}
+      {upcoming && (
+        <WhileCohortUpcoming startsAt={upcoming.startsAt}>
+          <CohortCard cohort={upcoming} state="upcoming" primary={!ongoing} wide={!pair} />
+        </WhileCohortUpcoming>
+      )}
     </section>
+  )
+}
+
+/** One cohort: its name, the date that matters, the time left to it and its join action. */
+function CohortCard({
+  cohort,
+  state,
+  primary,
+  wide,
+}: {
+  cohort: CohortView
+  state: "ongoing" | "upcoming"
+  /** Gold is the one primary action: the ongoing cohort's, else the upcoming one's. */
+  primary: boolean
+  /** Alone in the section: text and countdown side by side from lg. */
+  wide: boolean
+}) {
+  const ongoing = state === "ongoing"
+  // An ongoing cohort counts down to its end, once an admin has entered one.
+  const target = ongoing ? cohort.endsAt : cohort.startsAt
+  return (
+    <CardShell
+      className={cn(
+        "gap-6 p-6 sm:p-8",
+        wide && "md:p-10 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12"
+      )}
+    >
+      <div>
+        <Eyebrow className="inline-flex items-center gap-2 text-ws-primary">
+          {ongoing && <LiveDot />}
+          {ongoing ? "Ongoing cohort" : "Upcoming cohort"}
+        </Eyebrow>
+        <h2 className="mt-4 text-balance font-display text-[clamp(1.5rem,2.6vw,2.125rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ws-primary">
+          {cohort.name}
+        </h2>
+        <p className="mt-3 text-pretty text-[16px] leading-relaxed text-ws-muted">
+          {ongoing
+            ? cohort.endsAt
+              ? `In session now. Ends ${cohortDateLabel(cohort.endsAt)}.`
+              : `In session since ${cohortDateLabel(cohort.startsAt)}.`
+            : `Starts ${cohortDateLabel(cohort.startsAt)}.`}{" "}
+          Choose {PACKAGE_LABEL.basic}, {PACKAGE_LABEL.standard} or {PACKAGE_LABEL.executive}.
+        </p>
+        <Link
+          href="/schools"
+          className={cn(
+            "mt-6 w-full sm:w-auto",
+            primary
+              ? GOLD_CTA
+              : "inline-flex h-12 items-center justify-center rounded-full border border-ws-hairline px-7 text-[15px] font-semibold text-ws-primary transition-colors duration-[var(--ws-motion-fast)] hover:border-ws-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ws-brand/40"
+          )}
+        >
+          {ongoing ? "Join Ongoing Cohort" : "Join Upcoming Cohort"}
+        </Link>
+      </div>
+      {/* The min sizes hold the tiles' room before they mount, so the text never re-wraps. */}
+      {target && (
+        <Countdown
+          target={target}
+          variant="blocks"
+          label={ongoing ? "Time until the cohort ends" : "Time until the cohort begins"}
+          className="mt-auto flex min-h-[78px] w-full gap-2 sm:min-h-[94px] sm:gap-3"
+          blockClassName="min-w-0 flex-1 bg-ws-chip px-2 py-3 sm:py-4 [&>span:first-child]:text-[28px] sm:[&>span:first-child]:text-[34px] [&>span:last-child]:mt-1 [&>span:last-child]:text-[10px]"
+        />
+      )}
+    </CardShell>
   )
 }
 

@@ -29,7 +29,7 @@ import {
   type CohortFormInput,
 } from "@/lib/actions/admin-cohorts"
 import { cohortDateFull, lagosLocal } from "@/lib/cohort"
-import { COHORT_STATUS_LABEL } from "@/lib/cohort-rules"
+import { COHORT_STATUS_LABEL, cohortName } from "@/lib/cohort-rules"
 import { useClientNow } from "@/lib/hooks/use-now"
 
 const PAST_START = "That start date has already passed. Check the year."
@@ -37,7 +37,7 @@ const PAST_START = "That start date has already passed. Check the year."
 /** "HH:mm" of an ISO instant, in Lagos. */
 const lagosTime = (iso: string) => lagosLocal(iso).slice(11)
 
-type FormState = { number: string; startsAt: string; endsAt: string; shown: boolean; note: string }
+type FormState = { number: string; name: string; startsAt: string; endsAt: string; shown: boolean; note: string }
 
 const plural = (n: number) => `${n} ${n === 1 ? "learner" : "learners"}`
 
@@ -72,7 +72,7 @@ export default function AdminCohortsPage() {
   const [target, setTarget] = React.useState<AdminCohortRow | "new" | null>(null)
   // Closing keeps `target`, so the title doesn't change during the close animation.
   const [open, setOpen] = React.useState(false)
-  const [form, setForm] = React.useState<FormState>({ number: "1", startsAt: "", endsAt: "", shown: true, note: "" })
+  const [form, setForm] = React.useState<FormState>({ number: "1", name: "", startsAt: "", endsAt: "", shown: true, note: "" })
   const [error, setError] = React.useState<string | null>(null)
   // The edit dialog's second step: "Remove Cohort 00N?" in place of the form.
   const [confirmRemove, setConfirmRemove] = React.useState(false)
@@ -110,6 +110,7 @@ export default function AdminCohortsPage() {
     mutationFn: () => {
       const input: CohortFormInput = {
         number: Number(form.number),
+        name: form.name.trim() || null,
         startsAt: form.startsAt,
         endsAt: form.endsAt || null,
         hidden: !form.shown,
@@ -129,7 +130,7 @@ export default function AdminCohortsPage() {
 
   const openNew = () => {
     const highest = cohorts.reduce((max, c) => Math.max(max, c.number), 0)
-    setForm({ number: String(highest + 1), startsAt: "", endsAt: "", shown: true, note: "" })
+    setForm({ number: String(highest + 1), name: "", startsAt: "", endsAt: "", shown: true, note: "" })
     setError(null)
     setConfirmRemove(false)
     setTarget("new")
@@ -139,6 +140,7 @@ export default function AdminCohortsPage() {
   const openEdit = (c: AdminCohortRow) => {
     setForm({
       number: String(c.number),
+      name: c.name === cohortName(c.number) ? "" : c.name,
       startsAt: lagosLocal(c.startsAt),
       endsAt: c.endsAt ? lagosLocal(c.endsAt) : "",
       shown: !c.hidden,
@@ -265,6 +267,20 @@ export default function AdminCohortsPage() {
                   {startedEdit && (
                     <p className="text-xs text-ws-subtle">A started cohort keeps its number. Remove it to free the number.</p>
                   )}
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="cohort-name">Name (optional)</Label>
+                  <Input
+                    id="cohort-name"
+                    maxLength={60}
+                    placeholder={cohortName(Number(form.number) || 1)}
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  />
+                  <p className="text-xs text-ws-subtle">
+                    Shown on the website and to learners, for example Prosperity Cohort 001. Leave empty for the
+                    numbered name.
+                  </p>
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="cohort-start">Starts (Lagos time)</Label>

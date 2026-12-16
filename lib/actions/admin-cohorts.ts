@@ -36,6 +36,8 @@ export type AdminCohortRow = {
 
 export type CohortFormInput = {
   number: number
+  /** The admin's own name ("Prosperity Cohort 001"); null keeps "Cohort 00N". */
+  name: string | null
   startsAt: string
   endsAt: string | null
   hidden: boolean
@@ -48,6 +50,7 @@ const LOCAL = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/
 
 const CohortInput = z.object({
   number: z.number().int().min(1).max(999),
+  name: z.string().trim().max(60).nullable(),
   startsAt: z.string().regex(LOCAL),
   endsAt: z.string().regex(LOCAL).nullable(),
   hidden: z.boolean(),
@@ -59,6 +62,7 @@ const CohortId = z.string().regex(/^[a-f0-9]{24}$/)
 type CohortLean = {
   _id: Types.ObjectId
   number: number
+  name?: string
   startsAt: Date
   endsAt: Date | null
   /** Missing on a cohort saved before the switch: shown. */
@@ -66,10 +70,10 @@ type CohortLean = {
   note: string | null
 }
 
-function viewOf(c: { number: number; startsAt: Date; endsAt: Date | null; hidden?: boolean }): CohortView {
+function viewOf(c: { number: number; name?: string; startsAt: Date; endsAt: Date | null; hidden?: boolean }): CohortView {
   return {
     number: c.number,
-    name: cohortName(c.number),
+    name: c.name || cohortName(c.number),
     startsAt: c.startsAt.toISOString(),
     endsAt: c.endsAt ? c.endsAt.toISOString() : null,
     hidden: c.hidden === true,
@@ -193,7 +197,7 @@ async function save(id: string | null, input: CohortFormInput): Promise<Result<C
       }
     }
 
-    const fields = { number: n, name: cohortName(n), startsAt, endsAt, hidden, note: note || null }
+    const fields = { number: n, name: parsed.data.name || cohortName(n), startsAt, endsAt, hidden, note: note || null }
     if (existing) {
       await Cohort.updateOne({ _id: existing._id }, { $set: fields })
     } else {
@@ -202,7 +206,7 @@ async function save(id: string | null, input: CohortFormInput): Promise<Result<C
 
     revalidatePath("/admin/cohorts")
     revalidatePath("/", "layout")
-    return { success: true, data: viewOf({ number: n, startsAt, endsAt, hidden }) }
+    return { success: true, data: viewOf({ number: n, name: fields.name, startsAt, endsAt, hidden }) }
   } catch (err) {
     if (typeof err === "object" && err !== null && (err as { code?: number }).code === 11000) {
       const n = Number(input?.number)

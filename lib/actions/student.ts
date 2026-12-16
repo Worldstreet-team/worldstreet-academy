@@ -41,6 +41,7 @@ import { isCountryCode } from "@/lib/countries"
 import { FACULTY_ROLES, courseCredit, creditsAcademy, isFacultyRole, safeWebUrl } from "@/lib/faculty"
 import { facultySinceLabel } from "@/lib/faculty-credential"
 import { cohortsForEnrollments } from "@/lib/cohort-calendar"
+import { basicClassEndsAt, enrolmentInstant } from "@/lib/cohort-rules"
 import { assignedFacultyFor, type ProgramTeacher } from "@/lib/teaching"
 import { PROGRAM_KIND_FILTER, courseKindOf } from "@/lib/course-kind"
 import { OPEN_KINDS_FILTER, kindIsOpen } from "@/lib/marketplace"
@@ -173,6 +174,8 @@ export type StudentEnrollment = {
   school: SchoolSlug | null
   /** The learner's cohort ("Cohort 001"), derived from the enrolment date (D20); null off the school programs and off active/completed rows. */
   cohortName: string | null
+  /** ISO instant a Basic place's five-week class ends (`basicClassEndsAt`); null off Basic or with no cohort. */
+  basicEndsAt: string | null
 }
 
 export type ResumeLesson = {
@@ -1077,6 +1080,7 @@ export async function fetchMyEnrollments(): Promise<StudentEnrollment[]> {
     return enrollments.map((enrollment) => {
       const course = enrollment.course as unknown as PopulatedCourse
       const courseId = course._id.toString()
+      const cohort = cohortOf.get(enrollment._id.toString()) ?? null
       const courseLessons = lessonsByCourse.get(courseId) ?? []
       const firstLesson = courseLessons[0]
       const packages = course.packages ?? []
@@ -1170,7 +1174,11 @@ export async function fetchMyEnrollments(): Promise<StudentEnrollment[]> {
         lessonTrack: openInOrder.map((l) => completedIds.has(l._id.toString())),
         communityUrl: access ? safeWebUrl(course.communityUrl) : null,
         school: schoolSlugOf(course.school),
-        cohortName: cohortOf.get(enrollment._id.toString())?.name ?? null,
+        cohortName: cohort?.name ?? null,
+        basicEndsAt:
+          cohort && packageKey === "basic"
+            ? basicClassEndsAt(cohort.startsAt, enrolmentInstant(enrollment, null)).toISOString()
+            : null,
       }
     })
   } catch (error) {

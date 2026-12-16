@@ -108,8 +108,8 @@ export async function Landing() {
       {/* Hero — the still claim over a slideshow of students, the school picker and its CTAs (institutional blueprint §18) */}
       <HeroWall counts={schoolCounts} cheapest={schoolFrom} signedIn={signedIn} registerUrl={REGISTER_URL} cohortOpen={calendar.next !== null} />
 
-      {/* Live cohort — "Cohort 00N — Starts …", the countdown and Explore Programs / Join Cohort; gone once it begins */}
-      <CohortBanner variant="band" cohort={calendar.next} className="pt-14 md:pt-20" />
+      {/* Cohorts — the ongoing one (time left, Join Ongoing Cohort) and the upcoming one (time to start, Join Upcoming Cohort) */}
+      <CohortBanner variant="band" cohort={calendar.next} ongoing={calendar.ongoing} className="pt-14 md:pt-20" />
 
       {/* Our mission — the mission and the three gaps it closes (blueprint §4) */}
       <InstitutionBand />

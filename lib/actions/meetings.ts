@@ -9,6 +9,7 @@ import { createMeeting as createRTKMeeting, addParticipant, closeRoom } from "@/
 import { emitEvent, emitEventToMany, type MeetingEventPayload } from "@/lib/call-events"
 import { sendMeetingNotificationEmail, sendMeetingInviteEmail } from "@/lib/email"
 import { getCourseAccess } from "@/lib/course-access"
+import { basicClassEnded } from "@/lib/cohort-calendar"
 import { entitlementsFor, includesMentorship } from "@/lib/entitlements"
 import { HOST_EARLY_START_MS } from "@/lib/class-schedule"
 import { announceClassLive } from "@/lib/class-live"
@@ -335,6 +336,11 @@ export async function joinMeeting(meetingId: string): Promise<{
         if (!access) return { success: false, error: "This live class is for students enrolled in the course" }
         if (!access.entitlements.liveClasses) {
           return { success: false, error: "Live classes aren't included in your plan" }
+        }
+        // 2026-12-15 (Academy team): the Basic class runs five weeks; after that a
+        // Basic learner upgrades to keep joining. Classes stay shared, not split by plan.
+        if (access.packageKey === "basic" && (await basicClassEnded(access.enrollmentId))) {
+          return { success: false, error: "Your Basic class has ended. Upgrade to Standard to keep joining live classes." }
         }
       }
     }

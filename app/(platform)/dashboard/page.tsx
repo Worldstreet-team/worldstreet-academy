@@ -20,6 +20,7 @@ import {
 } from "@/components/dashboard/home-tiles"
 import { HomeGreeting, HomeSummary, LearningHero, LearningHeroSkeleton } from "@/components/dashboard/learning-hero"
 import { TileSkeleton } from "@/components/dashboard/tile-bits"
+import { UpgradeBanner } from "@/components/dashboard/upgrade-banner"
 import { useUser } from "@/components/providers/user-provider"
 import { CardShell, EmptyState, Eyebrow, Rise } from "@/components/ui/system"
 import {
@@ -247,6 +248,7 @@ export default function DashboardPage() {
                   )}
                 </div>
               </Rise>
+              <UpgradeBanner enrollments={enrollments} />
             </div>
           </div>
 

@@ -27,6 +27,8 @@ export type CohortCalendar = {
   /** The soonest upcoming cohort, shown or hidden: staff views only. */
   upcoming: CohortView | null
   current: CohortView | null
+  /** The cohort in session now, while it is shown (2026-12-15): the website's "Join Ongoing Cohort" card. */
+  ongoing: CohortView | null
   all: CohortView[]
 }
 export type CohortStatus = "upcoming" | "running" | "past"
@@ -112,12 +114,26 @@ export function cohortStatus(
 
 export function calendarOf(cohorts: readonly CohortView[], now: number): CohortCalendar {
   const upcoming = nextCohort(cohorts, now)
+  const current = currentCohort(cohorts, now)
   return {
     next: upcoming && !upcoming.hidden ? upcoming : null,
     upcoming,
-    current: currentCohort(cohorts, now),
+    current,
+    ongoing: current && !current.hidden && cohortStatus(current, cohorts, now) === "running" ? current : null,
     all: sorted(cohorts),
   }
+}
+
+/** The Basic plan's class runs this long (Academy team, 2026-12-15). */
+export const BASIC_CLASS_WEEKS = 5
+
+/**
+ * When a Basic learner's class ends: five weeks after their cohort starts, or
+ * after they enrolled when that was later (a late joiner placed in a cohort
+ * already under way still gets the full five weeks).
+ */
+export function basicClassEndsAt(cohortStartsAt: string, enrolledAt: Date): Date {
+  return new Date(Math.max(Date.parse(cohortStartsAt), enrolledAt.getTime()) + BASIC_CLASS_WEEKS * 7 * 86_400_000)
 }
 
 /**

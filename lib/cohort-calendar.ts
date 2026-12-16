@@ -4,8 +4,10 @@ import { cache } from "react"
 import { connection } from "next/server"
 import type { Types } from "mongoose"
 import connectDB from "@/lib/db"
-import { Cohort, ManualPayment } from "@/lib/db/models"
+import { Cohort, Course, Enrollment, ManualPayment } from "@/lib/db/models"
+import { PROGRAM_KIND_FILTER } from "@/lib/course-kind"
 import {
+  basicClassEndsAt,
   calendarOf,
   cohortForEnrolment,
   cohortName,
@@ -30,10 +32,11 @@ export const getCohortCalendar = cache(async (): Promise<CohortCalendar> => {
   let list: CohortView[] = []
   try {
     await connectDB()
-    const rows = await Cohort.find().select("number startsAt endsAt hidden").lean()
+    const rows = await Cohort.find().select("number name startsAt endsAt hidden").lean()
     list = rows.map((r) => ({
       number: r.number,
-      name: cohortName(r.number),
+      // An admin's own name ("Prosperity Cohort 001"), else the numbered one.
+      name: r.name || cohortName(r.number),
       startsAt: r.startsAt.toISOString(),
       endsAt: r.endsAt ? r.endsAt.toISOString() : null,
       // `.lean()` skips schema defaults: a cohort saved before the switch has no field, and stays shown.
@@ -95,4 +98,18 @@ export async function cohortsForEnrollments(
     out.set(key, cohortForEnrolment(calendar.all, enrolmentInstant(row, earliest.get(key) ?? null)))
   }
   return out
+}
+
+/**
+ * True once a Basic place's five-week class is over (`basicClassEndsAt`). The
+ * caller has already checked the place is on Basic. Only school programs have
+ * cohorts, and a place with no cohort never ends.
+ */
+export async function basicClassEnded(enrollmentId: string): Promise<boolean> {
+  await connectDB()
+  const row = await Enrollment.findById(enrollmentId).select("_id course purchasedAt createdAt").lean()
+  if (!row || !(await Course.exists({ _id: row.course, ...PROGRAM_KIND_FILTER }))) return false
+  const cohort = (await cohortsForEnrollments([row])).get(String(row._id)) ?? null
+  if (!cohort) return false
+  return Date.now() >= basicClassEndsAt(cohort.startsAt, enrolmentInstant(row, null)).getTime()
 }
