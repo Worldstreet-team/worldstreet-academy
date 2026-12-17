@@ -558,9 +558,14 @@ export default function MeetingsPage() {
           detail: { meetingId: activeMeetingId, meetingTitle: "", userId: user.id, userName: "", userAvatar: null, ...detail },
         })
       )
+    // undefined until the first read, so a "Mute everyone" from before this person joined is not replayed.
+    let seenMuteAll: string | null | undefined
     const timer = setInterval(async () => {
       const res = await getMyMeetingState(activeMeetingId).catch(() => null)
       if (cancelled || !res?.success || hasEndedRef.current || activeMeetingRef.current?.id !== activeMeetingId) return
+      const muteAll = res.data.mutedAllAt
+      if (seenMuteAll !== undefined && muteAll && muteAll !== seenMuteAll) replay({ type: "meeting:mute-participant" })
+      seenMuteAll = muteAll
       if (res.data.status === "ended") replay({ type: "meeting:ended" })
       else if (res.data.myStatus === "kicked") replay({ type: "meeting:kicked" })
       else if (res.data.role && res.data.role !== myRoleRef.current) replay({ type: "meeting:role-changed", role: res.data.role })

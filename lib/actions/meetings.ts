@@ -1095,6 +1095,8 @@ export type MyMeetingState = {
   /** The caller's participant row; null for a host with no row. */
   myStatus: MeetingParticipantDetails["status"] | null
   role: MeetingRole | null
+  /** ISO time of the host's last "Mute everyone", or null. */
+  mutedAllAt: string | null
 }
 
 /**
@@ -1112,7 +1114,7 @@ export async function getMyMeetingState(
     if (!isId(meetingId)) return { success: false, error: "Meeting not found" }
 
     const meeting = await Meeting.findById(meetingId)
-      .select("status hostId participants.userId participants.status participants.role")
+      .select("status hostId mutedAllAt participants.userId participants.status participants.role")
       .lean()
     if (!meeting) return { success: false, error: "Meeting not found" }
     const mine = meeting.participants.find((p) => p.userId.toString() === currentUser.id)
@@ -1120,7 +1122,12 @@ export async function getMyMeetingState(
 
     return {
       success: true,
-      data: { status: meeting.status, myStatus: mine?.status ?? null, role: mine ? (mine.role as MeetingRole) : null },
+      data: {
+        status: meeting.status,
+        myStatus: mine?.status ?? null,
+        role: mine ? (mine.role as MeetingRole) : null,
+        mutedAllAt: meeting.mutedAllAt ? new Date(meeting.mutedAllAt).toISOString() : null,
+      },
     }
   } catch (error) {
     console.error("Error reading meeting state:", error)
@@ -1916,6 +1923,9 @@ export async function muteAllParticipants(
     const targetIds = [
       ...new Set(meeting.participants.filter((p) => p.status === "admitted").map((p) => p.userId.toString())),
     ].filter((id) => id !== currentUser.id)
+
+    // The bus (Ably) is disabled, so the stamp is what actually reaches the room: clients poll it.
+    await Meeting.updateOne({ _id: meetingId }, { $set: { mutedAllAt: new Date() } })
 
     // Same event as a single mute, so every client already handles it. People can unmute themselves after.
     const eventPayload: MeetingEventPayload = {

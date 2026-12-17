@@ -40,6 +40,8 @@ export interface IMeeting extends Document {
    * re-notifies. Null/missing = not announced yet.
    */
   liveNotifiedAt?: Date | null
+  /** Last time the host pressed "Mute everyone"; clients in the room poll it while the realtime bus is down. */
+  mutedAllAt?: Date | null
   courseThumbnailUrl?: string
   /** Email invites sent for this meeting */
   invites: IMeetingInvite[]
@@ -95,6 +97,7 @@ const MeetingSchema = new Schema<IMeeting>(
       h1SentAt: { type: Date, default: null },
     },
     liveNotifiedAt: { type: Date, default: null },
+    mutedAllAt: { type: Date, default: null },
     courseThumbnailUrl: { type: String },
     invites: [MeetingInviteSchema],
     settings: {
