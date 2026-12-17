@@ -1,5 +1,5 @@
 "use client"
-import { Glyph, ArrowDown01Icon, BookOpen01Icon, Bookmark02Icon, Brain01Icon, Calendar03Icon, Certificate01Icon, ChampionIcon, ClipboardCheckIcon, ChartUpIcon, DashboardSquare01Icon, DollarCircleIcon, EyeIcon, GameController01Icon, GiftIcon, HelpCircleIcon, Inbox, LinkSquare02Icon, Logout01Icon, MentoringIcon, Message01Icon, ReceiptTextIcon, Store01Icon, Task01Icon, TeachingIcon, UserGroup02Icon, UserMultiple02Icon, Video01Icon, VideoReplayIcon, Wallet01Icon } from "@/components/icons"
+import { Glyph, ArrowDown01Icon, BookOpen01Icon, Bookmark02Icon, Brain01Icon, Calendar03Icon, Certificate01Icon, ChampionIcon, ClipboardCheckIcon, ChartUpIcon, DashboardSquare01Icon, DollarCircleIcon, EyeIcon, GameController01Icon, HelpCircleIcon, Inbox, LinkSquare02Icon, Logout01Icon, MentoringIcon, Message01Icon, ReceiptTextIcon, Store01Icon, Task01Icon, TeachingIcon, UserGroup02Icon, UserMultiple02Icon, Video01Icon, VideoReplayIcon, Wallet01Icon } from "@/components/icons"
 
 import * as React from "react"
 import Image from "next/image"
@@ -151,12 +151,8 @@ const connectItems: NavItem[] = [
 const accountItems: NavItem[] = [
   { title: "Wallet", href: "/dashboard/wallet", icon: Wallet01Icon, match: (p) => p.startsWith("/dashboard/wallet") },
   { title: "Payments", href: "/dashboard/payments", icon: ReceiptTextIcon, match: (p) => p === "/dashboard/payments" },
-  {
-    title: "WMA Partners",
-    href: "/dashboard/referrals",
-    icon: GiftIcon,
-    match: (p) => p.startsWith("/dashboard/referrals"),
-  },
+  // WMA Partners is paused for learners until the new referral structure is set (Kenny, 2026-12-17).
+  // To bring it back, restore this entry and the redirect in app/(platform)/dashboard/referrals/page.tsx.
   {
     title: "Bookmarks",
     href: "/dashboard/bookmarks",
@@ -185,12 +181,6 @@ const gatedItems: NavItem[] = [
     match: (p) => p.startsWith("/dashboard/become-instructor"),
   },
   { title: "Payments", href: "/dashboard/payments", icon: ReceiptTextIcon, match: (p) => p === "/dashboard/payments" },
-  {
-    title: "WMA Partners",
-    href: "/dashboard/referrals",
-    icon: GiftIcon,
-    match: (p) => p.startsWith("/dashboard/referrals"),
-  },
 ]
 
 type WorldStreetApp = { title: string; description: string; href: string; icon: Icon }

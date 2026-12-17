@@ -1,6 +1,5 @@
 import { LockIcon } from "@/components/icons"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { LinkButton } from "@/components/shared/link-button"
 import { cn } from "@/lib/utils"
 
 /**
@@ -39,9 +38,9 @@ export function PackageLockNotice({
             any time and pay only the difference.
           </p>
         </div>
-        <Button size="sm" render={<Link href={upgradeHref} />}>
+        <LinkButton size="sm" href={upgradeHref}>
           See upgrade options
-        </Button>
+        </LinkButton>
       </div>
     )
   }
@@ -62,9 +61,9 @@ export function PackageLockNotice({
           change your plan, contact support.
         </p>
       </div>
-      <Button variant="outline" size="sm" render={<Link href="/dashboard/help" />}>
+      <LinkButton variant="outline" size="sm" href="/dashboard/help">
         Contact support
-      </Button>
+      </LinkButton>
     </div>
   )
 }

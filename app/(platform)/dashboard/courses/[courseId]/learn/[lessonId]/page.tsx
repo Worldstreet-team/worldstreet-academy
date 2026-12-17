@@ -1,8 +1,7 @@
 import { ArrowLeft, InfoIcon, UsersIcon } from "@/components/icons"
-import Link from "next/link"
 import { notFound, redirect } from "next/navigation"
 
-import { Button } from "@/components/ui/button"
+import { LinkButton } from "@/components/shared/link-button"
 import { Separator } from "@/components/ui/separator"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -141,15 +140,15 @@ export default async function LessonPage({
         <div className="flex items-center gap-2 md:gap-3 min-w-0">
           {/* The course page forwards a learner straight back here, so Back
               leaves for their programs; staff return to their preview. */}
-          <Button
+          <LinkButton
             variant="ghost"
             size="sm"
-            render={<Link href={access ? "/dashboard/my-courses" : coursePage} />}
+            href={access ? "/dashboard/my-courses" : coursePage}
             className="shrink-0 gap-1.5 text-xs md:text-sm text-ws-muted hover:text-ws-primary"
           >
             <ArrowLeft className="h-4 w-4" />
             Back
-          </Button>
+          </LinkButton>
           <Separator orientation="vertical" className="h-4!" />
           <span className="text-xs md:text-sm font-medium truncate text-ws-primary">
             {course.title}
@@ -158,32 +157,28 @@ export default async function LessonPage({
         <div className="flex shrink-0 items-center gap-1 md:gap-2">
           {/* About, outcomes, reviews, instructor, bookmark — the program's
               overview, kept one explicit click away from the lessons. */}
-          <Button
+          <LinkButton
             variant="ghost"
             size="sm"
-            render={<Link href={`${coursePage}?view=overview`} aria-label="Program overview" />}
+            href={`${coursePage}?view=overview`}
+            aria-label="Program overview"
             className="gap-1.5 text-xs md:text-sm text-ws-muted hover:text-ws-primary"
           >
             <InfoIcon className="h-4 w-4" aria-hidden />
             <span className="hidden sm:inline">Overview</span>
-          </Button>
+          </LinkButton>
           {communityUrl && (
-            <Button
+            <LinkButton
               variant="ghost"
               size="sm"
-              render={
-                <a
-                  href={communityUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Your class community (opens in a new tab)"
-                />
-              }
+              href={communityUrl}
+              external
+              aria-label="Your class community (opens in a new tab)"
               className="gap-1.5 text-xs md:text-sm text-ws-muted hover:text-ws-primary"
             >
               <UsersIcon className="h-4 w-4" aria-hidden />
               <span className="hidden sm:inline">Community</span>
-            </Button>
+            </LinkButton>
           )}
           <span className="text-[10px] md:text-xs text-ws-muted tabular-nums">
             {currentIndex + 1}/{lessons.length} · {courseProgressPercent}%
@@ -296,36 +291,28 @@ export default async function LessonPage({
             <Separator />
             <div className="flex items-center justify-between gap-3">
               {prevLesson ? (
-                <Button
+                <LinkButton
                   variant="outline"
                   size="sm"
                   className="min-w-0 max-w-[45%]"
-                  render={
-                    <Link
-                      href={`/dashboard/courses/${courseId}/learn/${prevLesson.id}`}
-                    />
-                  }
+                  href={`/dashboard/courses/${courseId}/learn/${prevLesson.id}`}
                 >
                   <span className="shrink-0">←</span>
                   <span className="truncate">{prevLesson.title}</span>
-                </Button>
+                </LinkButton>
               ) : (
                 <div />
               )}
               {nextLesson ? (
-                <Button
+                <LinkButton
                   variant="outline"
                   size="sm"
                   className="min-w-0 max-w-[45%]"
-                  render={
-                    <Link
-                      href={`/dashboard/courses/${courseId}/learn/${nextLesson.id}`}
-                    />
-                  }
+                  href={`/dashboard/courses/${courseId}/learn/${nextLesson.id}`}
                 >
                   <span className="truncate">{nextLesson.title}</span>
                   <span className="shrink-0">→</span>
-                </Button>
+                </LinkButton>
               ) : (
                 <FinishCourseButton
                   courseId={courseId}

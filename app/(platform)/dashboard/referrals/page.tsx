@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { redirect } from "next/navigation"
 import { Topbar } from "@/components/platform/topbar"
 import { CardHeader, CardShell, EmptyState, Eyebrow, ListRow, PageHeader, Rise } from "@/components/ui/system"
 import { ReferralShare } from "@/components/referrals/referral-share"
@@ -67,6 +68,8 @@ export default async function ReferralsPage() {
   // The layout redirects a signed-out visitor; this only narrows the type.
   const user = await getCachedUser()
   if (!user) return null
+  // Paused for learners until the new referral structure is set (Kenny, 2026-12-17): tutors and admins keep it.
+  if (String(user.role).toLowerCase() === "user") redirect("/dashboard")
 
   let summary: ReferralSummary | null = null
   try {
