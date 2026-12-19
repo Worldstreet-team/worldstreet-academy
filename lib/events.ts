@@ -1,7 +1,21 @@
 import "server-only"
+import { createHash, timingSafeEqual } from "node:crypto"
 import { inspect } from "node:util"
 import connectDB from "@/lib/db"
 import { AppEvent, type AppEventLevel } from "@/lib/db/models"
+
+/**
+ * The log is read with a private key, not an admin role (Owen, 2026-12-19: it
+ * is a maintenance tool, not an admin screen). Only the key's SHA-256 is here;
+ * the key is 32 random bytes held off the repo, so the hash gives nothing away.
+ */
+const EVENT_LOG_KEY_SHA256 = "d9498cd17b9525924772da056a2fa4bb424c04e845f38aff3292149b57125c56"
+export const EVENT_LOG_COOKIE = "ws_evlog"
+
+export function isEventLogKey(key: string | null | undefined): boolean {
+  if (!key) return false
+  return timingSafeEqual(createHash("sha256").update(key).digest(), Buffer.from(EVENT_LOG_KEY_SHA256, "hex"))
+}
 
 /**
  * The platform event log. `recordEvent` writes one row to the AppEvent

@@ -1,5 +1,5 @@
 "use client"
-import { BookOpen, CalendarDays, CircleAlertIcon, CircleDollarSign, ClipboardCheck, GraduationCap, HandshakeIcon, House, Inbox, LayoutDashboard, LogOut, ReceiptText, ShieldCheck, Star, Store, UserCheck, Users, Video, Wallet, type IconComponent } from "@/components/icons"
+import { BookOpen, CalendarDays, CircleDollarSign, ClipboardCheck, GraduationCap, HandshakeIcon, House, Inbox, LayoutDashboard, LogOut, ReceiptText, ShieldCheck, Star, Store, UserCheck, Users, Video, Wallet, type IconComponent } from "@/components/icons"
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
@@ -140,13 +140,6 @@ const teamItem: NavItem = {
   match: (p) => p.startsWith("/admin/team"),
 }
 
-/** Super admins only; spliced in after Users at render time, next to Team. */
-const eventsItem: NavItem = {
-  title: "Event log",
-  href: "/admin/events",
-  icon: CircleAlertIcon,
-  match: (p) => p.startsWith("/admin/events"),
-}
 
 function isActive(item: NavItem, pathname: string) {
   if (item.match) return item.match(pathname)
@@ -186,7 +179,7 @@ export function AdminSidebar() {
 
   const superAdmin = isSuperAdmin(user)
   const items = superAdmin
-    ? manageItems.flatMap((item) => (item.href === "/admin/users" ? [item, teamItem, eventsItem] : [item]))
+    ? manageItems.flatMap((item) => (item.href === "/admin/users" ? [item, teamItem] : [item]))
     : // Transfer receipts are the super admin's to reconcile (CTO, 2026-11-08).
       // 2026-12-14 (Owen): so is what people paid; regular admins see headcounts, not money.
       manageItems.filter((item) => !item.href.startsWith("/admin/payments"))

@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server"
 import { z } from "zod/v4"
 import { getCurrentUser } from "@/lib/auth"
-import { recordEvent, scrub } from "@/lib/events"
+import connectDB from "@/lib/db"
+import { AppEvent } from "@/lib/db/models"
+import { isEventLogKey, recordEvent, scrub } from "@/lib/events"
 
 /**
  * Browser error beacon (lib/report-client-error.ts). Signed-out visitors can
@@ -102,6 +104,36 @@ export async function POST(req: NextRequest) {
     return empty()
   } catch {
     return empty()
+  }
+}
+
+/**
+ * Read the log from outside the admin: `Authorization: Bearer <event log key>`.
+ * Anything else gets a bare 404, the same as a route that is not there.
+ * ?level= error|warn|info  ?area=  ?q= (in the message)  ?hours=  ?limit= (50, max 200)
+ */
+export async function GET(req: NextRequest) {
+  const auth = req.headers.get("authorization") ?? ""
+  if (!isEventLogKey(auth.startsWith("Bearer ") ? auth.slice(7).trim() : null)) {
+    return new NextResponse(null, { status: 404 })
+  }
+  try {
+    await connectDB()
+    const p = req.nextUrl.searchParams
+    const query: Record<string, unknown> = {}
+    const level = p.get("level")
+    if (level === "error" || level === "warn" || level === "info") query.level = level
+    const area = p.get("area")
+    if (area) query.area = area.slice(0, 40)
+    const q = p.get("q")?.slice(0, 100)
+    if (q) query.message = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i")
+    const hours = Number(p.get("hours"))
+    if (hours > 0) query.createdAt = { $gte: new Date(Date.now() - hours * 3_600_000) }
+    const limit = Math.min(Math.max(Math.trunc(Number(p.get("limit"))) || 50, 1), 200)
+    const rows = await AppEvent.find(query).sort({ createdAt: -1 }).limit(limit).lean()
+    return NextResponse.json({ rows }, { headers: { "Cache-Control": "no-store" } })
+  } catch {
+    return NextResponse.json({ rows: [], error: "read failed" }, { status: 500 })
   }
 }
 

@@ -1,5 +1,5 @@
 "use client"
-import { BookOpen, CalendarDays, CircleAlertIcon, CircleDollarSign, ClipboardCheck, Ellipsis, GraduationCap, HandshakeIcon, House, Inbox, ReceiptText, ShieldCheck, Star, Store, UserCheck, Users, Video, Wallet, type IconComponent } from "@/components/icons"
+import { BookOpen, CalendarDays, CircleDollarSign, ClipboardCheck, Ellipsis, GraduationCap, HandshakeIcon, House, Inbox, ReceiptText, ShieldCheck, Star, Store, UserCheck, Users, Video, Wallet, type IconComponent } from "@/components/icons"
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -127,13 +127,6 @@ const teamItem: BottomNavItem = {
   match: (p: string) => p.startsWith("/admin/team"),
 }
 
-/** Super admins only; second in the More menu, after Team. */
-const eventsItem: BottomNavItem = {
-  title: "Event log",
-  href: "/admin/events",
-  icon: CircleAlertIcon,
-  match: (p: string) => p.startsWith("/admin/events"),
-}
 
 export function AdminBottomNav() {
   const pathname = usePathname()
@@ -142,7 +135,7 @@ export function AdminBottomNav() {
   // 2026-12-14 (Owen): so is what people paid; a regular admin's bar has no Payments.
   const superAdmin = isSuperAdmin(user)
   const shownNav = superAdmin ? navItems : navItems.filter((item) => item.href !== "/admin/payments")
-  const shownMore = superAdmin ? [teamItem, eventsItem, ...moreItems] :moreItems.filter((item) => item.href !== "/admin/payments/espee")
+  const shownMore = superAdmin ? [teamItem, ...moreItems] :moreItems.filter((item) => item.href !== "/admin/payments/espee")
   const moreActive = shownMore.some((item) => item.match?.(pathname) ?? pathname === item.href)
 
   return (

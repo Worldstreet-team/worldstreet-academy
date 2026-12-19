@@ -2,8 +2,11 @@
 
 import connectDB from "@/lib/db"
 import { AppEvent, type AppEventLevel } from "@/lib/db/models"
-// The event log is the super admin's to read (it can hold ids, paths and stacks).
+// Read with the private event log key on top of super admin (see lib/events.ts).
 import { requireSuperAdmin } from "@/lib/auth/admin"
+import { EVENT_LOG_COOKIE, isEventLogKey } from "@/lib/events"
+import { cookies } from "next/headers"
+import { revalidatePath } from "next/cache"
 import { z } from "zod/v4"
 
 const PAGE_SIZE = 30
@@ -45,6 +48,26 @@ export type AdminEventsResult = {
   errors24h: number
 }
 
+/** The unlock form on /admin/events. A wrong key changes nothing and says nothing. */
+export async function unlockEventLog(formData: FormData): Promise<void> {
+  try {
+    await connectDB()
+    await requireSuperAdmin()
+    const key = String(formData.get("key") ?? "").trim()
+    if (!isEventLogKey(key)) return
+    ;(await cookies()).set(EVENT_LOG_COOKIE, key, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/admin/events",
+      maxAge: 60 * 60 * 24 * 180,
+    })
+    revalidatePath("/admin/events")
+  } catch {
+    // No console.error here: it is written to this same log (lib/events.ts).
+  }
+}
+
 export async function adminListEvents(filters?: {
   level?: string
   area?: string
@@ -55,6 +78,7 @@ export async function adminListEvents(filters?: {
   try {
     await connectDB()
     await requireSuperAdmin()
+    if (!isEventLogKey((await cookies()).get(EVENT_LOG_COOKIE)?.value)) return empty
 
     const parsed = ListSchema.safeParse(filters ?? {})
     if (!parsed.success) return empty
