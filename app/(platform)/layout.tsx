@@ -13,6 +13,7 @@ import { MeetingProvider } from "@/components/providers/meeting-provider"
 import { QueryProvider } from "@/components/providers/query-provider"
 import { getCachedUser } from "@/lib/auth/cached"
 import { claimWaitingGrants } from "@/lib/access-grants"
+import { claimFacultyInvites } from "@/lib/faculty-invites"
 import { START_SCHOOL_COOKIE, needsSchoolChoice, schoolsPathFor } from "@/lib/start-gate"
 import { getStartGateState } from "@/lib/start-gate-state"
 import { TranslateScript } from "@/components/translator/translate-script"
@@ -67,6 +68,8 @@ export default async function PlatformLayout({
       // A payment an admin recorded for this email (team, 2026-11-06) opens
       // here if sign-in didn't open it (the account was made in the mobile
       // app, say, or the first try failed). Only runs for a learner it would send away.
+      // An invite to teach that sign-in couldn't claim (the email wasn't verified yet) is claimed here.
+      if ((await claimFacultyInvites(user)) > 0) redirect("/instructor")
       if ((await claimWaitingGrants(user)) === 0) {
         // 2026-11-12: the same target, now worked out above for GateGuard too. Was:
         // redirect(

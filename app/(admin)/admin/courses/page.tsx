@@ -296,7 +296,7 @@ function AdminCoursesInner() {
                       {/* 2026-11-12: the faculty card sits under the full-height editor, out of sight. */}
                       {c.kind === "program" && (
                         <DropdownMenuItem render={<Link href={`/admin/courses/${c.id}/edit#teaching-faculty`} />}>
-                          Teaching faculty
+                          Add instructors
                         </DropdownMenuItem>
                       )}
                       <DropdownMenuItem render={<Link href={`/admin/enrollments?course=${c.id}`} />}>

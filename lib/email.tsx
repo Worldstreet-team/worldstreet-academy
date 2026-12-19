@@ -1800,6 +1800,65 @@ export async function sendAccessReadyEmail(data: {
   }
 }
 
+/**
+ * "You've been added as an instructor": an admin put this email on a program's
+ * teaching faculty before it had an Academy account (team, 2026-12-19). Like
+ * the access-ready email it names the address to sign up with, never a password.
+ */
+export async function sendFacultyInviteEmail(data: { to: string; courseTitle: string; registerHref: string }) {
+  if (!data.to) return { success: false, error: "No recipient" }
+  const instructorUrl = appUrl("/instructor")
+  const registerHref = data.registerHref.startsWith("/") ? `${APP_URL}${data.registerHref}` : data.registerHref
+  try {
+    const { error } = await resend.emails.send({
+      from: FROM_EMAIL,
+      to: data.to,
+      subject: `You're an instructor for ${data.courseTitle}`,
+      react: (
+        <PaymentNoticeEmail
+          preview={`You have been added as an instructor for ${data.courseTitle}. Create your account to start.`}
+          eyebrow="Teaching faculty"
+          title="You've been added as an instructor"
+          lead={`WorldStreet Mastery Academy has added you to the teaching faculty of ${data.courseTitle}.`}
+          ctaLabel="Create your account"
+          ctaUrl={registerHref}
+        >
+          <Facts
+            rows={[
+              ["Program", data.courseTitle],
+              ["Sign in with", data.to],
+            ]}
+          />
+          <Text style={stepsTitle}>How to get in</Text>
+          <Steps
+            items={[
+              <>
+                Create your free WorldStreet account with <strong>{data.to}</strong>. It must be this exact email
+                address.
+              </>,
+              <>
+                Open your instructor dashboard at <Link href={instructorUrl}>{instructorUrl}</Link>.
+              </>,
+              <>Your program is there the first time you sign in. Schedule classes under Live Classroom.</>,
+            ]}
+          />
+          <Text style={{ ...muted, marginTop: "16px" }}>
+            Already have a WorldStreet account with this email? <Link href={instructorUrl}>Sign in to the Academy</Link>.
+          </Text>
+        </PaymentNoticeEmail>
+      ),
+    })
+    if (error) {
+      console.error("[Email] Faculty invite failed:", error)
+      return { success: false, error: error.message }
+    }
+    return { success: true }
+  } catch (err) {
+    console.error("[Email] Faculty invite error:", err)
+    return { success: false, error: "Failed to send email" }
+  }
+}
+
 /* ─── Academy Marketplace (owner, 2026-10-05) ─── */
 
 /** The quoted reason or note in a decision email — the same panel the ESPEE rejection uses. */

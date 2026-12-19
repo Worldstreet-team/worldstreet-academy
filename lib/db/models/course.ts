@@ -194,6 +194,12 @@ export interface ICourse extends Document {
    * it. Read through lib/teaching.ts (`plansTaught`, `teachesPlan`).
    */
   teachingPlans: { faculty: Types.ObjectId; plans: PackageKey[] }[]
+  /**
+   * Lowercase emails an admin invited to teach this program before they had an
+   * account (team, 2026-12-19). lib/faculty-invites.ts moves each into
+   * `teachingFaculty` on their first verified sign-in. Additive: the Go API ignores it.
+   */
+  pendingFaculty: string[]
   createdAt: Date
   updatedAt: Date
 }
@@ -405,6 +411,11 @@ const CourseSchema = new Schema<ICourse>(
         },
       ],
       default: [],
+    },
+    pendingFaculty: {
+      type: [String],
+      default: [],
+      index: true,
     },
   },
   {

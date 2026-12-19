@@ -162,7 +162,8 @@ export async function listMyRecordings(input: { courseId?: string } = {}): Promi
       filter = ids ? { course: { $in: ids } } : {}
     }
 
-    const rows = await Recording.find({ ...filter, status: "stored", hidden: false })
+    // A class started by mistake and restarted leaves a clip of a few seconds: students don't see those (0 = length unknown, kept).
+    const rows = await Recording.find({ ...filter, status: "stored", hidden: false, durationSeconds: { $not: { $gt: 0, $lt: 120 } } })
       .sort({ recordedAt: -1 })
       .limit(LIST_LIMIT)
       .select(ROW_FIELDS)

@@ -14,7 +14,9 @@ import {
   type PackageKey,
 } from "@/lib/db/models"
 import type { CourseStatus } from "@/lib/db/models/course"
-import { requireAdmin } from "@/lib/auth/admin"
+import { applyRoleChange, requireAdmin } from "@/lib/auth/admin"
+import { registerUrl } from "@/lib/auth/login-url"
+import { sendFacultyInviteEmail } from "@/lib/email"
 import { notifyUser } from "@/lib/notify"
 import { PROGRAM_KIND_FILTER, courseKindOf } from "@/lib/course-kind"
 import { courseFormatOf, hasDeliverable, isFileFormat, type CourseFormat } from "@/lib/course-format"
@@ -510,21 +512,26 @@ function personName(u: { firstName?: string | null; lastName?: string | null; em
 }
 
 /** A program's assigned teaching faculty, in the order they were added. */
-export async function adminListTeachingFaculty(courseId: string): Promise<TeachingResult<TeachingFacultyMember[]>> {
+export async function adminListTeachingFaculty(
+  courseId: string
+): Promise<{ success: true; data: TeachingFacultyMember[]; invited: string[] } | { success: false; error: string }> {
   try {
     await connectDB()
     await requireAdmin()
     if (typeof courseId !== "string" || !OBJECT_ID.test(courseId)) return { success: false, error: "Program not found" }
 
-    const course = await Course.findById(courseId).select("teachingFaculty teachingPlans").lean()
+    const course = await Course.findById(courseId).select("teachingFaculty teachingPlans pendingFaculty").lean()
     if (!course) return { success: false, error: "Program not found" }
+    // Invited by email, no account yet (lib/faculty-invites.ts).
+    const invited = course.pendingFaculty ?? []
     const ids = (course.teachingFaculty ?? []).map((id) => id.toString())
-    if (ids.length === 0) return { success: true, data: [] }
+    if (ids.length === 0) return { success: true, data: [], invited }
 
     const users = await User.find({ _id: { $in: ids } }).select("firstName lastName email avatarUrl role").lean()
     const byId = new Map(users.map((u) => [u._id.toString(), u]))
     return {
       success: true,
+      invited,
       data: ids.flatMap((id) => {
         const u = byId.get(id)
         if (!u) return []
@@ -546,25 +553,62 @@ export async function adminListTeachingFaculty(courseId: string): Promise<Teachi
   }
 }
 
-/** Assign an approved faculty member (INSTRUCTOR or ADMIN) to teach a program, by email. */
-export async function adminAddTeachingFaculty(courseId: string, email: string): Promise<TeachingResult<{ userId: string }>> {
+export type AddTeachingResult =
+  | { success: true; data: { userId: string | null; invited: boolean; emailed: boolean } }
+  /** `canPromote`: the email is a student's; sending again with `makeInstructor` makes them an instructor. */
+  | { success: false; error: string; canPromote?: boolean }
+
+/**
+ * Add an instructor to a program by email, in one step (team, 2026-12-19):
+ * faculty are added; a student is made an instructor first, once the admin
+ * confirms (`makeInstructor`); an email with no account is invited and joins
+ * on their first sign-in (lib/faculty-invites.ts).
+ */
+export async function adminAddTeachingFaculty(
+  courseId: string,
+  email: string,
+  makeInstructor = false
+): Promise<AddTeachingResult> {
   try {
     await connectDB()
-    await requireAdmin()
+    const admin = await requireAdmin()
     const parsed = AddTeachingInput.safeParse({ courseId, email })
     if (!parsed.success) return { success: false, error: parsed.error.issues[0]?.message ?? "Check the form and try again" }
 
-    const course = await Course.findById(parsed.data.courseId).select("title kind instructor teachingFaculty").lean()
+    const course = await Course.findById(parsed.data.courseId).select("title kind instructor teachingFaculty pendingFaculty").lean()
     if (!course) return { success: false, error: "Program not found" }
     if (courseKindOf(course) !== "program") return { success: false, error: NOT_A_PROGRAM }
 
-    const user = await User.findOne({ email: parsed.data.email }).select("role").lean()
+    const user = await User.findOne({ email: parsed.data.email }).select("role firstName lastName email").lean()
     if (!user) {
-      return { success: false, error: "No account uses that email. They need to sign in to the Academy once first." }
+      if ((course.pendingFaculty ?? []).includes(parsed.data.email)) {
+        return { success: false, error: "They're already invited. They join when they create their account." }
+      }
+      const invited = await Course.updateOne(
+        { _id: course._id, ...PROGRAM_KIND_FILTER },
+        { $addToSet: { pendingFaculty: parsed.data.email } }
+      )
+      if (invited.matchedCount === 0) return { success: false, error: NOT_A_PROGRAM }
+      const mail = await sendFacultyInviteEmail({
+        to: parsed.data.email,
+        courseTitle: course.title,
+        registerHref: registerUrl("/instructor"),
+      })
+      revalidatePath(`/admin/courses/${course._id.toString()}/edit`)
+      return { success: true, data: { userId: null, invited: true, emailed: mail.success } }
     }
     if (user._id.toString() === course.instructor.toString()) return { success: false, error: "They already own this program." }
     if (user.role !== "INSTRUCTOR" && user.role !== "ADMIN") {
-      return { success: false, error: "Only approved faculty can teach a program. Approve their instructor application first." }
+      if (makeInstructor !== true) {
+        return {
+          success: false,
+          canPromote: true,
+          error: `${personName(user)} is a student account. Make them an instructor and add them to this program?`,
+        }
+      }
+      const promoted = await applyRoleChange(admin, user._id.toString(), () => ({ role: "INSTRUCTOR", adminLevel: null }))
+      if (!promoted.success) return { success: false, error: promoted.error }
+      revalidatePath("/admin/users")
     }
     if ((course.teachingFaculty ?? []).some((id) => id.toString() === user._id.toString())) {
       return { success: false, error: "They already teach this program." }
@@ -589,10 +633,30 @@ export async function adminAddTeachingFaculty(courseId: string, email: string): 
 
     revalidatePath(`/admin/courses/${course._id.toString()}/edit`)
     revalidatePath("/instructor")
-    return { success: true, data: { userId: user._id.toString() } }
+    return { success: true, data: { userId: user._id.toString(), invited: false, emailed: false } }
   } catch (error) {
     console.error("Admin add teaching faculty error:", error)
     return { success: false, error: "Couldn't add them to this program" }
+  }
+}
+
+/** Take back an invite to teach that hasn't been claimed yet. */
+export async function adminCancelFacultyInvite(courseId: string, email: string): Promise<TeachingResult<{ email: string }>> {
+  try {
+    await connectDB()
+    await requireAdmin()
+    const parsed = AddTeachingInput.safeParse({ courseId, email })
+    if (!parsed.success) return { success: false, error: "Invite not found" }
+    const updated = await Course.updateOne(
+      { _id: parsed.data.courseId, pendingFaculty: parsed.data.email },
+      { $pull: { pendingFaculty: parsed.data.email } }
+    )
+    if (updated.modifiedCount === 0) return { success: false, error: "Invite not found" }
+    revalidatePath(`/admin/courses/${parsed.data.courseId}/edit`)
+    return { success: true, data: { email: parsed.data.email } }
+  } catch (error) {
+    console.error("Admin cancel faculty invite error:", error)
+    return { success: false, error: "Couldn't cancel the invite" }
   }
 }
 

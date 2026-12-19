@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/dialog"
 import {
   adminAddTeachingFaculty,
+  adminCancelFacultyInvite,
   adminListTeachingFaculty,
   adminRemoveTeachingFaculty,
   adminSetTeachingPlans,
@@ -41,6 +42,9 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
   const queryKey = ["admin", "teaching-faculty", courseId] as const
   const [email, setEmail] = React.useState("")
   const [addError, setAddError] = React.useState<string | null>(null)
+  // The email is a student's: the admin confirms before they become an instructor.
+  const [canPromote, setCanPromote] = React.useState(false)
+  const [addNote, setAddNote] = React.useState<string | null>(null)
   const [removing, setRemoving] = React.useState<TeachingFacultyMember | null>(null)
   const [removeError, setRemoveError] = React.useState<string | null>(null)
 
@@ -48,17 +52,36 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
   const refresh = () => queryClient.invalidateQueries({ queryKey })
 
   const add = useMutation({
-    mutationFn: (value: string) => adminAddTeachingFaculty(courseId, value),
-    onSuccess: (res) => {
+    mutationFn: (input: { email: string; makeInstructor: boolean }) =>
+      adminAddTeachingFaculty(courseId, input.email, input.makeInstructor),
+    onSuccess: (res, input) => {
       if (!res.success) {
         setAddError(res.error)
+        setCanPromote(res.canPromote === true)
         return
       }
       setAddError(null)
+      setCanPromote(false)
+      setAddNote(
+        !res.data.invited
+          ? "Added. They can schedule classes from their instructor dashboard."
+          : res.data.emailed
+            ? `Invite emailed to ${input.email.trim()}. They join this program when they create their account with that email.`
+            : `Invited, but the email to ${input.email.trim()} didn't send. Ask them to create a WorldStreet account with that email.`
+      )
       setEmail("")
       void refresh()
     },
     onError: () => setAddError("Couldn't add them to this program"),
+  })
+
+  const cancelInvite = useMutation({
+    mutationFn: (invitedEmail: string) => adminCancelFacultyInvite(courseId, invitedEmail),
+    onSuccess: (res) => {
+      setAddError(res.success ? null : res.error)
+      void refresh()
+    },
+    onError: () => setAddError("Couldn't cancel the invite"),
   })
 
   const remove = useMutation({
@@ -98,19 +121,23 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
     e.preventDefault()
     if (!email.trim() || add.isPending) return
     setAddError(null)
-    add.mutate(email)
+    setAddNote(null)
+    setCanPromote(false)
+    add.mutate({ email, makeInstructor: false })
   }
 
   const members = data?.success ? data.data : []
+  const invited = data?.success ? data.invited : []
 
   return (
     <section aria-labelledby="teaching-faculty-heading" className={SECTION}>
       <h2 id="teaching-faculty-heading" className="text-sm font-semibold">
-        Teaching faculty · <span className="tabular-nums">{data?.success ? members.length : "—"}</span>
+        Instructors (teaching faculty) · <span className="tabular-nums">{data?.success ? members.length : "—"}</span>
       </h2>
       <p className="mt-1 text-[13px] text-ws-muted">
         Assigned faculty run this program&apos;s classes, mentorship and grading. The program&apos;s owner doesn&apos;t
         change, and their pay is entered under Instructor pay. Untick a plan and that plan&apos;s learners go to the faculty who still teach it.
+        To add an instructor, type their email below. If they have no account yet, they get an email invite.
       </p>
 
       <div className="mt-3 divide-y divide-ws-hairline">
@@ -118,7 +145,7 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
           Array.from({ length: 2 }).map((_, i) => <Skeleton key={i} className="my-2 h-12 rounded-lg" />)
         ) : data && !data.success ? (
           <p className="py-3 text-sm text-ws-danger">{data.error}</p>
-        ) : members.length === 0 ? (
+        ) : members.length === 0 && invited.length === 0 ? (
           <p className="py-3 text-sm text-ws-muted">No faculty assigned yet.</p>
         ) : (
           members.map((m) => (
@@ -176,6 +203,24 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
             </div>
           ))
         )}
+        {invited.map((invitedEmail) => (
+          <div key={invitedEmail} className="flex flex-wrap items-center justify-between gap-3 py-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <p className="truncate text-sm font-medium">{invitedEmail}</p>
+              <Badge variant="outline" className="text-[10px]">
+                Invited · no account yet
+              </Badge>
+            </div>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={cancelInvite.isPending}
+              onClick={() => cancelInvite.mutate(invitedEmail)}
+            >
+              Cancel invite
+            </Button>
+          </div>
+        ))}
       </div>
 
       {plansError && (
@@ -186,26 +231,44 @@ export function TeachingFacultyCard({ courseId, courseTitle }: { courseId: strin
 
       <form onSubmit={submit} className="mt-4 flex flex-wrap items-end gap-3">
         <div className="w-full max-w-sm space-y-1.5">
-          <Label htmlFor="teaching-faculty-email">Faculty email</Label>
+          <Label htmlFor="teaching-faculty-email">Instructor email</Label>
           <Input
             id="teaching-faculty-email"
             type="text"
             inputMode="email"
             autoComplete="off"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              setCanPromote(false)
+            }}
             placeholder="name@example.com"
             className="h-10 text-sm"
           />
         </div>
         <Button type="submit" variant="outline" disabled={add.isPending || !email.trim()}>
           <UserPlusIcon size={16} aria-hidden />
-          {add.isPending ? "Adding…" : "Add"}
+          {add.isPending ? "Adding…" : "Add instructor"}
         </Button>
       </form>
       {addError && (
-        <p role="alert" className="mt-2 text-xs text-ws-danger">
-          {addError}
+        <div role="alert" className="mt-2 flex flex-wrap items-center gap-2">
+          <p className={canPromote ? "text-xs" : "text-xs text-ws-danger"}>{addError}</p>
+          {canPromote && (
+            <Button
+              type="button"
+              size="sm"
+              disabled={add.isPending}
+              onClick={() => add.mutate({ email, makeInstructor: true })}
+            >
+              Make instructor and add
+            </Button>
+          )}
+        </div>
+      )}
+      {addNote && !addError && (
+        <p role="status" className="mt-2 text-xs text-ws-muted">
+          {addNote}
         </p>
       )}
 

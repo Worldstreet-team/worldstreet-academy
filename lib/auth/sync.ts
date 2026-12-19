@@ -6,6 +6,7 @@ import { User, type IUser } from "@/lib/db/models"
 import { adminLevelOf, type AdminLevel } from "@/lib/admin-levels"
 import { referralCookieCode, referralOwner } from "@/lib/referrals"
 import { claimWaitingGrants } from "@/lib/access-grants"
+import { claimFacultyInvites } from "@/lib/faculty-invites"
 import type { AuthUser } from "./types"
 
 /**
@@ -189,6 +190,13 @@ async function syncOnce(authUser: AuthUser, updateNames: boolean): Promise<Local
       // A payment an admin recorded before this account existed opens now
       // (team, 2026-11-06), so the first page already sees the program.
       await claimWaitingGrants({ id: user._id.toString(), email: user.email, verified: user.verified })
+      // An admin invited this email to teach before the account existed (2026-12-19):
+      // the claim wrote the role, so this first page already opens the instructor side.
+      const taught = await claimFacultyInvites({ id: user._id.toString(), email: user.email, verified: user.verified })
+      if (taught > 0 && user.role === "USER") {
+        user.role = "INSTRUCTOR"
+        user.instructorStatus = "approved"
+      }
     }
   } else {
     // Update existing user - only update names if we have real values (from login API, not JWT)
