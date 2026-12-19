@@ -90,4 +90,6 @@ export const queryKeys = {
   adminSellerApplications: (filters?: { status?: string; page?: number }) =>
     filters ? (["admin", "seller-applications", filters] as const) : (["admin", "seller-applications"] as const),
   adminFacultyProfile: (userId: string) => ["admin", "faculty-profile", userId] as const,
+  adminEvents: (filters?: { level?: string; area?: string; q?: string; page?: number }) =>
+    filters ? (["admin", "events", filters] as const) : (["admin", "events"] as const),
 } as const

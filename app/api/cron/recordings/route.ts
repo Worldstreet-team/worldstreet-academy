@@ -5,6 +5,7 @@ import connectDB from "@/lib/db"
 import { Meeting, Recording } from "@/lib/db/models"
 import { closeRoom, getRecording, listMeetingRecordings, realtimeConfigured, roomIsEmpty, type RTKRecording } from "@/lib/realtime"
 import { closeAllAttendance } from "@/lib/attendance"
+import { recordEvent } from "@/lib/events"
 import { hasPrivateResourceBucket, putPrivateObjectStream, recordingKey } from "@/lib/r2"
 
 /**
@@ -119,6 +120,14 @@ export async function POST(request: NextRequest) {
     { status: { $in: ["pending", "failed"] }, recordedAt: { $lt: windowStart }, failureReason: { $ne: EXPIRED_REASON } },
     { $set: { status: "failed", failureReason: EXPIRED_REASON, copyStartedAt: null } }
   )
+  if (expired.modifiedCount > 0) {
+    void recordEvent({
+      level: "error",
+      area: "recording",
+      event: "recording.expired",
+      message: `${expired.modifiedCount} recording(s) passed the copy window and are lost`,
+    })
+  }
 
   const candidates = await Meeting.find({
     courseId: { $ne: null },
@@ -209,10 +218,19 @@ export async function POST(request: NextRequest) {
         }
       }
       if (errored) {
-        await Recording.updateOne(
+        const marked = await Recording.updateOne(
           { rtkRecordingId: rec.id, status: "pending" },
           { $set: { status: "failed", failureReason: "RealtimeKit couldn't record this session" } }
         )
+        if (marked.modifiedCount > 0) {
+          void recordEvent({
+            level: "error",
+            area: "recording",
+            event: "recording.rtk_errored",
+            message: "RealtimeKit couldn't record a class session",
+            meta: { rtkRecordingId: rec.id, meetingId },
+          })
+        }
         continue
       }
       if (rec.status !== "UPLOADED") {

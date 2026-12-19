@@ -32,6 +32,7 @@ export {
   type OrderAttributionKind,
 } from "./order"
 export { PaymentEvent, type IPaymentEvent } from "./payment-event"
+export { AppEvent, type IAppEvent, type AppEventLevel } from "./app-event"
 export {
   Earning,
   type IEarning,

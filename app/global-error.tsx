@@ -1,11 +1,18 @@
 "use client"
 
+import { useEffect } from "react"
+import { reportClientError } from "@/lib/report-client-error"
+
 /**
  * Last resort, when the root layout itself fails (2026-11-12). It replaces the
  * whole document, so the site's stylesheet and fonts may be missing: the stone
  * and gold are inline literals here, named after their tokens.
  */
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  useEffect(() => {
+    reportClientError("boundary", error, error.digest)
+  }, [error])
+
   return (
     <html lang="en">
       <body

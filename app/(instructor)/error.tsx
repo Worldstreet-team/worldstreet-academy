@@ -1,5 +1,7 @@
 "use client"
+import { useEffect } from "react"
 import { RotateCcw } from "@/components/icons"
+import { reportClientError } from "@/lib/report-client-error"
 
 
 
@@ -11,6 +13,10 @@ export default function InstructorError({
   error: Error & { digest?: string }
   reset: () => void
 }) {
+  useEffect(() => {
+    reportClientError("boundary", error, error.digest)
+  }, [error])
+
   return (
     <div className="flex flex-1 items-center justify-center px-6 py-24">
       <div className="w-full max-w-md rounded-lg border border-ws-hairline bg-ws-surface p-8 text-center">

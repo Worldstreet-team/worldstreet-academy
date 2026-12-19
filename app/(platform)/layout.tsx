@@ -52,7 +52,10 @@ export default async function PlatformLayout({
   let gateTarget = "/schools?start=1"
   if (user.role === "USER") {
     const pathname = (await headers()).get("x-next-pathname") ?? ""
-    const gate = await getStartGateState(user.id).catch(() => null)
+    const gate = await getStartGateState(user.id).catch((err) => {
+      console.error("[Auth] start gate check failed, letting the learner through:", err)
+      return null
+    })
     gated = Boolean(
       gate && needsSchoolChoice({ role: user.role, instructorStatus: user.instructorStatus, pathname: "/dashboard", ...gate })
     )

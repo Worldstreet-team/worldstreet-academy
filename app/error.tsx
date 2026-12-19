@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { RotateCcw } from "@/components/icons"
+import { reportClientError } from "@/lib/report-client-error"
 
 /**
  * The error page for every route group without its own (the public site, the
@@ -24,6 +25,7 @@ export default function RootError({
 
   React.useEffect(() => {
     console.error(error)
+    reportClientError("boundary", error, error.digest)
   }, [error])
 
   return (

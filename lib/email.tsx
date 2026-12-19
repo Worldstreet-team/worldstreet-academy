@@ -17,8 +17,26 @@ import {
 } from "@react-email/components"
 import { APP_URL, appUrl } from "@/lib/app-url"
 import { BRAND } from "@/lib/brand"
+import { recordEvent } from "@/lib/events"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
+
+// Every email in this file goes out through this one call, so a failed send
+// reaches the event log here even where the sender itself logs nothing.
+const rawSend = resend.emails.send.bind(resend.emails)
+resend.emails.send = (async (...args: Parameters<typeof rawSend>) => {
+  const result = await rawSend(...args)
+  if (result.error) {
+    void recordEvent({
+      level: "error",
+      area: "email",
+      event: "email.send_failed",
+      message: `${result.error.name}: ${String(args[0]?.subject ?? "(no subject)")}`,
+      meta: { to: args[0]?.to },
+    })
+  }
+  return result
+}) as typeof resend.emails.send
 
 const FROM_EMAIL = process.env.EMAIL_FROM || BRAND.fromEmail
 

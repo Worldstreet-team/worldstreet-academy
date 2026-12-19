@@ -15,6 +15,7 @@ import { HOST_EARLY_START_MS } from "@/lib/class-schedule"
 import { announceClassLive } from "@/lib/class-live"
 import { openAttendance, closeAttendance, closeAllAttendance } from "@/lib/attendance"
 import { teachesCourse, teachingFilter } from "@/lib/teaching"
+import { recordEvent } from "@/lib/events"
 
 // ── Helpers ──
 
@@ -896,6 +897,14 @@ export async function endMeeting(
     if (participantIdsToNotify.length > 0) {
       backgroundSave(emitEventToMany(participantIdsToNotify, endPayload))
     }
+    void recordEvent({
+      level: "info",
+      area: "live",
+      event: "live.class_ended",
+      message: `Class ended: ${meeting.title}`,
+      userId: currentUser.id,
+      meta: { meetingId: meeting._id.toString() },
+    })
 
     return { success: true }
   } catch (error) {
@@ -2188,6 +2197,14 @@ export async function createCourseMeeting(
       backgroundSave(announceClassLive(meeting._id.toString(), { email: false }))
     }
 
+    void recordEvent({
+      level: "info",
+      area: "live",
+      event: meeting.status === "scheduled" ? "live.class_scheduled" : "live.class_started",
+      message: `Class ${meeting.status === "scheduled" ? "scheduled" : "started"}: ${meeting.title}`,
+      userId: currentUser.id,
+      meta: { meetingId: meeting._id.toString(), courseId },
+    })
     return {
       success: true,
       authToken: scheduledAt ? undefined : hostParticipant.authToken,

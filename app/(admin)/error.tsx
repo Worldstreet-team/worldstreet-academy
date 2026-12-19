@@ -1,5 +1,6 @@
 "use client"
 import { RotateCcw } from "@/components/icons"
+import { reportClientError } from "@/lib/report-client-error"
 
 import { useEffect } from "react"
 
@@ -18,6 +19,7 @@ export default function AdminError({
 }) {
   useEffect(() => {
     console.error("Admin console error:", error)
+    reportClientError("boundary", error, error.digest)
   }, [error])
 
   return (
