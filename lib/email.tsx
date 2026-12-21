@@ -24,8 +24,18 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 // Every email in this file goes out through this one call, so a failed send
 // reaches the event log here even where the sender itself logs nothing.
 const rawSend = resend.emails.send.bind(resend.emails)
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+// Resend refuses more than 10 requests a second, and a class email goes to every
+// student at once: sends leave 125 ms apart, and a refused one is tried again.
+// shortcut: the spacing is per server process, the retry covers a second process; use Resend's batch API if lists reach the thousands.
+const SEND_GAP_MS = 125
+let nextSendAt = 0
 resend.emails.send = (async (...args: Parameters<typeof rawSend>) => {
-  const result = await rawSend(...args)
+  let result = await spacedSend(args)
+  for (let attempt = 1; attempt <= 3 && result.error?.name === "rate_limit_exceeded"; attempt++) {
+    await sleep(1000 * attempt)
+    result = await spacedSend(args)
+  }
   if (result.error) {
     void recordEvent({
       level: "error",
@@ -37,6 +47,13 @@ resend.emails.send = (async (...args: Parameters<typeof rawSend>) => {
   }
   return result
 }) as typeof resend.emails.send
+
+async function spacedSend(args: Parameters<typeof rawSend>) {
+  const at = Math.max(Date.now(), nextSendAt)
+  nextSendAt = at + SEND_GAP_MS
+  await sleep(at - Date.now())
+  return rawSend(...args)
+}
 
 const FROM_EMAIL = process.env.EMAIL_FROM || BRAND.fromEmail
 
