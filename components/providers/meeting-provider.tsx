@@ -8,6 +8,7 @@ import {
   useCallback,
   useEffect,
   useRef,
+  useSyncExternalStore,
   type ReactNode,
 } from "react"
 import { useRouter, usePathname } from "next/navigation"
@@ -16,6 +17,9 @@ import { cn } from "@/lib/utils"
 import { RenderIcon } from "@/components/shared/render-icon"
 import { pingAttendance } from "@/lib/actions/attendance"
 import { ATTENDANCE_PING_MS } from "@/lib/attendance-rules"
+import { rtkClient } from "@/lib/rtk-client"
+
+const getRoomStatus = () => rtkClient.status
 
 /* ═══════════════════════════════════════════════════════
    TYPES
@@ -97,6 +101,8 @@ export function MeetingProvider({ children }: { children: ReactNode }) {
   const callbacksRef = useRef<MeetingCallbacks | null>(null)
 
   const hasActiveMeeting = activeMeetingInfo !== null
+  // Shown here, not in the room screen, so they also reach someone who minimised the class.
+  const room = useSyncExternalStore(rtkClient.subscribe, getRoomStatus, getRoomStatus)
 
   // §12 attendance: bank the learner's time every minute while they are in a class. The provider
   // wraps every authed shell, so the beat survives navigating away while the meeting is minimised;
@@ -186,6 +192,26 @@ export function MeetingProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
+
+      {/* 2026-12-21: a class opened from a link starts without sound until the page is tapped.
+          Any tap turns it on (lib/rtk-client.ts listens); this says so. */}
+      {activeMeetingInfo && room.link !== "ok" ? (
+        <div
+          role="status"
+          className="fixed left-1/2 top-3 z-90 flex -translate-x-1/2 items-center gap-2 rounded-full border border-ws-hairline bg-ws-surface px-4 py-2 text-sm font-medium text-ws-primary shadow-lg"
+        >
+          <span className="h-3.5 w-3.5 rounded-full border-2 border-ws-hairline border-t-ws-primary animate-spin" />
+          Reconnecting you to the class
+        </div>
+      ) : activeMeetingInfo && room.soundBlocked ? (
+        <button
+          type="button"
+          onClick={() => rtkClient.unlockSound()}
+          className="fixed left-1/2 top-3 z-90 -translate-x-1/2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg"
+        >
+          Tap here to turn on the sound
+        </button>
+      ) : null}
 
       {/* Floating PIP bar — shown when minimized */}
       {activeMeetingInfo && isMinimized && (

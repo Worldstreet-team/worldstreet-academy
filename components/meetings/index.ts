@@ -1,12 +1,11 @@
 export { MeetingTimer } from "./meeting-timer"
 export {
   ParticipantTile,
-  RemoteAudioPlayer,
   RemoteParticipantTile,
   ScreenShareView,
   REACTIONS,
 } from "./participant-tiles"
-export { SetupOverlay, WaitingRoom, MeetingEndedScreen } from "./meeting-overlays"
+export { SetupOverlay, WaitingRoom, MeetingEndedScreen, RoomNotice } from "./meeting-overlays"
 export { MeetingSidePanel } from "./meeting-side-panel"
 export type { ActiveTab, ChatMessage, Poll, PollVoter } from "./meeting-side-panel"
 export { MeetingControls } from "./meeting-controls"

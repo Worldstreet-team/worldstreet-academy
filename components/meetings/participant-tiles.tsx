@@ -51,11 +51,6 @@ export function ParticipantTile({
     .toUpperCase()
     .slice(0, 2)
 
-  // Debug: log avatar prop
-  if (!isScreenShare) {
-    console.log("[ParticipantTile]", name, "avatar:", avatar || "NO AVATAR")
-  }
-
   // Scale ring width based on speaking level (0-1)
   const isSpeaking = speakingLevel > 0.1
   const ringWidth = Math.min(4, 1 + speakingLevel * 4) // 1-4px dynamic
@@ -125,43 +120,8 @@ export function ParticipantTile({
   )
 }
 
-/* ── Remote audio player ── */
-
-export function RemoteAudioPlayer({
-  participantId,
-  audioEnabled,
-}: {
-  participantId: string
-  audioEnabled: boolean
-}) {
-  const audioRef = useRef<HTMLAudioElement>(null)
-
-  useEffect(() => {
-    const client = rtkClient.client
-    if (!client || !audioRef.current) return
-
-    const p = client.participants.joined.get(participantId)
-    if (!p) return
-
-    const el = audioRef.current
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const participant = p as any
-
-    if (typeof participant.registerAudioElement === "function") {
-      participant.registerAudioElement(el)
-      return
-    }
-
-    if (audioEnabled && participant.audioTrack) {
-      el.srcObject = new MediaStream([participant.audioTrack])
-      el.play().catch(() => {})
-    } else {
-      el.srcObject = null
-    }
-  }, [participantId, audioEnabled])
-
-  return <audio ref={audioRef} autoPlay playsInline />
-}
+/* The room's sound is not played here: lib/rtk-client.ts turns on the SDK's own playback, which
+   keeps going when this screen is minimised (2026-12-21). */
 
 /* ── Remote participant tile (with video registration) ── */
 

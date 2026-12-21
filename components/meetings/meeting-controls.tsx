@@ -1,6 +1,6 @@
 "use client"
 import { useState } from "react"
-import { ChartColumnIcon, HandIcon, SmilePlusIcon, MessageCircleIcon, MicIcon, MicOffIcon, PhoneOffIcon, ScreenShareIcon, UsersIcon, VideoIcon, VideoOffIcon, Volume2Icon, XIcon } from "@/components/icons"
+import { ChartColumnIcon, HandIcon, SmilePlusIcon, MessageCircleIcon, MicIcon, MicOffIcon, PhoneOffIcon, ScreenShareIcon, UsersIcon, VideoIcon, VideoOffIcon, Volume2Icon, VolumeXIcon, XIcon } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { REACTIONS } from "@/components/meetings/participant-tiles"
@@ -26,6 +26,8 @@ type MeetingControlsProps = {
   stageRequestCount: number
   screenShareDisabled: boolean
   onToggleMute: () => void
+  /** Host only: turn off every student's microphone. */
+  onMuteAll?: () => void
   onToggleVideo: () => void
   onToggleScreenShare: () => void
   onToggleLoudspeaker: () => void
@@ -57,6 +59,7 @@ export function MeetingControls({
   stageRequestCount,
   screenShareDisabled,
   onToggleMute,
+  onMuteAll,
   onToggleVideo,
   onToggleScreenShare,
   onToggleLoudspeaker,
@@ -74,6 +77,10 @@ export function MeetingControls({
   const [endMenu, setEndMenu] = useState<"closed" | "choose" | "confirm">("closed")
   const isGuest = myRole === "guest"
   const totalBadge = pendingRequestCount + stageRequestCount
+  const [mutedAll, setMutedAll] = useState(false)
+  // Phones: iPhones and iPads can share from iOS 27; Android browsers cannot. A host still gets the
+  // button there, and the page tells them what to use instead.
+  const canShare = typeof navigator !== "undefined" && typeof navigator.mediaDevices?.getDisplayMedia === "function"
   return (
     <div className="absolute bottom-0 left-0 right-0 z-30 flex flex-col items-center pb-[max(0.75rem,env(safe-area-inset-bottom))] md:pb-4 px-2 md:px-3 pointer-events-none gap-2">
       {/* Mobile reaction picker */}
@@ -160,6 +167,24 @@ export function MeetingControls({
           <span className="text-[9px] text-muted-foreground font-medium">{isMuted ? "Unmute" : "Mute"}</span>
         </button>
 
+        {/* 2026-12-21: "Mute everyone" sat inside People, and only while someone was unmuted, so hosts
+            never found it and one open microphone drowned the class. */}
+        {isHost && onMuteAll && (
+          <button
+            onClick={() => {
+              onMuteAll()
+              setMutedAll(true)
+              setTimeout(() => setMutedAll(false), 2000)
+            }}
+            title="Turn off everyone else's microphone"
+            className="flex flex-col items-center gap-0.5 px-1 md:px-2 shrink-0">
+            <div className={cn("w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all", mutedAll ? "bg-foreground/90" : "bg-transparent")}>
+              <VolumeXIcon size={16} className={cn("md:w-4.5! md:h-4.5!", mutedAll ? "text-background" : "text-foreground")} />
+            </div>
+            <span className="text-[9px] text-muted-foreground font-medium">{mutedAll ? "Muted" : "Mute all"}</span>
+          </button>
+        )}
+
         {/* Video - hidden for guests */}
         {!isGuest && (
           <button onClick={onToggleVideo} className="flex flex-col items-center gap-0.5 px-1 md:px-2 shrink-0">
@@ -170,12 +195,12 @@ export function MeetingControls({
           </button>
         )}
 
-        {/* Desktop screen share - hidden for guests */}
-        {!isMobile && !isGuest && (
+        {/* Screen share - hidden for guests. On a phone: where the browser can do it, and always for the host. */}
+        {!isGuest && (!isMobile || isHost || canShare) && (
           <button onClick={onToggleScreenShare} disabled={screenShareDisabled}
-            className="flex flex-col items-center gap-0.5 px-2 disabled:opacity-30 shrink-0">
-            <div className={cn("w-11 h-11 rounded-full flex items-center justify-center transition-all", isScreenSharing ? "bg-foreground/90" : "bg-transparent")}>
-              <ScreenShareIcon  size={18} className={isScreenSharing ? "text-background" : "text-foreground"} />
+            className="flex flex-col items-center gap-0.5 px-1 md:px-2 disabled:opacity-30 shrink-0">
+            <div className={cn("w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all", isScreenSharing ? "bg-foreground/90" : "bg-transparent")}>
+              <ScreenShareIcon  size={16} className={cn("md:w-4.5! md:h-4.5!", isScreenSharing ? "text-background" : "text-foreground")} />
             </div>
             <span className="text-[9px] text-muted-foreground font-medium">Share</span>
           </button>

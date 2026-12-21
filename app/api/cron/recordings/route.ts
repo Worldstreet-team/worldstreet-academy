@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { Readable } from "node:stream"
 import type { ReadableStream as NodeReadableStream } from "node:stream/web"
 import connectDB from "@/lib/db"
-import { Meeting, Recording } from "@/lib/db/models"
+import { Attendance, Meeting, Recording } from "@/lib/db/models"
 import { closeRoom, getRecording, listMeetingRecordings, realtimeConfigured, roomIsEmpty, type RTKRecording } from "@/lib/realtime"
 import { closeAllAttendance } from "@/lib/attendance"
 import { recordEvent } from "@/lib/events"
@@ -80,6 +80,8 @@ async function endAbandonedMeetings(now: number): Promise<number> {
   let ended = 0
   for (const m of stale) {
     if (!m.meetingId || !(await roomIsEmpty(m.meetingId))) continue
+    // Someone's browser checked in within 5 minutes: the room is between connections, not abandoned.
+    if (await Attendance.exists({ meeting: m._id, openSince: { $gte: new Date(now - 5 * 60_000) } })) continue
     const endedAt = new Date()
     const res = await Meeting.updateOne(
       { _id: m._id, status: "active" },

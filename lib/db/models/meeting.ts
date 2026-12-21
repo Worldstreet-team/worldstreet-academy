@@ -111,7 +111,11 @@ const MeetingSchema = new Schema<IMeeting>(
     startedAt: { type: Date },
     endedAt: { type: Date },
   },
-  { timestamps: true }
+  /* 2026-12-21: no version key. With it, saving a change to one person's row ("left", "admitted",
+     a stage role) failed with a VersionError whenever someone else joined between the read and the
+     save: "Couldn't connect to the class" for a learner coming back while others were still arriving.
+     Rows are only ever appended to a loaded meeting, so a row's position cannot move under a save. */
+  { timestamps: true, versionKey: false }
 )
 
 MeetingSchema.index({ hostId: 1, status: 1 })

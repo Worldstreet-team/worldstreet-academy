@@ -169,17 +169,32 @@ function getAblyRest(): Ably.Rest {
   return _ablyRest
 }
 
+let _refusedUntil = 0
+
 /**
- * Publish an event to a specific user's Ably channel.
+ * An in-room event the realtime service refused, handed back to its sender: the sender's browser
+ * passes it to the room over the class connection. `to` = the one person it is for.
  */
-export async function emitEvent(userId: string, event: SSEEventPayload): Promise<void> {
+export type RoomRelay = MeetingEventPayload & { to?: string }
+
+/**
+ * Publish an event to a specific user's Ably channel. Never throws: false = it did not go out.
+ */
+export async function emitEvent(userId: string, event: SSEEventPayload): Promise<boolean> {
+  // The account refused us a moment ago (disabled, bad key): that does not change within a minute, and
+  // one chat line in a class of 60 must not wait on, and log, 60 more refusals.
+  if (Date.now() < _refusedUntil) return false
   try {
     const ably = getAblyRest()
     const channel = ably.channels.get(`user:${userId}`)
     await channel.publish("event", event)
     console.log(`[Ably] Published ${event.type} to user:${userId}`)
+    return true
   } catch (err) {
+    const status = (err as { statusCode?: number }).statusCode
+    if (status === 401 || status === 403) _refusedUntil = Date.now() + 60_000
     console.error(`[Ably] Failed to publish ${event.type} to user:${userId}:`, err)
+    return false
   }
 }
 
@@ -192,10 +207,9 @@ export const emitCallEvent = emitEvent
 export async function emitEventToMany(
   userIds: string[],
   event: SSEEventPayload
-): Promise<void> {
-  await Promise.allSettled(
-    userIds.map((userId) => emitEvent(userId, event))
-  )
+): Promise<boolean> {
+  const sent = await Promise.all(userIds.map((userId) => emitEvent(userId, event)))
+  return sent.every(Boolean)
 }
 
 // Backwards-compat alias

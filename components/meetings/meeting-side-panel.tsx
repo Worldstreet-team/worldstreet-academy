@@ -115,7 +115,6 @@ function PeopleTab({
     (p) => p.userId !== userId && !Array.from(remoteParticipants.values()).some((rp) => (rp.userId || "") === p.userId)
   )
 
-  const anyoneUnmuted = Array.from(remoteParticipants.values()).some((p) => p.audioEnabled)
   const totalOnStage = stageEntries.length + (isLocalOnStage ? 1 : 0)
   const totalAudience = audienceEntries.length + (!isLocalOnStage ? 1 : 0)
 
@@ -160,7 +159,7 @@ function PeopleTab({
           <p className="text-[11px] font-medium text-muted-foreground/80 uppercase tracking-wider">
             On Stage · {totalOnStage}
           </p>
-          {isHost && anyoneUnmuted && (
+          {isHost && (
             <button onClick={onMuteAll} className="h-7 px-2.5 rounded-md flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors">
               <MicOffIcon size={12} />
               Mute everyone

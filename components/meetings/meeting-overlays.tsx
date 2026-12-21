@@ -19,6 +19,28 @@ export function SetupOverlay({ message }: { message: string }) {
   )
 }
 
+/* ── In-room notice ──
+   2026-12-21: the room had no way to say why something didn't happen (a blocked microphone, a phone
+   that can't share its screen), so the button just looked dead. One line under the top bar. */
+
+export function RoomNotice({ message, onDismiss }: { message: string; onDismiss: () => void }) {
+  return (
+    <div
+      role="status"
+      className="absolute inset-x-3 top-12 z-40 mx-auto flex max-w-md items-start gap-3 rounded-lg border border-ws-hairline bg-ws-surface px-4 py-3 shadow-lg"
+    >
+      <p className="flex-1 text-sm text-ws-primary">{message}</p>
+      <button
+        type="button"
+        onClick={onDismiss}
+        className="text-xs font-medium text-ws-muted transition-colors hover:text-ws-primary"
+      >
+        Dismiss
+      </button>
+    </div>
+  )
+}
+
 /* ── Waiting room (pending host approval) ── */
 
 export function WaitingRoom({

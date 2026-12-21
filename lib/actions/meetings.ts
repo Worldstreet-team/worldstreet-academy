@@ -6,7 +6,7 @@ import connectDB from "@/lib/db"
 import { Meeting, MentorshipSession, User, Course, Enrollment, type IMeeting, type IMeetingInvite, type IMeetingParticipant, type MeetingStatus } from "@/lib/db/models"
 import { getCurrentUser } from "@/lib/auth"
 import { createMeeting as createRTKMeeting, addParticipant, closeRoom } from "@/lib/realtime"
-import { emitEvent, emitEventToMany, type MeetingEventPayload } from "@/lib/call-events"
+import { emitEvent, emitEventToMany, type MeetingEventPayload, type RoomRelay } from "@/lib/call-events"
 import { sendMeetingNotificationEmail, sendMeetingInviteEmail } from "@/lib/email"
 import { getCourseAccess } from "@/lib/course-access"
 import { basicClassEnded } from "@/lib/cohort-calendar"
@@ -82,6 +82,16 @@ async function hostedRoomWith(meetingId: string, hostId: string, targetId: strin
   const meeting = await Meeting.findById(meetingId).select("participants.userId participants.status hostId").lean()
   if (!meeting || meeting.hostId.toString() !== hostId) return null
   return meeting.participants.some((p) => p.userId.toString() === targetId && p.status === "admitted") ? meeting : null
+}
+
+/**
+ * 2026-12-21: with the realtime service down, chat, hands, reactions, polls and stage requests
+ * reported success and reached nobody. An event the service did not deliver goes back to the sender
+ * as `relay`, and the sender's browser passes it to the room (rtkClient.relay).
+ */
+async function sendOrRelay(to: string[] | string, event: MeetingEventPayload): Promise<RoomRelay | undefined> {
+  if (Array.isArray(to)) return (await emitEventToMany(to, event)) ? undefined : event
+  return (await emitEvent(to, event)) ? undefined : { ...event, to }
 }
 
 // ── Types ──
@@ -253,10 +263,12 @@ export async function joinMeeting(meetingId: string): Promise<{
   error?: string
   /** Sent with the not-started refusal so the client can show the start time in the viewer's timezone. */
   startsAt?: string
+  /** The failure is ours or passing (a server error, a session being renewed), not a refusal: trying again can work. */
+  retry?: boolean
 }> {
   try {
     const currentUser = await initAction()
-    if (!currentUser) return { success: false, error: "Unauthorized" }
+    if (!currentUser) return { success: false, error: "Unauthorized", retry: true }
     if (!isId(meetingId)) return { success: false, error: "Meeting not found" }
 
     const meeting = await Meeting.findById(meetingId)
@@ -639,7 +651,7 @@ export async function joinMeeting(meetingId: string): Promise<{
   } catch (error) {
     console.error("Error joining meeting:", error)
     // return { success: false, error: "Failed to join meeting" } — 2026-11-12: plainer, and says what to do
-    return { success: false, error: "Couldn't connect to the class. Try again in a moment." }
+    return { success: false, error: "Couldn't connect to the class. Try again in a moment.", retry: true }
   }
 }
 
@@ -1400,7 +1412,7 @@ export async function removeFromStage(
 
 export async function requestStage(
   meetingId: string
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; error?: string; relay?: RoomRelay }> {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
@@ -1424,9 +1436,7 @@ export async function requestStage(
     }
 
     // Notify host of the stage request
-    await emitEvent(hostId, eventPayload)
-
-    return { success: true }
+    return { success: true, relay: await sendOrRelay(hostId, eventPayload) }
   } catch (error) {
     console.error("Error requesting stage:", error)
     return { success: false, error: "Failed to request stage" }
@@ -1438,7 +1448,7 @@ export async function requestStage(
 export async function declineStageRequest(
   meetingId: string,
   guestUserId: string
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; error?: string; relay?: RoomRelay }> {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
@@ -1465,9 +1475,7 @@ export async function declineStageRequest(
     }
 
     // Notify the requesting guest that their request was declined
-    await emitEvent(guestUserId, eventPayload)
-
-    return { success: true }
+    return { success: true, relay: await sendOrRelay(guestUserId, eventPayload) }
   } catch (error) {
     console.error("Error declining stage request:", error)
     return { success: false, error: "Failed to decline stage request" }
@@ -1479,7 +1487,7 @@ export async function declineStageRequest(
 export async function acceptStageRequest(
   meetingId: string,
   guestUserId: string
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; error?: string; relay?: RoomRelay }> {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
@@ -1510,9 +1518,7 @@ export async function acceptStageRequest(
       hostName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
     }
 
-    await emitEvent(guestUserId, acceptedPayload)
-
-    return { success: true }
+    return { success: true, relay: await sendOrRelay(guestUserId, acceptedPayload) }
   } catch (error) {
     console.error("Error accepting stage request:", error)
     return { success: false, error: "Failed to accept stage request" }
@@ -1669,7 +1675,7 @@ export async function deleteMeetingHistory(
 export async function toggleHandRaise(
   meetingId: string,
   raised: boolean
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; error?: string; relay?: RoomRelay }> {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
@@ -1686,9 +1692,7 @@ export async function toggleHandRaise(
       userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
       userAvatar: currentUser.avatarUrl,
     }
-    await emitEventToMany(targetIds, eventPayload)
-
-    return { success: true }
+    return { success: true, relay: await sendOrRelay(targetIds, eventPayload) }
   } catch (error) {
     console.error("Error toggling hand raise:", error)
     return { success: false, error: "Failed to toggle hand" }
@@ -1700,7 +1704,7 @@ export async function toggleHandRaise(
 export async function sendReaction(
   meetingId: string,
   emoji: string
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; error?: string; relay?: RoomRelay }> {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
@@ -1718,9 +1722,7 @@ export async function sendReaction(
       userAvatar: currentUser.avatarUrl,
       emoji,
     }
-    await emitEventToMany(targetIds, eventPayload)
-
-    return { success: true }
+    return { success: true, relay: await sendOrRelay(targetIds, eventPayload) }
   } catch (error) {
     console.error("Error sending reaction:", error)
     return { success: false, error: "Failed to send reaction" }
@@ -1780,7 +1782,7 @@ export async function sendMeetingChat(
   message: string,
   imageUrl?: string,
   videoUrl?: string
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; error?: string; relay?: RoomRelay }> {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
@@ -1801,9 +1803,7 @@ export async function sendMeetingChat(
       chatVideoUrl: videoUrl,
       chatMessageId: `${Date.now()}-${currentUser.id}`,
     }
-    await emitEventToMany(targetIds, eventPayload)
-
-    return { success: true }
+    return { success: true, relay: await sendOrRelay(targetIds, eventPayload) }
   } catch (error) {
     console.error("Error sending meeting chat:", error)
     return { success: false, error: "Failed to send chat" }
@@ -1817,7 +1817,7 @@ export async function createMeetingPoll(
   question: string,
   options: string[],
   clientPollId?: string,
-): Promise<{ success: boolean; pollId?: string; error?: string }> {
+): Promise<{ success: boolean; pollId?: string; error?: string; relay?: RoomRelay }> {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
@@ -1839,9 +1839,7 @@ export async function createMeetingPoll(
       pollOptions: options,
       pollVotes: Object.fromEntries(options.map((_, i) => [String(i), 0])),
     }
-    await emitEventToMany(targetIds, eventPayload)
-
-    return { success: true, pollId }
+    return { success: true, pollId, relay: await sendOrRelay(targetIds, eventPayload) }
   } catch (error) {
     console.error("Error creating poll:", error)
     return { success: false, error: "Failed to create poll" }
@@ -1854,7 +1852,7 @@ export async function voteMeetingPoll(
   meetingId: string,
   pollId: string,
   optionIndex: number
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; error?: string; relay?: RoomRelay }> {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
@@ -1874,9 +1872,7 @@ export async function voteMeetingPoll(
       pollVotes: { [String(optionIndex)]: 1 },
       optionIndex,
     }
-    await emitEventToMany(targetIds, eventPayload)
-
-    return { success: true }
+    return { success: true, relay: await sendOrRelay(targetIds, eventPayload) }
   } catch (error) {
     console.error("Error voting on poll:", error)
     return { success: false, error: "Failed to vote" }
@@ -1961,7 +1957,7 @@ export async function toggleScreenSharePermission(
   meetingId: string,
   userId: string,
   allowed: boolean
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; error?: string; relay?: RoomRelay }> {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
@@ -1978,9 +1974,7 @@ export async function toggleScreenSharePermission(
       userAvatar: currentUser.avatarUrl,
       canScreenShare: allowed,
     }
-    await emitEvent(userId, eventPayload)
-
-    return { success: true }
+    return { success: true, relay: await sendOrRelay(userId, eventPayload) }
   } catch (error) {
     console.error("Error toggling screen share permission:", error)
     return { success: false, error: "Failed to update permission" }

@@ -53,12 +53,12 @@ import {
 import {
   MeetingTimer,
   ParticipantTile,
-  RemoteAudioPlayer,
   RemoteParticipantTile,
   ScreenShareView,
   SetupOverlay,
   WaitingRoom,
   MeetingEndedScreen,
+  RoomNotice,
   MeetingSidePanel,
   MeetingControls,
   CreateMeetingModal,
@@ -69,6 +69,7 @@ import {
 } from "@/components/meetings"
 
 import { Whiteboard } from "@/components/meetings/whiteboard"
+import { useRoomLink } from "@/lib/hooks/use-room-link"
 import type { ActiveTab, ChatMessage, Poll, PollVoter } from "@/components/meetings"
 import { useMyMeetings, useMeetingHistory, useInstructorMeetingCourses, queryKeys } from "@/lib/hooks/queries"
 import { MentorshipPanel } from "@/components/mentorship/mentorship-panel"
@@ -88,6 +89,9 @@ import {
  */
 
 const TILES_PER_PAGE = 4
+/** The room someone is in, kept for this tab so a reloaded page can put them back (see the effect that reads it). */
+const ROOM_KEY = "ws:class-room"
+const NO_SHARE_NOTICE = "This phone's browser can't share its screen. Use the whiteboard, or join from a laptop to share."
 const MEETINGS_PATH = "/instructor/meetings"
 
 type ScreenSharer = { id: string; name: string; isLocal: boolean }
@@ -168,6 +172,13 @@ export default function InstructorMeetingsPage() {
   const [tabConflict, setTabConflict] = useState<string | null>(null)
   const tabChannelRef = useRef<BroadcastChannel | null>(null)
   const tabIdRef = useRef<string>(Math.random().toString(36).slice(2))
+
+  // Staying in the room (2026-12-21): one line of "why that didn't happen" under the top bar.
+  const [roomNotice, setRoomNotice] = useState<string | null>(null)
+  // Goes up when the room is joined again on a new connection; the effects that read the room reload on it.
+  const [roomEpoch, setRoomEpoch] = useState(0)
+  const rejoinedAtRef = useRef(0)
+  const muteAllHandledAtRef = useRef(0)
 
   const [isMobile, setIsMobile] = useState(false)
 
@@ -274,7 +285,7 @@ export default function InstructorMeetingsPage() {
       if (localVideoRef.current) client.self.registerVideoElement(localVideoRef.current, true)
     })
     return () => cancelAnimationFrame(raf)
-  }, [isJoined, isVideoOff])
+  }, [isJoined, isVideoOff, roomEpoch])
 
   const isScreenShareActive = !!screenSharer
   useEffect(() => {
@@ -330,6 +341,8 @@ export default function InstructorMeetingsPage() {
           if (activeMeetingRef.current && !hasEndedRef.current) handleMeetingEnd("kicked")
           break
         case "meeting:session-replaced":
+          // This tab rejoining after a dropped connection looks the same as a join from another device.
+          if (rtkClient.status.link !== "ok" || Date.now() - rejoinedAtRef.current < 10_000) break
           // User joined from another device — gracefully close this session
           if (activeMeetingRef.current && !hasEndedRef.current && e.meetingId === activeMeetingRef.current.id) {
             handleMeetingEnd("left")
@@ -529,6 +542,79 @@ export default function InstructorMeetingsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user.id])
 
+  /* ── Staying in the room (2026-12-21) ── */
+  useRoomLink({
+    meetingId: isJoined && activeMeeting ? activeMeeting.id : null,
+    onRejoined: ({ micOn, camOn }) => {
+      rejoinedAtRef.current = Date.now()
+      setIsMuted(!micOn)
+      setIsVideoOff(!camOn)
+      setIsScreenSharing(false)
+      setScreenSharer(null)
+      setRemoteParticipants(new Map())
+      setRoomEpoch((n) => n + 1)
+      setRoomNotice(
+        isScreenSharing
+          ? "You were reconnected to the class. Share your screen again to keep showing it."
+          : "You were reconnected to the class."
+      )
+    },
+    onGaveUp: (reason) => {
+      if (reason) return handleMeetingEnd(reason.includes("removed") ? "kicked" : "ended")
+      // No ended screen: the class is still on. Back to the lobby, where it sits under Active Meetings.
+      resetMeetingState()
+      setScheduleNotice("You lost your connection to the class. Check your internet, then join again from Active Meetings.")
+    },
+  })
+
+  useEffect(() => {
+    if (!roomNotice) return
+    const t = setTimeout(() => setRoomNotice(null), 8000)
+    return () => clearTimeout(t)
+  }, [roomNotice])
+
+  useEffect(() => {
+    rtkClient.onMicLost = () => {
+      setIsMuted(true)
+      setRoomNotice("Your microphone stopped, so the class can't hear you. Tap Unmute to turn it back on.")
+    }
+    return () => {
+      rtkClient.onMicLost = null
+    }
+  }, [])
+
+  // A phone reloads a page it kept in the background for a while. One try at putting the person back
+  // in their class; the key is set again by a join that works.
+  useEffect(() => {
+    const roomId = sessionStorage.getItem(ROOM_KEY)
+    if (!roomId || searchParams.get("join") || rtkClient.isInRoom) return
+    sessionStorage.removeItem(ROOM_KEY)
+    handleJoinByLink(roomId)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  /* Host commands over the room's own channel (see sendHostCommand). Same trust as the whiteboard:
+     only a message carrying the host's id counts, and the host ignores its own echo. */
+  useEffect(() => {
+    if (!isJoined) return
+    const onCommand = (...args: unknown[]) => {
+      const event = args[0] as { type?: unknown; payload?: Record<string, unknown> } | undefined
+      const m = activeMeetingRef.current
+      const p = event?.payload
+      if (event?.type !== "class:mute" || !p || !m) return
+      if (p.by !== m.hostId || m.hostId === user.id) return
+      if (p.to !== "all" && p.to !== user.id) return
+      if (p.to === "all") muteAllHandledAtRef.current = Date.now()
+      window.dispatchEvent(
+        new CustomEvent("sse:event", {
+          detail: { type: "meeting:mute-participant", meetingId: m.id, meetingTitle: "", userId: m.hostId, userName: "", userAvatar: null, muteType: p.kind },
+        })
+      )
+    }
+    rtkClient.on("broadcastedMessage", "broadcast", onCommand)
+    return () => rtkClient.off("broadcastedMessage", "broadcast", onCommand)
+  }, [isJoined, user.id])
+
   /* ── RTK event listeners ── */
   useEffect(() => {
     if (!isJoined) return
@@ -555,7 +641,7 @@ export default function InstructorMeetingsPage() {
       if (existing.length > 0) {
         const map = new Map<
           string,
-          { name: string; audioEnabled: boolean; videoEnabled: boolean; userId?: string }
+          { name: string; audioEnabled: boolean; videoEnabled: boolean; userId?: string; avatar?: string | null }
         >()
         for (const p of existing) {
           map.set(p.id, {
@@ -563,6 +649,8 @@ export default function InstructorMeetingsPage() {
             audioEnabled: p.audioEnabled,
             videoEnabled: p.videoEnabled,
             userId: p.customParticipantId,
+            // Set on a rejoin, when the people in the room are already known.
+            avatar: admittedParticipantsRef.current?.find((a) => a.userId === p.customParticipantId)?.avatar || null,
           })
           if (p.screenShareEnabled)
             setScreenSharer({ id: p.id, name: p.name, isLocal: false })
@@ -688,12 +776,12 @@ export default function InstructorMeetingsPage() {
       rtkClient.off("screenShareUpdate", "self", handleSelfScreenShareUpdate)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isJoined])
+  }, [isJoined, roomEpoch])
 
   /* ── LOCAL AUDIO LEVEL DETECTION (local-only, no server round trips) ── */
   useEffect(() => {
     if (!isJoined || isMuted || !activeMeeting) return
-    let animationId: number
+    let levelTimer: number | undefined
     let audioContext: AudioContext | null = null
     let analyser: AnalyserNode | null = null
     let dataArray: Uint8Array | null = null
@@ -718,15 +806,16 @@ export default function InstructorMeetingsPage() {
         const bufferLength = analyser.frequencyBinCount
         dataArray = new Uint8Array(bufferLength)
 
+        // 2026-12-21: this ran every frame and re-rendered the whole room 60 times a second while
+        // unmuted, more than a phone keeps up with. Five steps a second is enough for the ring.
         function tick() {
           if (!analyser || !dataArray || !activeMeetingRef.current) return
           analyser.getByteFrequencyData(dataArray as Uint8Array<ArrayBuffer>)
           const avg = dataArray.reduce((a, b) => a + b, 0) / dataArray.length
-          const level = Math.min(1, avg / 128)
-          setMySpeakingLevel(level)
-          animationId = requestAnimationFrame(tick)
+          const level = Math.round(Math.min(1, avg / 128) * 10) / 10
+          setMySpeakingLevel((prev) => (prev === level ? prev : level))
         }
-        tick()
+        levelTimer = window.setInterval(tick, 200)
       } catch (err) {
         console.warn("[Meeting] Audio analysis setup failed:", err)
       }
@@ -735,7 +824,7 @@ export default function InstructorMeetingsPage() {
     setupAudioAnalysis()
 
     return () => {
-      if (animationId) cancelAnimationFrame(animationId)
+      clearInterval(levelTimer)
       cancelled = true
       if (audioContext) audioContext.close().catch(() => {})
       setMySpeakingLevel(0)
@@ -748,7 +837,7 @@ export default function InstructorMeetingsPage() {
     async (authToken: string, meetingId?: string, meetingTitle?: string) => {
       try {
         // Start with audio disabled (muted) per muteOnEntry setting
-        await rtkClient.init(authToken, { audio: false, video: false })
+        await rtkClient.init(authToken, { audio: false, video: false }, { roomAudio: true })
 
         // Start getMeetingDetails in parallel with joinRoom — saves ~100-300ms
         const detailsPromise = meetingId && !activeMeetingRef.current
@@ -822,6 +911,7 @@ export default function InstructorMeetingsPage() {
         }
 
         if (meeting) {
+          sessionStorage.setItem(ROOM_KEY, meeting.id)
           meetingCtx.registerMeeting({
             meetingId: meeting.id,
             title: meeting.title,
@@ -907,6 +997,9 @@ export default function InstructorMeetingsPage() {
     })
     setMeetingStartTime(info.startTime)
     setIsJoined(true)
+    // The buttons start from their defaults on a fresh page: show what the mic and camera really are.
+    setIsMuted(!rtkClient.micTrack)
+    setIsVideoOff(!rtkClient.client.self.videoEnabled)
 
     // Silently fetch full details in background
     getMeetingDetails(info.meetingId).then((details) => {
@@ -1138,6 +1231,8 @@ export default function InstructorMeetingsPage() {
       tabId: tabIdRef.current,
     })
     rtkClient.leaveRoom().catch(() => {})
+    sessionStorage.removeItem(ROOM_KEY)
+    setRoomNotice(null)
     meetingCtx.unregisterMeeting()
     setActiveMeeting(null)
     setIsJoined(false)
@@ -1230,6 +1325,9 @@ export default function InstructorMeetingsPage() {
     } catch (e) {
       console.error("Toggle mute:", e)
       setIsMuted(!next) // blocked mic: don't show "on" when nobody can hear
+      if (!next) {
+        setRoomNotice("Your microphone is blocked or in use by another app. Allow the microphone for this site in your browser, then tap Unmute again.")
+      }
     }
   }
 
@@ -1256,24 +1354,26 @@ export default function InstructorMeetingsPage() {
 
   async function toggleScreenShare() {
     try {
-      if (isScreenSharing) await rtkClient.client?.self.disableScreenShare()
-      else await rtkClient.client?.self.enableScreenShare()
+      if (isScreenSharing) return await rtkClient.client?.self.disableScreenShare()
+      // Android browsers have no screen sharing at all; iPhones and iPads have it from iOS 27.
+      if (typeof navigator.mediaDevices?.getDisplayMedia !== "function") return setRoomNotice(NO_SHARE_NOTICE)
+      await rtkClient.client?.self.enableScreenShare()
+      // The SDK swallows a refusal. On a computer that is the person closing the picker; on a phone it is the browser.
+      if (isMobile && !rtkClient.client?.self.screenShareEnabled) setRoomNotice(NO_SHARE_NOTICE)
     } catch (e) {
       console.error("Screen share:", e)
     }
   }
 
-  function toggleLoudspeaker() {
-    setIsLoudspeaker((prev) => {
-      const next = !prev
-      document.querySelectorAll("audio").forEach((el) => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const audioEl = el as any
-        if (typeof audioEl.setSinkId === "function")
-          audioEl.setSinkId(next ? "default" : "communications").catch(() => {})
-      })
-      return next
-    })
+  async function toggleLoudspeaker() {
+    const next = !isLoudspeaker
+    setIsLoudspeaker(next)
+    // Phones name their outputs ("Speakerphone", "Headset earpiece"). Pick by name; a browser that
+    // hides them keeps choosing for itself.
+    const devices = await navigator.mediaDevices.enumerateDevices().catch(() => [])
+    const wanted = next ? /speaker/i : /earpiece|receiver/i
+    const target = devices.find((d) => d.kind === "audiooutput" && wanted.test(d.label))
+    if (target) rtkClient.setSpeaker(target.deviceId)
   }
 
   async function handleAdmit(userId: string) {
@@ -1293,7 +1393,7 @@ export default function InstructorMeetingsPage() {
     const next = !myHandRaised
     setMyHandRaised(next)
     if (next) playHandRaise()
-    await toggleHandRaise(activeMeeting.id, next)
+    rtkClient.relay((await toggleHandRaise(activeMeeting.id, next)).relay)
   }
 
   async function handleReaction(reactionId: string) {
@@ -1312,19 +1412,30 @@ export default function InstructorMeetingsPage() {
       tileReactionTimers.current.delete(user.id)
     }, 3000)
     tileReactionTimers.current.set(user.id, timer)
-    await sendReaction(activeMeeting.id, reactionId)
+    rtkClient.relay((await sendReaction(activeMeeting.id, reactionId)).relay)
   }
 
   async function handleKick(userId: string) {
     if (activeMeeting) await kickParticipant(activeMeeting.id, userId)
   }
 
+  // 2026-12-21: host commands go over the room's own channel first. The realtime bus is down, so
+  // "Mute everyone" waited for each student's 20-second poll and muting one person never arrived.
+  // The server call after it stays as the fallback for anyone who missed the message.
+  function sendHostCommand(to: string, kind: "audio" | "video" | "screenshare") {
+    rtkClient.client?.participants.broadcastMessage("class:mute", { by: user.id, to, kind }).catch(() => {})
+  }
+
   async function handleMuteParticipant(userId: string, muteType: "audio" | "video" | "screenshare" = "audio") {
-    if (activeMeeting) await muteParticipant(activeMeeting.id, userId, muteType)
+    if (!activeMeeting) return
+    sendHostCommand(userId, muteType)
+    await muteParticipant(activeMeeting.id, userId, muteType)
   }
 
   async function handleMuteAll() {
-    if (activeMeeting) await muteAllParticipants(activeMeeting.id)
+    if (!activeMeeting) return
+    sendHostCommand("all", "audio")
+    await muteAllParticipants(activeMeeting.id)
   }
 
   async function handleToggleScreenSharePerm(userId: string) {
@@ -1332,7 +1443,7 @@ export default function InstructorMeetingsPage() {
     const current = screenSharePermissions.get(userId) ?? true
     const next = !current
     setScreenSharePermissions((prev) => new Map(prev).set(userId, next))
-    await toggleScreenSharePermission(activeMeeting.id, userId, next)
+    rtkClient.relay((await toggleScreenSharePermission(activeMeeting.id, userId, next)).relay)
   }
 
   async function handleSendChat() {
@@ -1350,7 +1461,7 @@ export default function InstructorMeetingsPage() {
         timestamp: Date.now(),
       },
     ])
-    await sendMeetingChat(activeMeeting.id, msg)
+    rtkClient.relay((await sendMeetingChat(activeMeeting.id, msg)).relay)
   }
 
   async function handleCreatePoll() {
@@ -1375,7 +1486,7 @@ export default function InstructorMeetingsPage() {
     const q = pollQuestion
     setPollQuestion("")
     setPollOptions(["", ""])
-    await createMeetingPoll(activeMeeting.id, q, opts, pollId)
+    rtkClient.relay((await createMeetingPoll(activeMeeting.id, q, opts, pollId)).relay)
   }
 
   async function handleVotePoll(pollId: string, optionIndex: number) {
@@ -1407,7 +1518,7 @@ export default function InstructorMeetingsPage() {
         return { ...p, votes: newVotes, voters: newVoters, voterDetails: newVoterDetails }
       })
     )
-    await voteMeetingPoll(activeMeeting.id, pollId, optionIndex)
+    rtkClient.relay((await voteMeetingPoll(activeMeeting.id, pollId, optionIndex)).relay)
   }
 
   async function handleDeleteHistory(meetingId: string) {
@@ -1422,7 +1533,7 @@ export default function InstructorMeetingsPage() {
   async function handleRequestStage() {
     if (!activeMeeting || hasRequestedStage) return
     setHasRequestedStage(true)
-    await requestStage(activeMeeting.id)
+    rtkClient.relay((await requestStage(activeMeeting.id)).relay)
   }
 
   async function handleInviteToStage(userId: string) {
@@ -1441,13 +1552,13 @@ export default function InstructorMeetingsPage() {
   async function handleAcceptStageRequest(userId: string) {
     if (!activeMeeting) return
     setStageRequests((prev) => prev.filter((r) => r.userId !== userId))
-    await acceptStageRequest(activeMeeting.id, userId)
+    rtkClient.relay((await acceptStageRequest(activeMeeting.id, userId)).relay)
   }
 
   async function handleDeclineStageRequest(userId: string) {
     if (!activeMeeting) return
     setStageRequests((prev) => prev.filter((r) => r.userId !== userId))
-    await declineStageRequest(activeMeeting.id, userId)
+    rtkClient.relay((await declineStageRequest(activeMeeting.id, userId)).relay)
   }
 
   /* ── RENDER: MEETING ENDED ── */
@@ -1503,10 +1614,8 @@ export default function InstructorMeetingsPage() {
       <div className="fixed inset-0 z-50 flex flex-col bg-ws-page overflow-hidden">
         <style>{"nav.safe-area-bottom { display: none !important; }"}</style>
 
-        {/* Remote audio players */}
-        {Array.from(remoteParticipants.entries()).map(([id, p]) => (
-          <RemoteAudioPlayer key={`audio-${id}`} participantId={id} audioEnabled={p.audioEnabled} />
-        ))}
+        {/* The room's sound plays from lib/rtk-client.ts, not from this screen, so it survives a minimise. */}
+        {roomNotice && <RoomNotice message={roomNotice} onDismiss={() => setRoomNotice(null)} />}
 
         {/* Top bar */}
         <div className="relative z-10 flex items-center justify-between px-4 py-2 bg-transparent">
@@ -1839,6 +1948,7 @@ export default function InstructorMeetingsPage() {
           stageRequestCount={stageRequests.length}
           screenShareDisabled={!!screenSharer && !isScreenSharing}
           onToggleMute={toggleMute}
+          onMuteAll={handleMuteAll}
           onToggleVideo={toggleVideo}
           onToggleScreenShare={toggleScreenShare}
           onToggleLoudspeaker={toggleLoudspeaker}
