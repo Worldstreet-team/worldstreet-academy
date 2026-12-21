@@ -71,7 +71,10 @@ export function buildInterviewIcs(input: {
     )}`,
     ...(input.location ? [`LOCATION:${escapeText(input.location)}`] : []),
     `URL:${input.url}`,
-    ...(input.organizerName ? [`ORGANIZER;CN=${escapeText(input.organizerName)}:MAILTO:noreply@worldstreet.academy`] : []),
+    // A parameter value is quoted, not escaped: a comma, semicolon or colon in the name would break the line.
+    ...(input.organizerName
+      ? [`ORGANIZER;CN="${input.organizerName.replace(/["\r\n;:,]/g, " ")}":MAILTO:noreply@worldstreet.academy`]
+      : []),
     "BEGIN:VALARM",
     "TRIGGER:-PT30M",
     "ACTION:DISPLAY",

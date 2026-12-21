@@ -346,8 +346,12 @@ export async function startDollarDeposit(amountUsd: string, fundingCurrency: "US
     const user = await walletUser()
     if (!user) return { success: false as const, error: "Wallet unavailable" }
 
+    // Typed whole dollars or cents only: "10.999" must not silently become $11.00.
+    if (typeof amountUsd !== "string" || !/^\d{1,9}(\.\d{1,2})?$/.test(amountUsd.trim())) {
+      return { success: false as const, error: "Enter an amount in dollars and cents" }
+    }
     const amount = Number(amountUsd)
-    if (!Number.isFinite(amount) || amount < 1) {
+    if (amount < 1) {
       return { success: false as const, error: "Minimum deposit is $1.00" }
     }
 
@@ -391,8 +395,11 @@ export async function startFiatDeposit(amountNgn: string) {
     const user = await walletUser()
     if (!user) return { success: false as const, error: "Wallet unavailable" }
 
+    if (typeof amountNgn !== "string" || !/^\d{1,12}(\.\d{1,2})?$/.test(amountNgn.trim())) {
+      return { success: false as const, error: "Enter an amount in naira and kobo" }
+    }
     const amount = Number(amountNgn)
-    if (!Number.isFinite(amount) || amount < 100) {
+    if (amount < 100) {
       return { success: false as const, error: "Minimum deposit is ₦100" }
     }
 
@@ -503,8 +510,11 @@ export async function withdrawNgn(amountNgn: string, bankId: string, attemptKey?
     if (!user) return { success: false as const, error: "Wallet unavailable" }
     if (typeof bankId !== "string" || !bankId) return { success: false as const, error: "Choose a bank account" }
 
+    if (typeof amountNgn !== "string" || !/^\d{1,12}(\.\d{1,2})?$/.test(amountNgn.trim())) {
+      return { success: false as const, error: "Enter an amount in naira and kobo" }
+    }
     const amount = Number(amountNgn)
-    if (!Number.isFinite(amount) || amount < 100) {
+    if (amount < 100) {
       return { success: false as const, error: "Minimum withdrawal is ₦100" }
     }
 

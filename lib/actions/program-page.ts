@@ -9,6 +9,9 @@ import { countryName } from "@/lib/countries"
 import { maskedName } from "@/lib/masked-name"
 import { getCourseRatingSummary, type CourseRatingSummary } from "@/lib/actions/reviews"
 
+/** A real 24-hex id: mongoose.isValidObjectId also takes any 12-character string. */
+const OBJECT_ID = /^[a-f0-9]{24}$/i
+
 /**
  * Public reads behind the program page (`/programs/[slug]`): the curriculum
  * and the reviews. Both are anonymous server actions — callable by anyone,
@@ -49,7 +52,7 @@ export type ProgramCurriculumLesson = {
  */
 export async function fetchProgramCurriculum(courseId: string): Promise<ProgramCurriculumLesson[]> {
   try {
-    if (typeof courseId !== "string" || !mongoose.isValidObjectId(courseId)) return []
+    if (typeof courseId !== "string" || !OBJECT_ID.test(courseId)) return []
     await connectDB()
 
     const course = await Course.findOne({ _id: courseId, status: "published" }).select("packages").lean()
@@ -128,7 +131,7 @@ export async function fetchProgramReviews(
   pageSize = 6
 ): Promise<ProgramReviewsPage> {
   try {
-    if (typeof courseId !== "string" || !mongoose.isValidObjectId(courseId)) return EMPTY_PAGE
+    if (typeof courseId !== "string" || !OBJECT_ID.test(courseId)) return EMPTY_PAGE
     const safePage = Number.isInteger(page) && page >= 1 && page <= 1000 ? page : 1
     const limit = Number.isInteger(pageSize) ? Math.min(Math.max(pageSize, 1), MAX_PAGE_SIZE) : 6
 

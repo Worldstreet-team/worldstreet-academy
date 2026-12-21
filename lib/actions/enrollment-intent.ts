@@ -1,6 +1,5 @@
 "use server"
 
-import mongoose from "mongoose"
 import { revalidatePath } from "next/cache"
 import { z } from "zod/v4"
 import connectDB from "@/lib/db"
@@ -13,7 +12,7 @@ const SaveSchema = z.object({
   school: z.enum(SCHOOL_SLUGS),
   courseId: z
     .string()
-    .refine((v) => mongoose.Types.ObjectId.isValid(v), "Invalid program")
+    .regex(/^[a-f0-9]{24}$/, "Invalid program")
     .nullable()
     .default(null),
   packageKey: z.enum(["basic", "standard", "executive"]).nullable().default(null),

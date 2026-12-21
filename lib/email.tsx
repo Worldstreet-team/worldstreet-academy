@@ -30,7 +30,19 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 // shortcut: the spacing is per server process, the retry covers a second process; use Resend's batch API if lists reach the thousands.
 const SEND_GAP_MS = 125
 let nextSendAt = 0
+// Placeholder (mobile sign-up), blank or malformed addresses never reach Resend: they bounce and use up the rate budget.
+const MAILABLE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/
+function mailable(to: unknown) {
+  return ([] as unknown[])
+    .concat(to)
+    .every((addr) => typeof addr === "string" && MAILABLE.test(addr) && !addr.toLowerCase().endsWith("@users.noemail"))
+}
+
 resend.emails.send = (async (...args: Parameters<typeof rawSend>) => {
+  // Returned like a Resend refusal (not thrown), so every caller handles it the way it handles any failed send.
+  if (!mailable(args[0]?.to)) {
+    return { data: null, error: { name: "validation_error", message: "No mailable recipient", statusCode: 422 } } as unknown as Awaited<ReturnType<typeof rawSend>>
+  }
   let result = await spacedSend(args)
   for (let attempt = 1; attempt <= 3 && result.error?.name === "rate_limit_exceeded"; attempt++) {
     await sleep(1000 * attempt)
@@ -724,10 +736,8 @@ export type InterviewEmailData = {
 }
 
 function InterviewInviteEmail({ data }: { data: InterviewEmailData }) {
-  const when = new Date(data.scheduledAt).toLocaleString("en-US", {
-    dateStyle: "full",
-    timeStyle: "short",
-  })
+  // Server-local time is UTC in Docker, so an unlabelled hour read an hour early in Lagos.
+  const when = formatUtcDateTime(data.scheduledAt, "full")
   return (
     <Html style={base}>
       <BrandHead />
@@ -903,7 +913,7 @@ export async function sendSlotsProposedEmail(
       React.createElement(
         Text,
         { key: i, style: { ...muted, color: "#047857", fontWeight: 500, margin: "2px 0" } },
-        new Date(iso).toLocaleString("en-US", { dateStyle: "full", timeStyle: "short" })
+        formatUtcDateTime(iso, "full")
       )
     )
   )
@@ -953,11 +963,11 @@ export async function sendInterviewReminderEmail(
       to,
       subject:
         data.window === "1h"
-          ? `Your ${what} starts in about an hour`
-          : `Reminder: your ${what} is tomorrow`,
+          ? `Your ${what} starts soon`
+          : `Reminder: your ${what} is coming up`,
       react: React.createElement(SimplePipelineEmail, {
         preview: `${What} with ${data.counterpartName} — ${when}`,
-        title: data.window === "1h" ? "Starting soon" : `${What} tomorrow`,
+        title: data.window === "1h" ? "Starting soon" : `${What} coming up`,
         bodyText: `${data.recipientName}, your ${what} with ${data.counterpartName} is scheduled for ${when}. Join a couple of minutes early — you'll be admitted from the waiting room.`,
         ctaLabel: `Open ${what} room`,
         ctaUrl: data.joinUrl,
@@ -995,7 +1005,7 @@ export async function sendClassReminderEmail(
       to,
       subject:
         data.window === "1h"
-          ? "Your class starts in about an hour"
+          ? "Your class starts soon"
           : "Reminder: your class is coming up",
       react: React.createElement(SimplePipelineEmail, {
         preview: `${data.classTitle} — ${when}`,

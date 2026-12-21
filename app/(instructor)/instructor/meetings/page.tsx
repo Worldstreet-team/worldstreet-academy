@@ -1,7 +1,7 @@
 "use client"
 import { LinkIcon, Minimize2Icon } from "@/components/icons"
 
-import { useState, useEffect, useRef, useCallback } from "react"
+import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useSearchParams, useRouter } from "next/navigation"
 import { Topbar } from "@/components/platform/topbar"
@@ -9,6 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { rtkClient } from "@/lib/rtk-client"
+import { hostMayStart } from "@/lib/class-schedule"
 import { useUser } from "@/components/providers/user-provider"
 import { useMeeting } from "@/components/providers/meeting-provider"
 import type { MeetingEventPayload } from "@/lib/call-events"
@@ -36,6 +37,7 @@ import {
   declineStageRequest,
   acceptStageRequest,
   createCourseMeeting,
+  getMyMeetingState,
   type MeetingWithDetails,
   type MeetingParticipantDetails,
   type MeetingHistoryEntry,
@@ -93,6 +95,13 @@ const TILES_PER_PAGE = 4
 const ROOM_KEY = "ws:class-room"
 const NO_SHARE_NOTICE = "This phone's browser can't share its screen. Use the whiteboard, or join from a laptop to share."
 const MEETINGS_PATH = "/instructor/meetings"
+/** Shown when a server call throws (the connection dropped), so the setup overlay clears. */
+const NETWORK_ERROR = "Couldn't reach the server. Check your connection, then try again."
+
+/** How often someone waiting to be let in re-reads their own row (the admit notice rides Ably, which is off). */
+const WAITING_POLL_MS = 4_500
+/** No store to follow: useSyncExternalStore gives false on the server and through hydration, true after. */
+const subscribeNever = () => () => {}
 
 type ScreenSharer = { id: string; name: string; isLocal: boolean }
 
@@ -114,8 +123,15 @@ export default function InstructorMeetingsPage() {
   /* ── STATE ── */
 
   const queryClient = useQueryClient()
-  const { data: meetings = [], isLoading: isLoadingMeetings } = useMyMeetings()
-  const { data: meetingHistory = [], isLoading: isLoadingHistory } = useMeetingHistory()
+  // The shell caches the meetings list, so it can hold data before this page hydrates while the server
+  // rendered "loading". Lists show nothing until the page is hydrated (React #418).
+  const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false)
+  const { data: meetingsData = [], isLoading: isLoadingMeetingsData } = useMyMeetings()
+  const { data: historyData = [], isLoading: isLoadingHistoryData } = useMeetingHistory()
+  const meetings = hydrated ? meetingsData : []
+  const meetingHistory = hydrated ? historyData : []
+  const isLoadingMeetings = !hydrated || isLoadingMeetingsData
+  const isLoadingHistory = !hydrated || isLoadingHistoryData
   const [showCreate, setShowCreate] = useState(false)
 
   const [activeMeeting, setActiveMeeting] = useState<MeetingWithDetails | null>(null)
@@ -140,6 +156,7 @@ export default function InstructorMeetingsPage() {
   const [gridPage, setGridPage] = useState(0)
   const [setupMessage, setSetupMessage] = useState<string | null>(null)
   const [waitingForApproval, setWaitingForApproval] = useState<string | null>(null)
+  const [waitingMeetingId, setWaitingMeetingId] = useState<string | null>(null)
 
   const [activeTab, setActiveTab] = useState<ActiveTab | null>(null)
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([])
@@ -183,7 +200,9 @@ export default function InstructorMeetingsPage() {
   const [isMobile, setIsMobile] = useState(false)
 
   // Course-linked meetings
-  const { data: instructorCourses = [], isLoading: isLoadingCourses } = useInstructorMeetingCourses()
+  const { data: instructorCoursesData = [], isLoading: isLoadingCoursesData } = useInstructorMeetingCourses()
+  const instructorCourses = hydrated ? instructorCoursesData : []
+  const isLoadingCourses = !hydrated || isLoadingCoursesData
   const [showCourseMeetingModal, setShowCourseMeetingModal] = useState(false)
   const [selectedCourse, setSelectedCourse] = useState<CourseSummary | null>(null)
   const [scheduleNotice, setScheduleNotice] = useState<string | null>(null)
@@ -273,9 +292,46 @@ export default function InstructorMeetingsPage() {
     const joinId = searchParams.get("join")
     if (!joinId) return
     router.replace(MEETINGS_PATH, { scroll: false })
-    handleJoinByLink(joinId)
+    // A host's reminder link opened days before an interview must not start it: show the time instead.
+    // getMyMeetingState mints nothing, unlike getMeetingDetails.
+    getMyMeetingState(joinId)
+      .catch(() => null)
+      .then((res) => {
+        const mine = res?.success ? res.data : null
+        if (mine?.role === "host" && mine.status === "scheduled" && mine.scheduledAt && !hostMayStart(mine.scheduledAt)) {
+          const when = new Date(mine.scheduledAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })
+          setScheduleNotice(`This meeting is scheduled for ${when}. You can open it from 15 minutes before.`)
+          return
+        }
+        handleJoinByLink(joinId)
+      })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams])
+
+  // Waiting to be let in: the admit notice rides Ably (off), so read our own row until it changes.
+  useEffect(() => {
+    if (!waitingForApproval || !waitingMeetingId) return
+    const meetingId = waitingMeetingId
+    let cancelled = false
+    const timer = setInterval(async () => {
+      const res = await getMyMeetingState(meetingId).catch(() => null)
+      if (cancelled || !res?.success) return
+      if (res.data.myStatus === "admitted") {
+        setWaitingForApproval(null)
+        setWaitingMeetingId(null)
+        void handleJoinByLink(meetingId)
+      } else if (res.data.myStatus === "declined" || res.data.myStatus === "kicked" || res.data.status === "ended") {
+        setWaitingForApproval(null)
+        setWaitingMeetingId(null)
+        setScheduleNotice("The host didn't let you in, or the class has ended.")
+      }
+    }, WAITING_POLL_MS)
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [waitingForApproval, waitingMeetingId])
 
   useEffect(() => {
     if (!isJoined) return
@@ -1028,9 +1084,15 @@ export default function InstructorMeetingsPage() {
 
   async function handleCreate(title: string) {
     setShowCreate(false)
+    // A second room would init the video client again under a live (or minimised) class.
+    if (rtkClient.isInRoom && (activeMeetingRef.current || meetingCtx.activeMeetingInfo)) {
+      setScheduleNotice("Leave your current class first")
+      return
+    }
     setSetupMessage("Setting up your meeting...")
     playMeetingCreating()
-    const result = await createMeeting(title)
+    // A dropped connection throws; read it as a refusal so the setup overlay clears.
+    const result = await createMeeting(title).catch(() => ({ success: false, error: NETWORK_ERROR }) as Awaited<ReturnType<typeof createMeeting>>)
     if (result.success && result.meeting && result.authToken) {
       setActiveMeeting(result.meeting)
       setMyRole("host")
@@ -1049,11 +1111,17 @@ export default function InstructorMeetingsPage() {
     setShowCourseMeetingModal(false)
     setSelectedCourse(null)
 
+    // Starting now opens a room, so it can't run beside a live or minimised class. Scheduling doesn't open one.
+    if (!scheduledAtISO && rtkClient.isInRoom && (activeMeetingRef.current || meetingCtx.activeMeetingInfo)) {
+      setScheduleNotice("Leave your current class first")
+      return
+    }
+
     if (scheduledAtISO) {
       // A scheduled class is a record + notifications — no RTK join until the
       // host starts it from Active Meetings (joinMeeting flips it live).
       setSetupMessage("Scheduling your class...")
-      const result = await createCourseMeeting(courseId, title, undefined, scheduledAtISO)
+      const result = await createCourseMeeting(courseId, title, undefined, scheduledAtISO).catch(() => ({ success: false, error: NETWORK_ERROR }) as Awaited<ReturnType<typeof createCourseMeeting>>)
       setSetupMessage(null)
       if (result.success && result.meeting?.scheduledAt) {
         queryClient.invalidateQueries({ queryKey: queryKeys.meetings })
@@ -1073,7 +1141,7 @@ export default function InstructorMeetingsPage() {
 
     setSetupMessage("Setting up your live session...")
     playMeetingCreating()
-    const result = await createCourseMeeting(courseId, title)
+    const result = await createCourseMeeting(courseId, title).catch(() => ({ success: false, error: NETWORK_ERROR }) as Awaited<ReturnType<typeof createCourseMeeting>>)
     if (result.success && result.meeting && result.authToken) {
       setActiveMeeting(result.meeting)
       setMyRole("host")
@@ -1092,7 +1160,18 @@ export default function InstructorMeetingsPage() {
     setShowCourseMeetingModal(true)
   }
 
+  /** True when a room is open: the same class is brought back on screen, another class is refused. */
+  function refuseIfInRoom(meetingId: string): boolean {
+    const openId = activeMeetingRef.current?.id ?? meetingCtx.activeMeetingInfo?.meetingId
+    // No class on screen to leave (the page lost it): join as before, which replaces the stale room.
+    if (!rtkClient.isInRoom || !openId) return false
+    if (openId === meetingId) meetingCtx.setMinimized(false)
+    else setScheduleNotice("Leave your current class first")
+    return true
+  }
+
   async function handleJoinByLink(meetingId: string) {
+    if (refuseIfInRoom(meetingId)) return
     // Check if already in this meeting in another tab
     if (tabChannelRef.current) {
       const isOccupied = await new Promise<boolean>((resolve) => {
@@ -1136,11 +1215,12 @@ export default function InstructorMeetingsPage() {
     }
     
     setSetupMessage("Joining meeting...")
-    const result = await joinMeeting(meetingId)
+    const result = await joinMeeting(meetingId).catch(() => ({ success: false, error: NETWORK_ERROR }) as Awaited<ReturnType<typeof joinMeeting>>)
     if (result.success) {
       if (result.requiresApproval) {
         setSetupMessage(null)
         setWaitingForApproval(result.meeting?.title || "Meeting")
+        setWaitingMeetingId(meetingId)
         return
       }
       if (result.authToken && result.meeting) {
@@ -1179,12 +1259,14 @@ export default function InstructorMeetingsPage() {
   }
 
   async function handleRejoin(meeting: MeetingWithDetails) {
+    if (refuseIfInRoom(meeting.id)) return
     setSetupMessage("Connecting...")
-    const result = await joinMeeting(meeting.id)
+    const result = await joinMeeting(meeting.id).catch(() => ({ success: false, error: NETWORK_ERROR }) as Awaited<ReturnType<typeof joinMeeting>>)
     if (result.success) {
       if (result.requiresApproval) {
         setSetupMessage(null)
         setWaitingForApproval(result.meeting?.title || meeting.title)
+        setWaitingMeetingId(meeting.id)
         return
       }
       if (result.authToken && result.meeting) {
@@ -1278,7 +1360,7 @@ export default function InstructorMeetingsPage() {
     const start = meetingStartTimeRef.current
     let duration = ""
     if (start) {
-      const secs = Math.floor((Date.now() - start.getTime()) / 1000)
+      const secs = Math.max(0, Math.floor((Date.now() - start.getTime()) / 1000))
       const mm = Math.floor(secs / 60)
       const ss = secs % 60
       duration = mm > 0 ? `${mm}m ${ss}s` : `${ss}s`
@@ -1349,6 +1431,8 @@ export default function InstructorMeetingsPage() {
     } catch (e) {
       console.error("Toggle video:", e)
       setIsVideoOff(!next)
+      // Camera refused (blocked, or in use by another app): say so, as the microphone does.
+      if (!next) setRoomNotice("Your camera is blocked or in use by another app. Allow the camera for this site in your browser, then tap Start again.")
     }
   }
 
@@ -1367,13 +1451,17 @@ export default function InstructorMeetingsPage() {
 
   async function toggleLoudspeaker() {
     const next = !isLoudspeaker
-    setIsLoudspeaker(next)
     // Phones name their outputs ("Speakerphone", "Headset earpiece"). Pick by name; a browser that
-    // hides them keeps choosing for itself.
+    // hides them keeps choosing for itself. The label flips only once the output really switched.
     const devices = await navigator.mediaDevices.enumerateDevices().catch(() => [])
     const wanted = next ? /speaker/i : /earpiece|receiver/i
     const target = devices.find((d) => d.kind === "audiooutput" && wanted.test(d.label))
-    if (target) rtkClient.setSpeaker(target.deviceId)
+    if (!target) {
+      setRoomNotice(next ? "This device doesn't offer a speaker to switch to." : "This device doesn't offer an earpiece to switch to.")
+      return
+    }
+    rtkClient.setSpeaker(target.deviceId)
+    setIsLoudspeaker(next)
   }
 
   async function handleAdmit(userId: string) {
@@ -1522,11 +1610,15 @@ export default function InstructorMeetingsPage() {
   }
 
   async function handleDeleteHistory(meetingId: string) {
-    // Optimistic removal from cache
+    // The row leaves only once the server has deleted it; a refusal (a course class is kept) says why.
+    const result = await deleteMeetingHistory(meetingId).catch(() => ({ success: false, error: NETWORK_ERROR }))
+    if (!result.success) {
+      setScheduleNotice(result.error ?? "Couldn't delete this class from your history.")
+      return
+    }
     queryClient.setQueryData(queryKeys.meetingHistory, (old: MeetingHistoryEntry[] | undefined) =>
       old ? old.filter((h) => h.id !== meetingId) : []
     )
-    await deleteMeetingHistory(meetingId)
     queryClient.invalidateQueries({ queryKey: queryKeys.meetingHistory })
   }
 

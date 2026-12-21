@@ -188,6 +188,7 @@ export async function prepareCallTokens(callId: string): Promise<{
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
 
+    if (typeof callId !== "string" || !/^[a-f0-9]{24}$/.test(callId)) return { success: false, error: "Call not found" }
     const call = await Call.findById(callId)
     if (!call) return { success: false, error: "Call not found" }
     if (call.callerId.toString() !== currentUser.id) {
@@ -280,6 +281,7 @@ export async function answerCall(callId: string): Promise<{
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
+    if (typeof callId !== "string" || !/^[a-f0-9]{24}$/.test(callId)) return { success: false, error: "Call not found" }
 
     const call = await Call.findById(callId)
     if (!call) return { success: false, error: "Call not found" }
@@ -290,39 +292,34 @@ export async function answerCall(callId: string): Promise<{
       return { success: false, error: "Call is no longer ringing" }
     }
 
-    call.status = "ongoing"
-    call.answeredAt = new Date()
-    // 2026-11-12: lands only while still ringing. The caller hanging up in the
-    // same moment ("missed") was overwritten with "ongoing", a call stuck open.
-    call.$where = { status: "ringing" }
+    // 2026-12-21: was `call.$where = { status: "ringing" }` + save(). Mongoose ignores $where on a document,
+    // so a caller hanging up in the same moment ("missed") was overwritten with "ongoing", and the same call
+    // answered on two devices was accepted twice. An atomic update only lands while still ringing.
+    const answered = await Call.findOneAndUpdate(
+      { _id: call._id, status: "ringing", endedAt: null },
+      { status: "ongoing", answeredAt: new Date() },
+      { new: true }
+    )
+    if (!answered) return { success: false, error: "Call is no longer ringing" }
 
     console.log(`[AnswerCall] Call ${callId} status updated to: ongoing`)
 
-    // Save and notify caller in parallel — instant "answered" event
+    // Notify caller: instant "answered" event
     const eventPayload: CallEventPayload = {
       type: "call:answered",
       callId,
-      callType: call.type,
-      callerId: call.callerId.toString(),
+      callType: answered.type,
+      callerId: answered.callerId.toString(),
       callerName: "",
       callerAvatar: null,
       receiverId: currentUser.id,
-      conversationId: call.conversationId.toString(),
+      conversationId: answered.conversationId.toString(),
     }
-    // await Promise.all([
-    //   call.save(),
-    //   emitCallEvent(call.callerId.toString(), eventPayload),
-    // ])
-    try {
-      await call.save()
-    } catch {
-      return { success: false, error: "Call is no longer ringing" }
-    }
-    await emitCallEvent(call.callerId.toString(), eventPayload)
+    await emitCallEvent(answered.callerId.toString(), eventPayload)
 
     return {
       success: true,
-      authToken: call.receiverToken,
+      authToken: answered.receiverToken,
     }
   } catch (error) {
     console.error("Error answering call:", error)
@@ -341,6 +338,7 @@ export async function declineCall(callId: string): Promise<{
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
+    if (typeof callId !== "string" || !/^[a-f0-9]{24}$/.test(callId)) return { success: false, error: "Call not found" }
 
     const call = await Call.findById(callId)
     if (!call) return { success: false, error: "Call not found" }
@@ -351,27 +349,29 @@ export async function declineCall(callId: string): Promise<{
       return { success: false, error: "Call is no longer ringing" }
     }
 
-    call.status = "declined"
-    call.endedAt = new Date()
+    // 2026-12-21: was a plain save() after the read, which overwrote "missed" (caller cancelled) or
+    // "ongoing" (answered on another device) with "declined". Atomic, like answerCall.
+    const declined = await Call.findOneAndUpdate(
+      { _id: call._id, status: "ringing", endedAt: null },
+      { status: "declined", endedAt: new Date() },
+      { new: true }
+    )
+    if (!declined) return { success: false, error: "Call is no longer ringing" }
 
-    // Save, emit, and insert system message in parallel
     const eventPayload: CallEventPayload = {
       type: "call:declined",
       callId,
-      callType: call.type,
-      callerId: call.callerId.toString(),
+      callType: declined.type,
+      callerId: declined.callerId.toString(),
       callerName: "",
       callerAvatar: null,
       receiverId: currentUser.id,
-      conversationId: call.conversationId.toString(),
+      conversationId: declined.conversationId.toString(),
       status: "declined",
     }
-    await Promise.all([
-      call.save(),
-      emitCallEvent(call.callerId.toString(), eventPayload),
-    ])
+    await emitCallEvent(declined.callerId.toString(), eventPayload)
     // System message is non-critical — fire in background
-    backgroundWrite(insertCallSystemMessage(call))
+    backgroundWrite(insertCallSystemMessage(declined))
 
     return { success: true }
   } catch (error) {
@@ -392,6 +392,7 @@ export async function endCall(callId: string): Promise<{
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
 
+    if (typeof callId !== "string" || !/^[a-f0-9]{24}$/.test(callId)) return { success: false, error: "Call not found" }
     const call = await Call.findById(callId)
     if (!call) return { success: false, error: "Call not found" }
 
@@ -406,35 +407,28 @@ export async function endCall(callId: string): Promise<{
       return { success: true }
     }
 
-    // Calculate duration
+    // 2026-12-21: the status used to be decided from the read above. A receiver who answered in that moment
+    // was recorded as "missed" with no duration. The row is now claimed first, and its status is read from it.
     const endTime = new Date()
-    let duration = 0
-    if (call.answeredAt) {
-      duration = Math.floor((endTime.getTime() - call.answeredAt.getTime()) / 1000)
-    }
-
-    // If it was ringing and the caller ends it, mark as missed
-    const wasRinging = call.status === "ringing"
+    // The claim is `endedAt: null` (set only by ending a call, and answer/decline require it too), so
+    // exactly one side wins it and the other side's answer/decline can't land after it.
+    const before = await Call.findOneAndUpdate(
+      { _id: callId, status: { $nin: ["completed", "missed", "declined", "failed"] }, endedAt: null },
+      { endedAt: endTime },
+      { new: false }
+    )
+    // Only the side that claims the row emits + inserts the system message (the other side lost the race).
+    const wasRinging = before?.status === "ringing"
     const callerEnded = call.callerId.toString() === currentUser.id
     const newStatus = wasRinging
       ? callerEnded
         ? "missed"
         : "declined"
       : "completed"
-
-    // Atomic update: only if call is still in a non-terminal state
-    const updated = await Call.findOneAndUpdate(
-      {
-        _id: callId,
-        status: { $nin: ["completed", "missed", "declined", "failed"] },
-      },
-      {
-        status: newStatus,
-        endedAt: endTime,
-        duration,
-      },
-      { new: true }
-    )
+    const duration = before?.answeredAt ? Math.floor((endTime.getTime() - before.answeredAt.getTime()) / 1000) : 0
+    const updated = before
+      ? await Call.findOneAndUpdate({ _id: callId }, { status: newStatus, duration }, { new: true })
+      : null
 
     // Only emit + insert system message if WE won the race
     if (updated) {
@@ -485,7 +479,7 @@ export async function getCallHistory(conversationId: string): Promise<{
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
 
-    if (!Types.ObjectId.isValid(conversationId)) return { success: false, error: "Conversation not found" }
+    if (typeof conversationId !== "string" || !/^[a-f0-9]{24}$/.test(conversationId)) return { success: false, error: "Conversation not found" }
     // Only a participant reads a conversation's calls.
     const inConversation = await Conversation.exists({
       _id: conversationId,
@@ -596,7 +590,7 @@ export async function getCallStatus(callId: string): Promise<{
     if (!currentUser) return { success: false, error: "Unauthorized" }
 
     // Force fresh read - findOne creates a new query each time
-    if (!Types.ObjectId.isValid(callId)) return { success: false, error: "Call not found" }
+    if (typeof callId !== "string" || !/^[a-f0-9]{24}$/.test(callId)) return { success: false, error: "Call not found" }
     const me = new Types.ObjectId(currentUser.id)
     const call = await Call.findOne({ _id: callId, $or: [{ callerId: me }, { receiverId: me }] })
     if (!call) return { success: false, error: "Call not found" }
@@ -820,6 +814,7 @@ export async function rejoinCall(callId: string): Promise<{
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
 
+    if (typeof callId !== "string" || !/^[a-f0-9]{24}$/.test(callId)) return { success: false, error: "Call not found" }
     const call = await Call.findById(callId).lean()
     if (!call) return { success: false, error: "Call not found" }
 
@@ -964,6 +959,9 @@ export async function endCallByCallId(callId: string): Promise<void> {
   try {
     const currentUser = await initAction()
     if (!currentUser) return
+
+    // The beacon body is any string from the browser: a bad id threw a CastError and logged on every unload.
+    if (typeof callId !== "string" || !/^[a-f0-9]{24}$/.test(callId)) return
 
     const now = new Date()
     const call = await Call.findById(callId).lean()

@@ -280,7 +280,7 @@ export async function getConversations(): Promise<{
           participant: {
             id: otherParticipant?._id.toString() || "",
             name: otherParticipant
-              ? `${otherParticipant.firstName} ${otherParticipant.lastName}`.trim()
+              ? `${otherParticipant.firstName ?? ""} ${otherParticipant.lastName ?? ""}`.trim()
               : "Unknown",
             avatar: otherParticipant?.avatarUrl || null,
             isOnline: false, // Would need real-time presence system
@@ -347,7 +347,7 @@ export async function getMessages(conversationId: string): Promise<{
     const messagesWithDetails: MessageWithDetails[] = messages.filter((msg) => msg.senderId).map((msg) => ({
       id: msg._id.toString(),
       senderId: msg.senderId._id.toString(),
-      senderName: `${msg.senderId.firstName} ${msg.senderId.lastName}`.trim(),
+      senderName: `${msg.senderId.firstName ?? ""} ${msg.senderId.lastName ?? ""}`.trim(),
       senderAvatar: msg.senderId.avatarUrl || null,
       content: msg.content,
       type: msg.type,
@@ -395,6 +395,9 @@ export async function sendMessage(
       return { success: false, error: "Messages can be up to 5,000 characters" }
     }
     if (type === "text" && !content.trim()) return { success: false, error: "Write a message first" }
+    // 2026-12-21: CALL_EVENT: lines render as call bubbles and are left out of unread counts, so a typed one
+    // would pass as a call record. Only the call actions write them.
+    if (type === "text" && content.startsWith("CALL_EVENT:")) return { success: false, error: "This message can't be sent" }
     if (type !== "text" && !fileData) return { success: false, error: "Upload the file again" }
     if (
       fileData &&
@@ -464,7 +467,7 @@ export async function sendMessage(
     conversation.lastMessageAt = new Date()
     await conversation.save()
 
-    const senderName = `${currentUser.firstName} ${currentUser.lastName}`.trim()
+    const senderName = `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim()
     const senderAvatar = currentUser.avatarUrl || null
 
     // Emit SSE event to both the receiver AND sender for instant delivery.
@@ -565,7 +568,7 @@ export async function searchUsers(query: string): Promise<{
       success: true,
       users: users.map((u) => ({
         id: u._id.toString(),
-        name: `${u.firstName} ${u.lastName}`.trim(),
+        name: `${u.firstName ?? ""} ${u.lastName ?? ""}`.trim(),
         username: u.username,
         avatar: u.avatarUrl || null,
         role: u.role,
@@ -661,7 +664,7 @@ export async function markMessagesAsRead(conversationId: string): Promise<{
           messageId: "",
           conversationId,
           senderId: currentUser.id,
-          senderName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+          senderName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
           senderAvatar: currentUser.avatarUrl || null,
           content: "",
           messageType: "text",
@@ -735,7 +738,7 @@ export async function getRecentUsers(): Promise<{
       success: true,
       users: users.map((u) => ({
         id: u._id.toString(),
-        name: `${u.firstName} ${u.lastName}`.trim(),
+        name: `${u.firstName ?? ""} ${u.lastName ?? ""}`.trim(),
         username: u.username,
         avatar: u.avatarUrl || null,
         role: u.role,

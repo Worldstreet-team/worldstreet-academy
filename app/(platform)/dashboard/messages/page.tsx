@@ -53,7 +53,7 @@ import type { ConversationWithDetails as ConvType } from "@/lib/actions/messages
 
 
 // Extended message type with status for optimistic updates
-type OptimisticMessage = MessageWithDetails & { status?: "pending" | "sent" | "error"; uploadProgress?: number }
+type OptimisticMessage = MessageWithDetails & { status?: "pending" | "sent" | "error"; uploadProgress?: number; errorText?: string }
 
 /** How often an open thread reads its new messages while the realtime bus is down (see the poll effect). */
 const THREAD_POLL_MS = 4_000
@@ -386,10 +386,10 @@ export default function MessagesPage() {
           for (let i = 0; i < totalFiles; i++) {
             const attachment = imageAttachments[i]
             const contentType = attachment.file.type || "application/octet-stream"
-            const uploadUrlResult = await getImageUploadUrl(attachment.file.name, contentType)
+            const uploadUrlResult = await getImageUploadUrl(attachment.file.name, contentType, attachment.file.size)
 
             if (!uploadUrlResult.success || !uploadUrlResult.uploadUrl || !uploadUrlResult.publicUrl) {
-              throw new Error("Failed to get upload URL")
+              throw new Error(uploadUrlResult.error ?? "Couldn't upload the file. Try again.")
             }
 
             const uploadOk = await new Promise<boolean>((resolve) => {
@@ -418,7 +418,8 @@ export default function MessagesPage() {
             url: uploadedUrls[0],
             urls: uploadedUrls,
             name: imageAttachments[0].file.name,
-            size: `${imageAttachments.reduce((sum, a) => sum + a.file.size, 0) / 1024 / 1024 | 0} MB`,
+            // 2026-12-21: `| 0` cut the total to whole MB, so a set under 1 MB showed "0 MB".
+            size: `${(imageAttachments.reduce((sum, a) => sum + a.file.size, 0) / 1024 / 1024).toFixed(2)} MB`,
           }
         } else {
           // Single file upload (image, video, audio, file)
@@ -427,17 +428,17 @@ export default function MessagesPage() {
           let uploadUrlResult
 
           if (messageType === "image") {
-            uploadUrlResult = await getImageUploadUrl(attachment.file.name, contentType)
+            uploadUrlResult = await getImageUploadUrl(attachment.file.name, contentType, attachment.file.size)
           } else if (messageType === "video") {
-            uploadUrlResult = await getVideoUploadUrl(attachment.file.name, contentType)
+            uploadUrlResult = await getVideoUploadUrl(attachment.file.name, contentType, attachment.file.size)
           } else if (messageType === "audio") {
-            uploadUrlResult = await getAudioUploadUrl(attachment.file.name, contentType)
+            uploadUrlResult = await getAudioUploadUrl(attachment.file.name, contentType, attachment.file.size)
           } else {
-            uploadUrlResult = await getImageUploadUrl(attachment.file.name, contentType)
+            uploadUrlResult = await getImageUploadUrl(attachment.file.name, contentType, attachment.file.size)
           }
 
           if (!uploadUrlResult.success || !uploadUrlResult.uploadUrl || !uploadUrlResult.publicUrl) {
-            throw new Error("Failed to get upload URL")
+            throw new Error(uploadUrlResult.error ?? "Couldn't upload the file. Try again.")
           }
 
           const uploadOk = await new Promise<boolean>((resolve) => {
@@ -490,9 +491,10 @@ export default function MessagesPage() {
       }
     } catch (error) {
       console.error("Error sending message:", error)
-      // Mark message as failed
-      setMessages((prev) => 
-        prev.map((m) => m.id === tempId ? { ...m, status: "error" as const } : m)
+      // Mark message as failed, and say why (the server's reason, or the upload's)
+      const errorText = error instanceof Error ? error.message : undefined
+      setMessages((prev) =>
+        prev.map((m) => m.id === tempId ? { ...m, status: "error" as const, errorText } : m)
       )
     }
   }, [selectedParticipant])

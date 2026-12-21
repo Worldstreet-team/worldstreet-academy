@@ -75,7 +75,9 @@ export async function adminListCourses(filters?: {
     await connectDB()
     await requireAdmin()
 
-    const page = Math.max(1, filters?.page ?? 1)
+    // A browser-sent page: anything but a whole number from 1 is the first page (NaN and 0 reach skip() otherwise).
+    const requested = Math.floor(Number(filters?.page))
+    const page = Number.isSafeInteger(requested) && requested >= 1 ? requested : 1
     const query: Record<string, unknown> = {}
     // Only literal strings reach the query — a server action may be sent anything.
     if (typeof filters?.status === "string" && filters.status !== "all") query.status = filters.status
@@ -352,7 +354,9 @@ export async function adminListReviews(filters?: {
     await connectDB()
     await requireAdmin()
 
-    const page = Math.max(1, filters?.page ?? 1)
+    // A browser-sent page: anything but a whole number from 1 is the first page (NaN and 0 reach skip() otherwise).
+    const requested = Math.floor(Number(filters?.page))
+    const page = Number.isSafeInteger(requested) && requested >= 1 ? requested : 1
     const query: Record<string, unknown> = {}
     if (filters?.filter === "reported") query.reportCount = { $gt: 0 }
     if (filters?.filter === "hidden") query.isHidden = true
@@ -598,6 +602,10 @@ export async function adminAddTeachingFaculty(
       return { success: true, data: { userId: null, invited: true, emailed: mail.success } }
     }
     if (user._id.toString() === course.instructor.toString()) return { success: false, error: "They already own this program." }
+    // Before the promotion below: a former faculty member still listed here must not be made an instructor for nothing.
+    if ((course.teachingFaculty ?? []).some((id) => id.toString() === user._id.toString())) {
+      return { success: false, error: "They already teach this program." }
+    }
     if (user.role !== "INSTRUCTOR" && user.role !== "ADMIN") {
       if (makeInstructor !== true) {
         return {
@@ -609,9 +617,6 @@ export async function adminAddTeachingFaculty(
       const promoted = await applyRoleChange(admin, user._id.toString(), () => ({ role: "INSTRUCTOR", adminLevel: null }))
       if (!promoted.success) return { success: false, error: promoted.error }
       revalidatePath("/admin/users")
-    }
-    if ((course.teachingFaculty ?? []).some((id) => id.toString() === user._id.toString())) {
-      return { success: false, error: "They already teach this program." }
     }
 
     // Targeted write, filtered to programs again: a kind change since the read can't slip one through.

@@ -61,6 +61,10 @@ function plural({ count, one, many }: Blocker): string {
  */
 export async function courseDeletionRefusal(courseId: Types.ObjectId): Promise<string | null> {
   const course = courseId
+  // A class still running (its room is live) is deleted with its Meeting, which would end the call mid-class.
+  if (await Meeting.exists({ courseId: course, status: { $in: ["waiting", "active"] } })) {
+    return "A class is running on it right now, so it can't be deleted until the class ends."
+  }
   const [
     enrollments,
     orders,

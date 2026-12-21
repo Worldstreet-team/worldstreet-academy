@@ -11,16 +11,19 @@ type AblyTokenData = {
   clientId: string | undefined
 }
 
+let _warnedTokenDown = false
+
 /**
  * Server action to generate a scoped Ably token for the current user.
  * Replaces the previous /api/ably-token route handler.
  *
- * `code: "not_configured"` means retrying can't help (no key, or Ably rejected
- * it); `"unavailable"` is a passing failure worth retrying.
+ * Every failure is `code: "not_configured"`: the client treats that as permanent and stops
+ * reconnecting. 2026-12-21: a network error used to be "unavailable" (retried every second, one
+ * server action and one log line per try), and every failure is logged once per process only.
  */
 export async function getAblyTokenAction(): Promise<
   | { success: true; data: AblyTokenData }
-  | { success: false; error: string; code: "unauthorized" | "not_configured" | "unavailable" }
+  | { success: false; error: string; code: "unauthorized" | "not_configured" }
 > {
   try {
     const user = await getCurrentUser()
@@ -38,13 +41,14 @@ export async function getAblyTokenAction(): Promise<
       },
     }
   } catch (error) {
-    console.error("[Ably] token request failed:", error)
-    const status = (error as { statusCode?: unknown })?.statusCode
-    const rejected = typeof status === "number" && status >= 400 && status < 500
+    if (!_warnedTokenDown) {
+      _warnedTokenDown = true
+      console.warn("[Ably] token request failed; live updates are off, pages poll instead:", error)
+    }
     return {
       success: false,
       error: "Live updates are unavailable right now",
-      code: !process.env.ABLY_API_KEY || rejected ? "not_configured" : "unavailable",
+      code: "not_configured",
     }
   }
 }

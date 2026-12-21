@@ -101,12 +101,13 @@ export async function getResourceUploadUrl(
         error: "Unsupported file type. Upload a PDF, eBook, document, spreadsheet, slide deck or zip.",
       }
     }
-    if (sizeBytes <= 0 || sizeBytes > MAX_RESOURCE_BYTES) {
+    if (!Number.isInteger(sizeBytes) || sizeBytes <= 0 || sizeBytes > MAX_RESOURCE_BYTES) {
       return { success: false, error: `File is too large (max ${MAX_RESOURCE_BYTES / 1024 / 1024} MB).` }
     }
 
     const storageKey = generateResourceKey(filename)
-    const { uploadUrl } = await generatePresignedUploadUrl(storageKey, contentType, 3600, R2_RESOURCE_BUCKET)
+    // Signed as Content-Length, so the bucket refuses a PUT of any other size (the 100 MB cap was only checked here).
+    const { uploadUrl } = await generatePresignedUploadUrl(storageKey, contentType, 3600, R2_RESOURCE_BUCKET, sizeBytes)
     return { success: true, uploadUrl, storageKey, kind }
   } catch (error) {
     console.error("Resource upload URL error:", error)

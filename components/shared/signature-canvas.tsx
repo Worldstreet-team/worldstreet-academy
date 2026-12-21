@@ -164,7 +164,7 @@ export function SignatureCanvas({
 
       const file = new File([blob], "signature.png", { type: "image/png" })
 
-      const result = await getImageUploadUrl(file.name, file.type)
+      const result = await getImageUploadUrl(file.name, file.type, file.size)
       if (!result.success || !result.uploadUrl || !result.publicUrl) {
         throw new Error("Failed to get upload URL")
       }
@@ -190,7 +190,7 @@ export function SignatureCanvas({
     if (!file.type.startsWith("image/")) return
     setIsSaving(true)
     try {
-      const result = await getImageUploadUrl(file.name, file.type)
+      const result = await getImageUploadUrl(file.name, file.type, file.size)
       if (!result.success || !result.uploadUrl || !result.publicUrl) {
         throw new Error("Failed to get upload URL")
       }

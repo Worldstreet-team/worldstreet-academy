@@ -1,7 +1,8 @@
 "use client"
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { reloadForStaleDeploy } from "@/lib/report-client-error"
 
 function makeQueryClient() {
   return new QueryClient({
@@ -36,6 +37,15 @@ function getQueryClient() {
 
 export function QueryProvider({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(getQueryClient)
+
+  // A click-time server action (not a render error) reaches no error boundary, only the unhandled rejection.
+  useEffect(() => {
+    const onRejection = (event: PromiseRejectionEvent) => {
+      reloadForStaleDeploy(event.reason)
+    }
+    window.addEventListener("unhandledrejection", onRejection)
+    return () => window.removeEventListener("unhandledrejection", onRejection)
+  }, [])
 
   return (
     <QueryClientProvider client={queryClient}>

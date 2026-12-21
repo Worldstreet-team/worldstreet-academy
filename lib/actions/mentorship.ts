@@ -295,6 +295,10 @@ export async function requestMentorshipSession(input: {
     if (!access || !includesMentorship(access.course, access)) {
       return { success: false, error: "Private mentorship isn't included in your plan" }
     }
+    // A teacher of the program can't book a session with themselves.
+    if (await teachesCourse(user, access.course.id, "_id", "executive")) {
+      return { success: false, error: "You can't book a session on a program you teach" }
+    }
 
     let sessionId: string
     try {

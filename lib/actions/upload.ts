@@ -7,6 +7,7 @@ import {
   generateFileKey,
   generateApplicationDocumentKey,
   hasPrivateResourceBucket,
+  R2_BUCKET,
   R2_RESOURCE_BUCKET,
 } from "@/lib/r2"
 
@@ -18,22 +19,51 @@ export type PresignedUrlResponse = {
   error?: string
 }
 
+const MB = 1024 * 1024
+const IMAGE_MAX_BYTES = 10 * MB
+const VIDEO_MAX_BYTES = 2048 * MB
+const AUDIO_MAX_BYTES = 25 * MB
+/** Public-bucket types only: no SVG (it can run script when opened from the bucket's URL). */
+const IMAGE_TYPES = ["image/png", "image/jpeg", "image/jpg", "image/webp", "image/gif", "image/avif", "image/heic", "image/heif"]
+const VIDEO_TYPES = ["video/mp4", "video/webm", "video/quicktime", "video/3gpp", "video/x-msvideo", "video/x-matroska", "video/mpeg", "video/ogg"]
+const AUDIO_TYPES = ["audio/webm", "audio/ogg", "audio/mp4", "audio/x-m4a", "audio/aac", "audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav"]
+
+/**
+ * The type and, when the caller gives it, the size of a public upload. A given
+ * size is signed in (Content-Length), so the browser's PUT must match it.
+ */
+function mediaProblem(
+  contentType: string,
+  types: readonly string[],
+  maxBytes: number,
+  noun: string,
+  sizeBytes?: number
+): string | null {
+  // A recorded voice note arrives as "audio/webm;codecs=opus": the part before ";" is the type.
+  if (typeof contentType !== "string" || !types.includes(contentType.split(";")[0].trim().toLowerCase())) return `Invalid file type. Please upload ${noun}.`
+  if (sizeBytes !== undefined && (!Number.isInteger(sizeBytes) || sizeBytes < 1)) return "Choose the file again"
+  if (sizeBytes !== undefined && sizeBytes > maxBytes) {
+    return `That file is too large. Files of this kind can be up to ${maxBytes / MB} MB.`
+  }
+  return null
+}
+
 /**
  * Get a presigned URL for uploading an image (thumbnail)
  */
 export async function getImageUploadUrl(
   filename: string,
-  contentType: string
+  contentType: string,
+  sizeBytes?: number
 ): Promise<PresignedUrlResponse> {
   try {
     if (!(await getCurrentUser())) return { success: false, error: "Sign in to upload files." }
 
-    if (!contentType.startsWith("image/")) {
-      return { success: false, error: "Invalid file type. Please upload an image." }
-    }
+    const problem = mediaProblem(contentType, IMAGE_TYPES, IMAGE_MAX_BYTES, "an image", sizeBytes)
+    if (problem) return { success: false, error: problem }
 
     const key = generateFileKey("image", filename)
-    const { uploadUrl, publicUrl } = await generatePresignedUploadUrl(key, contentType)
+    const { uploadUrl, publicUrl } = await generatePresignedUploadUrl(key, contentType, 3600, R2_BUCKET, sizeBytes)
 
     return { success: true, uploadUrl, publicUrl, key }
   } catch (error) {
@@ -47,17 +77,17 @@ export async function getImageUploadUrl(
  */
 export async function getVideoUploadUrl(
   filename: string,
-  contentType: string
+  contentType: string,
+  sizeBytes?: number
 ): Promise<PresignedUrlResponse> {
   try {
     if (!(await getCurrentUser())) return { success: false, error: "Sign in to upload files." }
 
-    if (!contentType.startsWith("video/")) {
-      return { success: false, error: "Invalid file type. Please upload a video." }
-    }
+    const problem = mediaProblem(contentType, VIDEO_TYPES, VIDEO_MAX_BYTES, "a video", sizeBytes)
+    if (problem) return { success: false, error: problem }
 
     const key = generateFileKey("video", filename)
-    const { uploadUrl, publicUrl } = await generatePresignedUploadUrl(key, contentType)
+    const { uploadUrl, publicUrl } = await generatePresignedUploadUrl(key, contentType, 3600, R2_BUCKET, sizeBytes)
 
     return { success: true, uploadUrl, publicUrl, key }
   } catch (error) {
@@ -71,17 +101,17 @@ export async function getVideoUploadUrl(
  */
 export async function getAudioUploadUrl(
   filename: string,
-  contentType: string
+  contentType: string,
+  sizeBytes?: number
 ): Promise<PresignedUrlResponse> {
   try {
     if (!(await getCurrentUser())) return { success: false, error: "Sign in to upload files." }
 
-    if (!contentType.startsWith("audio/")) {
-      return { success: false, error: "Invalid file type. Please upload an audio file." }
-    }
+    const problem = mediaProblem(contentType, AUDIO_TYPES, AUDIO_MAX_BYTES, "an audio file", sizeBytes)
+    if (problem) return { success: false, error: problem }
 
     const key = generateFileKey("audio", filename)
-    const { uploadUrl, publicUrl } = await generatePresignedUploadUrl(key, contentType)
+    const { uploadUrl, publicUrl } = await generatePresignedUploadUrl(key, contentType, 3600, R2_BUCKET, sizeBytes)
 
     return { success: true, uploadUrl, publicUrl, key }
   } catch (error) {

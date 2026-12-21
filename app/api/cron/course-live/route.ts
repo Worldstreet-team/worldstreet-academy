@@ -85,13 +85,18 @@ export async function POST(request: NextRequest) {
         else emailsFailed++
       }
 
-      await notifyUser(user._id.toString(), {
-        type: "course",
-        title: "Your course is now live",
-        body: `"${course.title}" just went live — your seat is reserved.`,
-        href: `/dashboard/courses/${course._id.toString()}`,
-        courseId: course._id.toString(),
-      })
+      // One failed bell must not end the batch: the course is already stamped, so the rest would never hear.
+      try {
+        await notifyUser(user._id.toString(), {
+          type: "course",
+          title: "Your course is now live",
+          body: `"${course.title}" just went live — your seat is reserved.`,
+          href: `/dashboard/courses/${course._id.toString()}`,
+          courseId: course._id.toString(),
+        })
+      } catch (error) {
+        console.error("[course-live] bell failed:", user._id.toString(), error)
+      }
     }
   }
 

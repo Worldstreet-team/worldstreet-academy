@@ -15,7 +15,8 @@ import {
 import { getCurrentUser } from "@/lib/auth/actions"
 import { requireAdmin, syncRoleToClerk } from "@/lib/auth/admin"
 import { notifyUser, notifyAdmins } from "@/lib/notify"
-import { createMeeting as createRTKMeeting, addParticipant } from "@/lib/realtime"
+import { createMeeting as createRTKMeeting, addParticipant, closeRoom } from "@/lib/realtime"
+import { closeAllAttendance } from "@/lib/attendance"
 import { buildInterviewIcs } from "@/lib/ics"
 import {
   sendApplicationReceivedEmail,
@@ -57,6 +58,11 @@ const PAGE_SIZE = 20
 /** Server actions take any argument: an id is checked as 24-hex before any query (an object is a Mongo operator). */
 function isObjectId(value: unknown): value is string {
   return typeof value === "string" && /^[a-f0-9]{24}$/.test(value)
+}
+
+/** An admin's name for audit trails and emails; a blank name falls back to their email, never "". */
+function adminLabel(admin: { firstName?: string | null; lastName?: string | null; email?: string | null }): string {
+  return `${admin.firstName ?? ""} ${admin.lastName ?? ""}`.trim() || admin.email || "WorldStreet team"
 }
 
 /** Longest reviewer note or decision note (2026-11-12): the decision note is emailed. */
@@ -456,7 +462,7 @@ export async function submitInstructorApplication(input: ApplicationAnswersInput
         {
           status: "submitted",
           at: new Date(),
-          by: `${user.firstName} ${user.lastName}`.trim(),
+          by: `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim(),
         },
       ],
     })
@@ -467,7 +473,7 @@ export async function submitInstructorApplication(input: ApplicationAnswersInput
     void notifyAdmins({
       type: "application",
       title: "New staff tutor application",
-      body: `${user.firstName} ${user.lastName} applied: "${headline}"`,
+      body: `${user.firstName ?? ""} ${user.lastName ?? ""} applied: "${headline}"`.trim(),
       href: `/admin/applications/${application._id.toString()}`,
     })
     void (async () => {
@@ -478,7 +484,7 @@ export async function submitInstructorApplication(input: ApplicationAnswersInput
           .filter((a) => a.email && !a.email.endsWith("@users.noemail"))
           .map((a) =>
             sendNewApplicationAdminEmail(a.email, {
-              applicantName: `${user.firstName} ${user.lastName}`.trim(),
+              applicantName: `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim(),
               applicantAvatarUrl: user.avatarUrl ?? undefined,
               headline,
               reviewUrl,
@@ -591,7 +597,7 @@ export async function withdrawInstructorApplication() {
     app.history.push({
       status: "withdrawn",
       at: new Date(),
-      by: `${user.firstName} ${user.lastName}`.trim(),
+      by: `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim(),
     })
     await app.save()
 
@@ -641,7 +647,9 @@ export async function adminListApplications(filters?: {
     await connectDB()
     const admin = await requireAdmin()
 
-    const page = Math.max(1, filters?.page ?? 1)
+    // A browser-sent page: anything but a whole number from 1 is the first page (NaN and 0 reach skip() otherwise).
+    const requested = Math.floor(Number(filters?.page))
+    const page = Number.isSafeInteger(requested) && requested >= 1 ? requested : 1
     const query: Record<string, unknown> = {}
     if (filters?.status === "active") {
       query.status = { $in: ACTIVE_APPLICATION_STATUSES }
@@ -951,8 +959,11 @@ async function scheduleInterviewCore(
 
   if (meetingDoc) {
     meetingDoc.scheduledAt = scheduledAt
-    // A moved interview needs fresh reminders.
-    meetingDoc.reminders = { h24SentAt: null, h1SentAt: null }
+    // A moved interview needs fresh reminders; saving the same time again keeps the ones already sent.
+    if (meetingDoc.scheduledAt?.getTime() !== scheduledAt.getTime()) {
+      meetingDoc.scheduledAt = scheduledAt
+      meetingDoc.reminders = { h24SentAt: null, h1SentAt: null }
+    }
     await meetingDoc.save()
     rescheduled = true
   } else {
@@ -1125,10 +1136,24 @@ async function scheduleOfficeInterview(
   })
   await app.save()
   if (replacedRoom) {
-    await Meeting.updateOne(
-      { _id: replacedRoom, status: { $ne: "ended" } },
-      { $set: { status: "ended", endedAt: new Date() } }
-    )
+    // Closed the way endMeeting closes a room: its people leave, attendance closes, the video room shuts.
+    // A room that is live is refused before this point (liveOnlineRoomOf).
+    const oldRoom = await Meeting.findOne({ _id: replacedRoom, status: { $ne: "ended" } }).select("meetingId").lean()
+    if (oldRoom) {
+      const endedAt = new Date()
+      // Only a room still waiting to start is ended. One that went live since the check is left alone.
+      const closed = await Meeting.updateOne(
+        { _id: oldRoom._id, status: { $in: ["scheduled", "waiting"] } },
+        { $set: { status: "ended", endedAt, "participants.$[p].status": "left", "participants.$[p].leftAt": endedAt } },
+        { arrayFilters: [{ "p.status": "admitted" }] }
+      )
+      if (closed.matchedCount === 1) {
+        await closeAllAttendance(oldRoom._id.toString(), endedAt)
+        if (oldRoom.meetingId) {
+          closeRoom(oldRoom.meetingId).catch((err) => console.error("[Interview] closing the old room failed:", err))
+        }
+      }
+    }
   }
   await User.findByIdAndUpdate(applicant._id, { $set: { instructorStatus: "interview" } })
 
@@ -1166,6 +1191,14 @@ async function scheduleOfficeInterview(
   }
 
   return { meetingId: null, joinPath: null, rescheduled }
+}
+
+/** The online room a move to the office would close; refused while it is live. */
+const LIVE_ROOM_MOVE_MESSAGE =
+  "The video interview is live right now, so it can't be moved to the office. End it first, then try again."
+
+async function onlineRoomIsLive(app: HydratedDocument<import("@/lib/db/models").IInstructorApplication>): Promise<boolean> {
+  return !!app.interviewMeetingId && !!(await Meeting.exists({ _id: app.interviewMeetingId, status: "active" }))
 }
 
 /** Books the interview the chosen way: an online room, or a time and address at the office. */
@@ -1212,7 +1245,11 @@ export async function adminScheduleInterview(
       return { success: false, error: `Application is already ${app.status}` }
     }
 
-    const adminName = `${admin.firstName} ${admin.lastName}`.trim()
+    if (place.data.mode === "office" && (await onlineRoomIsLive(app))) {
+      return { success: false, error: LIVE_ROOM_MOVE_MESSAGE }
+    }
+
+    const adminName = adminLabel(admin)
     const result = await bookInterview(
       app,
       { id: admin.id, name: adminName, avatarUrl: admin.avatarUrl },
@@ -1274,7 +1311,7 @@ export async function adminRequestTeachingDemo(
       return { success: false, error: "This teaching demonstration already has an outcome" }
     }
 
-    const adminName = `${admin.firstName} ${admin.lastName}`.trim()
+    const adminName = adminLabel(admin)
     let result: Awaited<ReturnType<typeof scheduleInterviewCore>>
     try {
       result = await scheduleInterviewCore(
@@ -1335,7 +1372,7 @@ export async function adminRecordDemoOutcome(
     app.history.push({
       status: app.status,
       at: now,
-      by: `${admin.firstName} ${admin.lastName}`.trim(),
+      by: adminLabel(admin),
       note:
         `Teaching demonstration: ${parsed.data.outcome === "passed" ? "passed" : "not passed"}` +
         (parsed.data.note ? ` — ${parsed.data.note}` : ""),
@@ -1393,7 +1430,7 @@ export async function adminProposeSlots(
       return { success: false, error: `Application is already ${app.status}` }
     }
 
-    const adminName = `${admin.firstName} ${admin.lastName}`.trim()
+    const adminName = adminLabel(admin)
     app.proposedSlots = parsed as typeof app.proposedSlots
     app.slotsProposedBy = admin.id as unknown as typeof app.slotsProposedBy
     app.slotsProposedAt = new Date()
@@ -1482,11 +1519,14 @@ export async function pickInterviewSlot(applicationId: string, slotAtISO: string
     if (!host) return { success: false, error: "No reviewer available — contact support" }
 
     const hostName = `${host.firstName ?? ""} ${host.lastName ?? ""}`.trim() || "WorldStreet Team"
-    const applicantName = `${user.firstName} ${user.lastName}`.trim()
+    const applicantName = `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() || "The applicant"
     // Booked the way the reviewer proposed: at the office when they gave an address, else online.
     const planned = plannedInterviewOf(app)
     const place: InterviewPlace =
       planned.mode === "office" && planned.location ? { mode: "office", location: planned.location } : { mode: "online" }
+    if (place.mode === "office" && (await onlineRoomIsLive(app))) {
+      return { success: false, error: LIVE_ROOM_MOVE_MESSAGE }
+    }
     const result = await bookInterview(
       app,
       { id: host._id.toString(), name: hostName, avatarUrl: host.avatarUrl ?? null },
@@ -1525,13 +1565,17 @@ export async function adminStartApplicationReview(applicationId: string) {
       return { success: false, error: `Can't start review from status "${app.status}"` }
     }
 
-    app.status = "under_review"
-    app.history.push({
-      status: "under_review",
-      at: new Date(),
-      by: `${admin.firstName} ${admin.lastName}`.trim(),
-    })
-    await app.save()
+    // Claimed on the status read above: a double click must not log the review twice or email the applicant twice.
+    const started = await InstructorApplication.updateOne(
+      { _id: app._id, status: "submitted" },
+      {
+        $set: { status: "under_review" },
+        $push: { history: { status: "under_review", at: new Date(), by: adminLabel(admin) } },
+      }
+    )
+    if (started.matchedCount === 0) {
+      return { success: false, error: "This application changed in the meantime. Reload and try again." }
+    }
 
     await notifyUser(app.user.toString(), {
       type: "application",
@@ -1577,7 +1621,7 @@ export async function adminAddApplicationNote(applicationId: string, note: strin
         $push: {
           reviewerNotes: {
             by: admin.id,
-            byName: `${admin.firstName} ${admin.lastName}`.trim(),
+            byName: adminLabel(admin),
             note: trimmed,
             at: new Date(),
           },
@@ -1649,7 +1693,7 @@ export async function adminDecideApplication(
     if (!user && decision === "approved") return { success: false, error: "Applicant no longer exists" }
 
     const decisionNote = typeof note === "string" ? note.trim() : ""
-    const adminName = `${admin.firstName} ${admin.lastName}`.trim()
+    const adminName = adminLabel(admin)
 
     app.status = decision
     app.decidedBy = admin.id as unknown as typeof app.decidedBy
@@ -1702,12 +1746,13 @@ export async function adminDecideApplication(
           $set: {
             instructorStatus: "approved",
             instructorProfile: {
-              headline: app.answers.headline,
+              // A re-approved faculty member keeps the headline and expertise they already set.
+              headline: user.instructorProfile?.headline?.trim() ? user.instructorProfile.headline : app.answers.headline,
               specialization: user.instructorProfile?.specialization ?? null,
               experience: currentExperience?.trim() ? currentExperience : app.answers.experience?.trim() || null,
               credentials: [...(user.instructorProfile?.credentials ?? [])],
               featured: user.instructorProfile?.featured ?? false,
-              expertise: app.answers.expertise ?? [],
+              expertise: user.instructorProfile?.expertise?.length ? [...user.instructorProfile.expertise] : (app.answers.expertise ?? []),
               socialLinks: {
                 twitter: app.answers.twitter ?? undefined,
                 linkedin: app.answers.linkedin ?? undefined,
@@ -1775,7 +1820,7 @@ export async function adminAssignApplication(applicationId: string, assign: bool
     const app = await InstructorApplication.findById(applicationId)
     if (!app) return { success: false, error: "Application not found" }
 
-    const adminName = `${admin.firstName} ${admin.lastName}`.trim()
+    const adminName = adminLabel(admin)
     if (assign) {
       app.assignedTo = admin.id as unknown as typeof app.assignedTo
       app.assignedToName = adminName
@@ -1828,7 +1873,7 @@ export async function adminSaveScorecard(
       productionReadiness: clamp(valid.productionReadiness),
       recommendation: valid.recommendation,
       notes: valid.notes?.trim() ?? "",
-      byName: `${admin.firstName} ${admin.lastName}`.trim(),
+      byName: adminLabel(admin),
       at: new Date(),
     }
 

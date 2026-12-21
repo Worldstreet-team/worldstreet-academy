@@ -5,10 +5,14 @@ import { Types } from "mongoose"
 import { getCourseAccess } from "@/lib/course-access"
 import { initAction } from "./helpers"
 
+const OBJECT_ID = /^[a-f0-9]{24}$/i
+
 export async function vividMarkLessonComplete(p: { courseId: string; lessonId: string }) {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Not authenticated" }
+    if (typeof p.courseId !== "string" || !OBJECT_ID.test(p.courseId)) return { success: false, error: "Course not found" }
+    if (typeof p.lessonId !== "string" || !OBJECT_ID.test(p.lessonId)) return { success: false, error: "Lesson not found" }
 
     const { markLessonComplete } = await import("@/lib/actions/student")
     const result = await markLessonComplete(p.courseId, p.lessonId)
@@ -24,6 +28,7 @@ export async function vividMarkCourseComplete(p: { courseId: string }) {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Not authenticated" }
+    if (typeof p.courseId !== "string" || !OBJECT_ID.test(p.courseId)) return { success: false, error: "Course not found" }
 
     const { markCourseComplete } = await import("@/lib/actions/student")
     const result = await markCourseComplete(p.courseId)
@@ -52,6 +57,7 @@ export async function vividGetWatchProgress(p: { courseId: string }) {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Not authenticated" }
+    if (typeof p.courseId !== "string" || !OBJECT_ID.test(p.courseId)) return { success: false, error: "Course not found" }
 
     const { getCourseWatchProgress } = await import("@/lib/actions/watch-progress")
     const progress = await getCourseWatchProgress(p.courseId)
@@ -77,6 +83,7 @@ export async function vividGetCompletedLessons(p: { courseId: string }) {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Not authenticated" }
+    if (typeof p.courseId !== "string" || !OBJECT_ID.test(p.courseId)) return { success: false, error: "Course not found" }
 
     const { getCompletedLessons } = await import("@/lib/actions/student")
     const completed = await getCompletedLessons(p.courseId)

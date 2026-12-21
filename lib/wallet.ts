@@ -146,6 +146,13 @@ export async function getWalletBalances(
   return { USD: balances.USD ?? zero, NGN: balances.NGN ?? zero }
 }
 
+/** Money is whole cents: a fractional or negative amount never leaves this process. */
+function assertWholeCents(amountMinor: number): void {
+  if (!Number.isSafeInteger(amountMinor) || amountMinor < 0) {
+    throw new WalletError("INVALID_AMOUNT", 400, "Amount must be a whole number of cents")
+  }
+}
+
 /**
  * Instant debit of the spender's USD balance. Idempotent: pass a deterministic
  * `idempotencyKey` per business action (we key on user+course) so a retried or
@@ -161,6 +168,7 @@ export async function createWalletCharge(
     idempotencyKey: string
   }
 ): Promise<{ charge: WalletCharge; balances?: WalletBalances }> {
+  assertWholeCents(input.amountMinor)
   const data = await walletFetch<{ ok: true; charge: WalletCharge; account?: WalletBalances }>({
     method: "POST",
     path: `/v1/wallet/${encodeURIComponent(authUserId)}/charges`,
@@ -204,6 +212,7 @@ export async function createWalletCredit(
     metadata?: Record<string, unknown>
   }
 ): Promise<void> {
+  assertWholeCents(input.amountMinor)
   await walletFetch<{ ok: true }>({
     method: "POST",
     path: `/v1/wallet/${encodeURIComponent(authUserId)}/credits`,

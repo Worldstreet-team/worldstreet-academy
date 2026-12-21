@@ -1,6 +1,5 @@
 "use server"
 
-import mongoose from "mongoose"
 import connectDB from "@/lib/db"
 import { Bookmark } from "@/lib/db/models"
 import { getCurrentUser } from "@/lib/auth"
@@ -18,7 +17,8 @@ export async function addCourseBookmark(
   courseId: string
 ): Promise<{ success: boolean }> {
   try {
-    if (!mongoose.Types.ObjectId.isValid(courseId)) {
+    // A 24-hex string only: isValid also takes 12-character strings and objects.
+    if (typeof courseId !== "string" || !/^[a-f0-9]{24}$/.test(courseId)) {
       return { success: false }
     }
 

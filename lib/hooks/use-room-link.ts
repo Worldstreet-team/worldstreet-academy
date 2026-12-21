@@ -79,7 +79,8 @@ export function useRoomLink(opts: {
           continue
         }
         if (!stillThere()) {
-          await rtkClient.leaveRoom()
+          // The person left while this rejoin was in flight; a failed leave must not surface as an unhandled rejection.
+          await rtkClient.leaveRoom().catch(() => {})
           return
         }
         // The browser already allowed the mic and camera, so they come back without a new prompt.

@@ -1,7 +1,6 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import mongoose from "mongoose"
 import connectDB from "@/lib/db"
 import { Course, Earning, Enrollment, PaymentEvent, User, type CourseKind, type ICoursePackage, type PackageKey } from "@/lib/db/models"
 import type { EnrollmentStatus } from "@/lib/db/models/enrollment"
@@ -121,7 +120,8 @@ export async function adminListEnrollments(filters?: {
     // 2026-12-14 (Owen): what a learner paid is the super admin's to see; others get 0.
     const showMoney = isSuperAdmin(await requireAdmin())
 
-    const page = Math.max(1, filters?.page ?? 1)
+    // A page from the browser that is not a positive whole number reads as page 1 (NaN skipped every row).
+    const page = typeof filters?.page === "number" && Number.isInteger(filters.page) && filters.page > 0 ? filters.page : 1
     const query: Record<string, unknown> = {}
     // 2026-11-12: only a 24-hex course id reaches the query (an object is read as a Mongo
     // operator; junk threw a CastError, which emptied the list without a word).
@@ -299,7 +299,7 @@ export async function adminSetEnrollmentStatus(
     await connectDB()
     const admin = await requireAdmin()
 
-    if (typeof enrollmentId !== "string" || !mongoose.isValidObjectId(enrollmentId)) return { success: false, error: "Enrollment not found" }
+    if (typeof enrollmentId !== "string" || !OBJECT_ID.test(enrollmentId)) return { success: false, error: "Enrollment not found" }
     const enrollment = await Enrollment.findById(enrollmentId)
     if (!enrollment) return { success: false, error: "Enrollment not found" }
     // Four eyes, as on transfers and paid-learner grants: no admin changes their own seat.
@@ -411,7 +411,7 @@ export async function adminSetEnrollmentPackage(
     // A plan change is access without a WorldStreet payment: super admin only (CTO, 2026-11-08).
     const admin = await requireSuperAdmin()
 
-    if (!mongoose.isValidObjectId(enrollmentId)) return { success: false, error: "Enrollment not found" }
+    if (typeof enrollmentId !== "string" || !OBJECT_ID.test(enrollmentId)) return { success: false, error: "Enrollment not found" }
     if (!isPackageKey(packageKey)) return { success: false, error: "Unknown plan" }
 
     const enrollment = await Enrollment.findById(enrollmentId)
@@ -462,7 +462,24 @@ export async function adminSetEnrollmentPackage(
     }
     enrollment.packageKey = pkg.key
     enrollment.packageName = pkg.name
-    await enrollment.save()
+    // Written only while the status is still the one read above: a cancel or refund that landed
+    // meanwhile must not be undone by this save (a whole-document save wrote the stale status back).
+    const reopened = enrollment.status !== statusFrom
+    const written = await Enrollment.updateOne(
+      { _id: enrollment._id, status: statusFrom },
+      {
+        $set: {
+          packageKey: pkg.key,
+          packageName: pkg.name,
+          progress: enrollment.progress,
+          status: enrollment.status,
+          ...(reopened ? { completedAt: null } : {}),
+        },
+      }
+    )
+    if (written.matchedCount === 0) {
+      return { success: false, error: "This enrollment was changed by someone else just now (for example, cancelled). Reload and try again." }
+    }
     // An upgrade can make an existing completion certify: store the ID its
     // certificate prints (the legacy value), never a fresh random one.
     await ensureCertificateId(enrollment, false)
@@ -513,11 +530,15 @@ export async function adminExportEnrollments(filters?: {
 
     // Reuse the list path page by page so the projection logic stays single-source.
     const all: AdminEnrollmentRow[] = []
+    let pageCount = 1
     for (let page = 1; page <= 50; page++) {
-      const { enrollments, pageCount } = await adminListEnrollments({ ...filters, page })
-      all.push(...enrollments)
+      const res = await adminListEnrollments({ ...filters, page })
+      all.push(...res.enrollments)
+      pageCount = res.pageCount
       if (page >= pageCount) break
     }
+    // Past 50 pages the export would stop short without saying so.
+    if (pageCount > 50) return { success: false, error: "Too many rows to export at once. Filter by program or status first." }
 
     const header = [
       "Course",

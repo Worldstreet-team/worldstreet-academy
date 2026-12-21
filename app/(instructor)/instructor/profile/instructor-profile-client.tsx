@@ -11,6 +11,7 @@ import { SignatureCanvas } from "@/components/shared/signature-canvas"
 import { updateAvatar, updateProfile } from "@/lib/actions/profile"
 import { getImageUploadUrl } from "@/lib/actions/upload"
 import { cn } from "@/lib/utils"
+import { COHORT_TIME_ZONE } from "@/lib/cohort"
 import type { LocalUser } from "@/lib/auth/sync"
 
 
@@ -46,6 +47,8 @@ export function InstructorProfileClient({
     ? new Date(user.createdAt).toLocaleDateString("en-US", {
         month: "long",
         year: "numeric",
+        // Server (UTC) and browser render this in one HTML pass: pin the zone or a month boundary mismatches (React #418).
+        timeZone: COHORT_TIME_ZONE,
       })
     : "—"
 

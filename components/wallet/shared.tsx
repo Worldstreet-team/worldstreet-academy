@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils"
 
 /** Minor units → formatted money. USD cents → "$12.34", NGN kobo → "₦1,500.00" */
 export function fmtMoney(minor: number, currency: "USD" | "NGN"): string {
+  // A missing or malformed figure reads as a dash, never "$NaN".
+  if (!Number.isFinite(minor)) return "n/a"
   const sign = minor < 0 ? "-" : ""
   const abs = Math.abs(minor) / 100
   const symbol = currency === "USD" ? "$" : "₦"

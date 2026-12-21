@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query"
 
 import { getMyWalletBalance } from "@/lib/actions/wallet"
 import { queryKeys } from "@/lib/hooks/queries/keys"
+import { afterPageHydration } from "@/lib/hooks/queries/after-hydration"
 import { useBalanceHidden } from "@/components/wallet/shared"
 import { useGated } from "@/components/platform/gate-guard"
 
@@ -33,7 +34,11 @@ import { useGated } from "@/components/platform/gate-guard"
 export function BalanceChip() {
   const { data } = useQuery({
     queryKey: queryKeys.walletBalance,
-    queryFn: () => getMyWalletBalance({ quick: true }),
+    // Waits for the page to hydrate (after-hydration.ts, React #418).
+    queryFn: async () => {
+      await afterPageHydration()
+      return getMyWalletBalance({ quick: true })
+    },
     staleTime: 60_000,
     retry: false,
     refetchOnWindowFocus: false,

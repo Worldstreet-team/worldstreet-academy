@@ -27,6 +27,8 @@ export type MessageType = {
   isRead?: boolean
   isDelivered?: boolean
   status?: "pending" | "sent" | "error"
+  /** Why a send failed, shown under the bubble. */
+  errorText?: string
   uploadProgress?: number
   isNew?: boolean
 }
@@ -440,7 +442,7 @@ export function MessageBubble({ message, showAvatar = true, showTimestamp = true
             {message.status === "pending" 
               ? "Sending..." 
               : message.status === "error"
-                ? "Failed"
+                ? message.errorText ? `Not sent: ${message.errorText}` : "Not sent"
                 : formatTime(message.timestamp)}
           </span>
           {message.isOwn && message.status !== "pending" && message.status !== "error" && (

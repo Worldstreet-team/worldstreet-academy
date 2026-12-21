@@ -1842,6 +1842,8 @@ export async function checkEnrollment(
   try {
     const current = await getCurrentUser()
     if (!current || current.id !== userId) return { isEnrolled: false }
+    // Browser-callable: an object courseId would read as a Mongo operator and match another course.
+    if (typeof courseId !== "string" || !/^[a-f0-9]{24}$/i.test(courseId)) return { isEnrolled: false }
 
     await connectDB()
 
@@ -1875,7 +1877,7 @@ export async function checkEnrollment(
 
 export type PreEnrollResult =
   | { success: true; data: { enrollmentId: string; alreadyEnrolled?: boolean } }
-  | { success: false; error: string; code?: "auth" | "not_found" | "not_open" | "already_live" }
+  | { success: false; error: string; code?: "auth" | "not_found" | "not_open" | "already_live" | "on_hold" }
 
 /**
  * Reserve a seat on a scheduled course before it goes live. Never charges:
@@ -1917,7 +1919,16 @@ export async function preEnrollCourse(courseId: string): Promise<PreEnrollResult
     }
 
     const existing = await Enrollment.findOne({ user: user.id, course: courseId })
-    if (existing && !["refunded", "cancelled"].includes(existing.status)) {
+    // An admin's cancel or suspend holds the place: a reservation here would reset a cancelled
+    // paid row (clearing its charge) and let the next purchase activate it (purchaseCourse).
+    if (existing && ["suspended", "cancelled", "expired"].includes(existing.status)) {
+      return {
+        success: false,
+        error: "Your place on this program is on hold, so you can't reserve it here. Contact support and we'll sort it out.",
+        code: "on_hold",
+      }
+    }
+    if (existing && existing.status !== "refunded") {
       return { success: true, data: { enrollmentId: existing._id.toString(), alreadyEnrolled: true } }
     }
 

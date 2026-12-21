@@ -8,6 +8,8 @@ import { OPEN_KINDS_FILTER, kindIsOpen } from "@/lib/marketplace"
 import { courseCredit } from "@/lib/faculty"
 import { initAction, type Doc } from "./helpers"
 
+const OBJECT_ID = /^[a-f0-9]{24}$/i
+
 export async function vividSearchCourses(p: {
   search?: string
   level?: string
@@ -21,10 +23,12 @@ export async function vividSearchCourses(p: {
 
     // Only courses on sale: no course is free (isOnSale).
     const query: Doc = { status: "published", ...ON_SALE_FILTER, ...OPEN_KINDS_FILTER }
-    if (p.search) query.$or = [
-      { title: { $regex: p.search, $options: "i" } },
-      { description: { $regex: p.search, $options: "i" } },
-      { tags: { $regex: p.search, $options: "i" } },
+    // Escaped and capped: a "(" used to throw, and a long string is a ReDoS risk.
+    const search = typeof p.search === "string" ? p.search.trim().slice(0, 100).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : ""
+    if (search) query.$or = [
+      { title: { $regex: search, $options: "i" } },
+      { description: { $regex: search, $options: "i" } },
+      { tags: { $regex: search, $options: "i" } },
     ]
     if (p.level) query.level = p.level
     if (p.category) query.category = p.category
@@ -38,7 +42,7 @@ export async function vividSearchCourses(p: {
     const courses = await Course.find(query)
       .populate("instructor", "firstName lastName avatarUrl role")
       .sort(sort)
-      .limit(p.limit || 8)
+      .limit(Math.min(Math.max(Math.trunc(Number(p.limit)) || 8, 1), 50))
       .lean()
 
     return {
@@ -70,6 +74,7 @@ export async function vividGetCourseDetails(p: { courseId: string }) {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Not authenticated" }
+    if (typeof p.courseId !== "string" || !OBJECT_ID.test(p.courseId)) return { success: false, error: "Course not found" }
 
     const course = await Course.findById(p.courseId)
       .populate("instructor", "firstName lastName avatarUrl bio role")
@@ -77,12 +82,14 @@ export async function vividGetCourseDetails(p: { courseId: string }) {
 
     if (!course) return { success: false, error: "Course not found" }
 
-    const lessonCount = await Lesson.countDocuments({ course: course._id, isPublished: true })
-
     const enrollment = await Enrollment.findOne({
       user: currentUser.id,
       course: course._id,
     }).lean()
+    // A draft or closed course shows only to someone who holds it (the product-file rule); the rest is the public catalogue.
+    if (course.status !== "published" && !enrollment) return { success: false, error: "Course not found" }
+
+    const lessonCount = await Lesson.countDocuments({ course: course._id, isPublished: true })
 
     const firstLesson = await Lesson.findOne({ course: course._id, isPublished: true })
       .sort({ order: 1 })
@@ -127,6 +134,7 @@ export async function vividGetCourseLessons(p: { courseId: string }) {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Not authenticated" }
+    if (typeof p.courseId !== "string" || !OBJECT_ID.test(p.courseId)) return { success: false, error: "Course not found" }
 
     const lessons = await Lesson.find({ course: p.courseId, isPublished: true })
       .sort({ order: 1 })
@@ -198,6 +206,7 @@ export async function vividEnrollInCourse(p: { courseId: string }) {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Not authenticated" }
+    if (typeof p.courseId !== "string" || !OBJECT_ID.test(p.courseId)) return { success: false, error: "Course not found" }
 
     const course = await Course.findById(p.courseId).lean()
     if (!course) return { success: false, error: "Course not found" }

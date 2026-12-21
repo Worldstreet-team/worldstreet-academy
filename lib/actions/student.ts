@@ -518,8 +518,8 @@ export async function fetchPublicCourse(courseId: string): Promise<PublicCourse 
     if (!instructor) return null
     const credit = courseCredit(courseKindOf(course), instructor)
 
-    // Fetch lessons for this course with all needed fields
-    const lessons = await Lesson.find({ course: courseId })
+    // Fetch lessons for this course with all needed fields (published only: a draft's title and free video must not show publicly)
+    const lessons = await Lesson.find({ course: courseId, isPublished: true })
       .sort({ order: 1 })
       .select("title description type videoThumbnailUrl videoUrl content videoDuration isFree")
       .lean()
@@ -843,14 +843,19 @@ export async function fetchCourseForLearning(courseId: string): Promise<LearnCou
 
     const user = await getCurrentUser()
     let hasAccess = false
+    // Staff preview drafts; everyone else gets only published lessons (a draft's
+    // title, video and content must not reach a learner, a visitor or auto-advance).
+    let isStaff = false
     let enrollment: { packageKey: PackageKey | null } | null = null
     if (user) {
       if (user.role === "ADMIN") {
         hasAccess = true
+        isStaff = true
       } else if (
         (course.instructor as unknown as { _id?: { toString(): string } })?._id?.toString() === user.id
       ) {
         hasAccess = true
+        isStaff = true
       } else {
         const found = await Enrollment.findOne({
           user: user.id,
@@ -873,7 +878,7 @@ export async function fetchCourseForLearning(courseId: string): Promise<LearnCou
     } | null
     const credit = courseCredit(courseKindOf(course), instructor)
 
-    const lessons = await Lesson.find({ course: courseId })
+    const lessons = await Lesson.find(isStaff ? { course: courseId } : { course: courseId, isPublished: true })
       .sort({ order: 1 })
       .lean()
 

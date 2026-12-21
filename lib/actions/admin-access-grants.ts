@@ -227,6 +227,16 @@ export async function adminAddPaidLearners(
           results.push(out("error", "You can't add yourself. Another admin has to."))
           continue
         }
+        // Whole cents only: a fraction of a cent rounded to 0 failed the save and read as a generic error.
+        const amountMinor = Math.round(row.amount * 100)
+        if (amountMinor < 1) {
+          results.push(out("error", "Enter the amount they paid, in US dollars"))
+          continue
+        }
+        if (Math.abs(row.amount * 100 - amountMinor) > 1e-6) {
+          results.push(out("error", "Enter the amount in dollars and cents, like 199.50"))
+          continue
+        }
         const paidAt = paidAtFrom(row.paidOn)
         if (typeof paidAt === "string") {
           results.push(out("error", paidAt))
@@ -276,7 +286,7 @@ export async function adminAddPaidLearners(
             course: program._id,
             packageKey,
             packageName,
-            amountMinor: Math.round(row.amount * 100),
+            amountMinor,
             method: row.method,
             reference: row.reference || null,
             note: row.note || null,

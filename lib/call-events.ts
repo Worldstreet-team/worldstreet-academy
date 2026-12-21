@@ -170,6 +170,9 @@ function getAblyRest(): Ably.Rest {
 }
 
 let _refusedUntil = 0
+// Any failure (account disabled, bad or missing key, network) pauses publishing for a minute, and only the first is logged.
+// 2026-12-21: was 401/403 only, so a disabled account with another status logged every event.
+let _warnedAblyDown = false
 
 /**
  * An in-room event the realtime service refused, handed back to its sender: the sender's browser
@@ -191,9 +194,11 @@ export async function emitEvent(userId: string, event: SSEEventPayload): Promise
     console.log(`[Ably] Published ${event.type} to user:${userId}`)
     return true
   } catch (err) {
-    const status = (err as { statusCode?: number }).statusCode
-    if (status === 401 || status === 403) _refusedUntil = Date.now() + 60_000
-    console.error(`[Ably] Failed to publish ${event.type} to user:${userId}:`, err)
+    _refusedUntil = Date.now() + 60_000
+    if (!_warnedAblyDown) {
+      _warnedAblyDown = true
+      console.warn(`[Ably] Live updates are off (${event.type} to user:${userId} failed). Pages fall back to polling.`, err)
+    }
     return false
   }
 }
@@ -208,7 +213,11 @@ export async function emitEventToMany(
   userIds: string[],
   event: SSEEventPayload
 ): Promise<boolean> {
-  const sent = await Promise.all(userIds.map((userId) => emitEvent(userId, event)))
+  if (userIds.length === 0) return true
+  // The first publish decides: if the bus is refusing, the rest of the room is not tried at all
+  // (a Promise.all would start all of them before the first refusal came back).
+  if (!(await emitEvent(userIds[0], event))) return false
+  const sent = await Promise.all(userIds.slice(1).map((userId) => emitEvent(userId, event)))
   return sent.every(Boolean)
 }
 

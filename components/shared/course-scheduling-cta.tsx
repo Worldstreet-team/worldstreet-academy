@@ -6,11 +6,15 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { preEnrollCourse } from "@/lib/actions/enrollments"
 import { loginUrl } from "@/lib/auth/login-url"
+import { COHORT_TIME_ZONE } from "@/lib/cohort"
 import { AvailabilityCountdown } from "@/components/shared/availability-countdown"
 
 
 function formatLaunch(iso: string): string {
-  return new Date(iso).toLocaleString(undefined, {
+  // Fixed locale and zone: the server and the browser must print the same text (React #418).
+  return new Date(iso).toLocaleString("en-US", {
+    timeZone: COHORT_TIME_ZONE,
+    timeZoneName: "short",
     day: "numeric",
     month: "long",
     year: "numeric",

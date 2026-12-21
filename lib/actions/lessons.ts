@@ -1,6 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
+import { Types } from "mongoose"
 import connectDB from "@/lib/db"
 import { Course, Lesson, ILesson, type PackageKey } from "@/lib/db/models"
 import { uploadVideo, deleteFromCloudinary } from "@/lib/cloudinary"
@@ -457,7 +458,8 @@ export async function getPublishedLessons(
  */
 async function updateCourseLessonStats(courseId: string) {
   const stats = await Lesson.aggregate([
-    { $match: { course: courseId, isPublished: true } },
+    // Aggregation doesn't cast ids: a string here matches nothing, so the course showed 0 lessons.
+    { $match: { course: new Types.ObjectId(courseId), isPublished: true } },
     {
       $group: {
         _id: null,

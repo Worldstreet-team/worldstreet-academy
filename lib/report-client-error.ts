@@ -33,6 +33,27 @@ export function shouldReport(s: ReportState, message: string, stack: string | un
   return true
 }
 
+const STALE_RELOAD_KEY = "wsa-stale-action-reload"
+
+/**
+ * After a deploy, a tab still open on the old build calls server actions that no longer exist:
+ * "Failed to find Server Action". A reload loads the new build. Reloads at most once a minute,
+ * so a real bug that repeats cannot loop the page. Returns true when it reloaded.
+ */
+export function reloadForStaleDeploy(error: unknown): boolean {
+  if (typeof window === "undefined") return false
+  if (!(error instanceof Error) || !/Failed to find Server Action/.test(error.message)) return false
+  try {
+    const last = Number(sessionStorage.getItem(STALE_RELOAD_KEY) ?? 0)
+    if (Date.now() - last < 60_000) return false
+    sessionStorage.setItem(STALE_RELOAD_KEY, String(Date.now()))
+  } catch {
+    return false
+  }
+  window.location.reload()
+  return true
+}
+
 export function reportClientError(kind: ClientErrorKind, error: unknown, digest?: string): void {
   if (typeof window === "undefined") return
   try {

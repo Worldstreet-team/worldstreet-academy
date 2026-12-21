@@ -660,10 +660,8 @@ function CourseExamPageInner() {
                       className="w-full"
                       disabled={
                         start.isPending ||
-                        (!status.activeAttemptId &&
-                          status.attemptsLeft !== null &&
-                          status.attemptsLeft <= 0 &&
-                          !status.examPassed)
+                        // startExamAttempt refuses a new sitting at the limit, passed or not.
+                        (!status.activeAttemptId && status.attemptsLeft !== null && status.attemptsLeft <= 0)
                       }
                       onClick={() => start.mutate()}
                     >

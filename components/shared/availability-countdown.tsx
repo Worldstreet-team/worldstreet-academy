@@ -16,7 +16,8 @@ export type Parts = { days: number; hours: number; minutes: number; seconds: num
 
 export function partsUntil(target: number, now: number): Parts | null {
   const diff = target - now
-  if (diff <= 0) return null
+  // An invalid date is NaN: show nothing, never "NaNd".
+  if (!Number.isFinite(diff) || diff <= 0) return null
   return {
     days: Math.floor(diff / 86_400_000),
     hours: Math.floor((diff % 86_400_000) / 3_600_000),

@@ -449,7 +449,7 @@ export const rtkClient: RTKClientManager = {
     try {
       // Use cached SDK class if available, otherwise dynamic import (SSR-safe)
       const ClientClass = _CachedClientClass ?? await preloadRTKSDK()
-      console.log("[RTK-Client] Initializing with token:", authToken.slice(0, 20) + "...")
+      console.log("[RTK-Client] Initializing")
 
       _client = await ClientClass.init({
         authToken,

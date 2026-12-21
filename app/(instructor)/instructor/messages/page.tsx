@@ -51,7 +51,7 @@ import type { ConversationWithDetails as ConvType } from "@/lib/actions/messages
 
 
 // Extended message type with status for optimistic updates
-type OptimisticMessage = MessageWithDetails & { status?: "pending" | "sent" | "error"; uploadProgress?: number }
+type OptimisticMessage = MessageWithDetails & { status?: "pending" | "sent" | "error"; uploadProgress?: number; errorText?: string }
 
 export default function InstructorMessagesPage() {
   const queryClient = useQueryClient()
@@ -143,6 +143,42 @@ export default function InstructorMessagesPage() {
   }, [queryClient])
 
   useMessageEvents(user.id, handleMessageEvent)
+
+  // 2026-12-21: with the realtime bus off, an open thread never got a reply. Same fallback as the learner's
+  // page: read new messages every few seconds while the thread is open and the tab visible (ids dedupe).
+  const messagesRef = useRef<OptimisticMessage[]>([])
+  useEffect(() => {
+    messagesRef.current = messages
+  }, [messages])
+  useEffect(() => {
+    if (!selectedId || isLoadingMessages) return
+    let cancelled = false
+    const timer = setInterval(async () => {
+      if (document.hidden) return
+      const lastId = [...messagesRef.current].reverse().find((m) => /^[a-f0-9]{24}$/.test(m.id))?.id ?? ""
+      try {
+        const res = await fetch(`/api/messages/poll?conversationId=${selectedId}&lastMessageId=${lastId}`)
+        if (!res.ok || cancelled || selectedIdRef.current !== selectedId) return
+        const data = (await res.json()) as { messages?: MessageWithDetails[] }
+        const incoming = (data.messages ?? []).filter((m) => !m.isOwn)
+        if (incoming.length === 0) return
+        setMessages((prev) => {
+          const known = new Set(prev.map((m) => m.id))
+          const added = incoming
+            .filter((m) => !known.has(m.id))
+            .map((m) => ({ ...m, timestamp: new Date(m.timestamp), isNew: true }) as OptimisticMessage & { isNew?: boolean })
+          return added.length > 0 ? [...prev, ...added] : prev
+        })
+        queryClient.invalidateQueries({ queryKey: queryKeys.conversations })
+      } catch {
+        // Offline for a moment: the next tick tries again.
+      }
+    }, 4_000)
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+    }
+  }, [selectedId, isLoadingMessages, queryClient])
 
   // Scroll to bottom when messages change
   useEffect(() => {
@@ -262,10 +298,10 @@ export default function InstructorMessagesPage() {
           for (let i = 0; i < totalFiles; i++) {
             const attachment = imageAttachments[i]
             const contentType = attachment.file.type || "application/octet-stream"
-            const uploadUrlResult = await getImageUploadUrl(attachment.file.name, contentType)
+            const uploadUrlResult = await getImageUploadUrl(attachment.file.name, contentType, attachment.file.size)
 
             if (!uploadUrlResult.success || !uploadUrlResult.uploadUrl || !uploadUrlResult.publicUrl) {
-              throw new Error("Failed to get upload URL")
+              throw new Error(uploadUrlResult.error ?? "Couldn't upload the file. Try again.")
             }
 
             const uploadOk = await new Promise<boolean>((resolve) => {
@@ -303,17 +339,17 @@ export default function InstructorMessagesPage() {
           let uploadUrlResult
 
           if (messageType === "image") {
-            uploadUrlResult = await getImageUploadUrl(attachment.file.name, contentType)
+            uploadUrlResult = await getImageUploadUrl(attachment.file.name, contentType, attachment.file.size)
           } else if (messageType === "video") {
-            uploadUrlResult = await getVideoUploadUrl(attachment.file.name, contentType)
+            uploadUrlResult = await getVideoUploadUrl(attachment.file.name, contentType, attachment.file.size)
           } else if (messageType === "audio") {
-            uploadUrlResult = await getAudioUploadUrl(attachment.file.name, contentType)
+            uploadUrlResult = await getAudioUploadUrl(attachment.file.name, contentType, attachment.file.size)
           } else {
-            uploadUrlResult = await getImageUploadUrl(attachment.file.name, contentType)
+            uploadUrlResult = await getImageUploadUrl(attachment.file.name, contentType, attachment.file.size)
           }
 
           if (!uploadUrlResult.success || !uploadUrlResult.uploadUrl || !uploadUrlResult.publicUrl) {
-            throw new Error("Failed to get upload URL")
+            throw new Error(uploadUrlResult.error ?? "Couldn't upload the file. Try again.")
           }
 
           await new Promise<void>((resolve, reject) => {
@@ -367,9 +403,10 @@ export default function InstructorMessagesPage() {
       }
     } catch (error) {
       console.error("Error sending message:", error)
-      // Mark message as failed
-      setMessages((prev) => 
-        prev.map((m) => m.id === tempId ? { ...m, status: "error" as const } : m)
+      // Mark message as failed, and say why (the server's reason, or the upload's)
+      const errorText = error instanceof Error ? error.message : undefined
+      setMessages((prev) =>
+        prev.map((m) => m.id === tempId ? { ...m, status: "error" as const, errorText } : m)
       )
     }
   }, [selectedParticipant])

@@ -39,13 +39,15 @@ export async function sendWelcomeOnce(userId: string, enrollmentId: string): Pro
     })
     if (earlierPaid) return
 
+    // Nothing to send to (blank, or a placeholder address from a mobile sign-up): no claim either,
+    // so a real address added later still gets the welcome.
+    const user = await User.findById(userId).select("email firstName").lean()
+    if (!user?.email?.trim() || user.email.toLowerCase().endsWith("@users.noemail")) return
+
     // `null` also matches a missing field; the filter is the atomic claim.
     const claim = await User.updateOne({ _id: userId, welcomedAt: null }, { $set: { welcomedAt: new Date() } })
     if (claim.modifiedCount !== 1) return
     console.info("[Welcome] claimed", userId)
-
-    const user = await User.findById(userId).select("email firstName").lean()
-    if (!user?.email) return
 
     // The learner's own cohort (Phase 12 rulings 2–3), named only while it is still ahead.
     const course = await Course.findById(current.course).select("kind").lean()

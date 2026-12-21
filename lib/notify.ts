@@ -27,6 +27,8 @@ function courseRef(courseId: string | null | undefined): Types.ObjectId | null {
  * fail the action that triggered it.
  */
 export async function notifyUser(userId: string, input: NotifyInput): Promise<void> {
+  // The Notification schema caps title at 120 and body at 500: a longer one fails validation and the bell is lost.
+  input = { ...input, title: input.title.slice(0, 120), body: input.body.slice(0, 500) }
   try {
     const notification = await Notification.create({
       user: userId,
@@ -60,6 +62,7 @@ export async function notifyUser(userId: string, input: NotifyInput): Promise<vo
 export async function notifyUsers(userIds: string[], input: NotifyInput): Promise<void> {
   const recipients = [...new Set(userIds)]
   if (recipients.length === 0) return
+  input = { ...input, title: input.title.slice(0, 120), body: input.body.slice(0, 500) }
   try {
     const course = courseRef(input.courseId)
     const docs = await Notification.insertMany(

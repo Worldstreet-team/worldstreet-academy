@@ -30,10 +30,16 @@ export function SubmissionFiles({
   async function download(index: number) {
     setBusy(index)
     setError(null)
-    const res = await getSubmissionFileUrl(submissionId, index)
-    setBusy(null)
-    if (res.success) window.location.assign(res.data.url)
-    else setError(res.error)
+    try {
+      const res = await getSubmissionFileUrl(submissionId, index)
+      if (res.success) window.location.assign(res.data.url)
+      else setError(res.error)
+    } catch {
+      // A thrown call must not leave every file button disabled.
+      setError("We couldn't reach the server. Check your connection and try again.")
+    } finally {
+      setBusy(null)
+    }
   }
 
   return (

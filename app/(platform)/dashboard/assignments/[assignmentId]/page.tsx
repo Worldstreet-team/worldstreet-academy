@@ -79,43 +79,50 @@ function SubmissionForm({ assignment, onSubmitted }: { assignment: StudentAssign
         e.preventDefault()
         setError(null)
         startTransition(async () => {
-          // Straight to the private bucket; the submission is written only after every upload succeeded.
-          const uploaded: UploadedFile[] = []
-          for (const file of added) {
-            setProgress(`Uploading ${file.name}…`)
-            const presign = await getSubmissionUploadUrl(assignment.id, file.name, file.type, file.size)
-            if (!presign.success) {
-              setProgress(null)
-              setError(presign.error)
-              return
+          // A thrown call (offline, a tab left open across a deploy) must not reach the error boundary:
+          // the learner keeps their text and files and can try again.
+          try {
+            // Straight to the private bucket; the submission is written only after every upload succeeded.
+            const uploaded: UploadedFile[] = []
+            for (const file of added) {
+              setProgress(`Uploading ${file.name}…`)
+              const presign = await getSubmissionUploadUrl(assignment.id, file.name, file.type, file.size)
+              if (!presign.success) {
+                setProgress(null)
+                setError(presign.error)
+                return
+              }
+              const put = await fetch(presign.data.uploadUrl, {
+                method: "PUT",
+                body: file,
+                headers: { "Content-Type": file.type },
+              })
+              if (!put.ok) {
+                setProgress(null)
+                setError(`Couldn't upload ${file.name} — try again`)
+                return
+              }
+              uploaded.push({ key: presign.data.storageKey, filename: file.name, mimeType: file.type, sizeBytes: file.size })
             }
-            const put = await fetch(presign.data.uploadUrl, {
-              method: "PUT",
-              body: file,
-              headers: { "Content-Type": file.type },
+            setProgress("Submitting…")
+            const res = await submitAssignment({
+              assignmentId: assignment.id,
+              text,
+              files: [
+                ...kept.map(({ key, filename, mimeType, sizeBytes }) => ({ key, filename, mimeType, sizeBytes })),
+                ...uploaded,
+              ],
             })
-            if (!put.ok) {
-              setProgress(null)
-              setError(`Couldn't upload ${file.name} — try again`)
-              return
+            setProgress(null)
+            if (res.success) {
+              setAdded([])
+              onSubmitted()
+            } else {
+              setError(res.error)
             }
-            uploaded.push({ key: presign.data.storageKey, filename: file.name, mimeType: file.type, sizeBytes: file.size })
-          }
-          setProgress("Submitting…")
-          const res = await submitAssignment({
-            assignmentId: assignment.id,
-            text,
-            files: [
-              ...kept.map(({ key, filename, mimeType, sizeBytes }) => ({ key, filename, mimeType, sizeBytes })),
-              ...uploaded,
-            ],
-          })
-          setProgress(null)
-          if (res.success) {
-            setAdded([])
-            onSubmitted()
-          } else {
-            setError(res.error)
+          } catch {
+            setProgress(null)
+            setError("We couldn't reach the server. Check your connection and try again. Your answer is still here.")
           }
         })
       }}

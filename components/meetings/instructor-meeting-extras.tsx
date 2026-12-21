@@ -56,21 +56,31 @@ export function InstructorInviteDialog({
   const [isSearching, setIsSearching] = useState(false)
   const [invitedUsers, setInvitedUsers] = useState<Map<string, InvitedUser>>(new Map())
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // Each search gets a number; a reply that is no longer the newest (or the dialog closed) is dropped.
+  const searchSeq = useRef(0)
 
   function copyLink() {
-    navigator.clipboard.writeText(meetingLink)
-    setCopiedLink(true)
-    setTimeout(() => setCopiedLink(false), 2000)
+    // Only say "Copied" when the browser really copied it (it refuses without permission).
+    navigator.clipboard
+      .writeText(meetingLink)
+      .then(() => {
+        setCopiedLink(true)
+        setTimeout(() => setCopiedLink(false), 2000)
+      })
+      .catch(() => {})
   }
 
   const handleSearch = useCallback(
     async (query: string) => {
+      const seq = ++searchSeq.current
       if (query.length < 3) {
         setSearchResults([])
+        setIsSearching(false)
         return
       }
       setIsSearching(true)
       const result = await searchUsersByEmail(query, meetingId)
+      if (seq !== searchSeq.current) return
       if (result.success && result.users) {
         // Merge local invite state with server state
         setSearchResults(
@@ -89,6 +99,8 @@ export function InstructorInviteDialog({
 
   function handleSearchInput(value: string) {
     setSearchQuery(value)
+    // Text typed since the last search makes any reply still in flight stale.
+    searchSeq.current++
     if (debounceRef.current) clearTimeout(debounceRef.current)
     debounceRef.current = setTimeout(() => handleSearch(value), 400)
   }
@@ -120,11 +132,12 @@ export function InstructorInviteDialog({
       return next
     })
 
-    // Update search results with final status
+    // Update search results with final status. A failed invite goes back to "Invite" (the Sent list says why).
     setSearchResults((prev) =>
       prev.map((u) => {
         if (u.email !== email) return u
         if (result.status === "already_in_call") return { ...u, status: "already_in_call" as const }
+        if (!result.success) return { ...u, status: "available" as const }
         return { ...u, status: "invited" as const }
       })
     )
@@ -132,8 +145,12 @@ export function InstructorInviteDialog({
 
   function handleOpenChange(nextOpen: boolean) {
     if (!nextOpen) {
+      // A search still waiting on its debounce must not reopen the dialog with stale results.
+      if (debounceRef.current) clearTimeout(debounceRef.current)
+      searchSeq.current++
       setSearchQuery("")
       setSearchResults([])
+      setIsSearching(false)
     }
     onOpenChange(nextOpen)
   }

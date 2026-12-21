@@ -18,7 +18,7 @@ import {
   type ReviewItem,
 } from "@/lib/actions/reviews"
 import { cn } from "@/lib/utils"
-
+import { useClientNow } from "@/lib/hooks/use-now"
 
 const PAGE_SIZE = 5
 
@@ -30,8 +30,8 @@ const sortOptions: { value: SortOption; label: string }[] = [
 ]
 
 /** Relative date for review timestamps — reviews can be months old. */
-function timeAgo(iso: string): string {
-  const diffMs = Date.now() - new Date(iso).getTime()
+function timeAgo(iso: string, now: number): string {
+  const diffMs = now - new Date(iso).getTime()
   const mins = Math.floor(diffMs / 60000)
   if (mins < 1) return "Just now"
   if (mins < 60) return `${mins}m ago`
@@ -75,16 +75,26 @@ function ReviewRow({
   readOnly: boolean
 }) {
   const [markedHelpful, setMarkedHelpful] = useState(false)
+  const [helpfulPending, setHelpfulPending] = useState(false)
   const [reported, setReported] = useState(false)
   const [reportOpen, setReportOpen] = useState(false)
+  // Null on the server and during hydration, so the relative time never differs from the server's text.
+  const now = useClientNow()
 
   const helpfulCount = review.helpfulCount + (markedHelpful ? 1 : 0)
 
   const handleHelpful = async () => {
-    if (markedHelpful) return
+    if (markedHelpful || helpfulPending) return
+    setHelpfulPending(true)
     setMarkedHelpful(true)
-    const result = await markReviewHelpful(review.id)
-    if (!result.success) setMarkedHelpful(false)
+    try {
+      const result = await markReviewHelpful(review.id)
+      if (!result.success) setMarkedHelpful(false)
+    } catch {
+      setMarkedHelpful(false)
+    } finally {
+      setHelpfulPending(false)
+    }
   }
 
   const handleReport = async (reason: string) => {
@@ -119,7 +129,7 @@ function ReviewRow({
           <div className="mt-1 flex items-center gap-2">
             <Stars rating={review.rating} size={12} />
             <span className="text-xs text-ws-subtle">
-              {timeAgo(review.createdAt)}
+              {now === null ? "" : timeAgo(review.createdAt, now)}
             </span>
           </div>
           {review.title && (
@@ -138,7 +148,7 @@ function ReviewRow({
               <button
                 type="button"
                 onClick={handleHelpful}
-                disabled={markedHelpful}
+                disabled={markedHelpful || helpfulPending}
                 className={cn(
                   "inline-flex items-center gap-1.5 text-xs transition-colors",
                   markedHelpful

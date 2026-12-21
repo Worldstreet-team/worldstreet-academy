@@ -2,10 +2,13 @@
 
 import { initAction, type Doc } from "./helpers"
 
+const OBJECT_ID = /^[a-f0-9]{24}$/i
+
 export async function vividToggleBookmark(p: { courseId: string }) {
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Not authenticated" }
+    if (typeof p.courseId !== "string" || !OBJECT_ID.test(p.courseId)) return { success: false, error: "Course not found" }
 
     const { toggleCourseBookmark } = await import("@/lib/actions/student")
     const result = await toggleCourseBookmark(p.courseId)

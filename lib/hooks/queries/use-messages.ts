@@ -9,6 +9,7 @@ import {
   type MessageWithDetails,
 } from "@/lib/actions/messages"
 import { queryKeys } from "./keys"
+import { afterPageHydration } from "./after-hydration"
 
 export function useConversations() {
   return useQuery<ConversationWithDetails[]>({
@@ -39,6 +40,8 @@ export function useUnreadCount() {
   return useQuery<number>({
     queryKey: queryKeys.unreadCount,
     queryFn: async () => {
+      // Waits for the page to hydrate (after-hydration.ts, React #418), like the shell's other shared queries.
+      await afterPageHydration()
       const r = await getTotalUnreadCount()
       return r.success && typeof r.count === "number" ? r.count : 0
     },

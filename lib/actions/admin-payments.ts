@@ -10,6 +10,15 @@ import { getWalletCharge, listUserCharges, walletEnabled, type UserChargeItem } 
 
 const PAGE_SIZE = 20
 
+// The status filter reaches the query as typed by the browser: only these values may be used.
+const ORDER_STATUSES = ["pending", "payment_requested", "paid", "enrolled", "failed", "cancelled", "refunded"]
+const EARNING_STATUSES = ["pending", "cleared", "reversed"]
+
+/** A page number from the browser: anything that is not a positive whole number is page 1. */
+function pageOf(value: unknown): number {
+  return typeof value === "number" && Number.isInteger(value) && value > 0 ? value : 1
+}
+
 export type AdminOrderRow = {
   id: string
   reference: string
@@ -33,9 +42,13 @@ export async function adminListOrders(filters?: {
     await connectDB()
     await requireSuperAdmin()
 
-    const page = Math.max(1, filters?.page ?? 1)
+    const page = pageOf(filters?.page)
     const query: Record<string, unknown> = {}
-    if (filters?.status && filters.status !== "all") query.status = filters.status
+    const status = filters?.status
+    if (status && status !== "all") {
+      if (!ORDER_STATUSES.includes(status)) return empty
+      query.status = status
+    }
 
     const [rows, total] = await Promise.all([
       Order.find(query)
@@ -170,9 +183,13 @@ export async function adminListEarnings(filters?: {
     await connectDB()
     await requireSuperAdmin()
 
-    const page = Math.max(1, filters?.page ?? 1)
+    const page = pageOf(filters?.page)
     const query: Record<string, unknown> = {}
-    if (filters?.status && filters.status !== "all") query.status = filters.status
+    const status = filters?.status
+    if (status && status !== "all") {
+      if (!EARNING_STATUSES.includes(status)) return empty
+      query.status = status
+    }
 
     const [rows, total] = await Promise.all([
       Earning.find(query)

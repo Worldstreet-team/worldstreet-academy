@@ -29,11 +29,15 @@ export function MessageInstructorButton({
   const handleMessage = () => {
     setError(null)
     startTransition(async () => {
-      const result = await getOrCreateConversation(instructorId)
-      if (result.success && result.conversationId) {
-        router.push(`/dashboard/messages?c=${result.conversationId}`)
-      } else {
-        setError(result.error ?? "Couldn't open a conversation")
+      try {
+        const result = await getOrCreateConversation(instructorId)
+        if (result.success && result.conversationId) {
+          router.push(`/dashboard/messages?c=${result.conversationId}`)
+        } else {
+          setError(result.error ?? "Couldn't open a conversation")
+        }
+      } catch {
+        setError("We couldn't reach the server. Check your connection and try again.")
       }
     })
   }

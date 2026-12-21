@@ -490,7 +490,7 @@ export function MeetingHistory({
 }: {
   history: MeetingHistoryEntry[]
   isLoading: boolean
-  onDelete?: (meetingId: string) => void
+  onDelete?: (meetingId: string) => void | Promise<void>
 }) {
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
@@ -498,8 +498,11 @@ export function MeetingHistory({
   async function handleDelete(e: React.MouseEvent, meetingId: string) {
     e.stopPropagation()
     setDeletingId(meetingId)
-    onDelete?.(meetingId)
-    setDeletingId(null)
+    try {
+      await onDelete?.(meetingId)
+    } finally {
+      setDeletingId(null)
+    }
   }
 
   if (isLoading) {

@@ -27,7 +27,7 @@ export async function vividInitiateCall(p: { recipientId: string; recipientName:
     if (!currentUser) return { success: false, error: "Not authenticated" }
 
     let resolvedId = p.recipientId
-    if (!Types.ObjectId.isValid(resolvedId)) {
+    if (!/^[a-f0-9]{24}$/i.test(resolvedId)) {
       const allConvos = await Conversation.find({
         participants: new Types.ObjectId(currentUser.id),
       }).lean()
@@ -41,8 +41,9 @@ export async function vividInitiateCall(p: { recipientId: string; recipientName:
           if (otherUser) {
             const fullName = `${otherUser.firstName} ${otherUser.lastName}`.trim().toLowerCase()
             const searchName = p.recipientName.toLowerCase()
-            if (fullName.includes(searchName) || searchName.includes(fullName) ||
-                (otherUser.firstName && searchName.includes(otherUser.firstName.toLowerCase()))) {
+            // An empty name or search would match every partner ("".includes matches anything).
+            if (searchName && fullName && (fullName.includes(searchName) || searchName.includes(fullName) ||
+                (otherUser.firstName && searchName.includes(otherUser.firstName.toLowerCase())))) {
               resolvedId = otherId.toString()
               break
             }
@@ -50,7 +51,7 @@ export async function vividInitiateCall(p: { recipientId: string; recipientName:
         }
       }
 
-      if (!Types.ObjectId.isValid(resolvedId)) {
+      if (!/^[a-f0-9]{24}$/i.test(resolvedId)) {
         // 2026-11-12: looked up through the messages search, so a learner only finds people they
         // may contact (classmates, tutors, support) and the typed name is never read as a regex.
         // Was a platform-wide User.find on unescaped $regex name parts:

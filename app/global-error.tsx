@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import { reportClientError } from "@/lib/report-client-error"
+import { reloadForStaleDeploy, reportClientError } from "@/lib/report-client-error"
 
 /**
  * Last resort, when the root layout itself fails (2026-11-12). It replaces the
@@ -10,6 +10,7 @@ import { reportClientError } from "@/lib/report-client-error"
  */
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
+    if (reloadForStaleDeploy(error)) return
     reportClientError("boundary", error, error.digest)
   }, [error])
 

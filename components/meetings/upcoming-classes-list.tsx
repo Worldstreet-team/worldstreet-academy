@@ -2,6 +2,7 @@
 import { CalendarClockIcon, ChevronRightIcon } from "@/components/icons"
 
 import { useUpcomingClasses } from "@/lib/hooks/queries"
+import { useClientNow } from "@/lib/hooks/use-now"
 
 /**
  * Scheduled course classes (spec §12 "Upcoming classes") on the meetings page,
@@ -11,10 +12,10 @@ import { useUpcomingClasses } from "@/lib/hooks/queries"
  */
 export function UpcomingClassesList({ onJoin }: { onJoin: (meetingId: string) => void }) {
   const { data: classes = [] } = useUpcomingClasses()
-  // Read per render to tell a late class from a future one; the minute refetch re-renders, so staleness is bounded.
-  // eslint-disable-next-line react-hooks/purity
-  const now = Date.now()
-  if (classes.length === 0) return null
+  // The browser's clock, null through hydration: the list is cached by the shell, so it can have data
+  // before this page hydrates, and the server rendered nothing (2026-12-21, React #418).
+  const now = useClientNow()
+  if (now === null || classes.length === 0) return null
 
   return (
     <section className="space-y-3">

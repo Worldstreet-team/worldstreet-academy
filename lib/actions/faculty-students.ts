@@ -118,6 +118,8 @@ async function loadScoped(
       ? []
       : await Enrollment.find({
           ...(scopeIds ? { course: { $in: scopeIds } } : {}),
+          // A teacher who also learns on their own course is not their own student.
+          ...(admin ? {} : { user: { $ne: me.id } }),
           status: { $in: ["active", "completed"] },
         })
           .select(
@@ -212,7 +214,8 @@ async function toRows(
       ...facts,
       enrollmentId: id,
       learner: {
-        name: u ? `${u.firstName} ${u.lastName}`.trim() || "Learner" : "Learner",
+        // A lean read keeps no schema default: an older account can lack lastName ("Jane undefined").
+        name: u ? `${u.firstName ?? ""} ${u.lastName ?? ""}`.trim() || "Learner" : "Learner",
         avatarUrl: u?.avatarUrl ?? null,
       },
       plan: planOf(r.packageKey),

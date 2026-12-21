@@ -509,7 +509,7 @@ export async function fetchCourseForEdit(courseId: string) {
     const instructor = await getAuthenticatedInstructor()
     // An object id ({"$ne": null}) would match one own course here and then every
     // course's lessons below.
-    if (typeof courseId !== "string" || !Types.ObjectId.isValid(courseId)) return null
+    if (typeof courseId !== "string" || !/^[a-f0-9]{24}$/i.test(courseId)) return null
 
     const course = await Course.findOne({
       _id: courseId,
@@ -1323,7 +1323,7 @@ export async function deleteCourse(_prev: DeleteCourseState, formData: FormData)
  * title, copy, plans, prices, publishing and exam — stays with courseScope.
  */
 async function lessonCourse(instructor: { _id: { toString(): string }; role?: string }, courseId: string) {
-  if (typeof courseId !== "string" || !Types.ObjectId.isValid(courseId)) return null
+  if (typeof courseId !== "string" || !/^[a-f0-9]{24}$/i.test(courseId)) return null
   const fields = "_id status packages instructor"
   const own = await Course.findOne({ _id: courseId, ...courseScope(instructor) }).select(fields).lean()
   if (own) return own
@@ -1478,7 +1478,7 @@ export async function updateLesson(
   const lessonId = formData.get("lessonId") as string
   const form = parseLessonForm(formData)
   if (!form.data) return { success: false, error: null, fieldErrors: form.fieldErrors }
-  if (typeof lessonId !== "string" || !Types.ObjectId.isValid(lessonId)) {
+  if (typeof lessonId !== "string" || !/^[a-f0-9]{24}$/i.test(lessonId)) {
     return { success: false, error: "Lesson not found", fieldErrors: {} }
   }
 
@@ -1681,18 +1681,21 @@ export async function deleteLesson(formData: FormData): Promise<void> {
       return // Just return without doing anything
     }
     
+    // Browser-sent ids: checked before they reach a query.
+    if (typeof lessonId !== "string" || !/^[a-f0-9]{24}$/.test(lessonId)) return
+
     const lesson = await Lesson.findOne({
       _id: lessonId,
       course: courseId,
     })
-    
+
     if (lesson) {
-      // Delete video from Cloudinary if exists
-      if (lesson.videoPublicId) {
-        await deleteFromCloudinary(lesson.videoPublicId, "video")
-      }
-      
+      // The lesson goes first: a failed delete must not leave a lesson whose video is already gone.
+      const videoPublicId = lesson.videoPublicId
       await lesson.deleteOne()
+      if (videoPublicId) {
+        await deleteFromCloudinary(videoPublicId, "video")
+      }
 
       // Update course lesson count
       await syncLessonTotals(courseId)

@@ -4,17 +4,16 @@ import { CourseCard } from "@/components/platform/course-card"
 import type { StudentEnrollment } from "@/lib/actions/student"
 import { FORMAT_LABEL } from "@/lib/course-format"
 import { enrollmentHref, enrollmentStatusLabel, isComingSoon, isFileProductEnrollment, isFinished } from "@/lib/dashboard-home"
+import { useNow } from "@/lib/hooks/use-now"
 
 /**
  * A CourseCard for one of the student's enrollments: package chip, status chip
  * and the right destination (player vs course page). Dashboard + My programs.
  */
 export function EnrollmentCard({ enrollment }: { enrollment: StudentEnrollment }) {
-  // Current time is read once per render to decide the card's face (status
-  // chip vs "Not live yet"); a stale value only self-corrects on the next
-  // render — the same tolerance `isComingSoon`'s other callers already take.
-  // eslint-disable-next-line react-hooks/purity
-  const now = Date.now()
+  // The clock is state, not a Date.now() call in render: the card's face (status
+  // chip vs "Not live yet") can't drift between the server's HTML and the client.
+  const now = useNow()
   const fileFormat = isFileProductEnrollment(enrollment) ? enrollment.format : null
   return (
     <CourseCard

@@ -305,6 +305,7 @@ export async function updateExamQuestion(
 ) {
   try {
     await requireCourseOwner(courseId)
+    assertId(questionId)
     const exam = await Exam.findOne(examFilter(courseId, lessonId)).select("_id")
     if (!exam) return { success: false, error: "Exam not found" }
 
@@ -343,6 +344,7 @@ export async function updateExamQuestion(
 export async function deleteExamQuestion(courseId: string, questionId: string, lessonId?: string | null) {
   try {
     await requireCourseOwner(courseId)
+    assertId(questionId)
     const exam = await Exam.findOne(examFilter(courseId, lessonId)).select("_id")
     if (!exam) return { success: false, error: "Exam not found" }
 
@@ -834,7 +836,7 @@ async function gradeAttempt(attempt: HydratedDocument<import("@/lib/db/models").
   attempt.pointsTotal = pointsTotal
   // 2026-11-12: the write lands only while the attempt is still in progress,
   // so two submits grade once (each used to notify and touch the enrollment).
-  // await attempt.save()
+  // Mongoose applies `doc.$where` as the save's filter; no match throws.
   attempt.$where = { status: "in_progress" }
   try {
     await attempt.save()
@@ -879,9 +881,14 @@ async function gradeAttempt(attempt: HydratedDocument<import("@/lib/db/models").
   return { passed, scorePercent, pointsEarned, pointsTotal, showResults: exam.settings.showResults, claimed: true }
 }
 
-export async function startExamAttempt(
+export async function startExamAttempt(courseId: string, lessonId?: string | null) {
+  return startExamAttemptOnce(courseId, lessonId, false)
+}
+
+async function startExamAttemptOnce(
   courseId: string,
-  lessonId?: string | null
+  lessonId: string | null | undefined,
+  retried: boolean
 ): Promise<
   | { success: true; runner: RunnerPayload; resumed: boolean }
   | { success: false; error: string; code?: "package_locked" }
@@ -937,6 +944,8 @@ export async function startExamAttempt(
       }
 
       const questions = await Question.find({ exam: exam._id }).sort({ order: 1 })
+      // questionCount is a counter; a paper with no real questions would score 0 and use up an attempt.
+      if (questions.length === 0) return { success: false, error: "The exam has no questions yet" }
       const ordered = exam.settings.shuffleQuestions ? shuffled(questions) : questions
       const optionOrder: Record<string, string[]> = {}
       for (const q of ordered) {
@@ -996,9 +1005,11 @@ export async function startExamAttempt(
       },
     }
   } catch (error) {
-    // Unique-index race (double-click start in two tabs) — resume instead.
+    // Unique-index race (double-click start in two tabs): the other sitting
+    // exists now, so resume it once rather than tell the learner to reload.
     if ((error as { code?: number })?.code === 11000) {
-      return { success: false, error: "You already have this exam open — reload the page" }
+      if (!retried) return startExamAttemptOnce(courseId, lessonId, true)
+      return { success: false, error: "You already have this exam open. Reload the page." }
     }
     console.error("Start exam error:", error)
     return { success: false, error: "Failed to start the exam" }
@@ -1039,8 +1050,11 @@ export async function saveExamAnswers(
       optionIds,
     })) as typeof attempt.answers
     // 2026-11-12: an autosave landing after the submit must not rewrite a graded paper.
-    attempt.$where = { status: "in_progress" }
-    await attempt.save()
+    const write = await ExamAttempt.updateOne(
+      { _id: attempt._id, status: "in_progress" },
+      { $set: { answers: attempt.answers } }
+    )
+    if (write.matchedCount === 0) return { success: false, expired: true }
 
     return { success: true }
   } catch (error) {
@@ -1369,6 +1383,8 @@ export async function adminResetExamAttempts(examId: string, userEmail: string) 
     const { requireAdmin } = await import("@/lib/auth/admin")
     await connectDB()
     await requireAdmin()
+    // An object here would widen the delete to every exam's attempts for this student.
+    if (typeof examId !== "string" || !OBJECT_ID.test(examId)) return { success: false, error: "Exam not found" }
 
     const { User } = await import("@/lib/db/models")
     const student = await User.findOne({ email: userEmail.toLowerCase().trim() }).select("_id")

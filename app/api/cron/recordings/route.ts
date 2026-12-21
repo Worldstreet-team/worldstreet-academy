@@ -37,6 +37,8 @@ import { hasPrivateResourceBucket, putPrivateObjectStream, recordingKey } from "
 
 /** RealtimeKit keeps a recording this long. */
 const WINDOW_MS = 7 * 24 * 3600_000
+/** The window counts from a class's start, but RealtimeKit's 7 days count from its upload, a class length later: keep copying this long past it. */
+const COPY_SLACK_MS = 6 * 3600_000
 /** An ended class with every recording settled is skipped once it ended this long ago. */
 const SETTLE_MS = 2 * 3600_000
 /** A copy in flight longer than this is presumed dead and may be retried. */
@@ -115,7 +117,7 @@ export async function POST(request: NextRequest) {
     console.error("[Cron] ending abandoned classes failed:", err)
     return 0
   })
-  const windowStart = new Date(startedAt - WINDOW_MS)
+  const windowStart = new Date(startedAt - WINDOW_MS - COPY_SLACK_MS)
 
   // Past the window: whatever is still uncopied is gone on RealtimeKit's side.
   const expired = await Recording.updateMany(

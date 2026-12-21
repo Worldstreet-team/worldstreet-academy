@@ -13,7 +13,7 @@ export async function vividGetRecentMessages(p: { limit?: number }) {
       participants: new Types.ObjectId(currentUser.id),
     })
       .sort({ lastMessageAt: -1 })
-      .limit(p.limit || 15)
+      .limit(Math.min(Math.max(Math.trunc(Number(p.limit)) || 15, 1), 50))
       .lean()
 
     const results = await Promise.all(

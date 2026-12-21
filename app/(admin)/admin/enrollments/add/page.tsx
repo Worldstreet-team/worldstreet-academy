@@ -147,6 +147,8 @@ function previewRows(text: string, programs: PaidLearnerProgram[]): { rows: Prev
     if (p.slug) byName.set(squash(p.slug), p)
   }
   const cell = (r: string[], name: (typeof CSV_HEADER)[number]) => (col(name) >= 0 ? (r[col(name)] ?? "").trim() : "")
+  // The whole file is checked here: the server only sees 10 rows at a time.
+  const listed = new Set<string>()
 
   const rows = table.slice(1).map((r, i): PreviewRow => {
     const line = i + 2
@@ -176,6 +178,9 @@ function previewRows(text: string, programs: PaidLearnerProgram[]): { rows: Prev
     }
     const paidOn = cell(r, "paid_on") ? dayOf(cell(r, "paid_on")) : todayInLagos()
     if (!paidOn) return fail("paid_on must be a date like 2026-10-12 or 12/10/2026", summary)
+    const pair = `${email}|${program.id}`
+    if (listed.has(pair)) return fail("This learner and program are listed twice. Only the first row is added.", summary)
+    listed.add(pair)
     return {
       line,
       email,

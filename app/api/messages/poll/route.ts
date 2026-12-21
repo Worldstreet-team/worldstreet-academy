@@ -48,6 +48,9 @@ export async function GET(request: NextRequest) {
       const lastMessage = await Message.findOne({ _id: lastMessageId, conversationId: convId })
       if (lastMessage) {
         query.createdAt = { $gt: lastMessage.createdAt }
+      } else {
+        // 2026-12-21: the cursor was deleted, and no filter sent the whole thread on every poll. Ids grow with time.
+        query._id = { $gt: new Types.ObjectId(lastMessageId) }
       }
     }
 

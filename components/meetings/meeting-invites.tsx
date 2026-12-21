@@ -25,11 +25,14 @@ export function MeetingInvitesList({
 
   useEffect(() => {
     let cancelled = false
-    getMyMeetingInvites().then((r) => {
-      if (cancelled) return
-      if (r.success && r.invites) setInvites(r.invites)
-      setIsLoading(false)
-    })
+    // A dropped connection must end the loading bars too, not leave them up for good.
+    getMyMeetingInvites()
+      .catch(() => null)
+      .then((r) => {
+        if (cancelled) return
+        if (r?.success && r.invites) setInvites(r.invites)
+        setIsLoading(false)
+      })
     return () => {
       cancelled = true
     }

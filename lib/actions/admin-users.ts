@@ -53,7 +53,9 @@ export async function adminListUsers(filters?: {
     await connectDB()
     await requireAdmin()
 
-    const page = Math.max(1, filters?.page ?? 1)
+    // A browser-sent page: anything but a whole number from 1 is the first page (NaN and 0 reach skip() otherwise).
+    const requested = Math.floor(Number(filters?.page))
+    const page = Number.isSafeInteger(requested) && requested >= 1 ? requested : 1
     const query: Record<string, unknown> = {}
     // 2026-11-12: only a known role reaches the query (a server action may be sent an object).
     // if (filters?.role) query.role = filters.role

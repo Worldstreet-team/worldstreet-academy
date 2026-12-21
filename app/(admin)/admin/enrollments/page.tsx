@@ -362,6 +362,7 @@ function AdminEnrollmentsInner() {
                               {/* 2026-11-12: a refunded seat is changed in Payments, never here (a cancel then a restore reopened it). */}
                               {e.status !== "suspended" && e.status !== "cancelled" && e.status !== "refunded" && (
                                 <DropdownMenuItem
+                                  disabled={setEnrollmentStatus.isPending}
                                   onClick={() =>
                                     setEnrollmentStatus.mutate({ id: e.id, action: "suspend" })
                                   }
@@ -371,6 +372,7 @@ function AdminEnrollmentsInner() {
                               )}
                               {(e.status === "suspended" || e.status === "cancelled") && (
                                 <DropdownMenuItem
+                                  disabled={setEnrollmentStatus.isPending}
                                   onClick={() =>
                                     setEnrollmentStatus.mutate({ id: e.id, action: "restore" })
                                   }

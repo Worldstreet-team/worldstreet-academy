@@ -224,6 +224,7 @@ export default async function LessonPage({
                       }
                     : null
                 }
+                canComplete={!!access}
               />
             ) : currentLesson.type === "text" && currentLesson.content ? (
               <div className="w-full bg-muted/30 border-b">

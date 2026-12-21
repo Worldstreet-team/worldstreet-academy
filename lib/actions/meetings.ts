@@ -1,6 +1,5 @@
 "use server"
 
-import { headers } from "next/headers"
 import { Types } from "mongoose"
 import connectDB from "@/lib/db"
 import { Meeting, MentorshipSession, User, Course, Enrollment, type IMeeting, type IMeetingInvite, type IMeetingParticipant, type MeetingStatus } from "@/lib/db/models"
@@ -16,6 +15,7 @@ import { announceClassLive } from "@/lib/class-live"
 import { openAttendance, closeAttendance, closeAllAttendance } from "@/lib/attendance"
 import { teachesCourse, teachingFilter } from "@/lib/teaching"
 import { recordEvent } from "@/lib/events"
+import { appUrl } from "@/lib/app-url"
 
 // ── Helpers ──
 
@@ -39,6 +39,31 @@ async function hostTeachesClass(
 }
 
 /**
+ * Who may be in a course class (joinMeeting and getMeetingDetails both use it, so a
+ * learner who can't join can't get a fresh room token either): admins, direct invitees,
+ * the course's teaching faculty (as staff, never through a plan), and students whose
+ * package includes live classes. A class link is not a way into paid content.
+ * Returns the refusal, or null when the caller may be in the class.
+ */
+async function liveClassRefusal(
+  meeting: { courseId?: Types.ObjectId | null; invites?: IMeeting["invites"] },
+  user: { id: string; role: string }
+): Promise<string | null> {
+  if (!meeting.courseId || user.role === "ADMIN") return null
+  const invited = (meeting.invites ?? []).some((inv) => inv.userId?.toString() === user.id)
+  if (invited || (await teachesCourse(user, meeting.courseId.toString()))) return null
+  const access = await getCourseAccess(user.id, meeting.courseId.toString())
+  if (!access) return "This live class is for students enrolled in the course"
+  if (!access.entitlements.liveClasses) return "Live classes aren't included in your plan"
+  // 2026-12-15 (Academy team): the Basic class runs five weeks; after that a
+  // Basic learner upgrades to keep joining. Classes stay shared, not split by plan.
+  if (access.packageKey === "basic" && (await basicClassEnded(access.enrollmentId))) {
+    return "Your Basic class has ended. Upgrade to Standard to keep joining live classes."
+  }
+  return null
+}
+
+/**
  * Ids arrive from the browser untyped: an object such as {"$gte": "<id>"} would
  * otherwise reach `findById` as an operator and match some other meeting.
  */
@@ -49,6 +74,9 @@ function isId(value: unknown): value is string {
 
 /** Meeting titles are emailed and shown everywhere; the scheduler's own limit. */
 const MAX_TITLE_LENGTH = 150
+
+/** Descriptions are stored with the meeting; a browser-sent essay is cut to this. */
+const MAX_DESCRIPTION_LENGTH = 1000
 
 /** Placeholder addresses minted for mobile sign-ups never get mail (the reminders cron's rule). */
 function mailable(email: string | null | undefined): email is string {
@@ -67,7 +95,7 @@ function backgroundSave(promise: Promise<unknown>) {
  * client-sent list, picks the audience.
  */
 async function roomAudience(meetingId: string, senderId: string): Promise<string[] | null> {
-  if (!Types.ObjectId.isValid(meetingId)) return null
+  if (!isId(meetingId)) return null
   const meeting = await Meeting.findById(meetingId).select("participants.userId participants.status hostId").lean()
   if (!meeting) return null
   const hostId = meeting.hostId.toString()
@@ -78,7 +106,7 @@ async function roomAudience(meetingId: string, senderId: string): Promise<string
 
 /** The meeting when the caller hosts it and `targetId` is admitted to it — for host-only controls. */
 async function hostedRoomWith(meetingId: string, hostId: string, targetId: string) {
-  if (!Types.ObjectId.isValid(meetingId)) return null
+  if (!isId(meetingId)) return null
   const meeting = await Meeting.findById(meetingId).select("participants.userId participants.status hostId").lean()
   if (!meeting || meeting.hostId.toString() !== hostId) return null
   return meeting.participants.some((p) => p.userId.toString() === targetId && p.status === "admitted") ? meeting : null
@@ -171,11 +199,13 @@ export async function createMeeting(
     if (typeof title !== "string" || !title.trim() || title.trim().length > MAX_TITLE_LENGTH) {
       return { success: false, error: "Give the meeting a title under 150 characters" }
     }
+    title = title.trim()
+    description = typeof description === "string" ? description.trim().slice(0, MAX_DESCRIPTION_LENGTH) : undefined
 
     // Create RTK meeting room — sequential (addParticipant needs meetingId)
     const rtkMeetingId = await createRTKMeeting(`Meeting: ${title}`)
     const hostParticipant = await addParticipant(rtkMeetingId, {
-      name: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      name: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       customParticipantId: currentUser.id,
       presetName: "group_call_host",
     })
@@ -214,7 +244,7 @@ export async function createMeeting(
         title: meeting.title,
         description: meeting.description,
         hostId: currentUser.id,
-        hostName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+        hostName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
         hostAvatar: currentUser.avatarUrl,
         status: meeting.status,
         meetingId: rtkMeetingId,
@@ -307,9 +337,12 @@ export async function joinMeeting(meetingId: string): Promise<{
       // A scheduled meeting (e.g. an interview) goes live the moment the host
       // joins — no separate "start" step needed from the meetings page.
       if (meeting.status === "scheduled") {
+        // A filtered write: a cancel that landed a moment ago wins, and a double click can't re-stamp startedAt.
+        await Meeting.updateOne({ _id: meeting._id, status: "scheduled" }, { $set: { status: "active", startedAt: new Date() } })
+        const current = await Meeting.findById(meeting._id).select("status startedAt").lean()
+        if (!current || current.status === "ended") return { success: false, error: "Meeting has ended" }
         meeting.status = "active"
-        meeting.startedAt = new Date()
-        await meeting.save()
+        meeting.startedAt = current.startedAt ?? undefined
         // A course class going live tells its students (bell + Ably + email).
         // announceClassLive claims Meeting.liveNotifiedAt first, so a host
         // rejoining never re-notifies, and it skips mentorship sessions.
@@ -326,7 +359,7 @@ export async function joinMeeting(meetingId: string): Promise<{
           title: meeting.title,
           description: meeting.description,
           hostId: currentUser.id,
-          hostName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+          hostName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
           hostAvatar: currentUser.avatarUrl,
           status: meeting.status,
           meetingId: meeting.meetingId,
@@ -339,24 +372,8 @@ export async function joinMeeting(meetingId: string): Promise<{
       }
     }
 
-    // Course classes: admins, direct invitees, the course's teaching faculty
-    // (as staff, never through a plan), and students whose package includes
-    // live classes. A class link is not a way into paid content.
-    if (meeting.courseId && currentUser.role !== "ADMIN") {
-      const invited = (meeting.invites ?? []).some((inv) => inv.userId?.toString() === currentUser.id)
-      if (!invited && !(await teachesCourse(currentUser, meeting.courseId.toString()))) {
-        const access = await getCourseAccess(currentUser.id, meeting.courseId.toString())
-        if (!access) return { success: false, error: "This live class is for students enrolled in the course" }
-        if (!access.entitlements.liveClasses) {
-          return { success: false, error: "Live classes aren't included in your plan" }
-        }
-        // 2026-12-15 (Academy team): the Basic class runs five weeks; after that a
-        // Basic learner upgrades to keep joining. Classes stay shared, not split by plan.
-        if (access.packageKey === "basic" && (await basicClassEnded(access.enrollmentId))) {
-          return { success: false, error: "Your Basic class has ended. Upgrade to Standard to keep joining live classes." }
-        }
-      }
-    }
+    const classRefusal = await liveClassRefusal(meeting, currentUser)
+    if (classRefusal) return { success: false, error: classRefusal }
 
     // Mentorship sessions are private (mentorshipSessionRefusal).
     if (meeting.mentorshipSessionId) {
@@ -400,14 +417,14 @@ export async function joinMeeting(meetingId: string): Promise<{
         meetingId: meeting._id.toString(),
         meetingTitle: meeting.title,
         userId: currentUser.id,
-        userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+        userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
         userAvatar: currentUser.avatarUrl,
         role: existingP.role,
       }
       const [, participant, host] = await Promise.all([
         meeting.save(),
         addParticipant(meeting.meetingId, {
-          name: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+          name: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
           customParticipantId: currentUser.id,
           presetName: "group_call_participant",
         }),
@@ -425,7 +442,7 @@ export async function joinMeeting(meetingId: string): Promise<{
           title: meeting.title,
           description: meeting.description,
           hostId: meeting.hostId.toString(),
-          hostName: host ? `${host.firstName} ${host.lastName}`.trim() : "Host",
+          hostName: host ? `${host.firstName ?? ""} ${host.lastName ?? ""}`.trim() : "Host",
           hostAvatar: host?.avatarUrl || null,
           status: meeting.status,
           meetingId: meeting.meetingId,
@@ -445,12 +462,12 @@ export async function joinMeeting(meetingId: string): Promise<{
         meetingId: meeting._id.toString(),
         meetingTitle: meeting.title,
         userId: currentUser.id,
-        userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+        userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
         userAvatar: currentUser.avatarUrl,
       }
       const [participant, host] = await Promise.all([
         addParticipant(meeting.meetingId, {
-          name: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+          name: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
           customParticipantId: currentUser.id,
           presetName: "group_call_participant",
         }),
@@ -469,7 +486,7 @@ export async function joinMeeting(meetingId: string): Promise<{
           title: meeting.title,
           description: meeting.description,
           hostId: meeting.hostId.toString(),
-          hostName: host ? `${host.firstName} ${host.lastName}`.trim() : "Host",
+          hostName: host ? `${host.firstName ?? ""} ${host.lastName ?? ""}`.trim() : "Host",
           hostAvatar: host?.avatarUrl || null,
           status: meeting.status,
           meetingId: meeting.meetingId,
@@ -528,14 +545,14 @@ export async function joinMeeting(meetingId: string): Promise<{
         meetingId: meeting._id.toString(),
         meetingTitle: meeting.title,
         userId: currentUser.id,
-        userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+        userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
         userAvatar: currentUser.avatarUrl,
         role: "guest",
       }
       const [, participant, host] = await Promise.all([
         meeting.save(),
         addParticipant(meeting.meetingId, {
-          name: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+          name: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
           customParticipantId: currentUser.id,
           presetName: "group_call_participant",
         }),
@@ -553,7 +570,7 @@ export async function joinMeeting(meetingId: string): Promise<{
           title: meeting.title,
           description: meeting.description,
           hostId: meeting.hostId.toString(),
-          hostName: host ? `${host.firstName} ${host.lastName}`.trim() : "Host",
+          hostName: host ? `${host.firstName ?? ""} ${host.lastName ?? ""}`.trim() : "Host",
           hostAvatar: host?.avatarUrl || null,
           status: meeting.status,
           meetingId: meeting.meetingId,
@@ -583,7 +600,7 @@ export async function joinMeeting(meetingId: string): Promise<{
         meetingId: meeting._id.toString(),
         meetingTitle: meeting.title,
         userId: currentUser.id,
-        userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+        userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
         userAvatar: currentUser.avatarUrl,
       }
       await Promise.all([
@@ -611,7 +628,7 @@ export async function joinMeeting(meetingId: string): Promise<{
       meetingId: meeting._id.toString(),
       meetingTitle: meeting.title,
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       role: "participant",
     }
@@ -619,7 +636,7 @@ export async function joinMeeting(meetingId: string): Promise<{
     const [, participant, host] = await Promise.all([
       meeting.save(),
       addParticipant(meeting.meetingId, {
-        name: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+        name: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
         customParticipantId: currentUser.id,
         presetName: "group_call_participant",
       }),
@@ -637,7 +654,7 @@ export async function joinMeeting(meetingId: string): Promise<{
         title: meeting.title,
         description: meeting.description,
         hostId: meeting.hostId.toString(),
-        hostName: host ? `${host.firstName} ${host.lastName}`.trim() : "Host",
+        hostName: host ? `${host.firstName ?? ""} ${host.lastName ?? ""}`.trim() : "Host",
         hostAvatar: host?.avatarUrl || null,
         status: meeting.status,
         meetingId: meeting.meetingId,
@@ -671,6 +688,7 @@ export async function admitParticipant(
     if (meeting.hostId.toString() !== currentUser.id) {
       return { success: false, error: "Only host can admit participants" }
     }
+    if (!(await hostTeachesClass(meeting, currentUser))) return { success: false, error: "You no longer teach this course" }
 
     const participant = meeting.participants.find(
       (p) => p.userId.toString() === userId
@@ -698,7 +716,7 @@ export async function admitParticipant(
     //   openAttendance(meeting, userId),
     // ])
     const user = await User.findById(userId).select("firstName lastName avatarUrl").lean()
-    const participantName = user ? `${user.firstName} ${user.lastName}`.trim() : "Participant"
+    const participantName = user ? `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() : "Participant"
     const [, rtkParticipant] = await Promise.all([
       meeting.save(),
       addParticipant(meeting.meetingId, {
@@ -709,7 +727,7 @@ export async function admitParticipant(
       openAttendance(meeting, userId),
     ])
 
-    // const participantName = user ? `${user.firstName} ${user.lastName}`.trim() : "Participant"
+    // const participantName = user ? `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() : "Participant"
 
     // Notify the admitted participant
     const admittedPayload: MeetingEventPayload = {
@@ -717,7 +735,7 @@ export async function admitParticipant(
       meetingId: meeting._id.toString(),
       meetingTitle: meeting.title,
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       authToken: rtkParticipant.authToken,
     }
@@ -780,7 +798,7 @@ export async function declineParticipant(
       meetingId: meeting._id.toString(),
       meetingTitle: meeting.title,
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
     }
     await Promise.all([
@@ -811,6 +829,7 @@ export async function startMeeting(meetingId: string): Promise<{
     if (meeting.hostId.toString() !== currentUser.id) {
       return { success: false, error: "Only host can start meeting" }
     }
+    if (meeting.status === "ended") return { success: false, error: "This class has already ended" }
     if (!(await hostTeachesClass(meeting, currentUser))) {
       return { success: false, error: "You no longer teach this course" }
     }
@@ -897,7 +916,7 @@ export async function endMeeting(
       meetingId: meeting._id.toString(),
       meetingTitle: meeting.title,
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
     }
     // await meeting.save()
@@ -971,7 +990,7 @@ export async function getMyMeetings(): Promise<{
         const participantAvatars = admitted.slice(0, 4).map((p) => {
           const u = userMap.get(p.userId.toString())
           return {
-            name: u ? `${u.firstName} ${u.lastName}`.trim() : "Unknown",
+            name: u ? `${u.firstName ?? ""} ${u.lastName ?? ""}`.trim() : "Unknown",
             avatar: u?.avatarUrl || null,
           }
         })
@@ -980,7 +999,7 @@ export async function getMyMeetings(): Promise<{
           title: m.title,
           description: m.description,
           hostId: m.hostId.toString(),
-          hostName: host ? `${host.firstName} ${host.lastName}`.trim() : "Unknown",
+          hostName: host ? `${host.firstName ?? ""} ${host.lastName ?? ""}`.trim() : "Unknown",
           hostAvatar: host?.avatarUrl || null,
           status: m.status,
           meetingId: m.meetingId,
@@ -1046,6 +1065,11 @@ export async function getMeetingDetails(meetingId: string): Promise<{
           (p) => p.userId.toString() === currentUser.id && p.status === "admitted"
         )
       : null
+    // An admitted learner whose access lapsed (a refund, a plan change) keeps their row but gets no fresh room token.
+    if (myP) {
+      const refusal = await liveClassRefusal(meeting, currentUser)
+      if (refusal) return { success: false, error: refusal }
+    }
 
     // Parallelize user lookup + optional RTK token generation
     const participantIds = meeting.participants.map((p) => p.userId)
@@ -1055,7 +1079,7 @@ export async function getMeetingDetails(meetingId: string): Promise<{
         .lean(),
       myP
         ? addParticipant(meeting.meetingId, {
-            name: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+            name: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
             customParticipantId: currentUser.id,
             presetName: "group_call_participant",
           })
@@ -1080,7 +1104,7 @@ export async function getMeetingDetails(meetingId: string): Promise<{
         title: meeting.title,
         description: meeting.description,
         hostId: meeting.hostId.toString(),
-        hostName: host ? `${host.firstName} ${host.lastName}`.trim() : "Unknown",
+        hostName: host ? `${host.firstName ?? ""} ${host.lastName ?? ""}`.trim() : "Unknown",
         hostAvatar: host?.avatarUrl || null,
         status: meeting.status,
         meetingId: meeting.meetingId,
@@ -1094,7 +1118,7 @@ export async function getMeetingDetails(meetingId: string): Promise<{
         const u = userMap.get(p.userId.toString())
         return {
           userId: p.userId.toString(),
-          name: u ? `${u.firstName} ${u.lastName}`.trim() : "Unknown",
+          name: u ? `${u.firstName ?? ""} ${u.lastName ?? ""}`.trim() : "Unknown",
           avatar: u?.avatarUrl || null,
           role: p.role,
           status: p.status,
@@ -1118,6 +1142,8 @@ export type MyMeetingState = {
   role: MeetingRole | null
   /** ISO time of the host's last "Mute everyone", or null. */
   mutedAllAt: string | null
+  /** ISO start time of a scheduled room, or null. */
+  scheduledAt: string | null
 }
 
 /**
@@ -1135,7 +1161,7 @@ export async function getMyMeetingState(
     if (!isId(meetingId)) return { success: false, error: "Meeting not found" }
 
     const meeting = await Meeting.findById(meetingId)
-      .select("status hostId mutedAllAt participants.userId participants.status participants.role")
+      .select("status hostId mutedAllAt scheduledAt participants.userId participants.status participants.role")
       .lean()
     if (!meeting) return { success: false, error: "Meeting not found" }
     const mine = meeting.participants.find((p) => p.userId.toString() === currentUser.id)
@@ -1148,6 +1174,7 @@ export async function getMyMeetingState(
         myStatus: mine?.status ?? null,
         role: mine ? (mine.role as MeetingRole) : null,
         mutedAllAt: meeting.mutedAllAt ? new Date(meeting.mutedAllAt).toISOString() : null,
+        scheduledAt: meeting.scheduledAt ? new Date(meeting.scheduledAt).toISOString() : null,
       },
     }
   } catch (error) {
@@ -1187,7 +1214,7 @@ export async function getPendingRequests(meetingId: string): Promise<{
         const u = userMap.get(p.userId.toString())
         return {
           userId: p.userId.toString(),
-          name: u ? `${u.firstName} ${u.lastName}`.trim() : "Unknown",
+          name: u ? `${u.firstName ?? ""} ${u.lastName ?? ""}`.trim() : "Unknown",
           avatar: u?.avatarUrl || null,
           role: p.role,
           status: p.status,
@@ -1215,8 +1242,9 @@ export async function leaveMeeting(meetingId: string): Promise<{
     if (!meeting) return { success: false, error: "Meeting not found" }
     await closeAttendance(meeting._id.toString(), currentUser.id)
 
+    // Only an admitted person leaves: a kicked or pending row must not become "left", which joinMeeting re-admits.
     const participant = meeting.participants.find(
-      (p) => p.userId.toString() === currentUser.id
+      (p) => p.userId.toString() === currentUser.id && p.status === "admitted"
     )
     if (participant) {
       participant.status = "left"
@@ -1237,13 +1265,19 @@ export async function leaveMeeting(meetingId: string): Promise<{
         meetingId: meeting._id.toString(),
         meetingTitle: meeting.title,
         userId: currentUser.id,
-        userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+        userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
         userAvatar: currentUser.avatarUrl,
         participantCount: meeting.participants.filter((p) => p.status === "admitted").length,
       }
 
-      // Fire-and-forget — user is already leaving, no need to block
-      backgroundSave(meeting.save())
+      // Fire-and-forget — user is already leaving, no need to block. A filtered write, so a join racing the leave can't undo it.
+      backgroundSave(
+        Meeting.updateOne(
+          { _id: meeting._id },
+          { $set: { "participants.$[p].status": "left", "participants.$[p].leftAt": participant.leftAt } },
+          { arrayFilters: [{ "p.userId": new Types.ObjectId(currentUser.id), "p.status": "admitted" }] }
+        ).exec()
+      )
       if (uniqueIds.length > 0) {
         backgroundSave(emitEventToMany(uniqueIds, leftPayload))
       }
@@ -1299,7 +1333,7 @@ export async function inviteToStage(
       meetingId: meeting._id.toString(),
       meetingTitle: meeting.title,
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       role: "participant",
     }
@@ -1318,7 +1352,7 @@ export async function inviteToStage(
         meetingId: meeting._id.toString(),
         meetingTitle: meeting.title,
         userId,
-        userName: user ? `${user.firstName} ${user.lastName}`.trim() : "Participant",
+        userName: user ? `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() : "Participant",
         userAvatar: user?.avatarUrl || null,
         role: "participant",
       }
@@ -1375,7 +1409,7 @@ export async function removeFromStage(
       meetingId: meeting._id.toString(),
       meetingTitle: meeting.title,
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       role: "guest",
     }
@@ -1394,7 +1428,7 @@ export async function removeFromStage(
         meetingId: meeting._id.toString(),
         meetingTitle: meeting.title,
         userId,
-        userName: user ? `${user.firstName} ${user.lastName}`.trim() : "Participant",
+        userName: user ? `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() : "Participant",
         userAvatar: user?.avatarUrl || null,
         role: "guest",
       }
@@ -1417,7 +1451,7 @@ export async function requestStage(
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
 
-    if (!Types.ObjectId.isValid(meetingId)) return { success: false, error: "Meeting not found" }
+    if (!isId(meetingId)) return { success: false, error: "Meeting not found" }
     const meeting = await Meeting.findById(meetingId).select("hostId participants.userId participants.status").lean()
     if (!meeting) return { success: false, error: "Meeting not found" }
     const hostId = meeting.hostId.toString()
@@ -1430,7 +1464,7 @@ export async function requestStage(
       meetingId,
       meetingTitle: "",
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       role: "guest",
     }
@@ -1471,7 +1505,7 @@ export async function declineStageRequest(
       userAvatar: null,
       stageRequestStatus: "declined",
       hostId: currentUser.id,
-      hostName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      hostName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
     }
 
     // Notify the requesting guest that their request was declined
@@ -1515,7 +1549,7 @@ export async function acceptStageRequest(
       userAvatar: null,
       stageRequestStatus: "accepted",
       hostId: currentUser.id,
-      hostName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      hostName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
     }
 
     return { success: true, relay: await sendOrRelay(guestUserId, acceptedPayload) }
@@ -1608,7 +1642,7 @@ export async function getMeetingHistory(): Promise<{
         return {
           id: m._id.toString(),
           title: m.title,
-          hostName: host ? `${host.firstName} ${host.lastName}`.trim() : "Unknown",
+          hostName: host ? `${host.firstName ?? ""} ${host.lastName ?? ""}`.trim() : "Unknown",
           hostAvatar: host?.avatarUrl || null,
           wasHost: isHost,
           status: m.status,
@@ -1617,7 +1651,7 @@ export async function getMeetingHistory(): Promise<{
             const u = userMap.get(p.userId.toString())
             return {
               userId: p.userId.toString(),
-              name: u ? `${u.firstName} ${u.lastName}`.trim() : "Unknown",
+              name: u ? `${u.firstName ?? ""} ${u.lastName ?? ""}`.trim() : "Unknown",
               avatar: u?.avatarUrl || null,
               role: p.role,
             }
@@ -1655,8 +1689,10 @@ export async function deleteMeetingHistory(
       return { success: false, error: "Can only delete ended meetings from history" }
     }
 
-    // If user is the host, remove the entire meeting
+    // If user is the host, remove the entire meeting. A course class stays: its attendance
+    // and its recording copy (/api/cron/recordings finds it through this row) depend on it.
     if (meeting.hostId.toString() === currentUser.id) {
+      if (meeting.courseId) return { success: false, error: "Course classes are kept, because their attendance and recordings depend on them." }
       await Meeting.findByIdAndDelete(meetingId)
     } else {
       // Remove the user's participant entry so it no longer shows in their history
@@ -1689,7 +1725,7 @@ export async function toggleHandRaise(
       meetingId,
       meetingTitle: "",
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
     }
     return { success: true, relay: await sendOrRelay(targetIds, eventPayload) }
@@ -1718,7 +1754,7 @@ export async function sendReaction(
       meetingId,
       meetingTitle: "",
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       emoji,
     }
@@ -1746,24 +1782,22 @@ export async function kickParticipant(
       return { success: false, error: "Only host can kick participants" }
     }
 
-    const participant = meeting.participants.find(
-      (p) => p.userId.toString() === userId
+    // A filtered write, not a whole-document save: a join racing the kick can't undo it.
+    await Meeting.updateOne(
+      { _id: meeting._id },
+      { $set: { "participants.$[p].status": "kicked", "participants.$[p].leftAt": new Date() } },
+      { arrayFilters: [{ "p.userId": new Types.ObjectId(userId) }] }
     )
-    if (participant) {
-      participant.status = "kicked"
-      participant.leftAt = new Date()
-    }
 
     const eventPayload: MeetingEventPayload = {
       type: "meeting:kicked",
       meetingId: meeting._id.toString(),
       meetingTitle: meeting.title,
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
     }
     await Promise.all([
-      meeting.save(),
       emitEvent(userId, eventPayload),
       closeAttendance(meeting._id.toString(), userId),
     ])
@@ -1796,7 +1830,7 @@ export async function sendMeetingChat(
       meetingId,
       meetingTitle: "",
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       chatMessage: message,
       chatImageUrl: imageUrl,
@@ -1832,7 +1866,7 @@ export async function createMeetingPoll(
       meetingId,
       meetingTitle: "",
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       pollId,
       pollQuestion: question,
@@ -1866,7 +1900,7 @@ export async function voteMeetingPoll(
       meetingId,
       meetingTitle: "",
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       pollId,
       pollVotes: { [String(optionIndex)]: 1 },
@@ -1898,7 +1932,7 @@ export async function muteParticipant(
       meetingId,
       meetingTitle: "",
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       muteType,
     }
@@ -1938,7 +1972,7 @@ export async function muteAllParticipants(
       meetingId,
       meetingTitle: "",
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       muteType: "audio",
     }
@@ -1970,7 +2004,7 @@ export async function toggleScreenSharePermission(
       meetingId,
       meetingTitle: "",
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       canScreenShare: allowed,
     }
@@ -1991,6 +2025,8 @@ export async function broadcastSpeakingLevel(
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
 
+    // The room id is a string from the browser: an object would match any meeting.
+    if (typeof meetingId !== "string" || !meetingId) return { success: false, error: "Meeting not found" }
     await connectDB()
     const meeting = await Meeting.findOne({ meetingId }).lean()
     if (!meeting) return { success: false, error: "Meeting not found" }
@@ -2011,7 +2047,7 @@ export async function broadcastSpeakingLevel(
       meetingId,
       meetingTitle: meeting.title,
       userId: currentUser.id,
-      userName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      userName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       userAvatar: currentUser.avatarUrl,
       speakingLevel: Math.min(1, Math.max(0, level)),
     }
@@ -2043,6 +2079,7 @@ export async function createCourseMeeting(
   try {
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
+    if (!isId(courseId)) return { success: false, error: "Course not found" }
 
     // Scheduling: a real future time only — the interview scheduler's rule.
     let scheduledAt: Date | null = null
@@ -2060,6 +2097,8 @@ export async function createCourseMeeting(
     // The title is emailed to every student and printed on every list.
     if (typeof title !== "string" || !title.trim()) return { success: false, error: "Give the class a title" }
     if (title.trim().length > MAX_TITLE_LENGTH) return { success: false, error: "Keep the class title under 150 characters" }
+    title = title.trim()
+    description = typeof description === "string" ? description.trim().slice(0, MAX_DESCRIPTION_LENGTH) : undefined
 
     // The caller must teach this course: its owner or its assigned faculty (lib/teaching.ts).
     const course = await teachesCourse(currentUser, courseId, "title thumbnailUrl packages format status")
@@ -2079,7 +2118,7 @@ export async function createCourseMeeting(
     // the tutor now hears why, and that nothing was scheduled or sent.
     // const rtkMeetingId = await createRTKMeeting(`Meeting: ${title}`, { recordOnStart: true })
     // const hostParticipant = await addParticipant(rtkMeetingId, {
-    //   name: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+    //   name: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
     //   customParticipantId: currentUser.id,
     //   presetName: "group_call_host",
     // })
@@ -2088,7 +2127,7 @@ export async function createCourseMeeting(
     try {
       rtkMeetingId = await createRTKMeeting(`Meeting: ${title}`, { recordOnStart: true })
       hostParticipant = await addParticipant(rtkMeetingId, {
-        name: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+        name: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
         customParticipantId: currentUser.id,
         presetName: "group_call_host",
       })
@@ -2140,12 +2179,24 @@ export async function createCourseMeeting(
       },
     })
 
+    // Two submits (two tabs, a double click) both passed the checks above and each made a room.
+    // The older record wins; the newer one is removed before anyone is emailed.
+    const sibling = await Meeting.exists({
+      courseId: course._id,
+      hostId: currentUser.id,
+      _id: { $lt: meeting._id },
+      status: scheduledAt ? "scheduled" : "active",
+      ...(scheduledAt ? { scheduledAt } : {}),
+    })
+    if (sibling) {
+      await Meeting.deleteOne({ _id: meeting._id })
+      backgroundSave(closeRoom(rtkMeetingId))
+      return { success: false, error: "This class was already created from another tab. Open it from Active Meetings." }
+    }
+
     // Fire-and-forget: Notify all enrolled students via email
-    const headersList = await headers()
-    const host = headersList.get("host") || "academy.worldstreetgold.com"
-    const protocol = headersList.get("x-forwarded-proto") || "https"
-    const meetingLink = `${protocol}://${host}/dashboard/meetings?join=${meeting._id.toString()}`
-    const hostName = `${currentUser.firstName} ${currentUser.lastName}`.trim()
+    const meetingLink = appUrl(`/dashboard/meetings?join=${meeting._id.toString()}`)
+    const hostName = `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim()
 
     // Only packages with live classes hear about — and may join — a class.
     const classEnrollments = (
@@ -2272,7 +2323,7 @@ export async function inviteByEmail(
         success: true,
         status: "already_in_call",
         email,
-        userName: `${invitee.firstName} ${invitee.lastName}`.trim(),
+        userName: `${invitee.firstName ?? ""} ${invitee.lastName ?? ""}`.trim(),
       }
     }
 
@@ -2285,18 +2336,15 @@ export async function inviteByEmail(
         success: true,
         status: "invited",
         email,
-        userName: `${invitee.firstName} ${invitee.lastName}`.trim(),
+        userName: `${invitee.firstName ?? ""} ${invitee.lastName ?? ""}`.trim(),
       }
     }
 
     // Send invite email
-    const headersList = await headers()
-    const host = headersList.get("host") || "academy.worldstreetgold.com"
-    const protocol = headersList.get("x-forwarded-proto") || "https"
-    const meetingLink = `${protocol}://${host}/dashboard/meetings?join=${meetingId}`
+    const meetingLink = appUrl(`/dashboard/meetings?join=${meetingId}`)
     const result = await sendMeetingInviteEmail(invitee.email, {
       meetingTitle: meeting.title,
-      hostName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      hostName: `${currentUser.firstName ?? ""} ${currentUser.lastName ?? ""}`.trim(),
       hostAvatarUrl: currentUser.avatarUrl || undefined,
       meetingLink,
       courseName: undefined,
@@ -2309,23 +2357,21 @@ export async function inviteByEmail(
       return { success: false, status: "error", email, error: result.error }
     }
 
-    // Record invite
-    meeting.invites = meeting.invites || []
-    meeting.invites.push({
+    // Record invite. A push, not a save of the whole meeting: a save that raced a join or leave
+    // failed (VersionError) after the email had gone, and the invite was never recorded.
+    const invite = {
       userId: invitee._id,
       email: invitee.email,
       status: "sent",
       sentAt: new Date(),
-      // 2026-11-12: typed instead of `as any` (the object already is an IMeetingInvite).
-      // } as any)
-    } satisfies IMeetingInvite)
-    backgroundSave(meeting.save())
+    } satisfies IMeetingInvite
+    backgroundSave(Meeting.updateOne({ _id: meeting._id }, { $push: { invites: invite } }))
 
     return {
       success: true,
       status: "invited",
       email,
-      userName: `${invitee.firstName} ${invitee.lastName}`.trim(),
+      userName: `${invitee.firstName ?? ""} ${invitee.lastName ?? ""}`.trim(),
     }
   } catch (error) {
     console.error("Error inviting by email:", error)
@@ -2357,7 +2403,7 @@ export async function searchUsersByEmail(
     const currentUser = await initAction()
     if (!currentUser) return { success: false, error: "Unauthorized" }
     if (!query.trim() || query.length < 3) return { success: true, users: [] }
-    if (!Types.ObjectId.isValid(meetingId)) return { success: false, error: "Meeting not found" }
+    if (!isId(meetingId)) return { success: false, error: "Meeting not found" }
 
     // Only the host searches, to invite to their own room (as inviteByEmail).
     const host = await Meeting.findById(meetingId).select("hostId courseId mentorshipSessionId").lean()
@@ -2400,7 +2446,7 @@ export async function searchUsersByEmail(
         return {
           id: uid,
           email: u.email,
-          name: `${u.firstName} ${u.lastName}`.trim(),
+          name: `${u.firstName ?? ""} ${u.lastName ?? ""}`.trim(),
           avatar: u.avatarUrl || null,
           status,
         }
@@ -2592,7 +2638,7 @@ export async function getMyMeetingInvites(): Promise<{
             id: m._id.toString(),
             meetingId: m._id.toString(),
             title: m.title,
-            hostName: host ? `${host.firstName} ${host.lastName}`.trim() : "Unknown",
+            hostName: host ? `${host.firstName ?? ""} ${host.lastName ?? ""}`.trim() : "Unknown",
             hostAvatar: host?.avatarUrl || null,
             courseName: course?.title || null,
             courseThumbnailUrl: (m as IMeeting).courseThumbnailUrl || null,

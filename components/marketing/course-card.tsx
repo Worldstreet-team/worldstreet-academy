@@ -82,7 +82,11 @@ export function MarketingCourseCard({
   signedIn: boolean
   className?: string
 }) {
-  const drop = isFutureDrop(course)
+  // 2026-12-21: was `isFutureDrop(course)` in render. The page is cached, so the server HTML kept a
+  // "Starts …" badge after its date passed and the browser's first render dropped it (React #418).
+  // Decided after mount, so the server and the first client render always agree.
+  const [drop, setDrop] = React.useState(false)
+  React.useEffect(() => setDrop(isFutureDrop(course)), [course])
 
   return (
     <article

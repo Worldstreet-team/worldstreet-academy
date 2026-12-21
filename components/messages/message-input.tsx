@@ -259,8 +259,8 @@ export function MessageInput({ onSendMessage, disabled }: MessageInputProps) {
         
         // For images, enforce max of 8
         const filesToAdd = type === "image" 
-          ? files.slice(0, maxImages - currentImageCount)
-          : files.slice(0, 1) // Only 1 video at a time
+          ? files.filter((f) => f.type.startsWith("image/")).slice(0, maxImages - currentImageCount)
+          : files.filter((f) => f.type.startsWith("video/")).slice(0, 1) // Only 1 video at a time. 2026-12-21: a file of the other kind ("All files") used to fail at upload with no reason.
         
         const newAttachments: Attachment[] = filesToAdd.map((file) => ({
           file,
@@ -629,6 +629,7 @@ export function MessageInput({ onSendMessage, disabled }: MessageInputProps) {
           ref={inputRef}
           type="text"
           placeholder="Type a message..."
+          maxLength={5000}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           onKeyDown={handleKeyDown}

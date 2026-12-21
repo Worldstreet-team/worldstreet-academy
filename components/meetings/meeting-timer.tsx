@@ -8,7 +8,8 @@ export function MeetingTimer({ startTime }: { startTime: Date | null }) {
   useEffect(() => {
     if (!startTime) return
     const iv = setInterval(
-      () => setElapsed(Math.floor((Date.now() - startTime.getTime()) / 1000)),
+      // A phone clock behind the server's would show a negative time; never below zero.
+      () => setElapsed(Math.max(0, Math.floor((Date.now() - startTime.getTime()) / 1000))),
       1000,
     )
     return () => clearInterval(iv)

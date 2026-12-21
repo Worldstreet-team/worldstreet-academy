@@ -49,6 +49,9 @@ const HOST_CLASS_PATH = "/instructor/meetings"
  *   curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" \
  *     https://academy.worldstreetgold.com/api/cron/reminders
  */
+// One run at a time: an overlapping run would read the same unsent reminders and send them twice.
+let running = false
+
 export async function POST(request: NextRequest) {
   const secret = process.env.CRON_SECRET
   const auth = request.headers.get("authorization") ?? ""
@@ -56,6 +59,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 })
   }
 
+  if (running) return NextResponse.json({ ok: true, skipped: "a previous run is still going" })
+  running = true
+  try {
+    return await runReminders()
+  } finally {
+    running = false
+  }
+}
+
+async function runReminders() {
   await connectDB()
   const now = Date.now()
 
@@ -73,6 +86,7 @@ export async function POST(request: NextRequest) {
   let sent1 = 0
 
   for (const meeting of upcoming) {
+    let claimed: string | null = null
     try {
       if (!meeting.scheduledAt) continue
       const msLeft = meeting.scheduledAt.getTime() - now
@@ -85,11 +99,17 @@ export async function POST(request: NextRequest) {
             : null
       if (!window) continue
 
+      // Claim the window before sending, so an overlapping run can't send it too; a failure clears the claim below.
+      const field = window === "1h" ? "reminders.h1SentAt" : "reminders.h24SentAt"
+      const claim = await Meeting.updateOne({ _id: meeting._id, [field]: null }, { $set: { [field]: new Date() } })
+      if (claim.modifiedCount !== 1) continue
+      claimed = field
+
       const joinPath = `/dashboard/meetings?join=${meeting._id.toString()}`
       const when = meeting.scheduledAt
 
       const host = await User.findById(meeting.hostId).select("firstName lastName email").lean()
-      const hostName = host ? `${host.firstName ?? ""} ${host.lastName ?? ""}`.trim() : "Host"
+      const hostName = `${host?.firstName ?? ""} ${host?.lastName ?? ""}`.trim() || "your host"
       const inviteeIds = (meeting.invites ?? [])
         .filter((i) => i.userId)
         .map((i) => i.userId!.toString())
@@ -97,12 +117,12 @@ export async function POST(request: NextRequest) {
       // A class first seen in the 24h window may well be later today — never "tomorrow".
       const title =
         window === "1h"
-          ? "Starting in ~1 hour"
+          ? "Starting soon"
           : meeting.mentorshipSessionId
             ? "Mentorship session coming up"
             : meeting.courseId
               ? "Class coming up"
-              : "Reminder: scheduled for tomorrow"
+              : "Reminder: coming up"
       // Rendered on the server (UTC in Docker), so the time names its zone.
       const bodyLine = `${meeting.title} — ${formatUtcDateTime(when)}`
 
@@ -138,7 +158,7 @@ export async function POST(request: NextRequest) {
               sendMentorshipEmail(recipient.email, {
                 subject:
                   window === "1h"
-                    ? "Your mentorship session starts in about an hour"
+                    ? "Your mentorship session starts soon"
                     : "Reminder: your mentorship session is coming up",
                 title: window === "1h" ? "Session starting soon" : "Session coming up",
                 bodyText: isHost
@@ -203,9 +223,8 @@ export async function POST(request: NextRequest) {
           jobs.push(
             sendInterviewReminderEmail(host.email, {
               recipientName: host.firstName || "there",
-              counterpartName: invitees[0]
-                ? `${invitees[0].firstName ?? ""} ${invitees[0].lastName ?? ""}`.trim()
-                : "your participant",
+              counterpartName:
+                `${invitees[0]?.firstName ?? ""} ${invitees[0]?.lastName ?? ""}`.trim() || "your participant",
               scheduledAt: when.toISOString(),
               joinUrl: `${APP_URL}${joinPath}`,
               window,
@@ -233,15 +252,12 @@ export async function POST(request: NextRequest) {
 
       await Promise.allSettled(jobs)
 
-      // Mark the ledger AFTER sending — a crash mid-send re-sends rather than skips.
-      await Meeting.updateOne(
-        { _id: meeting._id },
-        { $set: window === "1h" ? { "reminders.h1SentAt": new Date() } : { "reminders.h24SentAt": new Date() } }
-      )
       if (window === "1h") sent1++
       else sent24++
     } catch (error) {
       console.error("[cron/reminders] meeting", meeting._id.toString(), error)
+      // Nothing was sent: release the claim so the next run retries.
+      if (claimed) await Meeting.updateOne({ _id: meeting._id }, { $set: { [claimed]: null } })
     }
   }
 

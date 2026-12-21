@@ -227,7 +227,7 @@ export async function markReviewHelpful(reviewId: string) {
     await connectDB()
     const user = await getCurrentUser()
     if (!user) return { success: false, error: "Sign in to mark a review helpful" }
-    if (!mongoose.isValidObjectId(reviewId)) return { success: false, error: "Review not found" }
+    if (!isId(reviewId)) return { success: false, error: "Review not found" }
 
     // Once per user: the filter only matches while this user isn't counted yet.
     // 2026-11-12: and never on your own review.
@@ -252,7 +252,7 @@ export async function reportReview(reviewId: string, reason: string) {
     await connectDB()
     const user = await getCurrentUser()
     if (!user) return { success: false, error: "Sign in to report a review" }
-    if (!mongoose.isValidObjectId(reviewId)) return { success: false, error: "Review not found" }
+    if (!isId(reviewId)) return { success: false, error: "Review not found" }
     const parsed = z.string().trim().min(1).max(200).safeParse(reason)
     if (!parsed.success) return { success: false, error: "Choose a reason" }
 
