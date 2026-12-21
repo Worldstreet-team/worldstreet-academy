@@ -108,6 +108,37 @@ let _mic: MediaStreamTrack | null = null
 function _stopMic() {
   _mic?.stop()
   _mic = null
+  void _boost?.close().catch(() => {})
+  _boost = null
+}
+
+/**
+ * 2026-12-21: "the instructor mic is not that loud" on a laptop. Laptop mics sit far from the mouth
+ * and the browser's own level control stays low: double the voice and cap the peaks so it cannot clip.
+ * Phones are loud enough and their Web Audio is fragile, so they send the microphone as it is.
+ */
+async function _louder(track: MediaStreamTrack): Promise<MediaStreamTrack> {
+  if (!_roomMode || window.matchMedia("(pointer: coarse)").matches) return track
+  let ctx: AudioContext | null = null
+  try {
+    ctx = new AudioContext()
+    // resume() never settles on a page nobody has clicked: without sound running, send the plain microphone.
+    await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 500))])
+    if (ctx.state !== "running") throw new Error("audio not running")
+    const out = ctx.createMediaStreamDestination()
+    ctx
+      .createMediaStreamSource(new MediaStream([track]))
+      .connect(new GainNode(ctx, { gain: 2 }))
+      .connect(new DynamicsCompressorNode(ctx, { threshold: -6, knee: 0, ratio: 20, attack: 0.003, release: 0.1 }))
+      .connect(out)
+    const [loud] = out.stream.getAudioTracks()
+    if (!loud) throw new Error("no boosted track")
+    _boost = ctx
+    return loud
+  } catch {
+    void ctx?.close().catch(() => {})
+    return track
+  }
 }
 
 /*
@@ -127,6 +158,8 @@ let _mutingSelf = false
 let _lastMicRecovery = 0
 let _reconnectTimer: ReturnType<typeof setTimeout> | null = null
 let _hiddenAt = 0
+let _backAt = 0
+let _boost: AudioContext | null = null
 let _wakeLock: WakeLockSentinel | null = null
 
 /* In-room events the room may carry in place of the realtime service (see sendOrRelay in
@@ -148,6 +181,8 @@ const RELAYED = new Set([
 const SDK_RECONNECT_MS = 30_000
 /** Back from this long in the background, a phone may have paused the sound: start it again. */
 const RESUME_SOUND_AFTER_MS = 5_000
+/** A phone back from another app has usually lost the connection for good: rejoin after this, not 30 s of silence. */
+const BACK_RECONNECT_MS = 5_000
 
 /** One line in the private event log: the only view we have of what a learner's phone did in a class. */
 function _note(what: string) {
@@ -196,7 +231,22 @@ function _onVisibility() {
   }
   if (!_roomMode || !_isInRoom) return
   void _keepAwake()
-  if (_hiddenAt && Date.now() - _hiddenAt > RESUME_SOUND_AFTER_MS) void _client?.audio?.play()
+  if (!_hiddenAt || Date.now() - _hiddenAt <= RESUME_SOUND_AFTER_MS) return
+  _backAt = Date.now()
+  void _client?.audio?.play()
+  // The 30 s wait may have started (and frozen) while the page was in the background.
+  if (_status.link === "reconnecting" && _client) _armRejoin(_client)
+}
+
+/** Give the SDK a while to reconnect by itself, then have the page rejoin with a fresh token. */
+function _armRejoin(client: RTKClientInstance) {
+  const ms = Date.now() - _backAt < 15_000 ? BACK_RECONNECT_MS : SDK_RECONNECT_MS
+  if (_reconnectTimer) clearTimeout(_reconnectTimer)
+  _reconnectTimer = setTimeout(() => {
+    if (_client !== client || _status.link !== "reconnecting") return
+    _note(`connection not back after ${ms / 1000} s: rejoining`)
+    _setStatus({ link: "lost" })
+  }, ms)
 }
 
 function _micLost() {
@@ -222,12 +272,7 @@ function _watchRoom(client: RTKClientInstance) {
     }
     if (state !== "disconnected") return
     _setStatus({ link: "reconnecting" })
-    if (_reconnectTimer) clearTimeout(_reconnectTimer)
-    _reconnectTimer = setTimeout(() => {
-      if (!current() || _status.link !== "reconnecting") return
-      _note("connection not back after 30 s: rejoining")
-      _setStatus({ link: "lost" })
-    }, SDK_RECONNECT_MS)
+    _armRejoin(client)
   })
   client.self.on("roomJoined", () => {
     if (!current()) return
@@ -362,7 +407,7 @@ export const rtkClient: RTKClientManager = {
         .then(() => rtkClient.micOn())
         .catch(() => _micLost())
     })
-    await _client.self.enableAudio(track)
+    await _client.self.enableAudio(await _louder(track))
     // The SDK swallows its own errors (no permission in this room, an update already running).
     if (!_client.self.audioEnabled) {
       _stopMic()
