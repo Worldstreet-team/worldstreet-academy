@@ -13,6 +13,8 @@ const PAGE_SIZE = 20
 // The status filter reaches the query as typed by the browser: only these values may be used.
 const ORDER_STATUSES = ["pending", "payment_requested", "paid", "enrolled", "failed", "cancelled", "refunded"]
 const EARNING_STATUSES = ["pending", "cleared", "reversed"]
+/** Order statuses that mean the money was received. */
+const MONEY_IN = ["paid", "enrolled"]
 
 /** A page number from the browser: anything that is not a positive whole number is page 1. */
 function pageOf(value: unknown): number {
@@ -31,13 +33,31 @@ export type AdminOrderRow = {
   buyerEmail: string
   courseTitle: string
   createdAt: string
+  /** How the money moved: charged by the WorldStreet wallet, or outside the platform and recorded by an admin. */
+  channel: OrderChannel
+}
+
+export type OrderChannel = "platform" | "outside"
+
+/** Same split as the overview: a transfer method means the money moved outside the platform. */
+function channelOf(paymentMethod: string | null | undefined): OrderChannel {
+  return (TRANSFER_METHODS as readonly string[]).includes(paymentMethod ?? "wallet") ? "outside" : "platform"
 }
 
 export async function adminListOrders(filters?: {
   status?: string
+  channel?: string
   page?: number
-}): Promise<{ orders: AdminOrderRow[]; total: number; page: number; pageCount: number }> {
-  const empty = { orders: [], total: 0, page: 1, pageCount: 1 }
+}): Promise<{
+  orders: AdminOrderRow[]
+  total: number
+  page: number
+  pageCount: number
+  /** Sum of the orders this filter matches that count as money in (paid or enrolled), in minor units. */
+  paidMinor: number
+  paidCount: number
+}> {
+  const empty = { orders: [], total: 0, page: 1, pageCount: 1, paidMinor: 0, paidCount: 0 }
   try {
     await connectDB()
     await requireSuperAdmin()
@@ -49,8 +69,12 @@ export async function adminListOrders(filters?: {
       if (!ORDER_STATUSES.includes(status)) return empty
       query.status = status
     }
+    const channel = filters?.channel
+    if (channel === "outside") query.paymentMethod = { $in: [...TRANSFER_METHODS] }
+    else if (channel === "platform") query.paymentMethod = { $nin: [...TRANSFER_METHODS] }
+    else if (channel && channel !== "all") return empty
 
-    const [rows, total] = await Promise.all([
+    const [rows, total, paid] = await Promise.all([
       Order.find(query)
         .sort({ createdAt: -1 })
         .skip((page - 1) * PAGE_SIZE)
@@ -59,9 +83,19 @@ export async function adminListOrders(filters?: {
         .populate("course", "title")
         .lean(),
       Order.countDocuments(query),
+      // Money in for this filter: only paid or enrolled orders count, so a "failed" filter sums to nothing.
+      status && status !== "all" && !MONEY_IN.includes(status)
+        ? []
+        : Order.aggregate([
+            { $match: { status: { $in: MONEY_IN }, ...query } },
+            { $group: { _id: null, total: { $sum: "$amountMinor" }, count: { $sum: 1 } } },
+          ]),
     ])
+    const paidRow = (paid as { total: number; count: number }[])[0]
 
     return {
+      paidMinor: paidRow?.total ?? 0,
+      paidCount: paidRow?.count ?? 0,
       orders: rows.map((o) => {
         const buyer = o.user as unknown as { firstName?: string; lastName?: string; email?: string } | null
         const course = o.course as unknown as { title?: string } | null
@@ -77,6 +111,7 @@ export async function adminListOrders(filters?: {
           buyerEmail: buyer?.email ?? "",
           courseTitle: course?.title ?? "Course",
           createdAt: o.createdAt.toISOString(),
+          channel: channelOf(o.paymentMethod),
         }
       }),
       total,
@@ -134,6 +169,7 @@ export async function adminGetOrderDetail(orderId: string): Promise<AdminOrderDe
       buyerEmail: buyer?.email ?? "",
       courseTitle: course?.title ?? "Course",
       createdAt: o.createdAt.toISOString(),
+      channel: channelOf(o.paymentMethod),
       history: (o.history ?? []).map((h) => ({
         status: h.status,
         at: new Date(h.at).toISOString(),

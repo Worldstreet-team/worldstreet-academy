@@ -40,7 +40,7 @@ export default async function AdminLayout({
       <UserProvider user={user}>
         <CallProvider>
           <MeetingProvider>
-            <SidebarProvider defaultOpen={sidebarOpen}>
+            <SidebarProvider defaultOpen={sidebarOpen} className="ws-admin">
               <AdminSidebar />
               <SidebarInset>{children}</SidebarInset>
               <AdminBottomNav />

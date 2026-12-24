@@ -11,8 +11,11 @@ export function StatTile({
   context,
   icon,
   tone = "neutral",
+  size = "md",
   className,
 }: {
+  /** "lg" for a page's headline figures (the admin overview). */
+  size?: "md" | "lg"
   label: string
   value: React.ReactNode
   /** Small line under the value — period, delta, breakdown. */
@@ -32,7 +35,9 @@ export function StatTile({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-3 rounded-lg border border-ws-hairline bg-ws-surface p-4",
+        "flex justify-between gap-3 rounded-lg border border-ws-hairline bg-ws-surface",
+        // Headline tiles carry sentences of different lengths: pin to the top so a row lines up.
+        size === "lg" ? "items-start p-5" : "items-center p-4",
         className
       )}
     >
@@ -40,7 +45,12 @@ export function StatTile({
         <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-ws-muted">
           {label}
         </p>
-        <p className="mt-1 truncate font-display text-xl font-semibold tabular-nums text-ws-primary">
+        <p
+          className={cn(
+            "mt-1 truncate font-display font-semibold tabular-nums text-ws-primary",
+            size === "lg" ? "text-[28px] leading-tight tracking-[-0.02em]" : "text-xl"
+          )}
+        >
           {value}
         </p>
         {context && <p className="mt-0.5 text-[12px] text-ws-subtle">{context}</p>}

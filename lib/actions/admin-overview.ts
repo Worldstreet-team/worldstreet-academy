@@ -18,6 +18,8 @@ import { COHORT_TIME_ZONE, COHORT_UTC_OFFSET, lagosLocal } from "@/lib/cohort"
 import { TRANSFER_METHODS } from "@/lib/payment-channels"
 
 const DAY_MS = 24 * 60 * 60 * 1000
+/** A place recorded at $1 or less is a staff or test token, not a fee. */
+const TOKEN_MAX_MINOR = 100
 
 /*
  * Revenue by channel (owner, 2026-11-12). "Through WorldStreet" is an order the
@@ -56,6 +58,13 @@ export type AdminOverview = {
     outsideRevenueMinor: number
     pendingEarningsMinor: number
     clearedEarningsMinor: number
+    /** How many payments make up worldStreetRevenueMinor. */
+    worldStreetPayments: number
+    /** How many places make up outsideRevenueMinor. */
+    outsidePlaces: number
+    /** Of the outside places, the ones recorded at $1 or less (staff and test access), and their sum. */
+    tokenPlaces: number
+    tokenMinor: number
   }
   recentApplications: {
     id: string
@@ -116,7 +125,16 @@ export async function getAdminOverview(): Promise<AdminOverview | null> {
       // ]),
       Order.aggregate([
         { $match: { status: { $in: ["paid", "enrolled"] } } },
-        { $group: { _id: RECORDED_OUTSIDE, total: { $sum: "$amountMinor" } } },
+        {
+          $group: {
+            _id: RECORDED_OUTSIDE,
+            total: { $sum: "$amountMinor" },
+            count: { $sum: 1 },
+            // $1 or less: a staff or test place, not a fee anyone paid.
+            tokens: { $sum: { $cond: [{ $lte: ["$amountMinor", TOKEN_MAX_MINOR] }, 1, 0] } },
+            tokenMinor: { $sum: { $cond: [{ $lte: ["$amountMinor", TOKEN_MAX_MINOR] }, "$amountMinor", 0] } },
+          },
+        },
       ]),
       Earning.aggregate([
         { $match: { status: { $in: ["pending", "cleared"] } } },
@@ -204,9 +222,20 @@ export async function getAdminOverview(): Promise<AdminOverview | null> {
 
     let worldStreetRevenueMinor = 0
     let outsideRevenueMinor = 0
-    for (const g of revenueAgg as { _id: boolean; total: number }[]) {
-      if (g._id === true) outsideRevenueMinor += g.total
-      else worldStreetRevenueMinor += g.total
+    let worldStreetPayments = 0
+    let outsidePlaces = 0
+    let tokenPlaces = 0
+    let tokenMinor = 0
+    for (const g of revenueAgg as { _id: boolean; total: number; count: number; tokens: number; tokenMinor: number }[]) {
+      if (g._id === true) {
+        outsideRevenueMinor += g.total
+        outsidePlaces += g.count
+        tokenPlaces += g.tokens
+        tokenMinor += g.tokenMinor
+      } else {
+        worldStreetRevenueMinor += g.total
+        worldStreetPayments += g.count
+      }
     }
 
     let pendingEarningsMinor = 0
@@ -241,6 +270,10 @@ export async function getAdminOverview(): Promise<AdminOverview | null> {
         outsideRevenueMinor: showMoney ? outsideRevenueMinor : 0,
         pendingEarningsMinor: showMoney ? pendingEarningsMinor : 0,
         clearedEarningsMinor: showMoney ? clearedEarningsMinor : 0,
+        worldStreetPayments: showMoney ? worldStreetPayments : 0,
+        outsidePlaces: showMoney ? outsidePlaces : 0,
+        tokenPlaces: showMoney ? tokenPlaces : 0,
+        tokenMinor: showMoney ? tokenMinor : 0,
       },
       recentApplications: recentApps.map((a) => {
         const applicant = a.user as unknown as {

@@ -46,11 +46,25 @@ import {
 } from "@/components/admin/shared"
 
 
+/** How the money moved, in plain words. $1 or less recorded outside is a staff or test place. */
+function howPaid(o: { channel: "platform" | "outside"; amountMinor: number }): string {
+  if (o.channel === "platform") return "WorldStreet wallet"
+  return o.amountMinor <= 100 ? "Staff or test place" : "Outside, added by an admin"
+}
+
+/** An instructor's share: "pending" and "cleared" in the admins' words. */
+const SHARE_LABEL: Record<string, string> = {
+  pending: "Not paid out yet",
+  cleared: "Paid out",
+  reversed: "Taken back",
+}
+
 /* ═════════════ Orders tab ═════════════ */
 
 function OrdersTab() {
   const queryClient = useQueryClient()
   const [status, setStatus] = React.useState("all")
+  const [channel, setChannel] = React.useState("all")
   const [page, setPage] = React.useState(1)
   const [selectedId, setSelectedId] = React.useState<string | null>(null)
   const [refundOpen, setRefundOpen] = React.useState(false)
@@ -58,8 +72,8 @@ function OrdersTab() {
   const [refundError, setRefundError] = React.useState<string | null>(null)
 
   const { data, isLoading } = useQuery({
-    queryKey: queryKeys.adminOrders({ status, page }),
-    queryFn: () => adminListOrders({ status, page }),
+    queryKey: queryKeys.adminOrders({ status, channel, page }),
+    queryFn: () => adminListOrders({ status, channel, page }),
   })
 
   const { data: detail } = useQuery({
@@ -88,6 +102,20 @@ function OrdersTab() {
 
   return (
     <div className="space-y-4">
+      {/* 2026-12-24 (Greg): who paid, when and how. Money that came through the platform
+          is kept apart from places an admin added for people who paid outside it. */}
+      <FilterChips
+        value={channel}
+        onChange={(v) => {
+          setChannel(v)
+          setPage(1)
+        }}
+        options={[
+          { value: "all", label: "All payments" },
+          { value: "platform", label: "Paid through the platform" },
+          { value: "outside", label: "Paid outside, added by an admin" },
+        ]}
+      />
       <FilterChips
         value={status}
         onChange={(v) => {
@@ -95,7 +123,7 @@ function OrdersTab() {
           setPage(1)
         }}
         options={[
-          { value: "all", label: "All" },
+          { value: "all", label: "Any status" },
           { value: "enrolled", label: "Enrolled" },
           { value: "paid", label: "Paid" },
           { value: "failed", label: "Failed" },
@@ -118,42 +146,51 @@ function OrdersTab() {
         />
       ) : (
         <>
-          <div className="rounded-lg border border-ws-hairline bg-ws-surface overflow-hidden">
+          <p className="text-sm text-ws-muted">
+            <span className="font-display text-lg font-semibold tabular-nums text-ws-primary">
+              {money(data.paidMinor)}
+            </span>{" "}
+            from {data.paidCount.toLocaleString()} {data.paidCount === 1 ? "payment" : "payments"}
+            {channel === "platform"
+              ? " through the platform"
+              : channel === "outside"
+                ? " recorded as paid outside the platform"
+                : ", the platform and outside together"}
+            . Failed and refunded payments are not counted.
+          </p>
+          <div className="rounded-lg border border-ws-hairline bg-ws-surface overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Course</TableHead>
-                  <TableHead className="hidden md:table-cell">Buyer</TableHead>
+                  <TableHead>Who paid</TableHead>
+                  <TableHead>Program</TableHead>
+                  <TableHead>How</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="text-right">Amount</TableHead>
-                  <TableHead className="hidden lg:table-cell">Date</TableHead>
+                  <TableHead>When</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {data.orders.map((o) => (
                   <TableRow key={o.id} className="cursor-pointer" onClick={() => setSelectedId(o.id)}>
                     <TableCell>
-                      <p className="font-medium truncate max-w-[180px]">{o.courseTitle}</p>
+                      <p className="font-medium truncate max-w-[220px]">{o.buyerName}</p>
+                      <p className="text-xs text-muted-foreground truncate max-w-[220px]">{o.buyerEmail}</p>
+                    </TableCell>
+                    <TableCell>
+                      <p className="truncate max-w-[220px]">{o.courseTitle}</p>
                       {o.packageKey && (
-                        <p className="text-[10px] text-muted-foreground">{PACKAGE_LABEL[o.packageKey]}</p>
+                        <p className="text-xs text-muted-foreground">{PACKAGE_LABEL[o.packageKey]}</p>
                       )}
-                      <p className="text-[10px] text-muted-foreground tabular-nums truncate max-w-[180px]">
-                        {o.reference}
-                      </p>
                     </TableCell>
-                    <TableCell className="hidden md:table-cell">
-                      <p className="truncate max-w-[160px]">{o.buyerName}</p>
-                      <p className="text-[10px] text-muted-foreground truncate max-w-[160px]">
-                        {o.buyerEmail}
-                      </p>
-                    </TableCell>
+                    <TableCell className="whitespace-nowrap text-ws-muted">{howPaid(o)}</TableCell>
                     <TableCell>
                       <StatusBadge status={o.status} />
                     </TableCell>
-                    <TableCell className="text-right font-semibold">
+                    <TableCell className="text-right font-semibold tabular-nums">
                       {money(o.amountMinor, o.currency)}
                     </TableCell>
-                    <TableCell className="hidden lg:table-cell text-muted-foreground">
+                    <TableCell className="whitespace-nowrap text-muted-foreground">
                       {formatDateTime(o.createdAt)}
                     </TableCell>
                   </TableRow>
@@ -177,6 +214,8 @@ function OrdersTab() {
                 </DialogTitle>
                 <DialogDescription>
                   {detail.buyerName} · {detail.buyerEmail}{detail.packageKey ? ` · ${PACKAGE_LABEL[detail.packageKey]}` : ""}
+                  {" · "}
+                  {howPaid(detail)}
                 </DialogDescription>
               </DialogHeader>
 
@@ -208,10 +247,10 @@ function OrdersTab() {
 
                 {detail.earning && (
                   <div className="rounded-lg border border-ws-hairline px-2.5 py-2 flex items-center justify-between">
-                    <span className="text-muted-foreground">Seller share (automatic)</span>
+                    <span className="text-muted-foreground">Instructor&apos;s share</span>
                     <span className="flex items-center gap-2">
                       {money(detail.earning.netMinor)}
-                      <StatusBadge status={detail.earning.status} />
+                      <StatusBadge status={detail.earning.status} label={SHARE_LABEL[detail.earning.status]} />
                     </span>
                   </div>
                 )}
@@ -331,6 +370,11 @@ function EarningsTab() {
 
   return (
     <div className="space-y-4">
+      <p className="max-w-3xl text-sm text-ws-muted">
+        The part of a platform payment that the automatic split set aside for the program&apos;s owner. It is part of
+        the money already counted under Payments, not extra money coming in. &quot;Not paid out yet&quot; means it is
+        still held and nobody has received it. Instructors are now paid from the Instructor pay page.
+      </p>
       <FilterChips
         value={status}
         onChange={(v) => {
@@ -339,9 +383,9 @@ function EarningsTab() {
         }}
         options={[
           { value: "all", label: "All" },
-          { value: "pending", label: "Pending" },
-          { value: "cleared", label: "Cleared" },
-          { value: "reversed", label: "Reversed" },
+          { value: "pending", label: SHARE_LABEL.pending },
+          { value: "cleared", label: SHARE_LABEL.cleared },
+          { value: "reversed", label: SHARE_LABEL.reversed },
         ]}
       />
 
@@ -366,7 +410,7 @@ function EarningsTab() {
                   <TableHead>Instructor</TableHead>
                   <TableHead className="hidden md:table-cell">Course</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Net</TableHead>
+                  <TableHead className="text-right">Their share</TableHead>
                   <TableHead className="hidden lg:table-cell">Created</TableHead>
                 </TableRow>
               </TableHeader>
@@ -388,7 +432,7 @@ function EarningsTab() {
                       <span className="truncate max-w-[200px] block">{e.courseTitle}</span>
                     </TableCell>
                     <TableCell>
-                      <StatusBadge status={e.status} />
+                      <StatusBadge status={e.status} label={SHARE_LABEL[e.status]} />
                     </TableCell>
                     <TableCell
                       className={`text-right font-semibold tabular-nums ${e.netMinor < 0 ? "text-ws-danger" : ""}`}
@@ -493,14 +537,14 @@ export default function AdminPaymentsPage() {
         <div className="mx-auto w-full max-w-7xl space-y-8">
         <PageHeader
           title="Payments"
-          subline="Orders, instructor earnings and wallet reconciliation."
+          subline="Who paid, when and how. Instructor shares and the wallet check sit in the other tabs."
         />
 
         <Tabs defaultValue="orders">
           <TabsList>
-            <TabsTrigger value="orders">Orders</TabsTrigger>
-            <TabsTrigger value="earnings">Earnings</TabsTrigger>
-            <TabsTrigger value="reconcile">Reconcile</TabsTrigger>
+            <TabsTrigger value="orders">Payments</TabsTrigger>
+            <TabsTrigger value="earnings">Instructor shares</TabsTrigger>
+            <TabsTrigger value="reconcile">Check against wallet</TabsTrigger>
           </TabsList>
           <TabsContent value="orders">
             <OrdersTab />

@@ -770,3 +770,50 @@ div.skiptranslate:not(#google_translate_element) {
 body {
   top: 0 !important;
 }
+/* ── Admin console: calm icons, readable type, depth (Greg's review, 2026-12-24) ──
+   `.ws-admin` sits on the admin shell (app/(admin)/layout.tsx). The rules reach
+   through `body:has()` so dialogs and menus, which mount on <body>, match too.
+   Un-layered on purpose so they win over the utilities they adjust. */
+
+/* Icons take the text colour around them; gold is left for the page you are on
+   and for meaning (the active menu row, a money tile). */
+body:has(.ws-admin) .cx-icon--gradient .b,
+body:has(.ws-admin) .cx-icon--gradient .s {
+  fill: currentColor;
+}
+body:has(.ws-admin) .cx-icon--gradient .f {
+  stroke: currentColor;
+}
+
+/* Nothing in the console is set below 12px. */
+body:has(.ws-admin) :is(.text-\[8px\], .text-\[9px\], .text-\[10px\]) {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+body:has(.ws-admin) :is(.text-\[11px\], .text-xs) {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+/* A wide table scrolls inside its own frame instead of pushing the page sideways. */
+.ws-admin [data-slot="sidebar-inset"] {
+  min-width: 0;
+}
+
+/* Depth: the menu and every panel sit one step above the page. */
+.ws-admin {
+  --sidebar: var(--ws-bg-surface);
+}
+.ws-admin [data-slot="sidebar-inset"] .rounded-lg.border.bg-ws-surface,
+.ws-admin [data-slot="sidebar-inset"] .rounded-lg.border.border-ws-hairline {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ws-text-primary) 4%, transparent),
+    transparent 70%
+  );
+  background-color: var(--ws-bg-surface);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ws-text-primary) 7%, transparent),
+    var(--ws-shadow-nav);
+}
+

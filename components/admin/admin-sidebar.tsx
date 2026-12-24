@@ -32,9 +32,13 @@ import { isSuperAdmin } from "@/lib/admin-levels"
  * pill rows, 20px duotone glyphs, `bg/chip` active pill with a gold icon.
  */
 
+/** Menu sections, in the order they show. */
+const GROUPS = ["Overview", "Money", "People", "Programs", "Tutors and partners"] as const
+
 type NavItem = {
   title: string
   href: string
+  group: (typeof GROUPS)[number]
   icon: IconComponent
   match?: (pathname: string) => boolean
 }
@@ -43,90 +47,105 @@ const manageItems: NavItem[] = [
   {
     title: "Overview",
     href: "/admin",
+    group: "Overview",
     icon: House,
     match: (p) => p === "/admin",
   },
   {
     title: "Tutor applications",
     href: "/admin/applications",
+    group: "Tutors and partners",
     icon: Inbox,
     match: (p) => p.startsWith("/admin/applications"),
   },
   {
     title: "Users",
     href: "/admin/users",
+    group: "People",
     icon: Users,
     match: (p) => p.startsWith("/admin/users"),
   },
   {
     title: "Payments",
     href: "/admin/payments",
+    group: "Money",
     icon: Wallet,
     match: (p) => p.startsWith("/admin/payments") && !p.startsWith("/admin/payments/espee"),
   },
   {
     title: "Transfer payments",
     href: "/admin/payments/espee",
+    group: "Money",
     icon: ReceiptText,
     match: (p) => p.startsWith("/admin/payments/espee"),
   },
   {
     title: "Instructor pay",
     href: "/admin/instructor-pay",
+    group: "Money",
     icon: CircleDollarSign,
     match: (p) => p.startsWith("/admin/instructor-pay"),
   },
   {
     title: "Courses",
     href: "/admin/courses",
+    group: "Programs",
     icon: BookOpen,
     match: (p) => p.startsWith("/admin/courses"),
   },
   {
     title: "Marketplace Creators",
     href: "/admin/sellers",
+    group: "Tutors and partners",
     icon: Store,
     match: (p) => p.startsWith("/admin/sellers"),
   },
   {
     title: "Partners",
     href: "/admin/partners",
+    group: "Tutors and partners",
     icon: HandshakeIcon,
     match: (p) => p.startsWith("/admin/partners"),
   },
   {
     title: "Enrollments",
     href: "/admin/enrollments",
+    group: "People",
     icon: GraduationCap,
     match: (p) => p.startsWith("/admin/enrollments") && !p.startsWith("/admin/enrollments/paid"),
   },
   {
     title: "Paid learners",
     href: "/admin/enrollments/paid",
+    group: "People",
     icon: UserCheck,
     match: (p) => p.startsWith("/admin/enrollments/paid"),
   },
   {
     title: "Cohorts",
     href: "/admin/cohorts",
+    group: "Programs",
     icon: CalendarDays,
     match: (p) => p.startsWith("/admin/cohorts"),
   },
   {
     title: "Live classes",
     href: "/admin/classes",
+    group: "Programs",
     icon: Video,
     match: (p) => p.startsWith("/admin/classes"),
   },
   {
     title: "Reviews",
     href: "/admin/reviews",
+    group: "Programs",
     icon: Star,
     match: (p) => p.startsWith("/admin/reviews"),
   },
   {
     title: "Exams",
     href: "/admin/exams",
+    group: "Programs",
     icon: ClipboardCheck,
     match: (p) => p.startsWith("/admin/exams"),
   },
@@ -136,6 +155,7 @@ const manageItems: NavItem[] = [
 const teamItem: NavItem = {
   title: "Team",
   href: "/admin/team",
+  group: "People",
   icon: ShieldCheck,
   match: (p) => p.startsWith("/admin/team"),
 }
@@ -208,16 +228,22 @@ export function AdminSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Manage</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {items.map((item) => (
-                <NavRow key={item.title} item={item} active={isActive(item, pathname)} />
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {GROUPS.map((group) => {
+          const rows = items.filter((item) => item.group === group)
+          if (rows.length === 0) return null
+          return (
+            <SidebarGroup key={group} className="py-1">
+              {group !== "Overview" && <SidebarGroupLabel>{group}</SidebarGroupLabel>}
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {rows.map((item) => (
+                    <NavRow key={item.title} item={item} active={isActive(item, pathname)} />
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          )
+        })}
       </SidebarContent>
 
       <SidebarFooter>

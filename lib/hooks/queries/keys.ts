@@ -58,7 +58,7 @@ export const queryKeys = {
     filters ? (["admin", "users", filters] as const) : (["admin", "users"] as const),
   adminUserDetail: (userId: string) => ["admin", "user", userId] as const,
   adminTeam: ["admin", "team"] as const,
-  adminOrders: (filters?: { status?: string; page?: number }) =>
+  adminOrders: (filters?: { status?: string; channel?: string; page?: number }) =>
     filters ? (["admin", "orders", filters] as const) : (["admin", "orders"] as const),
   adminOrderDetail: (orderId: string) => ["admin", "order", orderId] as const,
   adminEarnings: (filters?: { status?: string; page?: number }) =>

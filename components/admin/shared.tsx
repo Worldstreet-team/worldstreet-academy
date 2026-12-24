@@ -84,13 +84,14 @@ const STATUS_TONES: Record<string, BadgeTone> = {
   ADMIN: "admin",
 }
 
-export function StatusBadge({ status }: { status: string }) {
+/** `label` replaces the wording only; the colour still follows `status`. */
+export function StatusBadge({ status, label }: { status: string; label?: string }) {
   const tone = STATUS_TONES[status] ?? "neutral"
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[10px] font-medium capitalize ${TONE_CLASSES[tone]}`}
+      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-[10px] font-medium ${label ? "" : "capitalize"} ${TONE_CLASSES[tone]}`}
     >
-      {status.replace(/_/g, " ")}
+      {label ?? status.replace(/_/g, " ")}
     </span>
   )
 }
