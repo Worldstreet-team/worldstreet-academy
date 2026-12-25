@@ -1016,7 +1016,7 @@ export function CourseEditor({
                   />
                 </div>
                 <p className="text-[10px] text-muted-foreground">
-                  {kind === "marketplace" && splitNote ? splitNote : "Platform takes 15% commission"}
+                  {kind === "marketplace" && splitNote ? splitNote : "Platform takes 50% commission"}
                 </p>
               </div>
             )}

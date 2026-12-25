@@ -16,7 +16,7 @@ import type { PackageKey } from "./course"
 export type EarningStatus = "pending" | "cleared" | "reversed"
 export type EarningKind = "sale" | "adjustment" | "referral"
 
-export const INSTRUCTOR_REVENUE_SHARE = 0.85 // 85% instructor / 15% platform
+export const INSTRUCTOR_REVENUE_SHARE = 0.5 // 50% instructor / 50% platform (Owen + Mr Greg, 2026-12-24; was 0.85). Booked earnings keep their own feeMinor/netMinor.
 /**
  * Marketplace seller shares (owner, 2026-10-05): the seller keeps 85% when the
  * buyer came through the seller's own link, 50% when the Academy made the sale.
