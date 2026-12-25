@@ -6,6 +6,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { Topbar } from "@/components/platform/topbar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Skeleton } from "@/components/ui/skeleton"
 import { EmptyState } from "@/components/shared/empty-state"
@@ -37,10 +38,9 @@ import {
 import { refundEnrollment } from "@/lib/actions/earnings"
 import { queryKeys } from "@/lib/hooks/queries/keys"
 import { PACKAGE_LABEL } from "@/lib/entitlements"
-import { OUTSIDE_COUNTED_FROM } from "@/lib/payment-channels"
+import { OUTSIDE_COUNTED_FROM_LABEL } from "@/lib/payment-channels"
 import {
   money,
-  formatDate,
   formatDateTime,
   StatusBadge,
   FilterChips,
@@ -49,9 +49,9 @@ import {
 
 
 /** How the money moved, in plain words. $1 or less recorded outside is a staff or test place. */
-function howPaid(o: { channel: "platform" | "outside"; amountMinor: number }): string {
-  if (o.channel === "platform") return "WorldStreet wallet"
-  return o.amountMinor <= 100 ? "Staff or test place" : "Outside, added by an admin"
+function howPaid(o: { channel: "platform" | "outside"; amountMinor: number; method: string }): string {
+  if (o.channel === "platform") return o.method
+  return o.amountMinor <= 100 ? "Staff or test place" : `Outside: ${o.method}`
 }
 
 /** An instructor's share: "pending" and "cleared" in the admins' words. */
@@ -68,14 +68,17 @@ function OrdersTab() {
   const [status, setStatus] = React.useState("all")
   const [channel, setChannel] = React.useState("all")
   const [page, setPage] = React.useState(1)
+  // The search runs when the admin presses Enter or Search, not on every key.
+  const [typed, setTyped] = React.useState("")
+  const [q, setQ] = React.useState("")
   const [selectedId, setSelectedId] = React.useState<string | null>(null)
   const [refundOpen, setRefundOpen] = React.useState(false)
   const [refundReason, setRefundReason] = React.useState("")
   const [refundError, setRefundError] = React.useState<string | null>(null)
 
   const { data, isLoading } = useQuery({
-    queryKey: queryKeys.adminOrders({ status, channel, page }),
-    queryFn: () => adminListOrders({ status, channel, page }),
+    queryKey: queryKeys.adminOrders({ status, channel, q, page }),
+    queryFn: () => adminListOrders({ status, channel, q, page }),
   })
 
   const { data: detail } = useQuery({
@@ -116,6 +119,7 @@ function OrdersTab() {
           { value: "all", label: "All payments" },
           { value: "platform", label: "Paid through the platform" },
           { value: "outside", label: "Paid outside, added by an admin" },
+          { value: "token", label: "Staff and test places ($1 or less)" },
         ]}
       />
       <FilterChips
@@ -133,6 +137,40 @@ function OrdersTab() {
           { value: "payment_requested", label: "Requested" },
         ]}
       />
+
+      <form
+        className="flex flex-wrap items-center gap-2"
+        onSubmit={(e) => {
+          e.preventDefault()
+          setQ(typed.trim())
+          setPage(1)
+        }}
+      >
+        <Input
+          value={typed}
+          onChange={(e) => setTyped(e.target.value)}
+          placeholder="Find a payer by name or email"
+          aria-label="Find a payer by name or email"
+          className="h-10 w-full max-w-sm text-sm"
+        />
+        <Button type="submit" variant="outline" size="sm">
+          Search
+        </Button>
+        {q && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setTyped("")
+              setQ("")
+              setPage(1)
+            }}
+          >
+            Clear
+          </Button>
+        )}
+      </form>
 
       {isLoading ? (
         <div className="space-y-2">
@@ -157,8 +195,11 @@ function OrdersTab() {
               ? " through the platform"
               : channel === "outside"
                 ? " recorded as paid outside the platform"
-                : ", the platform and outside together"}
-            . Failed and refunded payments are not counted.
+                : channel === "token"
+                  ? " recorded as staff and test places"
+                  : ", the platform and outside together"}
+            {q ? ` for "${q}"` : ""}. Failed and refunded payments are not counted
+            {channel === "token" ? "." : ", and staff and test places of $1 or less are left out."}
           </p>
           <div className="rounded-lg border border-ws-hairline bg-ws-surface overflow-x-auto">
             <Table>
@@ -196,7 +237,7 @@ function OrdersTab() {
                       {/* Outside payments all count from one day (Mr Greg, 2026-12-24); the record's own date stays visible. */}
                       {o.channel === "outside" ? (
                         <>
-                          {formatDate(OUTSIDE_COUNTED_FROM.toISOString())}
+                          {OUTSIDE_COUNTED_FROM_LABEL}
                           <span className="block text-xs">Added {formatDateTime(o.createdAt)}</span>
                         </>
                       ) : (
@@ -214,7 +255,7 @@ function OrdersTab() {
 
       {/* Order detail dialog */}
       <Dialog open={!!selectedId} onOpenChange={(open) => !open && setSelectedId(null)}>
-        <DialogContent className="sm:max-w-lg max-h-[85dvh] overflow-y-auto">
+        <DialogContent className="sm:max-w-2xl max-h-[85dvh] overflow-y-auto">
           {detail ? (
             <>
               <DialogHeader>

@@ -32,7 +32,14 @@ export const TOKEN_MAX_MINOR = 100
  * nothing about when it was paid. The record's own date is still shown as
  * "added on". Platform payments keep their real time.
  */
-export const OUTSIDE_COUNTED_FROM = new Date("2026-12-01T12:00:00Z") // noon UTC: reads as 1 December in every time zone
+export const OUTSIDE_COUNTED_FROM = new Date("2026-12-01T12:00:00Z")
+/** Always print this day in UTC: a viewer's own time zone could turn it into the day before or after. */
+export const OUTSIDE_COUNTED_FROM_LABEL = OUTSIDE_COUNTED_FROM.toLocaleDateString("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+})
 export function countedFrom(channel: "platform" | "outside", recordedAt: Date): Date {
   return channel === "outside" ? OUTSIDE_COUNTED_FROM : recordedAt
 }

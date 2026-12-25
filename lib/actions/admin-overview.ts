@@ -177,7 +177,15 @@ export async function getAdminOverview(): Promise<AdminOverview | null> {
     // Africa/Lagos has no daylight saving, so a day is always 24 hours.
     const since = new Date(Date.parse(`${todayInLagos}T00:00:00${COHORT_UTC_OFFSET}`) - 13 * DAY_MS)
     const dailyAgg = await Order.aggregate([
-      { $match: { status: { $in: ["paid", "enrolled"] }, createdAt: { $gte: since } } },
+      // 2026-12-24 (Mr Greg): only money that moved through the platform. Outside payments all count from one
+      // day, so the day an admin typed one in must not draw a bar. Was: every paid or enrolled order.
+      {
+        $match: {
+          status: { $in: ["paid", "enrolled"] },
+          createdAt: { $gte: since },
+          paymentMethod: { $nin: [...TRANSFER_METHODS] },
+        },
+      },
       {
         $group: {
           // _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },

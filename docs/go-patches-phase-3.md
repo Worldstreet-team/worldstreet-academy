@@ -275,6 +275,7 @@ The web requires the first five on every new application. Any wholesale applicat
 
 - Go keeps treating `role: "ADMIN"` as admin everywhere, including the mobile admin surfaces such as Vision. A super admin is still an `ADMIN`.
 - Go never writes `adminLevel` or `adminAudit`. Any wholesale user write must carry them (write dotted `$set`s, or keep the fields).
+- Same for `facultyAdminCourses` (2026-12-24, `ObjectId[]` of programs a faculty admin oversees): Go never writes it and must keep it on any wholesale user write.
 - If Go has any path that sets `users.role`, it must neither set nor clear `ADMIN`. Admin access is granted and removed only on the web, by a super admin, so it is audited.
 - If Go raises roles from Clerk metadata at sign-in, it must never raise an **existing** account to `ADMIN`. The web stopped doing so in Phase 21; otherwise a removed admin whose metadata is stale gets admin back.
 

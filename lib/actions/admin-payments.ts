@@ -1,11 +1,11 @@
 "use server"
 
 import connectDB from "@/lib/db"
-import { Order, PaymentEvent, Enrollment, Earning } from "@/lib/db/models"
+import { Order, PaymentEvent, Enrollment, Earning, User } from "@/lib/db/models"
 import type { PackageKey } from "@/lib/db/models"
 // 2026-12-14 (Owen): what people paid is the super admin's to see; every action here is theirs.
 import { requireSuperAdmin } from "@/lib/auth/admin"
-import { TRANSFER_METHODS } from "@/lib/payment-channels"
+import { TOKEN_MAX_MINOR, TRANSFER_METHODS, transferLabel } from "@/lib/payment-channels"
 import { getWalletCharge, listUserCharges, walletEnabled, type UserChargeItem } from "@/lib/wallet"
 
 const PAGE_SIZE = 20
@@ -35,6 +35,8 @@ export type AdminOrderRow = {
   createdAt: string
   /** How the money moved: charged by the WorldStreet wallet, or outside the platform and recorded by an admin. */
   channel: OrderChannel
+  /** The method by name: "WorldStreet wallet", "Bank transfer", "ESPEES", "USDT (TRC20)". */
+  method: string
 }
 
 export type OrderChannel = "platform" | "outside"
@@ -44,9 +46,17 @@ function channelOf(paymentMethod: string | null | undefined): OrderChannel {
   return (TRANSFER_METHODS as readonly string[]).includes(paymentMethod ?? "wallet") ? "outside" : "platform"
 }
 
+/** The method's name for a row. */
+function methodOf(paymentMethod: string | null | undefined): string {
+  return channelOf(paymentMethod) === "outside" ? transferLabel(paymentMethod) : "WorldStreet wallet"
+}
+
 export async function adminListOrders(filters?: {
   status?: string
+  /** "platform", "outside" (real fees paid outside), "token" (staff and test places of $1 or less) or "all". */
   channel?: string
+  /** Part of the payer's name or email. */
+  q?: string
   page?: number
 }): Promise<{
   orders: AdminOrderRow[]
@@ -70,9 +80,27 @@ export async function adminListOrders(filters?: {
       query.status = status
     }
     const channel = filters?.channel
-    if (channel === "outside") query.paymentMethod = { $in: [...TRANSFER_METHODS] }
-    else if (channel === "platform") query.paymentMethod = { $nin: [...TRANSFER_METHODS] }
+    // 2026-12-24: a place recorded at $1 or less is a staff or test place. It has its own filter and is
+    // left out of "outside" and of every total, so this screen and the overview give the same figures.
+    if (channel === "outside") {
+      query.paymentMethod = { $in: [...TRANSFER_METHODS] }
+      query.amountMinor = { $gt: TOKEN_MAX_MINOR }
+    } else if (channel === "token") {
+      query.paymentMethod = { $in: [...TRANSFER_METHODS] }
+      query.amountMinor = { $lte: TOKEN_MAX_MINOR }
+    } else if (channel === "platform") query.paymentMethod = { $nin: [...TRANSFER_METHODS] }
     else if (channel && channel !== "all") return empty
+
+    const q = typeof filters?.q === "string" ? filters.q.trim().slice(0, 80) : ""
+    if (q) {
+      // The text is matched as plain text, never as a pattern.
+      const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i")
+      const people = await User.find({ $or: [{ email: rx }, { firstName: rx }, { lastName: rx }] })
+        .select("_id")
+        .limit(500)
+        .lean()
+      query.user = { $in: people.map((p) => p._id) }
+    }
 
     const [rows, total, paid] = await Promise.all([
       Order.find(query)
@@ -87,7 +115,13 @@ export async function adminListOrders(filters?: {
       status && status !== "all" && !MONEY_IN.includes(status)
         ? []
         : Order.aggregate([
-            { $match: { status: { $in: MONEY_IN }, ...query } },
+            {
+              $match: {
+                status: { $in: MONEY_IN },
+                ...query,
+                ...(channel === "token" ? {} : { amountMinor: { $gt: TOKEN_MAX_MINOR } }),
+              },
+            },
             { $group: { _id: null, total: { $sum: "$amountMinor" }, count: { $sum: 1 } } },
           ]),
     ])
@@ -112,6 +146,7 @@ export async function adminListOrders(filters?: {
           courseTitle: course?.title ?? "Course",
           createdAt: o.createdAt.toISOString(),
           channel: channelOf(o.paymentMethod),
+          method: methodOf(o.paymentMethod),
         }
       }),
       total,
@@ -170,6 +205,7 @@ export async function adminGetOrderDetail(orderId: string): Promise<AdminOrderDe
       courseTitle: course?.title ?? "Course",
       createdAt: o.createdAt.toISOString(),
       channel: channelOf(o.paymentMethod),
+      method: methodOf(o.paymentMethod),
       history: (o.history ?? []).map((h) => ({
         status: h.status,
         at: new Date(h.at).toISOString(),

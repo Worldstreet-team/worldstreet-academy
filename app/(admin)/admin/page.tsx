@@ -183,7 +183,7 @@ export default function AdminOverviewPage() {
               <div className="rounded-lg border border-ws-hairline bg-ws-surface p-5">
                 {/* 2026-11-12: the total split by channel; each bar stacks WorldStreet (gold) under outside (grey). */}
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
-                  <h2 className="text-base font-semibold text-ws-primary">Money in, last 14 days</h2>
+                  <h2 className="text-base font-semibold text-ws-primary">Paid through the platform, last 14 days</h2>
                   {/* <span className="text-xs tabular-nums text-ws-muted">
                     {money(data.revenueByDay.reduce((s, d) => s + d.minor, 0))} total
                   </span> */}
@@ -192,10 +192,8 @@ export default function AdminOverviewPage() {
                       <span className="h-2 w-2 rounded-full bg-ws-brand" aria-hidden />
                       {money(data.revenueByDay.reduce((s, d) => s + d.worldStreetMinor, 0))} through the platform
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-ws-subtle" aria-hidden />
-                      {money(data.revenueByDay.reduce((s, d) => s + d.outsideMinor, 0))} paid outside
-                    </span>
+                    {/* 2026-12-24: outside payments have no real day (they count from 1 December), so they are not drawn. */}
+                    <span>Outside payments are not on this chart</span>
                   </span>
                 </div>
                 {(() => {

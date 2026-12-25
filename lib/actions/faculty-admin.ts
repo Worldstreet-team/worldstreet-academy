@@ -18,7 +18,9 @@ import { TOKEN_MAX_MINOR, countedFrom, isOutsideMethod } from "@/lib/payment-cha
 
 const IdSchema = z.string().regex(/^[a-f0-9]{24}$/, "Not found")
 const MONEY_IN = ["paid", "enrolled"]
-const SEATED = ["pre_enrolled", "active", "completed"]
+/** Places that count as a student, as on the admin overview. Other places are listed with their state. */
+const SEATED = ["active", "completed"]
+const PLACE_LABEL: Record<string, string> = { pre_enrolled: "Reserved, not started", expired: "Expired", refunded: "Refunded", suspended: "Suspended", cancelled: "Cancelled" }
 
 type Named = { firstName?: string | null; lastName?: string | null; username?: string | null; email?: string | null }
 function nameOf(u: Named | null | undefined): string {
@@ -42,7 +44,10 @@ export type FacultyStudent = {
   plan: string | null
   /** What they paid for this program in minor units; 0 = no payment recorded. */
   paidMinor: number
-  channel: "platform" | "outside" | null
+  /** "both" = more than one payment for this program, on different channels. */
+  channel: "platform" | "outside" | "both" | null
+  /** Set when the place is not a current one ("Suspended", "Cancelled" …), so its payment still has a row. */
+  placeNote: string | null
   /** The day the payment counts from (outside payments count from one fixed day). */
   paidOn: string | null
   joinedAt: string
@@ -60,12 +65,13 @@ export async function getFacultyView(): Promise<{ success: true; data: FacultyVi
 
     const [courses, enrollments, orders] = await Promise.all([
       Course.find({ _id: { $in: courseIds } }).select("title").lean(),
-      Enrollment.find({ course: { $in: courseIds }, status: { $in: SEATED } })
+      Enrollment.find({ course: { $in: courseIds } })
         .sort({ createdAt: -1 })
         .populate("user", "firstName lastName username email")
         .lean(),
       Order.find({ course: { $in: courseIds }, status: { $in: MONEY_IN } })
         .select("user course amountMinor paymentMethod createdAt")
+        .sort({ createdAt: 1 })
         .lean(),
     ])
 
@@ -76,7 +82,8 @@ export async function getFacultyView(): Promise<{ success: true; data: FacultyVi
       ])
     )
     // What each learner paid per program. A place of $1 or less is a staff or test place, not a fee.
-    const paid = new Map<string, { minor: number; channel: "platform" | "outside"; at: Date }>()
+    // Orders come oldest first: the first payment sets the day, and a second one on the other channel reads "both".
+    const paid = new Map<string, { minor: number; channel: "platform" | "outside" | "both"; first: "platform" | "outside"; at: Date }>()
     for (const o of orders) {
       if (o.amountMinor <= TOKEN_MAX_MINOR) continue
       const program = programs.get(o.course.toString())
@@ -86,7 +93,12 @@ export async function getFacultyView(): Promise<{ success: true; data: FacultyVi
       program[`${channel}Count`] += 1
       const key = `${o.user.toString()}:${o.course.toString()}`
       const before = paid.get(key)
-      paid.set(key, { minor: (before?.minor ?? 0) + o.amountMinor, channel, at: before?.at ?? o.createdAt })
+      paid.set(key, {
+        minor: (before?.minor ?? 0) + o.amountMinor,
+        channel: before && before.channel !== channel ? "both" : channel,
+        first: before?.first ?? channel,
+        at: before?.at ?? o.createdAt,
+      })
     }
 
     const students: FacultyStudent[] = []
@@ -94,8 +106,11 @@ export async function getFacultyView(): Promise<{ success: true; data: FacultyVi
       const program = programs.get(e.course.toString())
       const learner = e.user as unknown as (Named & { _id: { toString(): string } }) | null
       if (!program || !learner) continue
-      program.students += 1
+      const seated = SEATED.includes(e.status)
       const p = paid.get(`${learner._id.toString()}:${e.course.toString()}`)
+      // A place that is not current is listed only when money was paid for it, so the rows add up to the totals.
+      if (!seated && !p) continue
+      if (seated) program.students += 1
       students.push({
         id: e._id.toString(),
         name: nameOf(learner),
@@ -104,7 +119,8 @@ export async function getFacultyView(): Promise<{ success: true; data: FacultyVi
         plan: e.packageName ?? e.packageKey ?? null,
         paidMinor: p?.minor ?? 0,
         channel: p?.channel ?? null,
-        paidOn: p ? countedFrom(p.channel, p.at).toISOString() : null,
+        placeNote: seated ? null : (PLACE_LABEL[e.status] ?? e.status),
+        paidOn: p ? countedFrom(p.first, p.at).toISOString() : null,
         joinedAt: e.createdAt.toISOString(),
       })
     }
@@ -134,20 +150,24 @@ export async function superGetFacultyAdmins(): Promise<
       User.find({ "facultyAdminCourses.0": { $exists: true } })
         .select("firstName lastName username email facultyAdminCourses")
         .lean(),
-      Course.find({ status: "published" }).select("title").sort({ title: 1 }).lean(),
+      // Every program, not only published ones: an unpublished one must still be untickable.
+      Course.find({}).select("title status").sort({ title: 1 }).lean(),
     ])
     const title = new Map(courses.map((c) => [c._id.toString(), c.title]))
     return {
       success: true,
       data: {
-        programs: courses.map((c) => ({ id: c._id.toString(), title: c.title })),
+        programs: courses.map((c) => ({
+          id: c._id.toString(),
+          title: c.status === "published" ? c.title : `${c.title} (not published)`,
+        })),
         admins: people.map((u) => ({
           id: u._id.toString(),
           name: nameOf(u),
           email: u.email,
           programs: (u.facultyAdminCourses ?? []).map((c) => ({
             id: c.toString(),
-            title: title.get(c.toString()) ?? "A program that is no longer published",
+            title: title.get(c.toString()) ?? "A deleted program",
           })),
         })),
       },

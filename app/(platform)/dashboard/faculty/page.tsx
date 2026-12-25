@@ -27,6 +27,7 @@ export default async function FacultyPage() {
   const res = await getFacultyView()
   if (!res.success) notFound()
   const { programs, students } = res.data
+  const studentCount = programs.reduce((t, p) => t + p.students, 0)
 
   const platform = programs.reduce((t, p) => t + p.platformMinor, 0)
   const outside = programs.reduce((t, p) => t + p.outsideMinor, 0)
@@ -38,10 +39,13 @@ export default async function FacultyPage() {
       <Topbar title="My faculty" breadcrumbOverrides={{ faculty: "My faculty" }} />
       <div className="flex-1 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 sm:px-6 md:px-8 md:pb-12 lg:px-12">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
-          <PageHeader title="My faculty" subtitle="The students and payments of the programs you oversee." />
+          <PageHeader
+            title="My faculty"
+            subtitle={`You are a faculty admin of ${programs.length === 1 ? "this program" : `these ${programs.length} programs`}. Only their students and payments show here.`}
+          />
 
           <div className="grid gap-3 sm:grid-cols-3">
-            <StatTile size="lg" label="Students" value={students.length.toLocaleString("en-US")} context="In your programs now" />
+            <StatTile size="lg" label="Students" value={studentCount.toLocaleString("en-US")} context="In your programs now" />
             <StatTile
               size="lg"
               label="Paid on the platform"
@@ -83,7 +87,7 @@ export default async function FacultyPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-semibold">Students · {students.length}</h2>
+            <h2 className="text-base font-semibold">Students and payments · {students.length}</h2>
             {students.length === 0 ? (
               <p className="mt-3 text-sm text-ws-muted">No students in your programs yet.</p>
             ) : (
@@ -103,6 +107,7 @@ export default async function FacultyPage() {
                       <TableRow key={s.id}>
                         <TableCell>
                           <p className="font-medium">{s.name}</p>
+                          {s.placeNote && <p className="text-xs text-ws-danger">{s.placeNote}</p>}
                           <p className="text-xs text-ws-muted">{s.email}</p>
                         </TableCell>
                         <TableCell>
@@ -110,7 +115,13 @@ export default async function FacultyPage() {
                           {s.plan && <p className="text-xs capitalize text-ws-muted">{s.plan}</p>}
                         </TableCell>
                         <TableCell className="whitespace-nowrap text-ws-muted">
-                          {s.channel === "platform" ? "On the platform" : s.channel === "outside" ? "Outside" : "No payment recorded"}
+                          {s.channel === "platform"
+                            ? "On the platform"
+                            : s.channel === "outside"
+                              ? "Outside"
+                              : s.channel === "both"
+                                ? "Platform and outside"
+                                : "No payment recorded"}
                         </TableCell>
                         <TableCell className="text-right font-semibold tabular-nums">
                           {s.paidMinor ? money(s.paidMinor) : ""}
