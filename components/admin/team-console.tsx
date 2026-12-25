@@ -29,6 +29,7 @@ import {
   type TeamAuditRow,
   type TeamMember,
 } from "@/lib/actions/admin-team"
+import { superGetFacultyAdmins, superSetFacultyAdmin } from "@/lib/actions/faculty-admin"
 import { queryKeys } from "@/lib/hooks/queries/keys"
 
 type Change = "grant" | "promote" | "demote" | "revoke"
@@ -98,6 +99,153 @@ function grantLine(m: TeamMember): string {
 }
 
 const SECTION = "rounded-[20px] border border-ws-hairline bg-ws-surface p-5"
+
+/**
+ * Faculty admins (Mr Greg, 2026-12-24): people who see only the students and
+ * payments of the programs ticked here, on their own page. Not admins.
+ */
+function FacultyAdmins() {
+  const queryClient = useQueryClient()
+  const { data, isLoading } = useQuery({ queryKey: queryKeys.adminFacultyAdmins, queryFn: superGetFacultyAdmins })
+  const [email, setEmail] = React.useState("")
+  const [person, setPerson] = React.useState<{ id: string; name: string; email: string } | null>(null)
+  const [picked, setPicked] = React.useState<string[]>([])
+  const [error, setError] = React.useState<string | null>(null)
+  const [busy, setBusy] = React.useState(false)
+
+  const setup = data?.success ? data.data : null
+
+  async function find(e: React.FormEvent) {
+    e.preventDefault()
+    setBusy(true)
+    setError(null)
+    try {
+      const res = await superFindAccount(email)
+      if (res.success) edit({ id: res.data.id, name: res.data.name, email: res.data.email }, [])
+      else setError(res.error)
+    } catch {
+      setError("Couldn't look that account up. Try again.")
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function edit(who: { id: string; name: string; email: string }, programs: string[]) {
+    const existing = setup?.admins.find((a) => a.id === who.id)
+    setPerson(who)
+    setPicked(existing ? existing.programs.map((p) => p.id) : programs)
+    setError(null)
+  }
+
+  async function save(ids: string[]) {
+    if (!person) return
+    setBusy(true)
+    setError(null)
+    try {
+      const res = await superSetFacultyAdmin(person.id, ids)
+      if (!res.success) return setError(res.error)
+      setPerson(null)
+      setEmail("")
+      queryClient.invalidateQueries({ queryKey: queryKeys.adminFacultyAdmins })
+    } catch {
+      setError("Couldn't save. Try again.")
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className={SECTION}>
+      <h2 className="text-sm font-semibold">Faculty admins</h2>
+      <p className="mt-1 text-sm text-ws-muted">
+        A faculty admin sees the students and payments of the programs you tick, on their own page, and nothing else.
+        They are not admins and can&apos;t open this console.
+      </p>
+
+      <div className="mt-3 divide-y divide-ws-hairline">
+        {isLoading ? (
+          <Skeleton className="my-2 h-14 rounded-lg" />
+        ) : data && !data.success ? (
+          <p className="py-3 text-sm text-ws-danger">{data.error}</p>
+        ) : setup && setup.admins.length === 0 ? (
+          <p className="py-3 text-sm text-ws-muted">No faculty admins yet.</p>
+        ) : (
+          setup?.admins.map((a) => (
+            <div key={a.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+              <div className="min-w-0">
+                <Person name={a.name} email={a.email} avatarUrl={null} />
+                <p className="mt-1 pl-11 text-xs text-ws-muted">{a.programs.map((p) => p.title).join(" · ")}</p>
+              </div>
+              <Button size="sm" variant="outline" onClick={() => edit(a, [])}>
+                Change programs
+              </Button>
+            </div>
+          ))
+        )}
+      </div>
+
+      <form onSubmit={find} className="mt-4 flex flex-wrap items-end gap-3">
+        <div className="w-full max-w-sm space-y-1.5">
+          <Label htmlFor="faculty-email">Add a faculty admin by email</Label>
+          <Input
+            id="faculty-email"
+            type="text"
+            inputMode="email"
+            autoComplete="off"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="name@example.com"
+            className="h-10 text-sm"
+          />
+        </div>
+        <Button type="submit" variant="outline" disabled={busy || !email.trim()}>
+          Find account
+        </Button>
+      </form>
+      {error && !person && <p className="mt-2 text-xs text-ws-danger">{error}</p>}
+
+      <Dialog open={person !== null} onOpenChange={(open) => !open && setPerson(null)}>
+        <DialogContent>
+          {person && (
+            <>
+              <DialogHeader>
+                <DialogTitle>Programs {person.name} oversees</DialogTitle>
+                <DialogDescription>
+                  {person.email} will see every student and payment in the ticked programs. Untick all to remove their
+                  faculty admin page.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="max-h-[50vh] space-y-1 overflow-y-auto">
+                {setup?.programs.map((p) => (
+                  <label key={p.id} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 text-sm">
+                    <input
+                      type="checkbox"
+                      className="size-4 accent-current"
+                      checked={picked.includes(p.id)}
+                      onChange={(e) =>
+                        setPicked((now) => (e.target.checked ? [...now, p.id] : now.filter((id) => id !== p.id)))
+                      }
+                    />
+                    {p.title}
+                  </label>
+                ))}
+              </div>
+              {error && <p className="text-xs text-ws-danger">{error}</p>}
+              <DialogFooter>
+                <Button variant="outline" size="sm" onClick={() => setPerson(null)}>
+                  Cancel
+                </Button>
+                <Button size="sm" disabled={busy} onClick={() => save(picked)}>
+                  {busy ? "Saving…" : "Save"}
+                </Button>
+              </DialogFooter>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+    </section>
+  )
+}
 
 export function TeamConsole() {
   const queryClient = useQueryClient()
@@ -245,6 +393,8 @@ export function TeamConsole() {
               )}
             </div>
           </section>
+
+          <FacultyAdmins />
 
           <section className={SECTION}>
             <h2 className="text-sm font-semibold">Audit trail</h2>

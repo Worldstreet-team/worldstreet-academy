@@ -76,6 +76,8 @@ const EXEMPT_PREFIXES = [
   // to add money, so the Academy's wallet pages no longer need to be open to them. Kept commented:
   // "/dashboard/wallet",
   "/dashboard/payments",
+  // A faculty admin oversees programs without being enrolled in one (2026-12-24). The page checks who they are.
+  "/dashboard/faculty",
   "/dashboard/become-instructor",
   "/dashboard/meetings",
   "/dashboard/referrals",

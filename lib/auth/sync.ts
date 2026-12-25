@@ -81,6 +81,8 @@ export type LocalUser = {
   signatureUrl: string | null
   role: "USER" | "INSTRUCTOR" | "ADMIN"
   adminLevel: AdminLevel
+  /** Has a faculty admin page (/dashboard/faculty): a super admin gave them programs to oversee. */
+  isFacultyAdmin: boolean
   instructorStatus: "none" | "applied" | "interview" | "approved" | "rejected"
   verified: boolean
   walletBalance: number
@@ -238,6 +240,7 @@ async function syncOnce(authUser: AuthUser, updateNames: boolean): Promise<Local
     signatureUrl: user.signatureUrl ?? null,
     role: user.role,
     adminLevel: adminLevelOf(user.adminLevel),
+    isFacultyAdmin: (user.facultyAdminCourses?.length ?? 0) > 0,
     instructorStatus: user.instructorStatus ?? "none",
     verified: user.verified,
     walletBalance: user.walletBalance,
@@ -275,6 +278,7 @@ export async function getLocalUserByAuthId(authUserId: string): Promise<LocalUse
     signatureUrl: user.signatureUrl ?? null,
     role: user.role,
     adminLevel: adminLevelOf(user.adminLevel),
+    isFacultyAdmin: (user.facultyAdminCourses?.length ?? 0) > 0,
     instructorStatus: user.instructorStatus ?? "none",
     verified: user.verified,
     walletBalance: user.walletBalance,
@@ -309,6 +313,7 @@ export async function getLocalUserById(id: string): Promise<LocalUser | null> {
     signatureUrl: user.signatureUrl ?? null,
     role: user.role,
     adminLevel: adminLevelOf(user.adminLevel),
+    isFacultyAdmin: (user.facultyAdminCourses?.length ?? 0) > 0,
     instructorStatus: user.instructorStatus ?? "none",
     verified: user.verified,
     walletBalance: user.walletBalance,

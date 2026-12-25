@@ -41,6 +41,7 @@ export const getCachedUser = cache(async (): Promise<LocalUser | null> => {
         signatureUrl: (user.signatureUrl as string) ?? null,
         role: user.role as "USER" | "INSTRUCTOR" | "ADMIN",
         adminLevel: adminLevelOf(user.adminLevel),
+        isFacultyAdmin: ((user.facultyAdminCourses as unknown[] | undefined)?.length ?? 0) > 0,
         instructorStatus: (user.instructorStatus as "none" | "applied" | "interview" | "approved" | "rejected") ?? "none",
         verified: user.verified as boolean,
         walletBalance: (user.walletBalance as number) ?? 0,

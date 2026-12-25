@@ -18,6 +18,25 @@ export function isTransferMethod(value: unknown): value is TransferMethod {
   return typeof value === "string" && (TRANSFER_METHODS as readonly string[]).includes(value)
 }
 
+/** True when the money moved outside the platform and an admin recorded it. Missing = wallet. */
+export function isOutsideMethod(method: string | null | undefined): boolean {
+  return isTransferMethod(method)
+}
+
+/** A place recorded at $1 or less is a staff or test place, not a fee. */
+export const TOKEN_MAX_MINOR = 100
+
+/**
+ * Outside payments all count from one day (Mr Greg, 2026-12-24): the platform
+ * never saw that money move, so the day an admin typed the place in says
+ * nothing about when it was paid. The record's own date is still shown as
+ * "added on". Platform payments keep their real time.
+ */
+export const OUTSIDE_COUNTED_FROM = new Date("2026-12-01T12:00:00Z") // noon UTC: reads as 1 December in every time zone
+export function countedFrom(channel: "platform" | "outside", recordedAt: Date): Date {
+  return channel === "outside" ? OUTSIDE_COUNTED_FROM : recordedAt
+}
+
 /** The method's name on an old record: "Bank transfer", "USDT (TRC20)" … */
 export const TRANSFER_CHANNELS: Record<TransferMethod, { label: string }> = {
   espee: { label: "ESPEES" },

@@ -37,8 +37,10 @@ import {
 import { refundEnrollment } from "@/lib/actions/earnings"
 import { queryKeys } from "@/lib/hooks/queries/keys"
 import { PACKAGE_LABEL } from "@/lib/entitlements"
+import { OUTSIDE_COUNTED_FROM } from "@/lib/payment-channels"
 import {
   money,
+  formatDate,
   formatDateTime,
   StatusBadge,
   FilterChips,
@@ -191,7 +193,15 @@ function OrdersTab() {
                       {money(o.amountMinor, o.currency)}
                     </TableCell>
                     <TableCell className="whitespace-nowrap text-muted-foreground">
-                      {formatDateTime(o.createdAt)}
+                      {/* Outside payments all count from one day (Mr Greg, 2026-12-24); the record's own date stays visible. */}
+                      {o.channel === "outside" ? (
+                        <>
+                          {formatDate(OUTSIDE_COUNTED_FROM.toISOString())}
+                          <span className="block text-xs">Added {formatDateTime(o.createdAt)}</span>
+                        </>
+                      ) : (
+                        formatDateTime(o.createdAt)
+                      )}
                     </TableCell>
                   </TableRow>
                 ))}

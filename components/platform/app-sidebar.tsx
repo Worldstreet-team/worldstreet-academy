@@ -125,6 +125,14 @@ const teachItem: NavItem = {
   match: (p) => p.startsWith("/instructor"),
 }
 
+/** Faculty admins only (`isFacultyAdmin`): the programs a super admin gave them to oversee. */
+const facultyItem: NavItem = {
+  title: "My faculty",
+  href: "/dashboard/faculty",
+  icon: TeachingIcon,
+  match: (p) => p.startsWith("/dashboard/faculty"),
+}
+
 /** Live/social — carries unread and in-progress state. */
 const connectItems: NavItem[] = [
   {
@@ -467,6 +475,7 @@ export function AppSidebar({ gated = false }: { gated?: boolean }) {
     ...learnItems.map((i) => (isInstructor && i.href === "/dashboard/meetings" ? { ...i, title: "Meetings" } : i)),
     ...(hasMentorship ? [mentorshipItem] : []),
     ...(isInstructor ? [teachItem] : []),
+    ...(user.isFacultyAdmin ? [facultyItem] : []),
   ]
 
   React.useEffect(() => {

@@ -46,6 +46,12 @@ export interface IUser extends Document {
    * never writes these (go-patches R14).
    */
   adminLevel: AdminLevel
+  /**
+   * Faculty admin (Mr Greg, 2026-12-24, additive): the programs whose students
+   * and payments this person may see at /dashboard/faculty. Not an admin role:
+   * it opens nothing in /admin. Only a super admin sets it. Empty = not one.
+   */
+  facultyAdminCourses: Types.ObjectId[]
   /** Every grant, revoke, promote and demote. `by: null` is the bootstrap script. */
   adminAudit: {
     action: AdminAuditAction
@@ -189,6 +195,7 @@ const UserSchema = new Schema<IUser>(
       default: "none",
     },
     adminLevel: { type: String, enum: [null, "super"], default: null },
+    facultyAdminCourses: { type: [{ type: Schema.Types.ObjectId, ref: "Course" }], default: [] },
     adminAudit: {
       type: [
       {
