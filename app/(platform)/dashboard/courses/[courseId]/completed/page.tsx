@@ -1,4 +1,5 @@
-import { notFound, redirect } from "next/navigation"
+import { redirect } from "next/navigation"
+import { PageMissing } from "@/components/platform/page-missing"
 import { fetchCourseForLearning } from "@/lib/actions/student"
 import { checkEnrollment } from "@/lib/actions/enrollments"
 import { getCourseRatingSummary, getUserReview } from "@/lib/actions/reviews"
@@ -20,7 +21,7 @@ export default async function CourseCompletedPage({
   const { courseId } = await params
   const course = await fetchCourseForLearning(courseId)
 
-  if (!course) notFound()
+  if (!course) return <PageMissing />
 
   const currentUser = await getCurrentUser()
   if (!currentUser) redirect(`/dashboard/courses/${courseId}`)

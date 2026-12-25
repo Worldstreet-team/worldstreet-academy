@@ -1,5 +1,5 @@
 import { BookOpenIcon, CalendarIcon, ChevronLeftIcon, ExternalLinkIcon, GlobeIcon, StarIcon, UsersIcon } from "@/components/icons"
-import { notFound } from "next/navigation"
+import { PageMissing } from "@/components/platform/page-missing"
 import Link from "next/link"
 import Image from "next/image"
 import { Badge } from "@/components/ui/badge"
@@ -35,7 +35,7 @@ export default async function InstructorProfilePage({
     fetchFacultyUsername(instructorId),
   ])
 
-  if (!instructor) notFound()
+  if (!instructor) return <PageMissing />
 
   const memberSince = new Date(instructor.createdAt).toLocaleDateString(
     "en-US",

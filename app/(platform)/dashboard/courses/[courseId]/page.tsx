@@ -1,5 +1,6 @@
 import { ChevronLeftIcon, ExternalLinkIcon, GraduationCapIcon, HourglassIcon, StarIcon, UsersIcon } from "@/components/icons"
-import { notFound, redirect } from "next/navigation"
+import { redirect } from "next/navigation"
+import { PageMissing } from "@/components/platform/page-missing"
 import Link from "next/link"
 import Image from "next/image"
 import { Badge } from "@/components/ui/badge"
@@ -78,7 +79,7 @@ export default async function CourseDetailPage({
   if (start && view !== "overview") redirect(start.href)
 
   const course = await fetchPublicCourse(courseId)
-  if (!course) notFound()
+  if (!course) return <PageMissing />
 
   const enrollmentStatus = currentUser
     ? await checkEnrollment(currentUser.id, courseId)
@@ -87,7 +88,7 @@ export default async function CourseDetailPage({
   const isStaff = currentUser?.role === "ADMIN" || currentUser?.id === course.instructorId
   if (!isEnrolled && !isStaff) {
     const slug = await fetchProgramSlug(courseId)
-    if (!slug) notFound()
+    if (!slug) return <PageMissing />
     redirect(`/programs/${slug}`)
   }
   // Enrolled, but the package opens no published lesson yet.

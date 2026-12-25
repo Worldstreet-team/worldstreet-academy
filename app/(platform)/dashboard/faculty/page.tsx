@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { PageMissing } from "@/components/platform/page-missing"
 import { Topbar } from "@/components/platform/topbar"
 import { StatTile } from "@/components/shared/stat-tile"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -20,12 +20,12 @@ function day(iso: string): string {
 
 /**
  * `/dashboard/faculty` (Mr Greg, 2026-12-24): a faculty admin's own programs,
- * students and payments. Anyone who isn't one gets a 404; the action re-checks
+ * students and payments. Anyone who isn't one sees "not available"; the action re-checks
  * and filters every read by the programs on their account.
  */
 export default async function FacultyPage() {
   const res = await getFacultyView()
-  if (!res.success) notFound()
+  if (!res.success) return <PageMissing />
   const { programs, students } = res.data
   const studentCount = programs.reduce((t, p) => t + p.students, 0)
 

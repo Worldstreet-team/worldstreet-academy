@@ -1,5 +1,6 @@
 import { ArrowLeft, InfoIcon, UsersIcon } from "@/components/icons"
-import { notFound, redirect } from "next/navigation"
+import { redirect } from "next/navigation"
+import { PageMissing } from "@/components/platform/page-missing"
 
 import { LinkButton } from "@/components/shared/link-button"
 import { Separator } from "@/components/ui/separator"
@@ -51,7 +52,7 @@ export default async function LessonPage({
 }) {
   const { courseId, lessonId } = await params
   const course = await fetchCourseForLearning(courseId)
-  if (!course) notFound()
+  if (!course) return <PageMissing />
 
   // Content is gated on enrollment server-side; send non-enrolled users to the
   // course page, which forwards them to the program page to enroll.
