@@ -186,21 +186,37 @@ function OrdersTab() {
         />
       ) : (
         <>
-          <p className="text-sm text-ws-muted">
-            <span className="font-display text-lg font-semibold tabular-nums text-ws-primary">
-              {money(data.paidMinor)}
-            </span>{" "}
-            from {data.paidCount.toLocaleString()} {data.paidCount === 1 ? "payment" : "payments"}
-            {channel === "platform"
-              ? " through the platform"
-              : channel === "outside"
-                ? " recorded as paid outside the platform"
-                : channel === "token"
-                  ? " recorded as staff and test places"
-                  : ", the platform and outside together"}
-            {q ? ` for "${q}"` : ""}. Failed and refunded payments are not counted
-            {channel === "token" ? "." : ", and staff and test places of $1 or less are left out."}
-          </p>
+          {channel === "all" ? (
+            // The two sides are never added together (Mr Greg, 2026-12-26).
+            <p className="text-sm text-ws-muted">
+              <span className="font-display text-lg font-semibold tabular-nums text-ws-primary">
+                {money(data.paidMinor - data.outsideMinor)}
+              </span>{" "}
+              from {(data.paidCount - data.outsideCount).toLocaleString()} paid through the platform.{" "}
+              <span className="font-display text-lg font-semibold tabular-nums text-ws-primary">
+                {money(data.outsideMinor)}
+              </span>{" "}
+              from {data.outsideCount.toLocaleString()} paid outside and added by an admin
+              {q ? `, for "${q}"` : ""}. Failed and refunded payments are not counted, and staff and test places of
+              $1 or less are left out.
+            </p>
+          ) : (
+            <p className="text-sm text-ws-muted">
+              <span className="font-display text-lg font-semibold tabular-nums text-ws-primary">
+                {money(data.paidMinor)}
+              </span>{" "}
+              from {data.paidCount.toLocaleString()} {data.paidCount === 1 ? "payment" : "payments"}
+              {channel === "platform"
+                ? " through the platform"
+                : channel === "outside"
+                  ? " recorded as paid outside the platform"
+                  : channel === "token"
+                    ? " recorded as staff and test places"
+                    : ", the platform and outside together"}
+              {q ? ` for "${q}"` : ""}. Failed and refunded payments are not counted
+              {channel === "token" ? "." : ", and staff and test places of $1 or less are left out."}
+            </p>
+          )}
           <div className="rounded-lg border border-ws-hairline bg-ws-surface overflow-x-auto">
             <Table>
               <TableHeader>
@@ -226,7 +242,14 @@ function OrdersTab() {
                         <p className="text-xs text-muted-foreground">{PACKAGE_LABEL[o.packageKey]}</p>
                       )}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-ws-muted">{howPaid(o)}</TableCell>
+                    <TableCell className="whitespace-nowrap text-ws-muted">
+                      {/* Every row says which side it is on; the colour comes from the badge's status map. */}
+                      <StatusBadge
+                        status={o.channel === "platform" ? "paid" : "pending"}
+                        label={o.channel === "platform" ? "Platform" : "Added by admin"}
+                      />
+                      <span className="mt-1 block text-xs">{howPaid(o)}</span>
+                    </TableCell>
                     <TableCell>
                       <StatusBadge status={o.status} />
                     </TableCell>

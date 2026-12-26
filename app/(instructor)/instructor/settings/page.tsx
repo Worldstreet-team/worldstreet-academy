@@ -55,7 +55,7 @@ export default async function InstructorSettingsPage() {
             <p className="mt-4 border-t border-ws-hairline pt-4 text-[11px] leading-relaxed text-ws-muted">
               {seller
                 ? `${sellerSplitNote(shares.ownLink, shares.academy)} `
-                : "You keep a 50% share of every sale. "}
+                : "You keep an 85% share of every sale. "}
               Earnings clear into your central Worldstreet
               wallet balance {earnings?.clearingDays ?? 7} days after each sale (refund
               protection). Withdrawals — and the identity verification they require — happen on

@@ -66,8 +66,11 @@ export async function adminListOrders(filters?: {
   /** Sum of the orders this filter matches that count as money in (paid or enrolled), in minor units. */
   paidMinor: number
   paidCount: number
+  /** The part of paidMinor / paidCount that was paid outside the platform and added by an admin. */
+  outsideMinor: number
+  outsideCount: number
 }> {
-  const empty = { orders: [], total: 0, page: 1, pageCount: 1, paidMinor: 0, paidCount: 0 }
+  const empty = { orders: [], total: 0, page: 1, pageCount: 1, paidMinor: 0, paidCount: 0, outsideMinor: 0, outsideCount: 0 }
   try {
     await connectDB()
     await requireSuperAdmin()
@@ -122,14 +125,24 @@ export async function adminListOrders(filters?: {
                 ...(channel === "token" ? {} : { amountMinor: { $gt: TOKEN_MAX_MINOR } }),
               },
             },
-            { $group: { _id: null, total: { $sum: "$amountMinor" }, count: { $sum: 1 } } },
+            // One row per side, so the screen never has to show the two added together (Mr Greg, 2026-12-26).
+            {
+              $group: {
+                _id: { $in: ["$paymentMethod", [...TRANSFER_METHODS]] },
+                total: { $sum: "$amountMinor" },
+                count: { $sum: 1 },
+              },
+            },
           ]),
     ])
-    const paidRow = (paid as { total: number; count: number }[])[0]
+    const paidRows = paid as { _id: boolean; total: number; count: number }[]
+    const outsideRow = paidRows.find((r) => r._id)
 
     return {
-      paidMinor: paidRow?.total ?? 0,
-      paidCount: paidRow?.count ?? 0,
+      paidMinor: paidRows.reduce((s, r) => s + r.total, 0),
+      paidCount: paidRows.reduce((s, r) => s + r.count, 0),
+      outsideMinor: outsideRow?.total ?? 0,
+      outsideCount: outsideRow?.count ?? 0,
       orders: rows.map((o) => {
         const buyer = o.user as unknown as { firstName?: string; lastName?: string; email?: string } | null
         const course = o.course as unknown as { title?: string } | null
